@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OfflineBanner } from "@/components/layout/offline-banner";
 import { layoutClasses } from "@/config/layout-classes";
 import { getUiText } from "@/i18n/ui-text";
-import { createMockPronunciationEngine } from "@/lib/pronunciation/mock-pronunciation-engine";
+import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
 import { ONLINE_ONLY_MODES, type ReaderMode } from "@/lib/reader/reader-types";
 import { splitAyahWords, type SessionStats } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
@@ -51,10 +51,11 @@ export function ReaderScreen({
 
   const selectedAyah = tafseerAyahIndex === null ? null : (surah.ayat[tafseerAyahIndex] ?? null);
 
-  const [fallbackEngine] = useState(createMockPronunciationEngine);
-  const activeEngine = engine ?? fallbackEngine;
+  const [defaultEngine] = useState(createPronunciationEngine);
+  const activeEngine = engine ?? defaultEngine;
 
   const ayatWords = useMemo(() => splitAyahWords(surah.ayat), [surah.ayat]);
+  const ayahNumbers = useMemo(() => surah.ayat.map((ayah) => ayah.number), [surah.ayat]);
 
   const statsRef = useRef<SessionStats | null>(null);
 
@@ -68,6 +69,8 @@ export function ReaderScreen({
   const playback = useSimulatedPlayback(getPlaybackDuration);
 
   const session = useReaderSession({
+    surahNumber: surah.number,
+    ayahNumbers,
     ayatWords,
     engine: activeEngine,
     initialMode,

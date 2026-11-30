@@ -1,4 +1,4 @@
-import { Eye, Mic, RotateCcw, Square } from "lucide-react";
+import { Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
@@ -13,9 +13,21 @@ interface MicDockProps {
   className?: string;
 }
 
+function toPercent(progress: number | null) {
+  return progress === null ? null : Math.round(progress * 100);
+}
+
 function getDockCopy(session: ReaderSession) {
   const text = getUiText();
-  const { mode, isListening, stats } = session;
+  const { mode, isListening, stats, engineState } = session;
+
+  if (engineState.status === "loading") {
+    return [text.mic.preparing, text.mic.preparingDetail(toPercent(engineState.progress))];
+  }
+
+  if (engineState.status === "error" && !isListening) {
+    return [text.mic.errors[engineState.reason], text.mic.retry];
+  }
 
   if (isListening) return [text.mic.listening, text.mic.listeningSub];
 
@@ -31,8 +43,11 @@ function getDockCopy(session: ReaderSession) {
 export function MicDock({ session, className }: MicDockProps) {
   const text = getUiText();
   const [title, subtitle] = getDockCopy(session);
-  const { isListening, stats, permissionDialog } = session;
+  const { isListening, stats, permissionDialog, engineState } = session;
 
+  const isPreparing = engineState.status === "loading";
+  const downloadPercent = isPreparing ? (toPercent(engineState.progress) ?? 0) : null;
+  const barPercent = downloadPercent ?? stats.progressPercent;
 
   return (
     <aside
@@ -46,15 +61,23 @@ export function MicDock({ session, className }: MicDockProps) {
       <button
         type="button"
         aria-pressed={isListening}
+        aria-busy={isPreparing}
         aria-label={isListening ? text.mic.stop : text.mic.start}
+        disabled={isPreparing}
         onClick={session.toggleMicrophone}
         className={cn(
-          "grid place-items-center rounded-full bg-brand-gradient shadow-glow [grid-area:mic] hover:brightness-107",
+          "grid place-items-center rounded-full bg-brand-gradient shadow-glow [grid-area:mic] hover:brightness-107 disabled:cursor-wait disabled:hover:brightness-100",
           layoutClasses.reader.micButton,
           isListening && "animate-mic-pulse motion-reduce:animate-none",
         )}
       >
-        {isListening ? (
+        {isPreparing ? (
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-[26px] animate-spin motion-reduce:animate-none desktop:size-[30px]"
+            strokeWidth={2}
+          />
+        ) : isListening ? (
           <Square aria-hidden="true" className="size-7" fill="currentColor" strokeWidth={0} />
         ) : (
           <Mic aria-hidden="true" className="size-[26px] desktop:size-[30px]" strokeWidth={2} />
@@ -62,7 +85,14 @@ export function MicDock({ session, className }: MicDockProps) {
       </button>
 
       <div className="min-w-0 [grid-area:txt]">
-        <b className="block text-base font-semibold">{title}</b>
+        <b
+          className={cn(
+            "block text-base font-semibold",
+            engineState.status === "error" && !isListening && "text-bad",
+          )}
+        >
+          {title}
+        </b>
         <span className="mt-0.5 block text-sm leading-snug text-muted max-tablet:hidden">
           {subtitle}
         </span>
@@ -94,15 +124,15 @@ export function MicDock({ session, className }: MicDockProps) {
 
       <div
         role="progressbar"
-        aria-label={text.mic.progress}
+        aria-label={isPreparing ? text.mic.preparingProgress : text.mic.progress}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={stats.progressPercent}
+        aria-valuenow={barPercent}
         className="h-1.5 overflow-hidden rounded-full bg-surface-2 [grid-area:bar]"
       >
         <i
           className="block h-full rounded-full bg-brand-gradient-x transition-[width] duration-300"
-          style={{ width: `${stats.progressPercent}%` }}
+          style={{ width: `${barPercent}%` }}
         />
       </div>
 

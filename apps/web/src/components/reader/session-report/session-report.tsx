@@ -68,6 +68,8 @@ export function SessionReport({
 
       <PronunciationScore stats={stats} isChecking={isChecking} />
 
+      {isChecking && <p className="-mt-2 text-sm leading-normal text-muted">{text.mic.disclaimer}</p>}
+
       <SessionStatTiles stats={stats} isChecking={isChecking} />
 
       <div>

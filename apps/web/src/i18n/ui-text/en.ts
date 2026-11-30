@@ -157,6 +157,23 @@ export const en = {
     deniedClose: "Close",
     deniedRetry: "Try again",
     deniedDialogLabel: "Microphone blocked",
+    preparing: "Getting the AI ready…",
+    preparingDetail: (percent: number | null) =>
+      percent === null || percent >= 100
+        ? "Opening the model on this device"
+        : `Downloading once, then it works offline · ${percent}%`,
+    preparingProgress: "AI model download",
+    retry: "Tap the mic to try again",
+    errors: {
+      not_configured: "The recitation check isn't set up yet",
+      needs_connection: "Connect to the internet to download the AI model",
+      unsupported: "This browser can't run the recitation check",
+      storage_full: "Not enough storage on this device for the AI model",
+      microphone_unavailable: "No microphone found on this device",
+      microphone_denied: "Microphone is blocked",
+      failed: "The recitation check stopped unexpectedly",
+    },
+    disclaimer: "Automatic feedback can be wrong. When in doubt, check with a teacher.",
   },
 
   report: {

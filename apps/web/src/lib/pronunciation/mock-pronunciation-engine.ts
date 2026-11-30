@@ -43,6 +43,10 @@ export function createMockPronunciationEngine(): PronunciationEngine {
       return permission;
     },
 
+    prepare: async (onProgress) => {
+      onProgress?.(1);
+    },
+
     start: ({ ayatWords, startAt }, { onWord, onEnd }) => {
       stop();
 
@@ -77,5 +81,6 @@ export function createMockPronunciationEngine(): PronunciationEngine {
     },
 
     stop,
+    cancel: stop,
   };
 }

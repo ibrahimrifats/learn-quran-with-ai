@@ -2,34 +2,62 @@ export type WordStatus = "correct" | "wrong" | "skipped";
 
 export type MicrophonePermission = "granted" | "denied" | "prompt";
 
-export interface WordResult {
+export interface WordPosition {
   ayahIndex: number;
   wordIndex: number;
+}
+
+export interface WordResult extends WordPosition {
   status: WordStatus;
   durationSeconds: number;
 }
 
+export type EngineErrorReason =
+  | "not_configured"
+  | "needs_connection"
+  | "unsupported"
+  | "storage_full"
+  | "microphone_denied"
+  | "microphone_unavailable"
+  | "failed";
+
+export type EngineState =
+  | { status: "idle" }
+  | { status: "loading"; progress: number | null }
+  | { status: "ready" }
+  | { status: "error"; reason: EngineErrorReason };
+
 export interface PronunciationSessionHandlers {
   onWord: (result: WordResult) => void;
   onEnd: () => void;
+  onError: (reason: EngineErrorReason) => void;
 }
 
 export interface PronunciationSessionOptions {
+  surahNumber: number;
+  ayahNumbers: number[];
   ayatWords: string[][];
-  startAt: { ayahIndex: number; wordIndex: number };
+  startAt: WordPosition;
 }
 
 /**
  * The seam between the reader UI and the on-device model
- * (@quran-lab/tajweedformer). The UI only talks to this interface, so the
- * real engine can replace the mock without touching any component.
+ * (@quran-lab/tajweedformer). The UI only talks to this interface, so engines
+ * can be swapped (real model, scripted demo, a future server model) without
+ * touching any component.
  */
 export interface PronunciationEngine {
   getPermission: () => Promise<MicrophonePermission>;
   requestPermission: () => Promise<MicrophonePermission>;
-  start: (
-    options: PronunciationSessionOptions,
-    handlers: PronunciationSessionHandlers,
-  ) => void;
+
+  /** Downloads and opens the model. Rejects with a PronunciationEngineError. */
+  prepare: (onProgress?: (fraction: number) => void) => Promise<void>;
+
+  start: (options: PronunciationSessionOptions, handlers: PronunciationSessionHandlers) => void;
+
+  /** Ends the take gracefully: words still being judged are reported, then onEnd. */
   stop: () => void;
+
+  /** Ends the take and drops anything not yet reported. */
+  cancel: () => void;
 }

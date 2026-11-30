@@ -11,6 +11,10 @@ node_modules/
 !.yarn/versions
 .pnpm-store/
 
+# Lock files (not committed)
+pnpm-lock.yaml
+apps/web/pnpm-lock.yaml
+
 # ------------------------------------------------------------
 # Environment variables
 # Real secrets stay local. Only dummy/example files are committed
