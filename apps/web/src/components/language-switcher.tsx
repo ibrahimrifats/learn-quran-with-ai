@@ -1,0 +1,134 @@
+"use client";
+
+import { Check, ChevronDown, Search } from "lucide-react";
+import { useMemo, useState } from "react";
+
+import { useLanguage } from "@/components/providers/language-provider";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { layoutClasses } from "@/config/layout-classes";
+import { getUiText } from "@/i18n/ui-text";
+import { cn } from "@/lib/utils";
+import type { Language } from "@/types/language";
+
+type TriggerVariant = "pill" | "menu-item";
+
+interface LanguageSwitcherProps {
+  variant?: TriggerVariant;
+  className?: string;
+}
+
+function matchesQuery(language: Language, query: string) {
+  const haystack = `${language.nameEnglish} ${language.nameNative} ${language.code}`;
+  return haystack.toLowerCase().includes(query.toLowerCase());
+}
+
+export function LanguageSwitcher({ variant = "pill", className }: LanguageSwitcherProps) {
+  const text = getUiText();
+  const { languages, currentLanguage, setLanguage } = useLanguage();
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const visibleLanguages = useMemo(
+    () => (query ? languages.filter((language) => matchesQuery(language, query)) : languages),
+    [languages, query],
+  );
+
+  const handleSelect = (code: string) => {
+    setLanguage(code);
+    setIsOpen(false);
+    setQuery("");
+  };
+
+  const triggerLabel = text.language.change(currentLanguage.nameEnglish);
+  const codeLabel = currentLanguage.code.toUpperCase();
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        {variant === "pill" ? (
+          <button
+            type="button"
+            aria-label={triggerLabel}
+            className={cn(
+              "glass inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-text transition-colors duration-200 hover:glass-hover",
+              className,
+            )}
+          >
+            <span aria-hidden="true" className="text-lg leading-none">
+              {currentLanguage.flag}
+            </span>
+            <span className="text-sm font-semibold">{codeLabel}</span>
+            <ChevronDown aria-hidden="true" className="size-4" strokeWidth={2} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            aria-label={triggerLabel}
+            className={cn(
+              "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-base font-medium text-text hover:bg-surface-2",
+              className,
+            )}
+          >
+            <span className="inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="text-lg leading-none">
+                {currentLanguage.flag}
+              </span>
+              {text.language.label}
+            </span>
+            <span className="text-sm font-semibold text-muted">{codeLabel}</span>
+          </button>
+        )}
+      </PopoverTrigger>
+
+      <PopoverContent className={cn("p-2", layoutClasses.popover.language)}>
+        <label className="mb-2 flex items-center gap-2 rounded-xl border border-line-2 px-3 focus-within:border-accent">
+          <Search aria-hidden="true" className="size-4 text-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={text.language.search}
+            aria-label={text.language.search}
+            autoComplete="off"
+            className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-text outline-none placeholder:text-muted"
+          />
+        </label>
+
+        <ul className="max-h-[min(360px,60vh)] overflow-y-auto overscroll-contain">
+          {visibleLanguages.map((language) => {
+            const isSelected = language.code === currentLanguage.code;
+
+            return (
+              <li key={language.code}>
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelect(language.code)}
+                  className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-surface-2"
+                >
+                  <span aria-hidden="true" className="text-lg leading-none">
+                    {language.flag}
+                  </span>
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-medium" dir={language.direction}>
+                      {language.nameNative}
+                    </span>
+                    <span className="block truncate text-sm text-muted">{language.nameEnglish}</span>
+                  </span>
+
+                  {isSelected && <Check aria-hidden="true" className="size-4 text-accent" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {visibleLanguages.length === 0 && (
+          <p className="px-3 py-6 text-center text-sm text-muted">{text.language.empty}</p>
+        )}
+      </PopoverContent>
+    </Popover>
+  );
+}

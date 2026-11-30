@@ -1,0 +1,92 @@
+import { Bookmark, ChevronDown, ChevronLeft, ChevronUp, Search, Settings } from "lucide-react";
+
+import { NoorLogo } from "@/components/brand/noor-logo";
+import { LocaleLink } from "@/components/navigation/locale-link";
+import { Button } from "@/components/ui/button";
+import { routes } from "@/config/site-navigation";
+import { getUiText } from "@/i18n/ui-text";
+import type { SurahDetail } from "@/types/quran";
+
+interface ReaderTopBarProps {
+  surah: SurahDetail;
+  previousSlug: string | null;
+  nextSlug: string | null;
+}
+
+function SurahStepLink({
+  slug,
+  label,
+  children,
+}: {
+  slug: string | null;
+  label: string;
+  children: React.ReactNode;
+}) {
+  if (!slug) {
+    return (
+      <Button variant="quiet" size="iconSmall" aria-label={label} disabled className="max-tablet:hidden">
+        {children}
+      </Button>
+    );
+  }
+
+  return (
+    <Button asChild variant="quiet" size="iconSmall" className="max-tablet:hidden">
+      <LocaleLink href={routes.surah(slug)} aria-label={label}>
+        {children}
+      </LocaleLink>
+    </Button>
+  );
+}
+
+export function ReaderTopBar({ surah, previousSlug, nextSlug }: ReaderTopBarProps) {
+  const text = getUiText();
+  const place = text.surahs.filters[surah.revelationPlace];
+
+  return (
+    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 py-4 tablet:grid-cols-[1fr_auto_1fr] tablet:gap-4">
+      <div className="flex items-center gap-2">
+        <Button asChild variant="icon" size="icon">
+          <LocaleLink href={routes.home} aria-label={text.reader.back}>
+            <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={2} />
+          </LocaleLink>
+        </Button>
+
+        <NoorLogo compact className="ml-2 gap-2.5 max-tablet:hidden" />
+      </div>
+
+      <div className="flex items-center justify-center gap-2">
+        <SurahStepLink slug={previousSlug} label={text.reader.previousSurah}>
+          <ChevronUp aria-hidden="true" className="size-4" strokeWidth={2} />
+        </SurahStepLink>
+
+        <div className="min-w-0 text-center">
+          <h1 className="font-heading text-lg font-semibold tracking-[-0.01em]">
+            {surah.nameTransliterated}
+          </h1>
+          <p className="mt-0.5 truncate text-sm text-muted">
+            {text.reader.subtitle(surah.nameTranslated, surah.ayahCount, place, surah.juz)}
+          </p>
+        </div>
+
+        <SurahStepLink slug={nextSlug} label={text.reader.nextSurah}>
+          <ChevronDown aria-hidden="true" className="size-4" strokeWidth={2} />
+        </SurahStepLink>
+      </div>
+
+      <div className="flex items-center justify-end gap-2">
+        <Button variant="icon" size="icon" aria-label={text.reader.searchInSurah} className="max-tablet:hidden">
+          <Search aria-hidden="true" className="size-[18px]" strokeWidth={2} />
+        </Button>
+
+        <Button variant="icon" size="icon" aria-label={text.reader.bookmarks}>
+          <Bookmark aria-hidden="true" className="size-[18px]" strokeWidth={2} />
+        </Button>
+
+        <Button variant="icon" size="icon" aria-label={text.reader.settings}>
+          <Settings aria-hidden="true" className="size-[18px]" strokeWidth={2} />
+        </Button>
+      </div>
+    </header>
+  );
+}

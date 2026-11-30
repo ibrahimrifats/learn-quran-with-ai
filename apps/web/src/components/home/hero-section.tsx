@@ -1,0 +1,96 @@
+import { Sparkle } from "lucide-react";
+
+import { LoopingVideo } from "@/components/media/looping-video";
+import { LocaleLink } from "@/components/navigation/locale-link";
+import { Button } from "@/components/ui/button";
+import { layoutClasses } from "@/config/layout-classes";
+import { getUiText } from "@/i18n/ui-text";
+import { cn } from "@/lib/utils";
+
+import { HeroSearchForm, SURAH_LIST_ANCHOR_ID } from "./hero-search-form";
+
+const HERO_VIDEO_SRC = "/quran-hero-720p.webm";
+const HERO_POSTER_SRC = "/quran-hero-poster.jpg";
+
+export function HeroSection() {
+  const text = getUiText();
+  const surahListHref = `#${SURAH_LIST_ANCHOR_ID}`;
+
+  return (
+    <header
+      id="top"
+      data-theme="dark"
+      className="relative overflow-hidden bg-black text-text"
+    >
+      <LoopingVideo
+        src={HERO_VIDEO_SRC}
+        poster={HERO_POSTER_SRC}
+        className="absolute inset-0 block size-full bg-black object-contain object-top tablet:object-cover tablet:object-[50%_40%]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-black/50 tablet:bg-[radial-gradient(ellipse_44%_58%_at_50%_48%,rgb(0_0_0/0.85)_25%,transparent_100%)]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-bg"
+      />
+
+      <div
+        className={cn(
+          layoutClasses.pageContainer,
+          layoutClasses.hero.content,
+          "relative text-center",
+        )}
+      >
+        <h1
+          className={cn(
+            "mx-auto font-heading leading-[1.04] font-bold tracking-[-0.035em] text-balance",
+            layoutClasses.hero.title,
+          )}
+        >
+          {text.hero.titleLine1}
+          <br />
+          {text.hero.titleLine2}
+        </h1>
+
+        <p
+          className={cn(
+            "mx-auto mt-5 text-lg leading-[1.55] text-pretty text-muted",
+            layoutClasses.hero.subtitle,
+          )}
+        >
+          {text.hero.subtitle}
+        </p>
+
+        <HeroSearchForm />
+
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Button asChild variant="gradient" size="large">
+            <LocaleLink href={surahListHref}>
+              <Sparkle aria-hidden="true" className="size-5" fill="currentColor" strokeWidth={0} />
+              {text.hero.practiceAction}
+              <span className="rounded-full bg-black/18 px-2 py-[3px] text-sm font-bold">
+                {text.hero.freeBadge}
+              </span>
+            </LocaleLink>
+          </Button>
+
+          <Button asChild variant="ghost" size="large">
+            <LocaleLink href={surahListHref}>{text.hero.browseAction}</LocaleLink>
+          </Button>
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-muted">
+          {text.hero.stats.map((stat) => (
+            <span key={stat.label}>
+              <strong className="font-semibold text-text">{stat.value}</strong> {stat.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+}

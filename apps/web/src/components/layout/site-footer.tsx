@@ -1,0 +1,54 @@
+import { NoorLogo } from "@/components/brand/noor-logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { LocaleLink } from "@/components/navigation/locale-link";
+import { layoutClasses } from "@/config/layout-classes";
+import { footerGroups } from "@/config/site-navigation";
+import { getUiText } from "@/i18n/ui-text";
+import { cn } from "@/lib/utils";
+
+import { CopyrightYear } from "./copyright-year";
+
+export function SiteFooter() {
+  const text = getUiText();
+
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className={cn(layoutClasses.pageContainer, "pt-14 pb-8")}>
+        <div className={cn("grid gap-x-8 gap-y-10", layoutClasses.footer.grid)}>
+          <div className="col-span-full desktop:col-span-1">
+            <NoorLogo />
+
+            <p className="mt-4 mb-5 max-w-[320px] text-[15px] leading-relaxed text-muted">
+              {text.brand.description}
+            </p>
+
+            <LanguageSwitcher />
+          </div>
+
+          {footerGroups.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h3 className="mb-3 text-sm font-semibold tracking-[0.08em] text-muted uppercase">
+                {group.title}
+              </h3>
+
+              {group.links.map((link) => (
+                <LocaleLink
+                  key={link.label}
+                  href={link.href}
+                  className="flex min-h-9 items-center text-[15px] text-text no-underline hover:text-accent"
+                >
+                  {link.label}
+                </LocaleLink>
+              ))}
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
+          <CopyrightYear />
+          <span>{text.footer.madeFor}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
