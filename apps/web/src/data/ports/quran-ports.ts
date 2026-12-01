@@ -1,0 +1,61 @@
+import type { Language } from "@/types/language";
+import type { Ayah, SurahDetail, SurahSummary, Tafseer } from "@/types/quran";
+import type { TranslationInfo } from "@/types/translation";
+
+/**
+ * Ports: the small contracts pages depend on. A page never imports a file
+ * reader, Supabase or an HTTP client, only one of these interfaces, so any
+ * implementation (files, Supabase, a FastAPI service, a test fake) can be
+ * swapped in without touching the page.
+ *
+ * SOLID in short:
+ * - Interface Segregation: one interface per job, so a page that only lists
+ *   surahs does not depend on tafseer.
+ * - Dependency Inversion: pages and adapters both depend on these types;
+ *   neither depends on the other.
+ * - Liskov Substitution: every implementation must honour the documented
+ *   behaviour (e.g. "returns null when not found", never throws for that).
+ */
+
+/** The interface languages; they also define the URL routes (/bn/...). */
+export interface LanguageCatalog {
+  list(): Promise<Language[]>;
+}
+
+/** The 114 surahs, with `nameTranslated` in the requested language. */
+export interface SurahCatalog {
+  list(languageCode: string): Promise<SurahSummary[]>;
+  /** Null when no surah has this slug. */
+  findBySlug(slug: string, languageCode: string): Promise<SurahSummary | null>;
+}
+
+/** One surah's Arabic text with a translation. */
+export interface ScriptureReader {
+  /**
+   * Null when no surah has this slug. Uses `preferredTranslationId` when it
+   * exists (the reader's choice in settings), else the language's default,
+   * else English.
+   */
+  getSurah(slug: string, languageCode: string, preferredTranslationId?: string | null): Promise<SurahDetail | null>;
+}
+
+export interface TafseerReader {
+  forSurah(slug: string, languageCode: string): Promise<Tafseer[]>;
+  /** Null when there is no tafseer for this ayah yet. */
+  forAyah(slug: string, ayahNumber: number, languageCode: string): Promise<Tafseer | null>;
+}
+
+/**
+ * Where translated ayat come from. ScriptureReader depends on this port, not
+ * on the file/CDN loader directly, so it can be tested with a fake.
+ */
+export interface TranslationSource {
+  /** The translation a language shows by default (its first, or English). */
+  defaultTranslationId(languageCode: string): Promise<string>;
+  /** Arabic + translation, and which translation was actually used. */
+  loadAyat(surahNumber: number, translationId: string): Promise<{ ayat: Ayah[]; translationId: string }>;
+  /** Human-readable credit, e.g. "Saheeh · QuranEnc.com". */
+  credit(translationId: string): string;
+  /** Every available translation (77 today), for the settings picker. */
+  list(): Promise<TranslationInfo[]>;
+}

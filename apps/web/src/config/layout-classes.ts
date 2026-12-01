@@ -30,6 +30,10 @@ export const layoutClasses = {
     card: "w-full max-w-[420px]",
   },
 
+  profilePrompt: {
+    card: "tablet:w-[360px]",
+  },
+
   surahTable: {
     columns:
       "desktop:grid-cols-[56px_minmax(0,1fr)_120px_72px_96px_56px_304px]",
@@ -50,7 +54,18 @@ export const layoutClasses = {
   },
 
   reader: {
-    layout: "grid-cols-1 desktop:grid-cols-[minmax(0,1fr)_360px] desktop:grid-rows-[auto_1fr]",
+    // Tablet+: surah list beside the reader. The list is sticky and scrolls on its own.
+    shell: "tablet:grid tablet:grid-cols-[220px_minmax(0,1fr)] desktop:grid-cols-[240px_minmax(0,1fr)]",
+    sidebar: "sticky top-0 h-dvh border-e border-line max-tablet:hidden",
+    // Container queries (@container on the parent): the ayat + session panel
+    // go side by side when the reading area itself is wide enough, not the
+    // screen. With the sidebar taking 240px, a viewport check would cram them.
+    layout: "grid-cols-1 @min-[860px]:grid-cols-[minmax(0,1fr)_340px] @min-[860px]:grid-rows-[auto_1fr]",
+    ayahColumn: "@min-[860px]:col-start-1 @min-[860px]:row-span-2 @min-[860px]:row-start-1",
+    reportColumn: "@min-[860px]:col-start-2 @min-[860px]:row-start-2",
+    micColumn: "@min-[860px]:relative @min-[860px]:col-start-2 @min-[860px]:row-start-1",
+    // Focus mode (both sides hidden): one centred column at a comfortable line length.
+    focusColumn: "tablet:mx-auto tablet:w-full tablet:max-w-[860px]",
     page: "px-4 pt-4 pb-3 tablet:px-6 tablet:pt-6 tablet:pb-5 desktop:px-10 desktop:pt-7 desktop:pb-6",
     ayahArabic: "text-[30px] tablet:text-4xl desktop:text-[42px]",
     flowArabic: "text-[30px] tablet:text-[34px] desktop:text-[40px]",

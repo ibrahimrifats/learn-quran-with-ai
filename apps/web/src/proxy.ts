@@ -30,5 +30,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|brand|icons|.*\\..*).*)"],
+  // monitoring: the Sentry tunnel (next.config.ts) must not get a locale prefix.
+  matcher: ["/((?!_next|api|monitoring|brand|icons|.*\\..*).*)"],
 };

@@ -78,6 +78,12 @@ export function buildUiText(messages: Messages, locale: string) {
       },
     },
 
+    settings: {
+      ...m.settings,
+      arabicFontSize: (size: number) => format(m.settings.arabicFontSize, { size }),
+      translationFontSize: (size: number) => format(m.settings.translationFontSize, { size }),
+    },
+
     auth: {
       ...m.auth,
       accountLabel: (name: string) => format(m.auth.accountLabel, { name }),

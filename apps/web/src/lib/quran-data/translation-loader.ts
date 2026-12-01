@@ -95,14 +95,7 @@ export async function getSurahNames(languageCode: string): Promise<SurahNamesFil
   return quranDataSource.readJson<SurahNamesFile>(`surah-names/${languageCode}.json`);
 }
 
-/** "english_hilali_khan" → "Hilali Khan", for the translation credit line. */
-export function formatTranslationName(translationId: string) {
-  return translationId
-    .split("_")
-    .slice(1)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
+export { formatTranslationName } from "./translation-format";
 
 // Footnote markers like "[2]" point to notes the reader does not show yet.
 const FOOTNOTE_MARKER = /\s?\[\d+\]/g;

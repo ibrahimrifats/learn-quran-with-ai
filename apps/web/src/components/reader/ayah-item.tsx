@@ -1,10 +1,8 @@
-import { BookOpen, EllipsisVertical, Eye } from "lucide-react";
+import { BookOpen, Eye } from "lucide-react";
 import type { MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
-import { Button } from "@/components/ui/button";
-import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
@@ -13,7 +11,9 @@ import { cn } from "@/lib/utils";
 import type { WordStatus } from "@/types/pronunciation";
 import type { Ayah } from "@/types/quran";
 
+import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
 import { AyahWord } from "./ayah-word";
+import { useReaderTypography } from "./settings/use-reader-typography";
 
 interface AyahItemProps {
   ayah: Ayah;
@@ -21,6 +21,7 @@ interface AyahItemProps {
   words: string[];
   surahNumber: number;
   surahSlug: string;
+  surahName: string;
   mode: ReaderMode;
   view: ReaderView;
   statusByWord: Map<string, WordStatus>;
@@ -37,6 +38,7 @@ export function AyahItem({
   words,
   surahNumber,
   surahSlug,
+  surahName,
   mode,
   view,
   statusByWord,
@@ -49,6 +51,11 @@ export function AyahItem({
   const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
   const isFlow = view === "flow";
+  const typography = useReaderTypography();
+
+  // "Hide Arabic" applies to reading only: AI practice and memorizing need
+  // the Arabic on screen to follow the reciter's words.
+  const showArabic = isFlow || mode !== "read" || typography.showArabic;
 
   // The text itself is clickable for mouse/touch users; the Tafseer link
   // below is the keyboard, screen reader and crawler path to the same content.
@@ -95,48 +102,52 @@ export function AyahItem({
             <span className="max-tablet:hidden">{text.tafseer.title}</span>
           </LocaleLink>
 
-          <Button variant="quiet" size="iconSmall" aria-label={text.reader.ayahOptions(reference)}>
-            <EllipsisVertical aria-hidden="true" className="size-4" />
-          </Button>
+          <AyahActionsMenu
+            ayah={ayah}
+            reference={reference}
+            surahName={surahName}
+            surahSlug={surahSlug}
+            onOpenTafseer={openTafseer}
+          />
         </div>
       )}
 
-      <div
-        lang="ar"
-        dir="rtl"
-        onClick={openTafseer}
-        className={cn(
-          "cursor-pointer font-quran transition-colors",
-          isFlow
-            ? "inline rounded-lg hover:glass-hover"
-            : cn("-mx-3 rounded-2xl px-3 pb-2 text-right leading-[2.1] hover:glass-hover", layoutClasses.reader.ayahArabic),
-        )}
-      >
-        {words.map((word, wordIndex) => {
-          const status = statusByWord.get(wordKey(ayahIndex, wordIndex));
-          const isDone = status !== undefined;
-          const isHidden = mode === "memorize" && !isRevealed && (!isDone || status === "skipped");
-
-          return (
-            <AyahWord
-              key={wordIndex}
-              word={word}
-              status={status}
-              showStatus={mode !== "read"}
-              isHidden={isHidden}
-              isCurrent={currentWordIndex === wordIndex}
-            />
-          );
-        })}
-
-        <AyahNumberMark number={ayah.number} reference={reference} />
-      </div>
-
-      {!isFlow && (
-        <p
-          dir="auto"
-          className={cn("mt-3 text-start leading-relaxed text-muted", layoutClasses.reader.translation)}
+      {showArabic && (
+        <div
+          lang="ar"
+          dir="rtl"
+          onClick={openTafseer}
+          className={cn(
+            "cursor-pointer transition-colors",
+            typography.arabicFamily,
+            isFlow
+              ? "inline rounded-lg hover:glass-hover"
+              : cn("-mx-3 rounded-2xl px-3 pb-2 text-right leading-[2.1] hover:glass-hover", typography.ayahArabicSize),
+          )}
         >
+          {words.map((word, wordIndex) => {
+            const status = statusByWord.get(wordKey(ayahIndex, wordIndex));
+            const isDone = status !== undefined;
+            const isHidden = mode === "memorize" && !isRevealed && (!isDone || status === "skipped");
+
+            return (
+              <AyahWord
+                key={wordIndex}
+                word={word}
+                status={status}
+                showStatus={mode !== "read"}
+                isHidden={isHidden}
+                isCurrent={currentWordIndex === wordIndex}
+              />
+            );
+          })}
+
+          <AyahNumberMark number={ayah.number} reference={reference} />
+        </div>
+      )}
+
+      {!isFlow && typography.showTranslation && (
+        <p dir="auto" className={cn("mt-3 text-start leading-relaxed text-muted", typography.translationSize)}>
           {ayah.translation}
         </p>
       )}

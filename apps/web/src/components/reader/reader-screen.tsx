@@ -11,7 +11,9 @@ import { ONLINE_ONLY_MODES, type ReaderMode } from "@/lib/reader/reader-types";
 import { splitAyahWords, type SessionStats } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
 import type { PronunciationEngine } from "@/types/pronunciation";
-import type { SurahDetail, Tafseer } from "@/types/quran";
+import type { ReaderSettings } from "@/lib/reader/reader-settings";
+import type { TranslationOption } from "@/lib/reader/translation-options";
+import type { SurahDetail, SurahSummary, Tafseer } from "@/types/quran";
 
 import { AyahList } from "./ayah-list";
 import { useReaderSession } from "./hooks/use-reader-session";
@@ -20,6 +22,10 @@ import { MicDock } from "./mic-dock";
 import { ReaderControls } from "./reader-controls";
 import { ReaderTopBar } from "./reader-top-bar";
 import { SessionReport } from "./session-report/session-report";
+import { ReaderSettingsProvider, useReaderSettings } from "./settings/reader-settings-context";
+import { SettingsSheet } from "./settings/settings-sheet";
+import { useReaderTypography } from "./settings/use-reader-typography";
+import { SurahSidebar } from "./surah-sidebar";
 import { TafseerSheet } from "./tafseer-sheet";
 
 interface ReaderScreenProps {
@@ -28,26 +34,39 @@ interface ReaderScreenProps {
   previousSlug: string | null;
   nextSlug: string | null;
   initialMode: ReaderMode;
+  surahList: SurahSummary[];
+  initialSettings: ReaderSettings;
+  translationOptions: TranslationOption[];
   engine?: PronunciationEngine;
 }
 
-export function ReaderScreen({
+/** Provides the reader settings to everything inside the reader. */
+export function ReaderScreen({ initialSettings, translationOptions, ...props }: ReaderScreenProps) {
+  return (
+    <ReaderSettingsProvider initialSettings={initialSettings} translationOptions={translationOptions}>
+      <ReaderLayout {...props} />
+    </ReaderSettingsProvider>
+  );
+}
+
+function ReaderLayout({
   surah,
   tafseer,
   previousSlug,
   nextSlug,
   initialMode,
+  surahList,
   engine,
-}: ReaderScreenProps) {
+}: Omit<ReaderScreenProps, "initialSettings" | "translationOptions">) {
   const text = useUiText();
   const isOffline = useOffline();
+  const typography = useReaderTypography();
+  const { settings, update } = useReaderSettings();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);
 
-  const tafseerByAyah = useMemo(
-    () => new Map(tafseer.map((entry) => [entry.ayahNumber, entry])),
-    [tafseer],
-  );
+  const tafseerByAyah = useMemo(() => new Map(tafseer.map((entry) => [entry.ayahNumber, entry])), [tafseer]);
 
   const selectedAyah = tafseerAyahIndex === null ? null : (surah.ayat[tafseerAyahIndex] ?? null);
 
@@ -90,45 +109,88 @@ export function ReaderScreen({
 
   const isChecking = session.mode !== "read";
 
+  // Read with AI and Memorize need the mic and report, so choosing either
+  // always shows the panel; only plain reading lets the reader hide it.
+  const canHidePanel = session.mode === "read";
+  const isPanelVisible = settings.showSessionPanel || !canHidePanel;
+  const isSurahListVisible = settings.showSurahList;
+  // Both sides hidden: a clean page with no card, only the words (tablet+).
+  const isFocusMode = !isPanelVisible && !isSurahListVisible;
+
+  // Hidden panels use `tablet:hidden`, not removal: on phones the panel is the
+  // sticky mic bar, so a choice made on desktop must never take it away.
+  const panelClass = isPanelVisible ? "" : "tablet:hidden";
+
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col" style={typography.style}>
       <OfflineBanner message={text.offline.reader} />
 
-      <div className={layoutClasses.pageContainer}>
-        <ReaderTopBar surah={surah} previousSlug={previousSlug} nextSlug={nextSlug} />
+      <div className={isSurahListVisible ? layoutClasses.reader.shell : undefined}>
+        {isSurahListVisible && <SurahSidebar surahs={surahList} currentNumber={surah.number} />}
 
-        <ReaderControls
-          mode={session.mode}
-          view={session.view}
-          isOffline={isOffline}
-          stats={session.stats}
-          onModeChange={session.setMode}
-          onViewChange={session.setView}
-        />
-
-        <div className={cn("grid items-start gap-x-6 gap-y-4 pb-12", layoutClasses.reader.layout)}>
-          <AyahList
+        <div className={cn(layoutClasses.pageContainer, "@container min-w-0")}>
+          <ReaderTopBar
             surah={surah}
-            ayatWords={ayatWords}
-            session={session}
-            onOpenTafseer={setTafseerAyahIndex}
-            className="desktop:col-start-1 desktop:row-span-2 desktop:row-start-1"
+            previousSlug={previousSlug}
+            nextSlug={nextSlug}
+            onOpenSettings={() => setIsSettingsOpen(true)}
+            isSurahListVisible={isSurahListVisible}
+            onToggleSurahList={() => update({ showSurahList: !isSurahListVisible })}
+            isPanelVisible={isPanelVisible}
+            onTogglePanel={canHidePanel ? () => update({ showSessionPanel: !isPanelVisible }) : null}
           />
 
-          <SessionReport
-            surahNumber={surah.number}
+          <ReaderControls
+            mode={session.mode}
+            view={session.view}
+            isOffline={isOffline}
             stats={session.stats}
-            isChecking={isChecking}
-            playback={playback}
-            className="desktop:col-start-2 desktop:row-start-2"
+            onModeChange={session.setMode}
+            onViewChange={session.setView}
           />
 
-          <MicDock
-            session={session}
-            className="sticky bottom-[calc(12px+env(safe-area-inset-bottom))] z-20 desktop:relative desktop:col-start-2 desktop:row-start-1"
-          />
+          <div
+            className={cn(
+              "grid items-start gap-x-6 gap-y-4 pb-12",
+              isPanelVisible ? layoutClasses.reader.layout : "grid-cols-1",
+            )}
+          >
+            <AyahList
+              surah={surah}
+              ayatWords={ayatWords}
+              session={session}
+              onOpenTafseer={setTafseerAyahIndex}
+              isPlain={isFocusMode}
+              className={
+                isPanelVisible
+                  ? layoutClasses.reader.ayahColumn
+                  : isFocusMode
+                    ? layoutClasses.reader.focusColumn
+                    : undefined
+              }
+            />
+
+            <SessionReport
+              surahNumber={surah.number}
+              stats={session.stats}
+              isChecking={isChecking}
+              playback={playback}
+              className={cn(isPanelVisible && layoutClasses.reader.reportColumn, panelClass)}
+            />
+
+            <MicDock
+              session={session}
+              className={cn(
+                "sticky bottom-[calc(12px+env(safe-area-inset-bottom))] z-20",
+                isPanelVisible && layoutClasses.reader.micColumn,
+                panelClass,
+              )}
+            />
+          </div>
         </div>
       </div>
+
+      <SettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
 
       <TafseerSheet
         surah={surah}

@@ -4,22 +4,21 @@ import { locale as getLocale } from "next/root-params";
 
 import { AyahTafseerScreen } from "@/components/tafseer/ayah-tafseer-screen";
 import { routes } from "@/config/site-navigation";
-import { quranRepository } from "@/data/quran-repository";
+import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { withLocale } from "@/lib/locale-path";
 
-const DEFAULT_LANGUAGE_CODE = "en";
 const META_DESCRIPTION_LENGTH = 160;
 
 async function loadAyah(slug: string, ayahParam: string, locale: string) {
   const ayahNumber = Number(ayahParam);
   if (!Number.isInteger(ayahNumber) || ayahNumber < 1) return null;
 
-  const surah = await quranRepository.getSurahBySlug(slug, locale);
+  const surah = await services.scripture.getSurah(slug, locale);
   const ayah = surah?.ayat.find((item) => item.number === ayahNumber);
   if (!surah || !ayah) return null;
 
-  const tafseer = await quranRepository.getAyahTafseer(slug, ayahNumber, DEFAULT_LANGUAGE_CODE);
+  const tafseer = await services.tafseer.forAyah(slug, ayahNumber, locale);
 
   return { surah, ayah, tafseer };
 }

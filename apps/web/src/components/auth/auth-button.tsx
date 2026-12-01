@@ -3,7 +3,7 @@
 import type { User } from "@supabase/supabase-js";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 
 import { LocaleLink, useCurrentLocale } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
+
+import { useAuthUser } from "./use-auth-user";
 
 function displayName(user: User) {
   const meta = user.user_metadata as { full_name?: string; name?: string };
@@ -35,18 +37,7 @@ export function AuthButton({ className }: { className?: string }) {
   const text = useUiText();
   const router = useRouter();
   const locale = useCurrentLocale();
-  const [user, setUser] = useState<User | null>(null);
-
-  useEffect(() => {
-    const supabase = getBrowserSupabase();
-    if (!supabase) return;
-
-    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
-
-    // Keeps every open tab in sync when the visitor logs in or out.
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const user = useAuthUser();
 
   // Remember the current page, so login returns here (read at click time:
   // reading the URL during render would stop the header from prerendering).

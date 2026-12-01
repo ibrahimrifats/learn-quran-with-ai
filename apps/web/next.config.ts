@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -34,4 +35,15 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry wraps the config to upload source maps at build time (readable stack
+// traces) when SENTRY_AUTH_TOKEN is set. Without it, the build skips upload.
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  // Error reports go through /monitoring on our own domain, so ad blockers
+  // that block sentry.io do not hide real bugs. Excluded in src/proxy.ts.
+  tunnelRoute: "/monitoring",
+});

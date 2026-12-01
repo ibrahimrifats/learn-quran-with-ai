@@ -137,7 +137,11 @@
     "hide": "Hide",
     "peekLabel": "Peek at ayah {ref}",
     "ayahOptions": "Ayah {ref} options",
-    "translationCredit": "Translation: {source}"
+    "translationCredit": "Translation: {source}",
+    "hideSurahList": "Hide surah list",
+    "showSurahList": "Show surah list",
+    "hidePanel": "Hide practice panel",
+    "showPanel": "Show practice panel"
   },
   "mic": {
     "dockLabel": "Voice practice",
@@ -273,6 +277,58 @@
     "accountLabel": "Account menu, {name}",
     "signedInAs": "Signed in as {email}",
     "signOut": "Log out"
+  },
+  "profile": {
+    "title": "Help us serve you better",
+    "body": "Both are optional. Your country helps us improve Noor for people where you live.",
+    "gender": "Gender",
+    "genderUnset": "Prefer not to say",
+    "genders": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "country": "Country",
+    "countryUnset": "Choose a country",
+    "save": "Save",
+    "dismiss": "Not now",
+    "dialogLabel": "Optional profile details"
+  },
+  "ayahMenu": {
+    "copyText": "Copy text",
+    "copyLink": "Copy link",
+    "tafseer": "Tafseer",
+    "share": "Share",
+    "email": "Email",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy"
+  },
+  "settings": {
+    "title": "Settings",
+    "close": "Close settings",
+    "content": "Content",
+    "arabic": "Arabic",
+    "translation": "Translation",
+    "wordByWord": "Word by word",
+    "tajweed": "Tajweed colours",
+    "comingSoon": "Coming soon",
+    "translations": "Translation",
+    "translationDefault": "Default for this language",
+    "applying": "Loading translation…",
+    "tafsirs": "Tafseer",
+    "wordByWordLanguage": "Word-by-word language",
+    "font": "Font",
+    "arabicFont": "Arabic font",
+    "fontNames": {
+      "amiri-quran": "Amiri Quran",
+      "amiri": "Amiri"
+    },
+    "arabicFontSize": "Arabic font size: {size}px",
+    "translationFontSize": "Translation font size: {size}px",
+    "reset": "Reset to defaults"
+  },
+  "sidebar": {
+    "label": "All surahs"
   },
   "notFound": {
     "title": "Page not found",

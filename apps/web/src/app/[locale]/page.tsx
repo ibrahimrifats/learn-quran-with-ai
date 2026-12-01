@@ -8,13 +8,13 @@ import { OfflineBanner } from "@/components/layout/offline-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { layoutClasses } from "@/config/layout-classes";
-import { quranRepository } from "@/data/quran-repository";
+import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
   const text = await getServerUiText();
-  const surahs = await quranRepository.getSurahList(await getLocale());
+  const surahs = await services.surahs.list(await getLocale());
 
   return (
     <SurahSearchProvider>

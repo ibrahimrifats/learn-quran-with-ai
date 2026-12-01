@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
 import { LocaleProvider } from "@/components/navigation/locale-link";
+import { LastSeenTracker } from "@/components/profile/last-seen-tracker";
+import { ProfileDetailsPrompt } from "@/components/profile/profile-details-prompt";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
-import { quranRepository } from "@/data/quran-repository";
+import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
@@ -40,14 +42,14 @@ export const viewport: Viewport = {
 };
 
 export async function generateStaticParams() {
-  const languages = await quranRepository.getLanguages();
+  const languages = await services.languages.list();
   return languages.map((language) => ({ locale: language.code }));
 }
 
 export default async function LocaleRootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const [languages, { messages, isTranslated }] = await Promise.all([
-    quranRepository.getLanguages(),
+    services.languages.list(),
     loadMessages(locale),
   ]);
 
@@ -64,6 +66,9 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
         <LocaleProvider locale={locale}>
           <UiTextProvider locale={locale} messages={messages}>
             <LanguageProvider languages={languages}>{children}</LanguageProvider>
+            {/* Signed-in extras: render nothing for visitors, never shift the layout. */}
+            <LastSeenTracker />
+            <ProfileDetailsPrompt />
           </UiTextProvider>
         </LocaleProvider>
         <ServiceWorkerRegister />

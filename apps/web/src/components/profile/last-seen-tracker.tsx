@@ -1,0 +1,41 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { useAuthUser } from "@/components/auth/use-auth-user";
+import { touchLastSeen } from "@/lib/profile/profile-api";
+import { getBrowserSupabase } from "@/lib/supabase/browser";
+
+const MIN_INTERVAL_MS = 5 * 60 * 1000;
+
+/**
+ * Records "last seen" for signed-in users: when the page opens and when the
+ * tab becomes visible again. Renders nothing.
+ *
+ * Throttled twice: here (no request within 5 minutes of the last one) and in
+ * the database function (no write within 5 minutes), so an open tab never
+ * floods the database however many users are online.
+ */
+export function LastSeenTracker() {
+  const user = useAuthUser();
+  const lastPingRef = useRef(0);
+
+  useEffect(() => {
+    const supabase = getBrowserSupabase();
+    if (!user || !supabase) return;
+
+    const ping = () => {
+      const now = Date.now();
+      if (document.visibilityState !== "visible" || now - lastPingRef.current < MIN_INTERVAL_MS) return;
+      lastPingRef.current = now;
+      // Best effort: a failed ping must never disturb the reader.
+      touchLastSeen(supabase).catch(() => {});
+    };
+
+    ping();
+    document.addEventListener("visibilitychange", ping);
+    return () => document.removeEventListener("visibilitychange", ping);
+  }, [user]);
+
+  return null;
+}

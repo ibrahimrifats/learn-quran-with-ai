@@ -19,13 +19,28 @@ and Google login.
 
 ## 2. Create the tables
 
-Open **SQL Editor** and run
-[`migrations/20261201000000_init.sql`](migrations/20261201000000_init.sql). It
-creates:
+Open **SQL Editor** and run the files in [`migrations/`](migrations/) in
+order. Each one runs once, and a migration that has already run is never
+edited.
 
-- the Quran tables and the `profiles` table, all with Row Level Security
-- a trigger that saves each new Google user to `profiles`
-- the public Storage bucket `quran`
+1. `20261201000000_init.sql`: the Quran tables, `profiles` (all with Row
+   Level Security), a trigger that saves each new Google user, and the
+   public Storage bucket `quran`.
+2. `20261202000000_profile_details.sql`: optional gender and country, first
+   login, last seen (written at most every 5 minutes), and syncing name and
+   email from Google on each sign-in.
+
+### What is stored about a user
+
+| Field | Source |
+| --- | --- |
+| Name, email, photo | Google, refreshed on every sign-in; users can't edit them |
+| Gender, country | Optional; asked once in a small card, either answer can be skipped |
+| First login | Set by the database on the first sign-in |
+| Last seen | Set by the database, at most once every 5 minutes |
+
+Users can only read their own row. Through the API they can only change
+gender and country, and the database rejects any other value.
 
 ## 3. Upload the data
 

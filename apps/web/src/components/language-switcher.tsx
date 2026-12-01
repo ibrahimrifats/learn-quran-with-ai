@@ -14,7 +14,7 @@ type TriggerVariant = "pill" | "menu-item";
 
 interface LanguageSwitcherProps {
   variant?: TriggerVariant;
-  /** Flag only below tablet width, for tight bars like the reader's. */
+  /** Flag only when the surrounding @container is under 720px wide (the reader's top bar). */
   compact?: boolean;
   className?: string;
 }
@@ -54,17 +54,17 @@ export function LanguageSwitcher({ variant = "pill", compact = false, className 
             aria-label={triggerLabel}
             className={cn(
               "glass inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-text transition-colors duration-200 hover:glass-hover",
-              compact && "max-tablet:size-10 max-tablet:justify-center max-tablet:px-0",
+              compact && "@max-[720px]:size-10 @max-[720px]:justify-center @max-[720px]:px-0",
               className,
             )}
           >
             <span aria-hidden="true" className="text-lg leading-none">
               {currentLanguage.flag}
             </span>
-            <span className={cn("text-sm font-semibold", compact && "max-tablet:hidden")}>{codeLabel}</span>
+            <span className={cn("text-sm font-semibold", compact && "@max-[720px]:hidden")}>{codeLabel}</span>
             <ChevronDown
               aria-hidden="true"
-              className={cn("size-4", compact && "max-tablet:hidden")}
+              className={cn("size-4", compact && "@max-[720px]:hidden")}
               strokeWidth={2}
             />
           </button>

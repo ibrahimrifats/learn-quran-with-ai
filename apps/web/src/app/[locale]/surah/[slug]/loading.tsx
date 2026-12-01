@@ -5,7 +5,7 @@ const block = "animate-pulse rounded-2xl bg-surface-2 motion-reduce:animate-none
 
 export default function SurahReaderLoading() {
   return (
-    <div aria-busy="true" className={cn(layoutClasses.pageContainer, "py-3")}>
+    <div aria-busy="true" className={cn(layoutClasses.pageContainer, "@container py-3")}>
       <div className="flex items-center justify-between py-3">
         <div className={cn(block, "size-11 rounded-xl")} />
         <div className={cn(block, "h-11 w-48")} />
