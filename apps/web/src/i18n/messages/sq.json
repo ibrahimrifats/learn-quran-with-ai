@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ajeti {ref}",
     "readFullSurah": "Lexo suren e plotë"
   },
+  "auth": {
+    "title": "Hyr në Noor",
+    "subtitle": "Një klikim me llogarinë tënde Google. Asnjë fjalëkalim për të mbajtur mend.",
+    "google": "Vazhdo me Google",
+    "redirecting": "Po hapet Google…",
+    "error": "Hyrja nuk përfundoi. Provo përsëri.",
+    "notConfigured": "Hyrja nuk është konfiguruar ende në këtë server.",
+    "privacy": "Nga Google ruajmë vetëm emrin, email-in dhe foton tënde, për të ruajtur përparimin tënd.",
+    "accountLabel": "Menyja e llogarisë, {name}",
+    "signedInAs": "Je identifikuar si {email}",
+    "signOut": "Dil"
+  },
   "notFound": {
     "title": "Faqja nuk u gjet",
     "body": "Faqja që kërkon nuk ekziston ose është zhvendosur. Kthehu mbrapa ose fillo sërish nga kreu.",

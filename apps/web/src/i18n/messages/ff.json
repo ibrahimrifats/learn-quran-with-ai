@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aaye {ref}",
     "readFullSurah": "Janngu simoore nde fof"
   },
+  "auth": {
+    "title": "Seŋo e Noor",
+    "subtitle": "Dobo gooto e konte maa Google. Alaa finnde nde ciftorte.",
+    "google": "Jokku e Google",
+    "redirecting": "Nana uddita Google…",
+    "error": "Seŋo timmaani. Tiiɗno eto kadi.",
+    "notConfigured": "Seŋo moƴƴinaaka e sarworde ndee tawo.",
+    "privacy": "Ko innde maa, iimeel maa e natal maa tan mbaɗten e Google, ngam danndude jaltugol maa yeeso.",
+    "accountLabel": "Dosol konte, {name}",
+    "signedInAs": "Seŋii ko {email}",
+    "signOut": "Yaltu"
+  },
   "notFound": {
     "title": "Hello ngoo tawaaka",
     "body": "Hello ngo njiylotaa ngoo woodaani walla ngo dirtinaama. Rutto, walla fuɗɗito e jaaɓnirgal.",

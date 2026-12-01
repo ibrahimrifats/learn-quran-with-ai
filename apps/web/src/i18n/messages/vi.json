@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Câu {ref}",
     "readFullSurah": "Đọc toàn bộ surah"
   },
+  "auth": {
+    "title": "Đăng nhập vào Noor",
+    "subtitle": "Một cú nhấp với tài khoản Google của bạn. Không cần nhớ mật khẩu.",
+    "google": "Tiếp tục với Google",
+    "redirecting": "Đang mở Google…",
+    "error": "Đăng nhập chưa hoàn tất. Vui lòng thử lại.",
+    "notConfigured": "Máy chủ này chưa thiết lập đăng nhập.",
+    "privacy": "Chúng tôi chỉ lưu tên, email và ảnh của bạn từ Google để lưu tiến độ học của bạn.",
+    "accountLabel": "Menu tài khoản, {name}",
+    "signedInAs": "Đã đăng nhập với {email}",
+    "signOut": "Đăng xuất"
+  },
   "notFound": {
     "title": "Không tìm thấy trang",
     "body": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Hãy quay lại, hoặc bắt đầu lại từ trang chủ.",

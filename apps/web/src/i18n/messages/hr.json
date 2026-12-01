@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ajet {ref}",
     "readFullSurah": "Pročitaj cijelu suru"
   },
+  "auth": {
+    "title": "Prijavi se u Noor",
+    "subtitle": "Jedan klik s tvojim Google računom. Bez lozinke za pamćenje.",
+    "google": "Nastavi uz Google",
+    "redirecting": "Otvaram Google…",
+    "error": "Prijava nije dovršena. Pokušaj ponovno.",
+    "notConfigured": "Prijava još nije postavljena na ovom poslužitelju.",
+    "privacy": "Iz Google računa čuvamo samo tvoje ime, e-poštu i fotografiju kako bismo spremili tvoj napredak.",
+    "accountLabel": "Izbornik računa, {name}",
+    "signedInAs": "Prijavljeni račun: {email}",
+    "signOut": "Odjava"
+  },
   "notFound": {
     "title": "Stranica nije pronađena",
     "body": "Stranica koju tražiš ne postoji ili je premještena. Vrati se ili kreni ispočetka s početne stranice.",

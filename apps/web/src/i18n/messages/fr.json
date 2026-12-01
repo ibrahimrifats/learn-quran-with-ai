@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Verset {ref}",
     "readFullSurah": "Lire toute la sourate"
   },
+  "auth": {
+    "title": "Se connecter à Noor",
+    "subtitle": "Un clic avec votre compte Google. Aucun mot de passe à retenir.",
+    "google": "Continuer avec Google",
+    "redirecting": "Ouverture de Google…",
+    "error": "La connexion n'a pas abouti. Veuillez réessayer.",
+    "notConfigured": "La connexion n'est pas encore configurée sur ce serveur.",
+    "privacy": "Nous ne conservons de Google que votre nom, votre e-mail et votre photo, pour enregistrer votre progression.",
+    "accountLabel": "Menu du compte, {name}",
+    "signedInAs": "Connecté en tant que {email}",
+    "signOut": "Se déconnecter"
+  },
   "notFound": {
     "title": "Page introuvable",
     "body": "La page que vous cherchez n'existe pas ou a été déplacée. Revenez en arrière ou repartez de l'accueil.",

@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayah {ref}",
     "readFullSurah": "Basaha ang tibuok surah"
   },
+  "auth": {
+    "title": "Mag-log in sa Noor",
+    "subtitle": "Usa ka click gamit ang imong Google account. Walay password nga hinumdoman.",
+    "google": "Padayon gamit ang Google",
+    "redirecting": "Gibuksan ang Google…",
+    "error": "Wala nahuman ang pag-log in. Palihug sulayi pag-usab.",
+    "notConfigured": "Wala pa ma-set up ang pag-log in niini nga server.",
+    "privacy": "Ang imong ngalan, email ug litrato ra gikan sa Google ang among gitipigan, aron ma-save ang imong progreso.",
+    "accountLabel": "Menu sa account, {name}",
+    "signedInAs": "Naka-log in isip {email}",
+    "signOut": "Mag-log out"
+  },
   "notFound": {
     "title": "Wala makit-i ang panid",
     "body": "Ang panid nga imong gipangita wala o gibalhin na. Balik, o sugod pag-usab gikan sa home.",

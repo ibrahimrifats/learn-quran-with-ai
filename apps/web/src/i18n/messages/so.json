@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aayadda {ref}",
     "readFullSurah": "Akhri suuradda oo dhan"
   },
+  "auth": {
+    "title": "Gal Noor",
+    "subtitle": "Hal guji oo keliya akoonkaaga Google. Ma jiro furaha sirta ah oo aad xasuusato.",
+    "google": "Ku sii wad Google",
+    "redirecting": "Google waa la furayaa…",
+    "error": "Galitaanku ma dhammaan. Fadlan isku day mar kale.",
+    "notConfigured": "Galitaanka weli laguma diyaarin server-kan.",
+    "privacy": "Waxaan Google ka kaydinnaa magacaaga, iimaylkaaga iyo sawirkaaga oo keliya, si aan u kaydino horumarkaaga.",
+    "accountLabel": "Liiska akoonka, {name}",
+    "signedInAs": "Waxaad ku gashay {email}",
+    "signOut": "Ka bax"
+  },
   "notFound": {
     "title": "Bogga lama helin",
     "body": "Bogga aad raadinayso ma jiro ama waa la wareejiyay. Dib u noqo, ama ka bilow bogga hore.",

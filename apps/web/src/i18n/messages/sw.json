@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aya {ref}",
     "readFullSurah": "Soma sura nzima"
   },
+  "auth": {
+    "title": "Ingia kwenye Noor",
+    "subtitle": "Bofya mara moja kwa akaunti yako ya Google. Hakuna nenosiri la kukumbuka.",
+    "google": "Endelea na Google",
+    "redirecting": "Inafungua Google…",
+    "error": "Kuingia hakukukamilika. Tafadhali jaribu tena.",
+    "notConfigured": "Kuingia bado hakujawekwa kwenye seva hii.",
+    "privacy": "Tunahifadhi tu jina lako, barua pepe na picha kutoka Google, ili kuhifadhi maendeleo yako.",
+    "accountLabel": "Menyu ya akaunti, {name}",
+    "signedInAs": "Umeingia kama {email}",
+    "signOut": "Toka"
+  },
   "notFound": {
     "title": "Ukurasa haukupatikana",
     "body": "Ukurasa unaoutafuta haupo au umehamishwa. Rudi nyuma, au anza tena kutoka mwanzo.",

@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aaya {ref}",
     "readFullSurah": "Suura inkih akriy"
   },
+  "auth": {
+    "title": "Noor ad Gal",
+    "subtitle": "Ku Google account luk inki click. Kassitto password mali.",
+    "google": "Google luk fan",
+    "redirecting": "Google fakkah…",
+    "error": "Galtoh ma dudubbe. Qagitak taamit.",
+    "notConfigured": "Galtoh a server tah addal sinni ma hayna.",
+    "privacy": "Ku taama dacrisnah, Google kak ku migaq, ku email kee ku sawra yalla beynah.",
+    "accountLabel": "Account Menu, {name}",
+    "signedInAs": "{email} luk galte",
+    "signOut": "Ewqi"
+  },
   "notFound": {
     "title": "Warqat mageyimma",
     "body": "Tet gurrusta warqat mali hinnay tagdudde. Gaddaw, hinnay fanteenak qusbah qimbis.",

@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Vers {ref}",
     "readFullSurah": "Läs hela suran"
   },
+  "auth": {
+    "title": "Logga in på Noor",
+    "subtitle": "Ett klick med ditt Google-konto. Inget lösenord att komma ihåg.",
+    "google": "Fortsätt med Google",
+    "redirecting": "Öppnar Google…",
+    "error": "Inloggningen slutfördes inte. Försök igen.",
+    "notConfigured": "Inloggning är inte konfigurerad på den här servern än.",
+    "privacy": "Vi behåller bara ditt namn, din e-post och ditt foto från Google, för att spara dina framsteg.",
+    "accountLabel": "Kontomeny, {name}",
+    "signedInAs": "Inloggad som {email}",
+    "signOut": "Logga ut"
+  },
   "notFound": {
     "title": "Sidan hittades inte",
     "body": "Sidan du letar efter finns inte eller har flyttats. Gå tillbaka eller börja om från startsidan.",

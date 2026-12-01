@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · アーヤ {ref}",
     "readFullSurah": "スーラ全体を読む"
   },
+  "auth": {
+    "title": "Noorにログイン",
+    "subtitle": "Googleアカウントでワンクリック。パスワードを覚える必要はありません。",
+    "google": "Googleで続ける",
+    "redirecting": "Googleを開いています…",
+    "error": "ログインが完了しませんでした。もう一度お試しください。",
+    "notConfigured": "このサーバーではまだログインが設定されていません。",
+    "privacy": "進み具合を保存するため、Googleからはお名前・メールアドレス・写真のみを保存します。",
+    "accountLabel": "アカウントメニュー、{name}",
+    "signedInAs": "{email}でログイン中",
+    "signOut": "ログアウト"
+  },
   "notFound": {
     "title": "ページが見つかりません",
     "body": "お探しのページは存在しないか、移動しました。前のページに戻るか、ホームからやり直してください。",

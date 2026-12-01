@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · {ref}-oyat",
     "readFullSurah": "To‘liq surani o‘qish"
   },
+  "auth": {
+    "title": "Noorga kirish",
+    "subtitle": "Google hisobingiz bilan bir marta bosish kifoya. Parolni eslab qolish shart emas.",
+    "google": "Google bilan davom etish",
+    "redirecting": "Google ochilmoqda…",
+    "error": "Kirish yakunlanmadi. Qaytadan urinib ko‘ring.",
+    "notConfigured": "Bu serverda kirish hali sozlanmagan.",
+    "privacy": "Yutuqlaringizni saqlash uchun Google hisobidan faqat ismingiz, emailingiz va rasmingizni saqlaymiz.",
+    "accountLabel": "Hisob menyusi, {name}",
+    "signedInAs": "{email} sifatida kirgansiz",
+    "signOut": "Chiqish"
+  },
   "notFound": {
     "title": "Sahifa topilmadi",
     "body": "Siz qidirayotgan sahifa mavjud emas yoki ko‘chirilgan. Ortga qayting yoki bosh sahifadan qaytadan boshlang.",

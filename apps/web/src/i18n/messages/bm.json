@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayati {ref}",
     "readFullSurah": "Surati bɛɛ kalan"
   },
+  "auth": {
+    "title": "Don Noor kɔnɔ",
+    "subtitle": "Digi kelen dɔrɔn ni i ka Google konti ye. Gundo daɲɛ tɛ min ka kan ka to i hakili la.",
+    "google": "Taa a fɛ ni Google ye",
+    "redirecting": "Google bɛ ka da wuli…",
+    "error": "Donni ma ban. Aw ye a lajɛ tugun.",
+    "notConfigured": "Donni ma labɛn nin sɛriwɛri in kan fɔlɔ.",
+    "privacy": "An bɛ i tɔgɔ, i ka imɛli ani i ja dɔrɔn de mara ka bɔ Google la, walasa ka i ka taa ɲɛ mara.",
+    "accountLabel": "Konti menu, {name}",
+    "signedInAs": "I donna ni {email} ye",
+    "signOut": "Bɔ"
+  },
   "notFound": {
     "title": "Ɲɛ ma sɔrɔ",
     "body": "I bɛ ɲɛ min ɲini, o tɛ yen walima a yɔrɔ yɛlɛmana. Segin kɔ, walima a daminɛ kokura daminɛ ɲɛ la.",

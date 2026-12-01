@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aaya {ref}",
     "readFullSurah": "Ka gbogbo sura náà"
   },
+  "auth": {
+    "title": "Wọlé sí Noor",
+    "subtitle": "Títẹ̀ kan ṣoṣo pẹ̀lú àkáǹtì Google rẹ. Kò sí ọ̀rọ̀ aṣínà tí o ní láti rántí.",
+    "google": "Tẹ̀síwájú pẹ̀lú Google",
+    "redirecting": "À ń ṣí Google…",
+    "error": "Wíwọlé kò parí. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "notConfigured": "A kò tíì ṣètò wíwọlé lórí sáfà yìí.",
+    "privacy": "Orúkọ rẹ, ímeèlì rẹ àti fọ́tò rẹ nìkan ni a ń tọ́jú láti Google, láti fi ìlọsíwájú rẹ pamọ́.",
+    "accountLabel": "Àtòjọ àkáǹtì, {name}",
+    "signedInAs": "O ti wọlé gẹ́gẹ́ bí {email}",
+    "signOut": "Jáde"
+  },
   "notFound": {
     "title": "A kò rí ojú-ìwé náà",
     "body": "Ojú-ìwé tí ò ń wá kò sí tàbí a ti gbé e lọ. Padà sẹ́yìn, tàbí bẹ̀rẹ̀ lákọ̀tun láti Ilé.",

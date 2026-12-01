@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Vers {ref}",
     "readFullSurah": "Ganze Sure lesen"
   },
+  "auth": {
+    "title": "Bei Noor anmelden",
+    "subtitle": "Ein Klick mit deinem Google-Konto. Kein Passwort, das du dir merken musst.",
+    "google": "Weiter mit Google",
+    "redirecting": "Google wird geöffnet…",
+    "error": "Die Anmeldung wurde nicht abgeschlossen. Bitte versuch es noch einmal.",
+    "notConfigured": "Die Anmeldung ist auf diesem Server noch nicht eingerichtet.",
+    "privacy": "Wir speichern von Google nur deinen Namen, deine E-Mail-Adresse und dein Foto, um deinen Fortschritt zu sichern.",
+    "accountLabel": "Kontomenü, {name}",
+    "signedInAs": "Angemeldet als {email}",
+    "signOut": "Abmelden"
+  },
   "notFound": {
     "title": "Seite nicht gefunden",
     "body": "Die gesuchte Seite existiert nicht oder wurde verschoben. Geh zurück oder starte neu auf der Startseite.",

@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aya ta {ref}",
     "readFullSurah": "Karanta cikakkiyar sura"
   },
+  "auth": {
+    "title": "Shiga Noor",
+    "subtitle": "Danna sau ɗaya da asusun Google ɗinka. Babu kalmar sirri da za ka tuna.",
+    "google": "Ci gaba da Google",
+    "redirecting": "Ana buɗe Google…",
+    "error": "Shiga bai kammala ba. Don Allah sake gwadawa.",
+    "notConfigured": "Ba a saita shiga a wannan sabar ba tukuna.",
+    "privacy": "Sunanka, imel ɗinka da hotonka kawai muke ajiyewa daga Google, don adana ci gabanka.",
+    "accountLabel": "Menu na asusu, {name}",
+    "signedInAs": "An shiga a matsayin {email}",
+    "signOut": "Fita"
+  },
   "notFound": {
     "title": "Ba a sami shafin ba",
     "body": "Shafin da kake nema babu shi ko an mayar da shi wani wuri. Koma baya, ko ka sake farawa daga gida.",

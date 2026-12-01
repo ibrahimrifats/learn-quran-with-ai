@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayah {ref}",
     "readFullSurah": "Basahin ang buong surah"
   },
+  "auth": {
+    "title": "Mag-log in sa Noor",
+    "subtitle": "Isang click gamit ang iyong Google account. Walang password na kailangang tandaan.",
+    "google": "Magpatuloy gamit ang Google",
+    "redirecting": "Binubuksan ang Google…",
+    "error": "Hindi natapos ang pag-log in. Pakisubukan ulit.",
+    "notConfigured": "Hindi pa naka-set up ang pag-log in sa server na ito.",
+    "privacy": "Ang pangalan, email at larawan mo lang mula sa Google ang itinatago namin, para ma-save ang iyong progreso.",
+    "accountLabel": "Menu ng account, {name}",
+    "signedInAs": "Naka-log in bilang {email}",
+    "signOut": "Mag-log out"
+  },
   "notFound": {
     "title": "Hindi nahanap ang pahina",
     "body": "Ang pahinang hinahanap mo ay wala o inilipat na. Bumalik, o magsimula muli sa home.",

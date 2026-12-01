@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aayaa {ref}",
     "readFullSurah": "Suuraa guutuu dubbisi"
   },
+  "auth": {
+    "title": "Noor seeni",
+    "subtitle": "Akkaawuntii Google keetiin cuqaasuu tokko qofa. Jecha icciitii yaadachuun hin barbaachisu.",
+    "google": "Google'n itti fufi",
+    "redirecting": "Google banamaa jira…",
+    "error": "Seenuun hin xumuramne. Maaloo irra deebi'ii yaali.",
+    "notConfigured": "Seenuun sarvarii kana irratti ammallee hin qophoofne.",
+    "privacy": "Adeemsa kee olkaa'uuf, maqaa kee, imeelii kee fi suuraa kee qofa Google irraa qabanna.",
+    "accountLabel": "Baafata akkaawuntii, {name}",
+    "signedInAs": "Akka {email} tti seenteetta",
+    "signOut": "Ba'i"
+  },
   "notFound": {
     "title": "Fuulli hin argamne",
     "body": "Fuulli ati barbaaddu hin jiru ykn bakka biraatti ce'eera. Duubatti deebi'i, ykn jalqaba irraa haaraatti jalqabi.",

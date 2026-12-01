@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Aleya {ref}",
     "readFullSurah": "Leer la sura completa"
   },
+  "auth": {
+    "title": "Iniciar sesión en Noor",
+    "subtitle": "Un clic con tu cuenta de Google. Sin contraseñas que recordar.",
+    "google": "Continuar con Google",
+    "redirecting": "Abriendo Google…",
+    "error": "No se completó el inicio de sesión. Inténtalo de nuevo.",
+    "notConfigured": "El inicio de sesión aún no está configurado en este servidor.",
+    "privacy": "De Google solo conservamos tu nombre, correo y foto, para guardar tu progreso.",
+    "accountLabel": "Menú de la cuenta, {name}",
+    "signedInAs": "Sesión iniciada como {email}",
+    "signOut": "Cerrar sesión"
+  },
   "notFound": {
     "title": "Página no encontrada",
     "body": "La página que buscas no existe o se ha movido. Vuelve atrás o empieza de nuevo desde el inicio.",

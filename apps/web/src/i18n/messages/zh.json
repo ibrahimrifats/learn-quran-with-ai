@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · 第 {ref} 节",
     "readFullSurah": "阅读整章"
   },
+  "auth": {
+    "title": "登录 Noor",
+    "subtitle": "使用你的 Google 账号一键登录，无需记住密码。",
+    "google": "使用 Google 继续",
+    "redirecting": "正在打开 Google…",
+    "error": "登录未完成，请重试。",
+    "notConfigured": "此服务器尚未设置登录功能。",
+    "privacy": "我们只保留你在 Google 的姓名、邮箱和头像，用于保存你的学习进度。",
+    "accountLabel": "账号菜单，{name}",
+    "signedInAs": "已登录：{email}",
+    "signOut": "退出登录"
+  },
   "notFound": {
     "title": "页面未找到",
     "body": "你要找的页面不存在或已移动。请返回，或从首页重新开始。",

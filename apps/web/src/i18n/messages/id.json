@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayat {ref}",
     "readFullSurah": "Baca surah lengkap"
   },
+  "auth": {
+    "title": "Masuk ke Noor",
+    "subtitle": "Sekali klik dengan akun Google kamu. Tanpa kata sandi yang perlu diingat.",
+    "google": "Lanjutkan dengan Google",
+    "redirecting": "Membuka Google…",
+    "error": "Proses masuk belum selesai. Silakan coba lagi.",
+    "notConfigured": "Fitur masuk belum diatur di server ini.",
+    "privacy": "Kami hanya menyimpan nama, email, dan foto kamu dari Google, untuk menyimpan progres belajarmu.",
+    "accountLabel": "Menu akun, {name}",
+    "signedInAs": "Masuk sebagai {email}",
+    "signOut": "Keluar"
+  },
   "notFound": {
     "title": "Halaman tidak ditemukan",
     "body": "Halaman yang kamu cari tidak ada atau sudah dipindahkan. Kembali, atau mulai lagi dari beranda.",

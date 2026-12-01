@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayah {ref}",
     "readFullSurah": "Kenkan surah no nyinaa"
   },
+  "auth": {
+    "title": "Wura Noor mu",
+    "subtitle": "Klik pɛn pɛ wɔ wo Google akawnt so. Ɛho nhia sɛ wokae password biara.",
+    "google": "Toa so wɔ Google so",
+    "redirecting": "Ɛrebue Google…",
+    "error": "Wuramu no anwie. Yɛsrɛ wo, san bɔ mmɔden bio.",
+    "notConfigured": "Wɔnhyehyɛɛ wuramu wɔ server yi so nnya.",
+    "privacy": "Wo din, wo email ne wo mfonini nko ara na yɛfa fi Google, de kora wo nkɔso so.",
+    "accountLabel": "Akawnt menu, {name}",
+    "signedInAs": "Woawura mu sɛ {email}",
+    "signOut": "Fi mu"
+  },
   "notFound": {
     "title": "Wɔanhu kratafa no",
     "body": "Kratafa a worehwehwɛ no nni hɔ anaa wɔde akɔ baabi foforɔ. San w'akyi, anaa fi ase bio fi fie kratafa.",

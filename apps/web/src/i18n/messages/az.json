@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayə {ref}",
     "readFullSurah": "Bütün surəni oxu"
   },
+  "auth": {
+    "title": "Noor-a daxil ol",
+    "subtitle": "Google hesabınla bir klik. Yadda saxlamalı parol yoxdur.",
+    "google": "Google ilə davam et",
+    "redirecting": "Google açılır…",
+    "error": "Giriş tamamlanmadı. Yenidən cəhd et.",
+    "notConfigured": "Bu serverdə giriş hələ qurulmayıb.",
+    "privacy": "İrəliləyişini saxlamaq üçün Google-dan yalnız adını, e-poçtunu və şəklini saxlayırıq.",
+    "accountLabel": "Hesab menyusu, {name}",
+    "signedInAs": "{email} kimi daxil olunub",
+    "signOut": "Çıxış"
+  },
   "notFound": {
     "title": "Səhifə tapılmadı",
     "body": "Axtardığın səhifə mövcud deyil və ya köçürülüb. Geri qayıt və ya ana səhifədən yenidən başla.",

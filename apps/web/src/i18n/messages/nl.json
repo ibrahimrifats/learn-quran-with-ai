@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Vers {ref}",
     "readFullSurah": "Lees de hele soera"
   },
+  "auth": {
+    "title": "Inloggen bij Noor",
+    "subtitle": "Eén klik met je Google-account. Geen wachtwoord om te onthouden.",
+    "google": "Doorgaan met Google",
+    "redirecting": "Google wordt geopend…",
+    "error": "Inloggen is niet gelukt. Probeer het opnieuw.",
+    "notConfigured": "Inloggen is nog niet ingesteld op deze server.",
+    "privacy": "We bewaren alleen je naam, e-mailadres en foto van Google, om je voortgang op te slaan.",
+    "accountLabel": "Accountmenu, {name}",
+    "signedInAs": "Ingelogd als {email}",
+    "signOut": "Uitloggen"
+  },
   "notFound": {
     "title": "Pagina niet gevonden",
     "body": "De pagina die je zoekt bestaat niet of is verplaatst. Ga terug of begin opnieuw op de startpagina.",

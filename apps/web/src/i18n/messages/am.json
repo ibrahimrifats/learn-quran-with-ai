@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · አያ {ref}",
     "readFullSurah": "ሙሉውን ሱራ አንብብ"
   },
+  "auth": {
+    "title": "ወደ Noor ግባ",
+    "subtitle": "በGoogle መለያዎ አንድ ጠቅታ ብቻ። የሚያስታውሱት የይለፍ ቃል የለም።",
+    "google": "በGoogle ይቀጥሉ",
+    "redirecting": "Google በመክፈት ላይ…",
+    "error": "መግባቱ አልተጠናቀቀም። እባክዎ እንደገና ይሞክሩ።",
+    "notConfigured": "በዚህ አገልጋይ ላይ መግባት ገና አልተዘጋጀም።",
+    "privacy": "እድገትዎን ለማስቀመጥ ከGoogle ስምዎን፣ ኢሜይልዎን እና ፎቶዎን ብቻ እናስቀምጣለን።",
+    "accountLabel": "የመለያ ምናሌ፣ {name}",
+    "signedInAs": "እንደ {email} ገብተዋል",
+    "signOut": "ውጣ"
+  },
   "notFound": {
     "title": "ገጹ አልተገኘም",
     "body": "የሚፈልጉት ገጽ የለም ወይም ተዛውሯል። ይመለሱ፣ ወይም ከመነሻ ገጽ እንደገና ይጀምሩ።",

@@ -207,6 +207,18 @@
     "ayahHeading": "{surah} · Ayet {ref}",
     "readFullSurah": "Surenin tamamını oku"
   },
+  "auth": {
+    "title": "Noor'a giriş yap",
+    "subtitle": "Google hesabınla tek tık. Hatırlaman gereken şifre yok.",
+    "google": "Google ile devam et",
+    "redirecting": "Google açılıyor…",
+    "error": "Giriş tamamlanmadı. Lütfen tekrar dene.",
+    "notConfigured": "Bu sunucuda giriş henüz ayarlanmadı.",
+    "privacy": "İlerlemeni kaydetmek için Google'dan yalnızca adını, e-postanı ve fotoğrafını saklarız.",
+    "accountLabel": "Hesap menüsü, {name}",
+    "signedInAs": "{email} olarak giriş yapıldı",
+    "signOut": "Çıkış yap"
+  },
   "notFound": {
     "title": "Sayfa bulunamadı",
     "body": "Aradığın sayfa yok veya taşınmış. Geri dön ya da ana sayfadan yeniden başla.",
