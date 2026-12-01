@@ -1,6 +1,8 @@
+"use client";
+
 import { BookOpen } from "lucide-react";
 
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { Tafseer } from "@/types/quran";
 
@@ -10,7 +12,7 @@ interface TafseerContentProps {
 }
 
 function TafseerComingSoon() {
-  const text = getUiText();
+  const text = useUiText();
 
   return (
     <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-6 py-10 text-center">
@@ -26,7 +28,7 @@ function TafseerComingSoon() {
 }
 
 export function TafseerContent({ tafseer, className }: TafseerContentProps) {
-  const text = getUiText();
+  const text = useUiText();
 
   if (!tafseer) return <TafseerComingSoon />;
 

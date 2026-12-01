@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Lesen. Verstehen. Mit KI üben.",
+    "homeLabel": "Noor Startseite",
+    "description": "Lies den Koran, verstehe ihn und übe mit KI. Kostenlos für alle."
+  },
+  "offline": {
+    "title": "Du bist offline.",
+    "home": "Lesen funktioniert weiterhin. Das Üben mit KI braucht Internet.",
+    "reader": "Lesen funktioniert weiterhin. Mit KI lesen und Auswendiglernen brauchen Internet."
+  },
+  "nav": {
+    "home": "Startseite",
+    "blog": "Blog",
+    "logIn": "Anmelden",
+    "menu": "Menü",
+    "install": "Installieren",
+    "installLabel": "App installieren",
+    "mainLabel": "Hauptnavigation"
+  },
+  "install": {
+    "title": "Noor installieren",
+    "body": "Füge Noor zu deinem Gerät hinzu, um es wie eine App zu öffnen und auch ohne Empfang weiterzulesen.",
+    "action": "App installieren",
+    "iosTitle": "Auf iPhone oder iPad:",
+    "iosSteps": "Tippe auf Teilen und dann auf Zum Home-Bildschirm.",
+    "dismiss": "Nicht jetzt"
+  },
+  "language": {
+    "label": "Sprache",
+    "change": "Sprache ändern, {name}",
+    "search": "Sprachen suchen",
+    "empty": "Keine Sprache gefunden"
+  },
+  "hero": {
+    "titleLine1": "Lies den Koran.",
+    "titleLine2": "Übe mit KI.",
+    "subtitle": "Suche eine Sure, lies in deinem eigenen Tempo oder übe mit einem KI-Begleiter. Kostenlos für alle.",
+    "searchLabel": "Suren suchen",
+    "searchPlaceholder": "Nach Name, Bedeutung oder Nummer suchen",
+    "searchAction": "Suchen",
+    "practiceAction": "Mit KI üben",
+    "freeBadge": "KOSTENLOS",
+    "browseAction": "Suren durchsuchen",
+    "stats": [
+      { "value": "114", "label": "Suren" },
+      { "value": "6.236", "label": "Verse" },
+      { "value": "30", "label": "Dschuz" }
+    ]
+  },
+  "surahs": {
+    "title": "Suren",
+    "filterLabel": "Nach Offenbarungsort filtern",
+    "filters": { "all": "Alle", "meccan": "Mekkanisch", "medinan": "Medinensisch" },
+    "columns": { "number": "Nr.", "surah": "Sure", "ayat": "Verse", "revealed": "Offenbart", "juz": "Dschuz" },
+    "ayatUnit": "Verse",
+    "juzPrefix": "Dschuz",
+    "startReading": "Lesen beginnen",
+    "readWithAi": "Mit KI lesen",
+    "startReadingLabel": "{name} lesen",
+    "readWithAiLabel": "{name} mit KI lesen",
+    "emptyTitle": "Keine Sure gefunden",
+    "emptyBody": "Versuche eine andere Schreibweise oder suche nach Nummer oder Bedeutung.",
+    "found": { "one": "{count} Sure gefunden", "other": "{count} Suren gefunden" },
+    "showing": "{shown} von {total} Suren angezeigt",
+    "showMore": { "one": "{count} weitere Sure anzeigen", "other": "{count} weitere Suren anzeigen" }
+  },
+  "footer": {
+    "explore": "Entdecken",
+    "practice": "Üben",
+    "company": "Unternehmen",
+    "allSurahs": "Alle Suren",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "copyright": "© {year} Noor. Alle Rechte vorbehalten.",
+    "madeFor": "Für Leserinnen und Leser auf der ganzen Welt."
+  },
+  "reader": {
+    "back": "Zurück zu allen Suren",
+    "previousSurah": "Vorherige Sure",
+    "nextSurah": "Nächste Sure",
+    "searchInSurah": "In der Sure suchen",
+    "bookmarks": "Lesezeichen",
+    "settings": "Einstellungen",
+    "subtitle": "{meaning} · {ayat} Verse · {place} · Dschuz {juz}",
+    "modeLabel": "Lesemodus",
+    "viewLabel": "Anzeige",
+    "modes": { "read": "Lesen", "ai": "Mit KI lesen", "memorize": "Auswendiglernen" },
+    "views": { "list": "Arabisch + Übersetzung", "flow": "Nur Arabisch" },
+    "hints": {
+      "read": "Lies in deinem eigenen Tempo. Schalte das Mikrofon ein, und die Seite folgt deiner Stimme.",
+      "ai": "Lies laut vor. Die KI markiert jedes Wort als richtig, falsch oder übersprungen.",
+      "memorize": "Die Verse sind verborgen. Jedes Wort erscheint, sobald du es rezitierst. Nutze Spicken, wenn du nicht weiterkommst."
+    },
+    "legendLabel": "Wortstatus",
+    "legend": {
+      "correct": "Richtig {count}",
+      "wrong": "Falsch {count}",
+      "skipped": "Übersprungen {count}"
+    },
+    "peek": "Spicken",
+    "hide": "Ausblenden",
+    "peekLabel": "Vers {ref} kurz anzeigen",
+    "ayahOptions": "Optionen für Vers {ref}",
+    "translationCredit": "Übersetzung: {source}"
+  },
+  "mic": {
+    "dockLabel": "Sprachübung",
+    "titles": {
+      "read": ["Mitlesen", "Die Seite folgt deiner Stimme"],
+      "ai": ["Mit KI lesen", "Lies laut vor. Die KI prüft jedes Wort"],
+      "memorize": ["Auswendig rezitieren", "Jedes Wort erscheint, sobald du es sprichst"]
+    },
+    "listening": "Hört zu…",
+    "listeningSub": "Lies laut in deinem Tempo",
+    "finished": "Fertig",
+    "finishedRead": "Du hast das Ende erreicht",
+    "finishedAccuracy": "Genauigkeit {accuracy} %. Tippe, um es erneut zu versuchen",
+    "start": "Mit dem Mikrofon lesen",
+    "stop": "Lesen beenden",
+    "startOver": "Neu beginnen",
+    "peekAll": "Alle Verse anzeigen",
+    "hideAll": "Alle Verse ausblenden",
+    "progress": "Fortschritt",
+    "askTitle": "Mikrofonzugriff erlauben",
+    "askBody": "Noor hört nur zu, solange die Mikrofontaste eingeschaltet ist. Es folgt deinem Lesen und prüft jedes Wort.",
+    "askDismiss": "Nicht jetzt",
+    "askAllow": "Mikrofon erlauben",
+    "askDialogLabel": "Mikrofonzugriff",
+    "deniedTitle": "Mikrofon ist blockiert",
+    "deniedBody": "Noor kann dich noch nicht hören. Schalte das Mikrofon wieder ein und versuche es erneut.",
+    "deniedSteps": [
+      "Öffne die Einstellungen deines Browsers oder Telefons.",
+      "Gehe zu Website-Einstellungen und dann zu Mikrofon.",
+      "Wähle Zulassen für Noor."
+    ],
+    "deniedClose": "Schließen",
+    "deniedRetry": "Erneut versuchen",
+    "deniedDialogLabel": "Mikrofon blockiert",
+    "preparing": "KI wird vorbereitet…",
+    "preparingOpening": "Modell wird auf diesem Gerät geöffnet",
+    "preparingDownloading": "Einmaliger Download, danach funktioniert es offline · {percent} %",
+    "preparingProgress": "Download des KI-Modells",
+    "retry": "Tippe auf das Mikrofon, um es erneut zu versuchen",
+    "errors": {
+      "not_configured": "Die Rezitationsprüfung ist noch nicht eingerichtet",
+      "needs_connection": "Verbinde dich mit dem Internet, um das KI-Modell herunterzuladen",
+      "unsupported": "Dieser Browser kann die Rezitationsprüfung nicht ausführen",
+      "storage_full": "Nicht genug Speicherplatz auf diesem Gerät für das KI-Modell",
+      "microphone_unavailable": "Kein Mikrofon auf diesem Gerät gefunden",
+      "microphone_denied": "Mikrofon ist blockiert",
+      "failed": "Die Rezitationsprüfung wurde unerwartet beendet"
+    },
+    "disclaimer": "Automatisches Feedback kann falsch sein. Frage im Zweifel eine Lehrkraft."
+  },
+  "report": {
+    "title": "Sitzungsbericht",
+    "progress": "{done} von {total} Wörtern",
+    "pronunciation": "Aussprache",
+    "pronunciationNotes": {
+      "notStarted": "Beginne zu lesen, um zu sehen, wie deutlich du jedes Wort aussprichst.",
+      "readMode": "Wechsle zu Mit KI lesen, um deine Aussprache zu prüfen.",
+      "excellent": "Ausgezeichnet. Deine Aussprache ist deutlich.",
+      "good": "Gut. Ein paar Wörter brauchen noch einen Versuch.",
+      "practice": "Übe weiter die rot markierten Wörter."
+    },
+    "wpmUnit": "W/min",
+    "speed": "Sprechtempo · {pace}",
+    "pace": { "notStarted": "nicht begonnen", "slow": "langsam", "steady": "gleichmäßig", "fast": "schnell" },
+    "totalTime": "Gesamtzeit",
+    "correctWords": "Richtige Wörter",
+    "wrongWords": "Falsche Wörter",
+    "skippedWords": "Übersprungene Wörter",
+    "audioTitle": "Höre deine Stimme",
+    "audioReady": "Deine Aufnahme ist fertig. Spiele die ganze Lesung oder eine einzelne Zeile ab.",
+    "audioEmpty": "Lies ein paar Wörter, dann erscheint deine Aufnahme hier.",
+    "audioViewLabel": "Audioansicht",
+    "audioTabs": { "full": "Ganze Aufnahme", "lines": "Zeile für Zeile" },
+    "playFull": "Ganze Aufnahme abspielen",
+    "pauseFull": "Aufnahme pausieren",
+    "hearAyah": "Vers {ref} anhören",
+    "ayah": "Vers {ref}",
+    "lineStatus": {
+      "notRead": "Noch nicht gelesen",
+      "inProgress": "Läuft",
+      "recorded": "Aufgenommen",
+      "perfect": "Perfekt",
+      "wrong": { "one": "{count} falsches Wort", "other": "{count} falsche Wörter" },
+      "skipped": { "one": "{count} übersprungenes Wort", "other": "{count} übersprungene Wörter" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Tafsir zu Vers {ref} öffnen",
+    "close": "Tafsir schließen",
+    "openFullPage": "Ganze Seite öffnen",
+    "source": "Quelle: {name}",
+    "comingSoonTitle": "Tafsir folgt bald",
+    "comingSoonBody": "Wir fügen den Tafsir für diesen Vers hinzu. Schau bald wieder vorbei, inschallah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Zurück zu {surah}",
+    "previousAyah": "Vorheriger Vers",
+    "nextAyah": "Nächster Vers",
+    "ayahHeading": "{surah} · Vers {ref}",
+    "readFullSurah": "Ganze Sure lesen"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Die gesuchte Seite existiert nicht oder wurde verschoben. Geh zurück oder starte neu auf der Startseite.",
+    "surahTitle": "Sure nicht gefunden",
+    "surahBody": "Diese Sure ist noch nicht verfügbar. Wähle eine andere aus der Liste.",
+    "back": "Zurück",
+    "home": "Startseite",
+    "browseSurahs": "Suren durchsuchen"
+  }
+}

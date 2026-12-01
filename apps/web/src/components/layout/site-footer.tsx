@@ -2,14 +2,14 @@ import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { layoutClasses } from "@/config/layout-classes";
-import { footerGroups } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { getFooterGroups } from "@/config/site-navigation";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 import { CopyrightYear } from "./copyright-year";
 
-export function SiteFooter() {
-  const text = getUiText();
+export async function SiteFooter() {
+  const text = await getServerUiText();
 
   return (
     <footer className="border-t border-line bg-surface">
@@ -25,7 +25,7 @@ export function SiteFooter() {
             <LanguageSwitcher />
           </div>
 
-          {footerGroups.map((group) => (
+          {getFooterGroups(text).map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h3 className="mb-3 text-sm font-semibold tracking-[0.08em] text-muted uppercase">
                 {group.title}

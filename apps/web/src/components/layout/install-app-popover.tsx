@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
 import { useInstallPrompt } from "@/hooks/use-install-prompt";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 export function InstallAppPopover() {
-  const text = getUiText();
+  const text = useUiText();
   const { canPromptInstall, isInstalled, promptInstall } = useInstallPrompt();
   const [isOpen, setIsOpen] = useState(false);
 

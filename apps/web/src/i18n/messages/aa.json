@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Akriy. Ixxig. AI luk barit.",
+    "homeLabel": "Noor fanteena",
+    "description": "Qur'aan akriy, ixxig, kee AI luk barit. Ummaanih bilaash."
+  },
+  "offline": {
+    "title": "Internet mali.",
+    "home": "Akriyuh duddah. AI luk barittoh internet faxximta.",
+    "reader": "Akriyuh duddah. AI luk akriyuh kee kas haytoh internet faxximta."
+  },
+  "nav": {
+    "home": "Fanteena",
+    "blog": "Blog",
+    "logIn": "Gal",
+    "menu": "Menu",
+    "install": "Install ab",
+    "installLabel": "App install ab",
+    "mainLabel": "Nabá"
+  },
+  "install": {
+    "title": "Noor install ab",
+    "body": "Noor ku telefoonul osis, app innah fakkaah, kee network mali waqdi akriyuh fan.",
+    "action": "App install ab",
+    "iosTitle": "iPhone hinnay iPad addal:",
+    "iosSteps": "Share taamit, tohuk lakat Add to Home Screen taamit.",
+    "dismiss": "Away hinna"
+  },
+  "language": {
+    "label": "Af",
+    "change": "Af soorit, {name}",
+    "search": "Af gurruq",
+    "empty": "Af mageyimma"
+  },
+  "hero": {
+    "titleLine1": "Qur'aan akriy.",
+    "titleLine2": "AI luk barit.",
+    "subtitle": "Suura inkih gurruq, ku sissikuk akriy, hinnay AI saaxiba luk barit. Ummaanih bilaash.",
+    "searchLabel": "Suurooyin gurruq",
+    "searchPlaceholder": "Migaq, macna hinnay lowwo luk gurruq",
+    "searchAction": "Gurruq",
+    "practiceAction": "AI luk barit",
+    "freeBadge": "BILAASH",
+    "browseAction": "Suurooyin able",
+    "stats": [
+      { "value": "114", "label": "suurooyin" },
+      { "value": "6,236", "label": "aayooti" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Suurooyin",
+    "filterLabel": "Obti baaxok dooro",
+    "filters": { "all": "Inkih", "meccan": "Makka", "medinan": "Madiina" },
+    "columns": { "number": "#", "surah": "Suura", "ayat": "Aayooti", "revealed": "Obte", "juz": "Juz" },
+    "ayatUnit": "aayooti",
+    "juzPrefix": "Juz",
+    "startReading": "Akriyuh qimbis",
+    "readWithAi": "AI luk akriy",
+    "startReadingLabel": "{name} akriyuh qimbis",
+    "readWithAiLabel": "{name} AI luk akriy",
+    "emptyTitle": "Suura mageyimma",
+    "emptyBody": "Teyna yan maktaabat gabbat, hinnay lowwo hinnay macna luk gurruq.",
+    "found": { "one": "{count} suura geyimte", "other": "{count} suurooyin geyimte" },
+    "showing": "{total} suurooyin addak {shown} uybulluh",
+    "showMore": { "one": "Kaa {count} suura uybulluk", "other": "Kaa {count} suurooyin uybulluk" }
+  },
+  "footer": {
+    "explore": "Able",
+    "practice": "Barit",
+    "company": "Kampaani",
+    "allSurahs": "Suurooyin inkih",
+    "about": "Nee bagul",
+    "contact": "Nee xiqis",
+    "privacy": "Dahrat",
+    "terms": "Sharti",
+    "copyright": "© {year} Noor. Xaqqi inkih dacrisime.",
+    "madeFor": "Baaxo inkih akriyuh abah marih abte."
+  },
+  "reader": {
+    "back": "Suurooyin inkih fan gaddaw",
+    "previousSurah": "Duma suura",
+    "nextSurah": "Ikkal suura",
+    "searchInSurah": "Suura addal gurruq",
+    "bookmarks": "Astooti",
+    "settings": "Settings",
+    "subtitle": "{meaning} · {ayat} aayooti · {place} · Juz {juz}",
+    "modeLabel": "Akriyuh gita",
+    "viewLabel": "Uybullo",
+    "modes": { "read": "Akriy", "ai": "AI luk akriy", "memorize": "Kas hay" },
+    "views": { "list": "Carabi + Turjumaan", "flow": "Carabi duuduma" },
+    "hints": {
+      "read": "Ku sissikuk akriy. Maykroofoon fak, kee warqat ku yangayyi kataysa.",
+      "ai": "Yangayyi luk akriy. AI qangara inkih meqe, uma, hinnay radde axcuk astaysa.",
+      "memorize": "Aayooti qellisime. Qangara inkih ta akriyuk uybulluk. Rigiddeh Able taamit."
+    },
+    "legendLabel": "Qangarak xaala",
+    "legend": {
+      "correct": "Meqe {count}",
+      "wrong": "Uma {count}",
+      "skipped": "Radde {count}"
+    },
+    "peek": "Able",
+    "hide": "Qellis",
+    "peekLabel": "Aaya {ref} able",
+    "ayahOptions": "Aaya {ref} dooroota",
+    "translationCredit": "Turjumaan: {source}"
+  },
+  "mic": {
+    "dockLabel": "Yangayyi luk barit",
+    "titles": {
+      "read": ["Kataysit", "Warqat ku yangayyi kataysa"],
+      "ai": ["AI luk akriy", "Yangayyi luk akriy. AI qangara inkih ablah"],
+      "memorize": ["Kas hayte kak akriy", "Qangara inkih ta warsitek uybulluk"]
+    },
+    "listening": "Yaabbiyah…",
+    "listeningSub": "Yangayyi luk ku sissikuk akriy",
+    "finished": "Gaba kalte",
+    "finishedRead": "Gabá kalte fan yemeete",
+    "finishedAccuracy": "Meqeenuh {accuracy}%. Qusbah gabbaaqah taamit",
+    "start": "Maykroofoon luk akriyuh qimbis",
+    "stop": "Akriyuh soolis",
+    "startOver": "Qusbah qimbis",
+    "peekAll": "Aayooti inkih able",
+    "hideAll": "Aayooti inkih qellis",
+    "progress": "Fooca fan gexso",
+    "askTitle": "Maykroofoonul fayxi acu",
+    "askBody": "Noor maykroofoon butoon fakkimte waqdi duuduma yaabbiya. Ku akriyuh kataysa kee qangara inkih ablah.",
+    "askDismiss": "Away hinna",
+    "askAllow": "Maykroofoonul fayxi acu",
+    "askDialogLabel": "Maykroofoonul fayxi",
+    "deniedTitle": "Maykroofoon alifime",
+    "deniedBody": "Noor away ku maabbita. Maykroofoon qusbah fak, tohuk lakat qusbah gabbat.",
+    "deniedSteps": [
+      "Ku browser hinnay telefoonuk settings fak.",
+      "Site settings fan gex, tohuk lakat Microphone.",
+      "Noor marih Allow dooro."
+    ],
+    "deniedClose": "Alif",
+    "deniedRetry": "Qusbah gabbat",
+    "deniedDialogLabel": "Maykroofoon alifime",
+    "preparing": "AI qaddoosimtah…",
+    "preparingOpening": "Model ta telefoonul fakkimtah",
+    "preparingDownloading": "Inki adda download takke, tohuk lakat internet malah taamitta · {percent}%",
+    "preparingProgress": "AI model download",
+    "retry": "Qusbah gabbaaqah maykroofoon taamit",
+    "errors": {
+      "not_configured": "Akriyuh ablo away qaddoosimeweytu",
+      "needs_connection": "AI model download abtam keh internet fan xiqis",
+      "unsupported": "Ta browser akriyuh ablo taamissam madudda",
+      "storage_full": "Ta telefoonul AI model marih edde gudduuta bagi mali",
+      "microphone_unavailable": "Ta telefoonul maykroofoon mageyimma",
+      "microphone_denied": "Maykroofoon alifime",
+      "failed": "Akriyuh ablo dikrik soolte"
+    },
+    "disclaimer": "Mashiinih ablo uma takkem duddah. Shakki tanih, barsiisa esserit."
+  },
+  "report": {
+    "title": "Barittok warqat",
+    "progress": "{total} qangara addak {done}",
+    "pronunciation": "Afti",
+    "pronunciationNotes": {
+      "notStarted": "Qangara inkih ma'saktih warsittaa ubleh akriyuh qimbis.",
+      "readMode": "Ku afti ablaanam keh AI luk akriy fan soorit.",
+      "excellent": "Kaxxa meqe. Ku afti saktih yan.",
+      "good": "Meqe. Tiddi qangara qusbah gabbattam faxximta.",
+      "practice": "Qasa astot astisime qangara baritak fan."
+    },
+    "wpmUnit": "qangara/daqiiqa",
+    "speed": "Akriyuh sissik · {pace}",
+    "pace": { "notStarted": "qimbiseweytu", "slow": "dagoh", "steady": "gidda", "fast": "sissik" },
+    "totalTime": "Uddur inkih",
+    "correctWords": "Meqe qangara",
+    "wrongWords": "Uma qangara",
+    "skippedWords": "Radde qangara",
+    "audioTitle": "Ku yangayyi oobbis",
+    "audioReady": "Ku recording qaddoosime. Akriyuh inkih hinnay inki gita oobbis.",
+    "audioEmpty": "Tiddi qangara akriy, kee ku recording akkel uybulluk.",
+    "audioViewLabel": "Yangayyih uybullo",
+    "audioTabs": { "full": "Yangayyi inkih", "lines": "Gita-gita" },
+    "playFull": "Ku recording inkih oobbis",
+    "pauseFull": "Ku recording soolis",
+    "hearAyah": "Aaya {ref} oobbis",
+    "ayah": "Aaya {ref}",
+    "lineStatus": {
+      "notRead": "Away akriyimeweytu",
+      "inProgress": "Fanah tan",
+      "recorded": "Recording abte",
+      "perfect": "Kaxxa meqe",
+      "wrong": { "one": "{count} uma qangara", "other": "{count} uma qangara" },
+      "skipped": { "one": "{count} radde qangara", "other": "{count} radde qangara" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiir",
+    "open": "Aaya {ref} tafsiir fak",
+    "close": "Tafsiir alif",
+    "openFullPage": "Warqat inkih fak",
+    "source": "Madqa: {name}",
+    "comingSoonTitle": "Tafsiir dagoh ameeta",
+    "comingSoonBody": "Ta aayah tafsiir osissah nanu. Dagoh gaddaw, inshaa Allah.",
+    "pageTitle": "{surah} {ref} · Tafsiir",
+    "backToSurah": "{surah} fan gaddaw",
+    "previousAyah": "Duma aaya",
+    "nextAyah": "Ikkal aaya",
+    "ayahHeading": "{surah} · Aaya {ref}",
+    "readFullSurah": "Suura inkih akriy"
+  },
+  "notFound": {
+    "title": "Warqat mageyimma",
+    "body": "Tet gurrusta warqat mali hinnay tagdudde. Gaddaw, hinnay fanteenak qusbah qimbis.",
+    "surahTitle": "Suura mageyimma",
+    "surahBody": "Ta suura away mageyimma. Listak teyna dooro.",
+    "back": "Gaddaw",
+    "home": "Fanteena",
+    "browseSurahs": "Suurooyin able"
+  }
+}

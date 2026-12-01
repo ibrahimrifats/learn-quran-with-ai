@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Čitaj. Razumij. Vježbaj uz AI.",
+    "homeLabel": "Noor početna",
+    "description": "Čitaj Kur'an, razumij ga i vježbaj uz AI. Besplatno za sve."
+  },
+  "offline": {
+    "title": "Nema internetske veze.",
+    "home": "Čitanje i dalje radi. Za vježbu uz AI potreban je internet.",
+    "reader": "Čitanje i dalje radi. Za Čitanje uz AI i Učenje napamet potreban je internet."
+  },
+  "nav": {
+    "home": "Početna",
+    "blog": "Blog",
+    "logIn": "Prijava",
+    "menu": "Izbornik",
+    "install": "Instaliraj",
+    "installLabel": "Instaliraj aplikaciju",
+    "mainLabel": "Glavni izbornik"
+  },
+  "install": {
+    "title": "Instaliraj Noor",
+    "body": "Dodaj Noor na svoj uređaj kako bi ga otvarao kao aplikaciju i nastavio čitati i bez signala.",
+    "action": "Instaliraj aplikaciju",
+    "iosTitle": "Na iPhoneu ili iPadu:",
+    "iosSteps": "dodirni Dijeli, zatim Dodaj na početni zaslon.",
+    "dismiss": "Ne sada"
+  },
+  "language": {
+    "label": "Jezik",
+    "change": "Promijeni jezik, {name}",
+    "search": "Pretraži jezike",
+    "empty": "Nije pronađen nijedan jezik"
+  },
+  "hero": {
+    "titleLine1": "Čitaj Kur'an.",
+    "titleLine2": "Vježbaj uz AI.",
+    "subtitle": "Pronađi bilo koju suru, čitaj svojim tempom ili vježbaj uz AI pomoćnika. Besplatno za sve.",
+    "searchLabel": "Pretraži sure",
+    "searchPlaceholder": "Traži po nazivu, značenju ili broju",
+    "searchAction": "Traži",
+    "practiceAction": "Vježbaj uz AI",
+    "freeBadge": "BESPLATNO",
+    "browseAction": "Pregledaj sure",
+    "stats": [
+      { "value": "114", "label": "sura" },
+      { "value": "6.236", "label": "ajeta" },
+      { "value": "30", "label": "džuzeva" }
+    ]
+  },
+  "surahs": {
+    "title": "Sure",
+    "filterLabel": "Filtriraj prema mjestu objave",
+    "filters": { "all": "Sve", "meccan": "Mekanske", "medinan": "Medinske" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Ajeti", "revealed": "Objavljena", "juz": "Džuz" },
+    "ayatUnit": "ajeta",
+    "juzPrefix": "Džuz",
+    "startReading": "Počni čitati",
+    "readWithAi": "Čitaj uz AI",
+    "startReadingLabel": "Počni čitati {name}",
+    "readWithAiLabel": "Čitaj {name} uz AI",
+    "emptyTitle": "Nije pronađena nijedna sura",
+    "emptyBody": "Pokušaj s drugačijim pisanjem ili traži po broju ili značenju.",
+    "found": { "one": "Pronađena je {count} sura", "few": "Pronađene su {count} sure", "other": "Pronađeno je {count} sura" },
+    "showing": "Prikazano {shown} od {total} sura",
+    "showMore": { "one": "Prikaži još {count} suru", "few": "Prikaži još {count} sure", "other": "Prikaži još {count} sura" }
+  },
+  "footer": {
+    "explore": "Istraži",
+    "practice": "Vježbaj",
+    "company": "O projektu",
+    "allSurahs": "Sve sure",
+    "about": "O nama",
+    "contact": "Kontakt",
+    "privacy": "Privatnost",
+    "terms": "Uvjeti korištenja",
+    "copyright": "© {year} Noor. Sva prava pridržana.",
+    "madeFor": "Napravljeno za čitatelje diljem svijeta."
+  },
+  "reader": {
+    "back": "Natrag na sve sure",
+    "previousSurah": "Prethodna sura",
+    "nextSurah": "Sljedeća sura",
+    "searchInSurah": "Traži u suri",
+    "bookmarks": "Oznake",
+    "settings": "Postavke",
+    "subtitle": "{meaning} · ajeta: {ayat} · {place} · Džuz {juz}",
+    "modeLabel": "Način čitanja",
+    "viewLabel": "Prikaz",
+    "modes": { "read": "Čitaj", "ai": "Čitaj uz AI", "memorize": "Uči napamet" },
+    "views": { "list": "Arapski + prijevod", "flow": "Samo arapski" },
+    "hints": {
+      "read": "Čitaj svojim tempom. Uključi mikrofon i stranica će pratiti tvoj glas.",
+      "ai": "Čitaj naglas. AI označava svaku riječ kao točnu, pogrešnu ili preskočenu.",
+      "memorize": "Ajeti su skriveni. Svaka se riječ pojavi kad je izgovoriš. Ako zapneš, koristi Proviri."
+    },
+    "legendLabel": "Status riječi",
+    "legend": {
+      "correct": "Točno {count}",
+      "wrong": "Pogrešno {count}",
+      "skipped": "Preskočeno {count}"
+    },
+    "peek": "Proviri",
+    "hide": "Sakrij",
+    "peekLabel": "Proviri u ajet {ref}",
+    "ayahOptions": "Opcije za ajet {ref}",
+    "translationCredit": "Prijevod: {source}"
+  },
+  "mic": {
+    "dockLabel": "Glasovna vježba",
+    "titles": {
+      "read": ["Prati čitanje", "Stranica prati tvoj glas"],
+      "ai": ["Čitaj uz AI", "Čitaj naglas. AI provjerava svaku riječ"],
+      "memorize": ["Uči napamet", "Svaka se riječ pojavi kad je izgovoriš"]
+    },
+    "listening": "Slušam…",
+    "listeningSub": "Čitaj naglas svojim tempom",
+    "finished": "Gotovo",
+    "finishedRead": "Stigao si do kraja",
+    "finishedAccuracy": "Točnost {accuracy} %. Dodirni za ponovni pokušaj",
+    "start": "Počni čitati uz mikrofon",
+    "stop": "Zaustavi čitanje",
+    "startOver": "Počni ispočetka",
+    "peekAll": "Prikaži sve ajete",
+    "hideAll": "Sakrij sve ajete",
+    "progress": "Napredak",
+    "askTitle": "Dopusti pristup mikrofonu",
+    "askBody": "Noor sluša samo dok je gumb mikrofona uključen. Prati tvoje čitanje i provjerava svaku riječ.",
+    "askDismiss": "Ne sada",
+    "askAllow": "Dopusti mikrofon",
+    "askDialogLabel": "Pristup mikrofonu",
+    "deniedTitle": "Mikrofon je blokiran",
+    "deniedBody": "Noor te još ne čuje. Ponovno uključi mikrofon i pokušaj opet.",
+    "deniedSteps": [
+      "Otvori postavke preglednika ili telefona.",
+      "Idi na Postavke web-mjesta, zatim Mikrofon.",
+      "Odaberi Dopusti za Noor."
+    ],
+    "deniedClose": "Zatvori",
+    "deniedRetry": "Pokušaj ponovno",
+    "deniedDialogLabel": "Mikrofon blokiran",
+    "preparing": "Pripremam AI…",
+    "preparingOpening": "Otvaram model na ovom uređaju",
+    "preparingDownloading": "Preuzima se jednom, zatim radi i bez interneta · {percent} %",
+    "preparingProgress": "Preuzimanje AI modela",
+    "retry": "Dodirni mikrofon za ponovni pokušaj",
+    "errors": {
+      "not_configured": "Provjera učenja Kur'ana još nije postavljena",
+      "needs_connection": "Poveži se s internetom kako bi preuzeo AI model",
+      "unsupported": "Ovaj preglednik ne može pokrenuti provjeru učenja Kur'ana",
+      "storage_full": "Na ovom uređaju nema dovoljno prostora za AI model",
+      "microphone_unavailable": "Na ovom uređaju nije pronađen mikrofon",
+      "microphone_denied": "Mikrofon je blokiran",
+      "failed": "Provjera učenja Kur'ana neočekivano se zaustavila"
+    },
+    "disclaimer": "Automatske povratne informacije mogu biti pogrešne. Ako nisi siguran, provjeri kod učitelja."
+  },
+  "report": {
+    "title": "Izvješće o vježbi",
+    "progress": "{done} od {total} riječi",
+    "pronunciation": "Izgovor",
+    "pronunciationNotes": {
+      "notStarted": "Počni čitati da vidiš koliko jasno izgovaraš svaku riječ.",
+      "readMode": "Prebaci na Čitaj uz AI da provjeriš svoj izgovor.",
+      "excellent": "Izvrsno. Tvoj je izgovor jasan.",
+      "good": "Dobro. Nekoliko riječi treba ponoviti.",
+      "practice": "Nastavi vježbati riječi označene crvenom bojom."
+    },
+    "wpmUnit": "r/min",
+    "speed": "Brzina govora · {pace}",
+    "pace": { "notStarted": "nije započeto", "slow": "sporo", "steady": "ujednačeno", "fast": "brzo" },
+    "totalTime": "Ukupno vrijeme",
+    "correctWords": "Točne riječi",
+    "wrongWords": "Pogrešne riječi",
+    "skippedWords": "Preskočene riječi",
+    "audioTitle": "Poslušaj svoj glas",
+    "audioReady": "Tvoja snimka je spremna. Pusti cijelo čitanje ili samo jedan redak.",
+    "audioEmpty": "Pročitaj nekoliko riječi i tvoja će se snimka pojaviti ovdje.",
+    "audioViewLabel": "Prikaz zvuka",
+    "audioTabs": { "full": "Cijela snimka", "lines": "Redak po redak" },
+    "playFull": "Pusti cijelu snimku",
+    "pauseFull": "Pauziraj snimku",
+    "hearAyah": "Poslušaj ajet {ref}",
+    "ayah": "Ajet {ref}",
+    "lineStatus": {
+      "notRead": "Još nije pročitano",
+      "inProgress": "U tijeku",
+      "recorded": "Snimljeno",
+      "perfect": "Savršeno",
+      "wrong": { "one": "{count} pogrešna riječ", "few": "{count} pogrešne riječi", "other": "{count} pogrešnih riječi" },
+      "skipped": { "one": "{count} preskočena riječ", "few": "{count} preskočene riječi", "other": "{count} preskočenih riječi" }
+    }
+  },
+  "tafseer": {
+    "title": "Tefsir",
+    "open": "Otvori tefsir za ajet {ref}",
+    "close": "Zatvori tefsir",
+    "openFullPage": "Otvori cijelu stranicu",
+    "source": "Izvor: {name}",
+    "comingSoonTitle": "Tefsir uskoro",
+    "comingSoonBody": "Dodajemo tefsir za ovaj ajet. Navrati uskoro, inšallah.",
+    "pageTitle": "{surah} {ref} · Tefsir",
+    "backToSurah": "Natrag na {surah}",
+    "previousAyah": "Prethodni ajet",
+    "nextAyah": "Sljedeći ajet",
+    "ayahHeading": "{surah} · Ajet {ref}",
+    "readFullSurah": "Pročitaj cijelu suru"
+  },
+  "notFound": {
+    "title": "Stranica nije pronađena",
+    "body": "Stranica koju tražiš ne postoji ili je premještena. Vrati se ili kreni ispočetka s početne stranice.",
+    "surahTitle": "Sura nije pronađena",
+    "surahBody": "Ova sura još nije dostupna. Odaberi drugu s popisa.",
+    "back": "Natrag",
+    "home": "Početna",
+    "browseSurahs": "Pregledaj sure"
+  }
+}

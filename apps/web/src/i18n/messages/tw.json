@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Kenkan. Te ase. Fa AI sua.",
+    "homeLabel": "Noor fie kratafa",
+    "description": "Kenkan Kur'ane no, te ase, na fa AI sua. Ɛyɛ kwa ma obiara."
+  },
+  "offline": {
+    "title": "Wonni intanɛt so.",
+    "home": "Wobɛtumi akenkan ara. AI adesua hia intanɛt.",
+    "reader": "Wobɛtumi akenkan ara. Fa AI kenkan ne Sua to tirim hia intanɛt."
+  },
+  "nav": {
+    "home": "Fie",
+    "blog": "Blog",
+    "logIn": "Wura mu",
+    "menu": "Menu",
+    "install": "Fa gu so",
+    "installLabel": "Fa app no gu so",
+    "mainLabel": "Titiriw"
+  },
+  "install": {
+    "title": "Fa Noor gu wo fon so",
+    "body": "Fa Noor ka wo fon anaa wo kɔmputa ho na wobɛtumi abue sɛ app, na woakɔ so akenkan bere a network nni hɔ mpo.",
+    "action": "Fa app no gu so",
+    "iosTitle": "Wɔ iPhone anaa iPad so:",
+    "iosSteps": "mia Share, afei Add to Home Screen.",
+    "dismiss": "Ɛnnɛ deɛ, daabi"
+  },
+  "language": {
+    "label": "Kasa",
+    "change": "Sesa kasa no, {name}",
+    "search": "Hwehwɛ kasa",
+    "empty": "Wɔanhu kasa biara"
+  },
+  "hero": {
+    "titleLine1": "Kenkan Kur'ane no.",
+    "titleLine2": "Fa AI sua.",
+    "subtitle": "Hwehwɛ surah biara, kenkan brɛoo sɛdeɛ wopɛ, anaa fa AI boafoɔ sua. Ɛyɛ kwa ma obiara.",
+    "searchLabel": "Hwehwɛ surah ahodoɔ",
+    "searchPlaceholder": "Hwehwɛ wɔ din, ase anaa nɔma so",
+    "searchAction": "Hwehwɛ",
+    "practiceAction": "Fa AI sua",
+    "freeBadge": "KWA",
+    "browseAction": "Hwɛ surah ahodoɔ",
+    "stats": [
+      { "value": "114", "label": "surah" },
+      { "value": "6,236", "label": "ayat" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Surah ahodoɔ",
+    "filterLabel": "Paw wɔ baabi a ɛsiane so",
+    "filters": { "all": "Ne nyinaa", "meccan": "Makka deɛ", "medinan": "Madina deɛ" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayat", "revealed": "Ɛsianeeɛ", "juz": "Juz" },
+    "ayatUnit": "ayat",
+    "juzPrefix": "Juz",
+    "startReading": "Fi ase kenkan",
+    "readWithAi": "Fa AI kenkan",
+    "startReadingLabel": "Fi ase kenkan {name}",
+    "readWithAiLabel": "Fa AI kenkan {name}",
+    "emptyTitle": "Wɔanhu surah biara",
+    "emptyBody": "Sɔ nsɛmfua no kyerɛw foforɔ hwɛ, anaa hwehwɛ wɔ nɔma anaa ase so.",
+    "found": { "one": "Wɔahu surah {count}", "other": "Wɔahu surah {count}" },
+    "showing": "Ɛkyerɛ surah {shown} wɔ {total} mu",
+    "showMore": { "one": "Kyerɛ surah {count} bio", "other": "Kyerɛ surah {count} bio" }
+  },
+  "footer": {
+    "explore": "Hwehwɛ mu",
+    "practice": "Adesua",
+    "company": "Adwumakuo",
+    "allSurahs": "Surah nyinaa",
+    "about": "Fa yɛn ho",
+    "contact": "Frɛ yɛn",
+    "privacy": "Kokoamsɛm",
+    "terms": "Mmara",
+    "copyright": "© {year} Noor. Hokwan nyinaa yɛ yɛn dea.",
+    "madeFor": "Yɛayɛ ama akenkanfoɔ wɔ wiase nyinaa."
+  },
+  "reader": {
+    "back": "San kɔ surah nyinaa so",
+    "previousSurah": "Surah a atwam",
+    "nextSurah": "Surah a ɛdi hɔ",
+    "searchInSurah": "Hwehwɛ wɔ surah no mu",
+    "bookmarks": "Nsɛnkyerɛnne",
+    "settings": "Nhyehyɛeɛ",
+    "subtitle": "{meaning} · ayat {ayat} · {place} · Juz {juz}",
+    "modeLabel": "Akenkan kwan",
+    "viewLabel": "Nkyerɛkyerɛ",
+    "modes": { "read": "Kenkan", "ai": "Fa AI kenkan", "memorize": "Sua to tirim" },
+    "views": { "list": "Arabik + Nkyerɛaseɛ", "flow": "Arabik nko ara" },
+    "hints": {
+      "read": "Kenkan brɛoo sɛdeɛ wopɛ. Bue mic no na kratafa no bɛdi wo nne akyi.",
+      "ai": "Kenkan dennen. AI bɛhyɛ asɛmfua biara agyiraeɛ sɛ ɛyɛ, ɛnyɛ anaa wogyaeɛ.",
+      "memorize": "Wɔde ayat no asie. Asɛmfua biara bɛda adi bere a woka. Sɛ wo ho kyere wo a, fa Hwɛ."
+    },
+    "legendLabel": "Asɛmfua tebea",
+    "legend": {
+      "correct": "Ɛyɛ {count}",
+      "wrong": "Ɛnyɛ {count}",
+      "skipped": "Wogyaeɛ {count}"
+    },
+    "peek": "Hwɛ",
+    "hide": "De sie",
+    "peekLabel": "Hwɛ ayah {ref}",
+    "ayahOptions": "Ayah {ref} nhyehyɛeɛ",
+    "translationCredit": "Nkyerɛaseɛ: {source}"
+  },
+  "mic": {
+    "dockLabel": "Nne adesua",
+    "titles": {
+      "read": ["Di akyi", "Kratafa no di wo nne akyi"],
+      "ai": ["Fa AI kenkan", "Kenkan dennen. AI hwɛ asɛmfua biara"],
+      "memorize": ["Ka fi wo tirim", "Asɛmfua biara da adi bere a woka"]
+    },
+    "listening": "Retie…",
+    "listeningSub": "Kenkan dennen brɛoo sɛdeɛ wopɛ",
+    "finished": "Awie",
+    "finishedRead": "Woaduru awieeɛ",
+    "finishedAccuracy": "Pɛpɛɛpɛ {accuracy}%. Mia na sɔ bio",
+    "start": "Fa maekrofon fi ase kenkan",
+    "stop": "Gyae akenkan",
+    "startOver": "Fi ase bio",
+    "peekAll": "Hwɛ ayat nyinaa",
+    "hideAll": "De ayat nyinaa sie",
+    "progress": "Nkɔsoɔ",
+    "askTitle": "Ma kwan ma maekrofon no",
+    "askBody": "Noor tie bere a mic button no abue nko ara. Ɛdi w'akenkan akyi na ɛhwɛ asɛmfua biara.",
+    "askDismiss": "Ɛnnɛ deɛ, daabi",
+    "askAllow": "Ma maekrofon kwan",
+    "askDialogLabel": "Maekrofon kwan",
+    "deniedTitle": "Wɔasi maekrofon no kwan",
+    "deniedBody": "Noor ntumi nte wo nne seesei. Bue maekrofon no bio, na sɔ bio.",
+    "deniedSteps": [
+      "Bue wo browser anaa wo fon nhyehyɛeɛ.",
+      "Kɔ Site settings, afei Microphone.",
+      "Paw Allow ma Noor."
+    ],
+    "deniedClose": "To mu",
+    "deniedRetry": "Sɔ bio",
+    "deniedDialogLabel": "Wɔasi maekrofon kwan",
+    "preparing": "Ɛresiesie AI no…",
+    "preparingOpening": "Ɛrebue model no wɔ saa fon yi so",
+    "preparingDownloading": "Ɛbɛtwe no prɛko pɛ, afei ɛbɛyɛ adwuma a intanɛt nni hɔ · {percent}%",
+    "preparingProgress": "AI model no twe",
+    "retry": "Mia mic no na sɔ bio",
+    "errors": {
+      "not_configured": "Wɔnnya nsiesiee akenkan nhwehwɛmu no",
+      "needs_connection": "Kɔ intanɛt so na twe AI model no",
+      "unsupported": "Saa browser yi ntumi nyɛ akenkan nhwehwɛmu no",
+      "storage_full": "Baabi nnɔɔso wɔ saa fon yi so mma AI model no",
+      "microphone_unavailable": "Wɔanhu maekrofon biara wɔ saa fon yi so",
+      "microphone_denied": "Wɔasi maekrofon no kwan",
+      "failed": "Akenkan nhwehwɛmu no gyae prɛko"
+    },
+    "disclaimer": "Mfiri nhwehwɛmu betumi adi mfomsoɔ. Sɛ wonnhu yie a, bisa ɔkyerɛkyerɛfoɔ."
+  },
+  "report": {
+    "title": "Adesua amanneɛbɔ",
+    "progress": "Nsɛmfua {done} wɔ {total} mu",
+    "pronunciation": "Nnyegyeeɛ",
+    "pronunciationNotes": {
+      "notStarted": "Fi ase kenkan na hwɛ sɛdeɛ woka asɛmfua biara pefee.",
+      "readMode": "Kɔ Fa AI kenkan so na hwɛ wo nnyegyeeɛ.",
+      "excellent": "Ɛyɛ papa paa. Wo nnyegyeeɛ da hɔ pefee.",
+      "good": "Ɛyɛ. Nsɛmfua kakra hia sɛ wosɔ bio.",
+      "practice": "Kɔ so sua nsɛmfua a wɔde kɔkɔɔ ahyɛ agyiraeɛ no."
+    },
+    "wpmUnit": "nsɛmfua/sima",
+    "speed": "Akenkan ntɛmpɛ · {pace}",
+    "pace": { "notStarted": "ɛmfiii aseɛ", "slow": "brɛoo", "steady": "pɛpɛɛpɛ", "fast": "ntɛm" },
+    "totalTime": "Bere nyinaa",
+    "correctWords": "Nsɛmfua a ɛyɛ",
+    "wrongWords": "Nsɛmfua a ɛnyɛ",
+    "skippedWords": "Nsɛmfua a wogyaeɛ",
+    "audioTitle": "Tie wo nne",
+    "audioReady": "Wo nne a wɔakyere no ayɛ krado. Bɔ akenkan no nyinaa anaa nkyerɛwee baako biara.",
+    "audioEmpty": "Kenkan nsɛmfua kakra na wo nne a wɔakyere no bɛda adi wɔ ha.",
+    "audioViewLabel": "Nne nhwɛsoɔ",
+    "audioTabs": { "full": "Nne no nyinaa", "lines": "Nkyerɛwee biara" },
+    "playFull": "Bɔ wo nne a wɔakyere no nyinaa",
+    "pauseFull": "Gyina wo nne a wɔakyere no",
+    "hearAyah": "Tie ayah {ref}",
+    "ayah": "Ayah {ref}",
+    "lineStatus": {
+      "notRead": "Wɔnnkenkan no",
+      "inProgress": "Ɛrekɔ so",
+      "recorded": "Wɔakyere",
+      "perfect": "Ɛyɛ pɛpɛɛpɛ",
+      "wrong": { "one": "Asɛmfua {count} a ɛnyɛ", "other": "Nsɛmfua {count} a ɛnyɛ" },
+      "skipped": { "one": "Asɛmfua {count} a wogyaeɛ", "other": "Nsɛmfua {count} a wogyaeɛ" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Bue tafsir ma ayah {ref}",
+    "close": "To tafsir no mu",
+    "openFullPage": "Bue kratafa no nyinaa",
+    "source": "Fibea: {name}",
+    "comingSoonTitle": "Tafsir reba nnansa yi",
+    "comingSoonBody": "Yɛreka tafsir ama saa ayah yi. San bra bio nnansa yi, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "San kɔ {surah}",
+    "previousAyah": "Ayah a atwam",
+    "nextAyah": "Ayah a ɛdi hɔ",
+    "ayahHeading": "{surah} · Ayah {ref}",
+    "readFullSurah": "Kenkan surah no nyinaa"
+  },
+  "notFound": {
+    "title": "Wɔanhu kratafa no",
+    "body": "Kratafa a worehwehwɛ no nni hɔ anaa wɔde akɔ baabi foforɔ. San w'akyi, anaa fi ase bio fi fie kratafa.",
+    "surahTitle": "Wɔanhu surah no",
+    "surahBody": "Saa surah yi nni hɔ seesei. Paw foforɔ fi nhyehyɛeɛ no mu.",
+    "back": "San w'akyi",
+    "home": "Fie",
+    "browseSurahs": "Hwɛ surah ahodoɔ"
+  }
+}

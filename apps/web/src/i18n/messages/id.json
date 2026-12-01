@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Baca. Pahami. Berlatih dengan AI.",
+    "homeLabel": "Beranda Noor",
+    "description": "Baca Al-Qur'an, pahami maknanya, dan berlatih dengan AI. Gratis untuk semua."
+  },
+  "offline": {
+    "title": "Kamu sedang offline.",
+    "home": "Membaca tetap bisa. Latihan dengan AI butuh internet.",
+    "reader": "Membaca tetap bisa. Baca dengan AI dan Hafalan butuh internet."
+  },
+  "nav": {
+    "home": "Beranda",
+    "blog": "Blog",
+    "logIn": "Masuk",
+    "menu": "Menu",
+    "install": "Pasang",
+    "installLabel": "Pasang aplikasi",
+    "mainLabel": "Utama"
+  },
+  "install": {
+    "title": "Pasang Noor",
+    "body": "Tambahkan Noor ke perangkatmu agar bisa dibuka seperti aplikasi dan tetap membaca saat tidak ada sinyal.",
+    "action": "Pasang aplikasi",
+    "iosTitle": "Di iPhone atau iPad:",
+    "iosSteps": "ketuk Bagikan, lalu Tambah ke Layar Utama.",
+    "dismiss": "Nanti saja"
+  },
+  "language": {
+    "label": "Bahasa",
+    "change": "Ganti bahasa, {name}",
+    "search": "Cari bahasa",
+    "empty": "Bahasa tidak ditemukan"
+  },
+  "hero": {
+    "titleLine1": "Baca Al-Qur'an.",
+    "titleLine2": "Berlatih dengan AI.",
+    "subtitle": "Cari surah apa pun, baca sesuai kecepatanmu, atau berlatih bersama pendamping AI. Gratis untuk semua.",
+    "searchLabel": "Cari surah",
+    "searchPlaceholder": "Cari berdasarkan nama, arti, atau nomor",
+    "searchAction": "Cari",
+    "practiceAction": "Berlatih dengan AI",
+    "freeBadge": "GRATIS",
+    "browseAction": "Lihat daftar surah",
+    "stats": [
+      { "value": "114", "label": "surah" },
+      { "value": "6.236", "label": "ayat" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Surah",
+    "filterLabel": "Saring berdasarkan tempat turun",
+    "filters": { "all": "Semua", "meccan": "Makkiyah", "medinan": "Madaniyah" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayat", "revealed": "Turun di", "juz": "Juz" },
+    "ayatUnit": "ayat",
+    "juzPrefix": "Juz",
+    "startReading": "Mulai membaca",
+    "readWithAi": "Baca dengan AI",
+    "startReadingLabel": "Mulai membaca {name}",
+    "readWithAiLabel": "Baca {name} dengan AI",
+    "emptyTitle": "Surah tidak ditemukan",
+    "emptyBody": "Coba ejaan lain, atau cari berdasarkan nomor atau arti.",
+    "found": { "other": "{count} surah ditemukan" },
+    "showing": "Menampilkan {shown} dari {total} surah",
+    "showMore": { "other": "Tampilkan {count} surah lagi" }
+  },
+  "footer": {
+    "explore": "Jelajahi",
+    "practice": "Latihan",
+    "company": "Tentang Kami",
+    "allSurahs": "Semua surah",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "copyright": "© {year} Noor. Hak cipta dilindungi.",
+    "madeFor": "Dibuat untuk pembaca di seluruh dunia."
+  },
+  "reader": {
+    "back": "Kembali ke semua surah",
+    "previousSurah": "Surah sebelumnya",
+    "nextSurah": "Surah berikutnya",
+    "searchInSurah": "Cari di surah",
+    "bookmarks": "Penanda",
+    "settings": "Pengaturan",
+    "subtitle": "{meaning} · {ayat} ayat · {place} · Juz {juz}",
+    "modeLabel": "Mode membaca",
+    "viewLabel": "Tampilan",
+    "modes": { "read": "Baca", "ai": "Baca dengan AI", "memorize": "Hafalan" },
+    "views": { "list": "Arab + Terjemahan", "flow": "Arab saja" },
+    "hints": {
+      "read": "Baca sesuai kecepatanmu. Nyalakan mikrofon dan halaman akan mengikuti suaramu.",
+      "ai": "Baca dengan suara keras. AI menandai setiap kata sebagai benar, salah, atau terlewat.",
+      "memorize": "Ayat disembunyikan. Setiap kata muncul saat kamu melafalkannya. Gunakan Intip jika kamu lupa."
+    },
+    "legendLabel": "Status kata",
+    "legend": {
+      "correct": "Benar {count}",
+      "wrong": "Salah {count}",
+      "skipped": "Terlewat {count}"
+    },
+    "peek": "Intip",
+    "hide": "Sembunyikan",
+    "peekLabel": "Intip ayat {ref}",
+    "ayahOptions": "Opsi ayat {ref}",
+    "translationCredit": "Terjemahan: {source}"
+  },
+  "mic": {
+    "dockLabel": "Latihan suara",
+    "titles": {
+      "read": ["Ikuti bacaan", "Halaman mengikuti suaramu"],
+      "ai": ["Baca dengan AI", "Baca dengan suara keras. AI memeriksa setiap kata"],
+      "memorize": ["Baca dari hafalan", "Setiap kata muncul saat kamu mengucapkannya"]
+    },
+    "listening": "Mendengarkan…",
+    "listeningSub": "Baca dengan suara keras sesuai kecepatanmu",
+    "finished": "Selesai",
+    "finishedRead": "Kamu sudah sampai di akhir",
+    "finishedAccuracy": "Akurasi {accuracy}%. Ketuk untuk mencoba lagi",
+    "start": "Mulai membaca dengan mikrofon",
+    "stop": "Berhenti membaca",
+    "startOver": "Mulai dari awal",
+    "peekAll": "Intip semua ayat",
+    "hideAll": "Sembunyikan semua ayat",
+    "progress": "Kemajuan",
+    "askTitle": "Izinkan akses mikrofon",
+    "askBody": "Noor hanya mendengarkan saat tombol mikrofon menyala. Noor mengikuti bacaanmu dan memeriksa setiap kata.",
+    "askDismiss": "Nanti saja",
+    "askAllow": "Izinkan mikrofon",
+    "askDialogLabel": "Akses mikrofon",
+    "deniedTitle": "Mikrofon diblokir",
+    "deniedBody": "Noor belum bisa mendengarmu. Nyalakan kembali mikrofon, lalu coba lagi.",
+    "deniedSteps": [
+      "Buka pengaturan browser atau ponselmu.",
+      "Buka Setelan situs, lalu Mikrofon.",
+      "Pilih Izinkan untuk Noor."
+    ],
+    "deniedClose": "Tutup",
+    "deniedRetry": "Coba lagi",
+    "deniedDialogLabel": "Mikrofon diblokir",
+    "preparing": "Menyiapkan AI…",
+    "preparingOpening": "Membuka model di perangkat ini",
+    "preparingDownloading": "Unduh sekali, lalu bisa dipakai offline · {percent}%",
+    "preparingProgress": "Unduhan model AI",
+    "retry": "Ketuk mikrofon untuk mencoba lagi",
+    "errors": {
+      "not_configured": "Pemeriksaan bacaan belum disiapkan",
+      "needs_connection": "Sambungkan ke internet untuk mengunduh model AI",
+      "unsupported": "Browser ini tidak bisa menjalankan pemeriksaan bacaan",
+      "storage_full": "Ruang penyimpanan di perangkat ini tidak cukup untuk model AI",
+      "microphone_unavailable": "Tidak ada mikrofon di perangkat ini",
+      "microphone_denied": "Mikrofon diblokir",
+      "failed": "Pemeriksaan bacaan berhenti secara tak terduga"
+    },
+    "disclaimer": "Umpan balik otomatis bisa saja salah. Jika ragu, tanyakan kepada guru."
+  },
+  "report": {
+    "title": "Laporan sesi",
+    "progress": "{done} dari {total} kata",
+    "pronunciation": "Pelafalan",
+    "pronunciationNotes": {
+      "notStarted": "Mulai membaca untuk melihat seberapa jelas kamu melafalkan setiap kata.",
+      "readMode": "Beralih ke Baca dengan AI untuk memeriksa pelafalanmu.",
+      "excellent": "Luar biasa. Pelafalanmu jelas.",
+      "good": "Bagus. Beberapa kata perlu dicoba lagi.",
+      "practice": "Terus latih kata-kata yang ditandai merah."
+    },
+    "wpmUnit": "kpm",
+    "speed": "Kecepatan bicara · {pace}",
+    "pace": { "notStarted": "belum mulai", "slow": "lambat", "steady": "stabil", "fast": "cepat" },
+    "totalTime": "Total waktu",
+    "correctWords": "Kata benar",
+    "wrongWords": "Kata salah",
+    "skippedWords": "Kata terlewat",
+    "audioTitle": "Dengarkan suaramu",
+    "audioReady": "Rekamanmu sudah siap. Putar seluruh bacaan atau satu baris saja.",
+    "audioEmpty": "Baca beberapa kata dan rekamanmu akan muncul di sini.",
+    "audioViewLabel": "Tampilan audio",
+    "audioTabs": { "full": "Audio lengkap", "lines": "Per baris" },
+    "playFull": "Putar rekaman lengkapmu",
+    "pauseFull": "Jeda rekamanmu",
+    "hearAyah": "Dengarkan ayat {ref}",
+    "ayah": "Ayat {ref}",
+    "lineStatus": {
+      "notRead": "Belum dibaca",
+      "inProgress": "Sedang berlangsung",
+      "recorded": "Terekam",
+      "perfect": "Sempurna",
+      "wrong": { "other": "{count} kata salah" },
+      "skipped": { "other": "{count} kata terlewat" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Buka tafsir ayat {ref}",
+    "close": "Tutup tafsir",
+    "openFullPage": "Buka halaman penuh",
+    "source": "Sumber: {name}",
+    "comingSoonTitle": "Tafsir segera hadir",
+    "comingSoonBody": "Kami sedang menambahkan tafsir untuk ayat ini. Kembali lagi nanti, insya Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Kembali ke {surah}",
+    "previousAyah": "Ayat sebelumnya",
+    "nextAyah": "Ayat berikutnya",
+    "ayahHeading": "{surah} · Ayat {ref}",
+    "readFullSurah": "Baca surah lengkap"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang kamu cari tidak ada atau sudah dipindahkan. Kembali, atau mulai lagi dari beranda.",
+    "surahTitle": "Surah tidak ditemukan",
+    "surahBody": "Surah ini belum tersedia. Pilih surah lain dari daftar.",
+    "back": "Kembali",
+    "home": "Beranda",
+    "browseSurahs": "Lihat daftar surah"
+  }
+}

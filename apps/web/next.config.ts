@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // 153 MB of Quran JSON would blow the serverless size limit if traced into
+  // server bundles. It is served from public/ (CDN) or QURAN_DATA_BASE_URL.
+  outputFileTracingExcludes: {
+    "/*": ["public/quran/**/*"],
+  },
   experimental: {
     useOffline: true,
   },

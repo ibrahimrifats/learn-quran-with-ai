@@ -1,0 +1,71 @@
+# Supabase setup
+
+Noor runs without Supabase. Contributors can clone and run `pnpm dev` with no
+keys: Quran data then comes from `public/quran`, and the login button says
+sign-in isn't set up. Follow these steps to turn on the database, the CDN
+and Google login.
+
+## 1. Create the project
+
+1. Create a project at [supabase.com](https://supabase.com/dashboard).
+2. Copy these into `apps/web/.env.local`. Never put them in
+   `.env.development`, which is committed.
+   - From **Project Settings → Data API**: the project URL, as
+     `NEXT_PUBLIC_SUPABASE_URL`.
+   - From **Project Settings → API Keys**: the publishable key, as
+     `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+   - From the same page: the secret key, as `SUPABASE_SECRET_KEY`. Scripts
+     only.
+
+## 2. Create the tables
+
+Open **SQL Editor** and run
+[`migrations/20261201000000_init.sql`](migrations/20261201000000_init.sql). It
+creates:
+
+- the Quran tables and the `profiles` table, all with Row Level Security
+- a trigger that saves each new Google user to `profiles`
+- the public Storage bucket `quran`
+
+## 3. Upload the data
+
+```bash
+pnpm data:translations <path-to-quranenc-csv-folder>   # builds public/quran
+pnpm data:surah-names                                  # surah names (already committed)
+pnpm data:sync                                         # tables + ~8,900 files to Storage
+```
+
+Then set `QURAN_DATA_BASE_URL` in `.env.local` to the URL the script prints:
+
+```
+https://<project>.supabase.co/storage/v1/object/public/quran
+```
+
+Run `pnpm data:sync --db-only` when only the tables changed, for example
+after editing a translation in `src/i18n/messages`.
+
+## 4. Turn on Google login
+
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials),
+   create an **OAuth client ID** of type *Web application*.
+   - **Authorized JavaScript origins**: `http://localhost:3000` and your site URL.
+   - **Authorized redirect URI**: `https://<project>.supabase.co/auth/v1/callback`
+2. In Supabase, go to **Authentication → Sign In / Providers → Google**,
+   enable it, and paste the Client ID and Client secret.
+3. In **Authentication → URL Configuration**:
+   - **Site URL**: your production URL.
+   - **Redirect URLs**: `http://localhost:3000/api/auth/callback` and
+     `https://<your-site>/api/auth/callback`.
+
+Users sign in with one click and no password. Their name, email and photo
+are saved in `public.profiles`.
+
+## How the site uses Supabase
+
+| Data | Source | Why |
+| --- | --- | --- |
+| Surah index | `surahs` table | Read once, then cached on the server |
+| Translations, Arabic text, surah names | Storage bucket via CDN | Small per-surah files, fastest for SSR |
+| Interface text | `src/i18n/messages` built into the site | No network call; also mirrored to `ui_messages` for other apps |
+| Login session | Cookies, read in the browser | Pages stay cached and fast for everyone |
+| Users | `auth.users` and `public.profiles` | Created by the trigger on first login |

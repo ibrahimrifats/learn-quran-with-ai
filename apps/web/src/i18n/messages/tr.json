@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Oku. Anla. Yapay zekâ ile pratik yap.",
+    "homeLabel": "Noor ana sayfa",
+    "description": "Kur'an'ı oku, anla ve yapay zekâ ile pratik yap. Herkes için ücretsiz."
+  },
+  "offline": {
+    "title": "Çevrimdışısın.",
+    "home": "Okuma çalışmaya devam ediyor. Yapay zekâ pratiği için internet gerekir.",
+    "reader": "Okuma çalışmaya devam ediyor. Yapay zekâ ile oku ve Ezberle için internet gerekir."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "blog": "Blog",
+    "logIn": "Giriş yap",
+    "menu": "Menü",
+    "install": "Yükle",
+    "installLabel": "Uygulamayı yükle",
+    "mainLabel": "Ana"
+  },
+  "install": {
+    "title": "Noor'u yükle",
+    "body": "Noor'u cihazına ekle; bir uygulama gibi aç ve çekim olmadığında da okumaya devam et.",
+    "action": "Uygulamayı yükle",
+    "iosTitle": "iPhone veya iPad'de:",
+    "iosSteps": "Paylaş'a, ardından Ana Ekrana Ekle'ye dokun.",
+    "dismiss": "Şimdi değil"
+  },
+  "language": {
+    "label": "Dil",
+    "change": "Dili değiştir, {name}",
+    "search": "Dil ara",
+    "empty": "Dil bulunamadı"
+  },
+  "hero": {
+    "titleLine1": "Kur'an'ı oku.",
+    "titleLine2": "Yapay zekâ ile pratik yap.",
+    "subtitle": "İstediğin sureyi ara, kendi hızında oku veya bir yapay zekâ yardımcısıyla pratik yap. Herkes için ücretsiz.",
+    "searchLabel": "Sure ara",
+    "searchPlaceholder": "Ad, anlam veya numaraya göre ara",
+    "searchAction": "Ara",
+    "practiceAction": "Yapay zekâ ile pratik yap",
+    "freeBadge": "ÜCRETSİZ",
+    "browseAction": "Surelere göz at",
+    "stats": [
+      { "value": "114", "label": "sure" },
+      { "value": "6.236", "label": "ayet" },
+      { "value": "30", "label": "cüz" }
+    ]
+  },
+  "surahs": {
+    "title": "Sureler",
+    "filterLabel": "İniş yerine göre filtrele",
+    "filters": { "all": "Tümü", "meccan": "Mekki", "medinan": "Medeni" },
+    "columns": { "number": "#", "surah": "Sure", "ayat": "Ayet", "revealed": "İniş yeri", "juz": "Cüz" },
+    "ayatUnit": "ayet",
+    "juzPrefix": "Cüz",
+    "startReading": "Okumaya başla",
+    "readWithAi": "Yapay zekâ ile oku",
+    "startReadingLabel": "{name} suresini okumaya başla",
+    "readWithAiLabel": "{name} suresini yapay zekâ ile oku",
+    "emptyTitle": "Sure bulunamadı",
+    "emptyBody": "Farklı bir yazım dene veya numara ya da anlama göre ara.",
+    "found": { "one": "{count} sure bulundu", "other": "{count} sure bulundu" },
+    "showing": "{total} sureden {shown} tanesi gösteriliyor",
+    "showMore": { "one": "{count} sure daha göster", "other": "{count} sure daha göster" }
+  },
+  "footer": {
+    "explore": "Keşfet",
+    "practice": "Pratik",
+    "company": "Şirket",
+    "allSurahs": "Tüm sureler",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "copyright": "© {year} Noor. Tüm hakları saklıdır.",
+    "madeFor": "Dünyanın dört bir yanındaki okuyucular için yapıldı."
+  },
+  "reader": {
+    "back": "Tüm surelere dön",
+    "previousSurah": "Önceki sure",
+    "nextSurah": "Sonraki sure",
+    "searchInSurah": "Surede ara",
+    "bookmarks": "Yer imleri",
+    "settings": "Ayarlar",
+    "subtitle": "{meaning} · {ayat} ayet · {place} · Cüz {juz}",
+    "modeLabel": "Okuma modu",
+    "viewLabel": "Görünüm",
+    "modes": { "read": "Oku", "ai": "Yapay zekâ ile oku", "memorize": "Ezberle" },
+    "views": { "list": "Arapça + Meal", "flow": "Yalnızca Arapça" },
+    "hints": {
+      "read": "Kendi hızında oku. Mikrofonu aç, sayfa sesini takip etsin.",
+      "ai": "Sesli oku. Yapay zekâ her kelimeyi doğru, yanlış veya atlandı olarak işaretler.",
+      "memorize": "Ayetler gizli. Her kelime sen okudukça görünür. Takılırsan Göz at'ı kullan."
+    },
+    "legendLabel": "Kelime durumu",
+    "legend": {
+      "correct": "Doğru {count}",
+      "wrong": "Yanlış {count}",
+      "skipped": "Atlanan {count}"
+    },
+    "peek": "Göz at",
+    "hide": "Gizle",
+    "peekLabel": "{ref}. ayete göz at",
+    "ayahOptions": "{ref}. ayet seçenekleri",
+    "translationCredit": "Meal: {source}"
+  },
+  "mic": {
+    "dockLabel": "Sesli pratik",
+    "titles": {
+      "read": ["Birlikte oku", "Sayfa sesini takip eder"],
+      "ai": ["Yapay zekâ ile oku", "Sesli oku. Yapay zekâ her kelimeyi kontrol eder"],
+      "memorize": ["Ezberden oku", "Her kelime sen söyledikçe görünür"]
+    },
+    "listening": "Dinleniyor…",
+    "listeningSub": "Kendi hızında sesli oku",
+    "finished": "Bitti",
+    "finishedRead": "Sona ulaştın",
+    "finishedAccuracy": "Doğruluk %{accuracy}. Tekrar denemek için dokun",
+    "start": "Mikrofonla okumaya başla",
+    "stop": "Okumayı durdur",
+    "startOver": "Baştan başla",
+    "peekAll": "Tüm ayetlere göz at",
+    "hideAll": "Tüm ayetleri gizle",
+    "progress": "İlerleme",
+    "askTitle": "Mikrofon erişimine izin ver",
+    "askBody": "Noor yalnızca mikrofon düğmesi açıkken dinler. Okumanı takip eder ve her kelimeyi kontrol eder.",
+    "askDismiss": "Şimdi değil",
+    "askAllow": "Mikrofona izin ver",
+    "askDialogLabel": "Mikrofon erişimi",
+    "deniedTitle": "Mikrofon engellendi",
+    "deniedBody": "Noor seni henüz duyamıyor. Mikrofonu tekrar aç, sonra yeniden dene.",
+    "deniedSteps": [
+      "Tarayıcının veya telefonunun ayarlarını aç.",
+      "Site ayarları'na, ardından Mikrofon'a git.",
+      "Noor için İzin ver'i seç."
+    ],
+    "deniedClose": "Kapat",
+    "deniedRetry": "Tekrar dene",
+    "deniedDialogLabel": "Mikrofon engellendi",
+    "preparing": "Yapay zekâ hazırlanıyor…",
+    "preparingOpening": "Model bu cihazda açılıyor",
+    "preparingDownloading": "Bir kez indirilir, sonra çevrimdışı çalışır · %{percent}",
+    "preparingProgress": "Yapay zekâ modeli indirmesi",
+    "retry": "Tekrar denemek için mikrofona dokun",
+    "errors": {
+      "not_configured": "Kıraat kontrolü henüz ayarlanmadı",
+      "needs_connection": "Yapay zekâ modelini indirmek için internete bağlan",
+      "unsupported": "Bu tarayıcı kıraat kontrolünü çalıştıramıyor",
+      "storage_full": "Bu cihazda yapay zekâ modeli için yeterli alan yok",
+      "microphone_unavailable": "Bu cihazda mikrofon bulunamadı",
+      "microphone_denied": "Mikrofon engellendi",
+      "failed": "Kıraat kontrolü beklenmedik şekilde durdu"
+    },
+    "disclaimer": "Otomatik geri bildirim hatalı olabilir. Emin değilsen bir hocaya danış."
+  },
+  "report": {
+    "title": "Oturum raporu",
+    "progress": "{total} kelimeden {done}",
+    "pronunciation": "Telaffuz",
+    "pronunciationNotes": {
+      "notStarted": "Her kelimeyi ne kadar net telaffuz ettiğini görmek için okumaya başla.",
+      "readMode": "Telaffuzunu kontrol etmek için Yapay zekâ ile oku moduna geç.",
+      "excellent": "Mükemmel. Telaffuzun net.",
+      "good": "İyi. Birkaç kelimeyi tekrar denemelisin.",
+      "practice": "Kırmızıyla işaretlenen kelimeler üzerinde çalışmaya devam et."
+    },
+    "wpmUnit": "kel/dk",
+    "speed": "Konuşma hızı · {pace}",
+    "pace": { "notStarted": "başlamadı", "slow": "yavaş", "steady": "dengeli", "fast": "hızlı" },
+    "totalTime": "Toplam süre",
+    "correctWords": "Doğru kelimeler",
+    "wrongWords": "Yanlış kelimeler",
+    "skippedWords": "Atlanan kelimeler",
+    "audioTitle": "Sesini dinle",
+    "audioReady": "Kaydın hazır. Okumanın tamamını veya tek bir satırı oynat.",
+    "audioEmpty": "Birkaç kelime oku, kaydın burada görünsün.",
+    "audioViewLabel": "Ses görünümü",
+    "audioTabs": { "full": "Tam ses", "lines": "Satır satır" },
+    "playFull": "Kaydının tamamını oynat",
+    "pauseFull": "Kaydını duraklat",
+    "hearAyah": "{ref}. ayeti dinle",
+    "ayah": "Ayet {ref}",
+    "lineStatus": {
+      "notRead": "Henüz okunmadı",
+      "inProgress": "Devam ediyor",
+      "recorded": "Kaydedildi",
+      "perfect": "Kusursuz",
+      "wrong": { "one": "{count} yanlış kelime", "other": "{count} yanlış kelime" },
+      "skipped": { "one": "{count} atlanan kelime", "other": "{count} atlanan kelime" }
+    }
+  },
+  "tafseer": {
+    "title": "Tefsir",
+    "open": "{ref}. ayetin tefsirini aç",
+    "close": "Tefsiri kapat",
+    "openFullPage": "Tam sayfa aç",
+    "source": "Kaynak: {name}",
+    "comingSoonTitle": "Tefsir yakında",
+    "comingSoonBody": "Bu ayetin tefsirini ekliyoruz. İnşallah yakında tekrar bak.",
+    "pageTitle": "{surah} {ref} · Tefsir",
+    "backToSurah": "{surah} suresine dön",
+    "previousAyah": "Önceki ayet",
+    "nextAyah": "Sonraki ayet",
+    "ayahHeading": "{surah} · Ayet {ref}",
+    "readFullSurah": "Surenin tamamını oku"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığın sayfa yok veya taşınmış. Geri dön ya da ana sayfadan yeniden başla.",
+    "surahTitle": "Sure bulunamadı",
+    "surahBody": "Bu sure henüz mevcut değil. Listeden başka bir sure seç.",
+    "back": "Geri dön",
+    "home": "Ana sayfa",
+    "browseSurahs": "Surelere göz at"
+  }
+}

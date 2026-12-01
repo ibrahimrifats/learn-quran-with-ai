@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Dubbisi. Hubadhu. AI waliin shaakali.",
+    "homeLabel": "Fuula jalqabaa Noor",
+    "description": "Qur'aana dubbisi, hubadhu, AI waliin shaakali. Nama hundaaf bilisaa."
+  },
+  "offline": {
+    "title": "Interneetii irraa addaan citteetta.",
+    "home": "Dubbisuun ammallee ni hojjeta. Shaakalli AI interneetii barbaada.",
+    "reader": "Dubbisuun ammallee ni hojjeta. \"AI waliin dubbisi\" fi \"Qalbiin qabadhu\" interneetii barbaadu."
+  },
+  "nav": {
+    "home": "Jalqaba",
+    "blog": "Bilooggii",
+    "logIn": "Seeni",
+    "menu": "Baafata",
+    "install": "Fe'i",
+    "installLabel": "Appii fe'i",
+    "mainLabel": "Ijoo"
+  },
+  "install": {
+    "title": "Noor fe'i",
+    "body": "Akka appiitti banuu fi yeroo neetworkiin hin jirretti illee dubbisuu itti fufuuf, Noor meeshaa kee irratti dabali.",
+    "action": "Appii fe'i",
+    "iosTitle": "iPhone ykn iPad irratti:",
+    "iosSteps": "Share tuqi, itti aansuun Add to Home Screen filadhu.",
+    "dismiss": "Amma miti"
+  },
+  "language": {
+    "label": "Afaan",
+    "change": "Afaan jijjiiri, {name}",
+    "search": "Afaanota barbaadi",
+    "empty": "Afaan tokkollee hin argamne"
+  },
+  "hero": {
+    "titleLine1": "Qur'aana dubbisi.",
+    "titleLine2": "AI waliin shaakali.",
+    "subtitle": "Suuraa kamiyyuu barbaadi, saffisa keetiin dubbisi, ykn hiriyaa AI waliin shaakali. Nama hundaaf bilisaa.",
+    "searchLabel": "Suuraawwan barbaadi",
+    "searchPlaceholder": "Maqaa, hiika ykn lakkoofsaan barbaadi",
+    "searchAction": "Barbaadi",
+    "practiceAction": "AI waliin shaakali",
+    "freeBadge": "BILISA",
+    "browseAction": "Suuraawwan ilaali",
+    "stats": [
+      { "value": "114", "label": "suuraawwan" },
+      { "value": "6,236", "label": "aayaawwan" },
+      { "value": "30", "label": "juz'ii" }
+    ]
+  },
+  "surahs": {
+    "title": "Suuraawwan",
+    "filterLabel": "Bakka itti bu'eetiin calali",
+    "filters": { "all": "Hunda", "meccan": "Makkaa", "medinan": "Madiinaa" },
+    "columns": { "number": "#", "surah": "Suuraa", "ayat": "Aayaawwan", "revealed": "Kan bu'e", "juz": "Juz'ii" },
+    "ayatUnit": "aayaawwan",
+    "juzPrefix": "Juz'ii",
+    "startReading": "Dubbisuu jalqabi",
+    "readWithAi": "AI waliin dubbisi",
+    "startReadingLabel": "{name} dubbisuu jalqabi",
+    "readWithAiLabel": "{name} AI waliin dubbisi",
+    "emptyTitle": "Suuraan hin argamne",
+    "emptyBody": "Barreeffama biraa yaali, ykn lakkoofsaan ykn hiikaan barbaadi.",
+    "found": { "one": "Suuraan {count} argame", "other": "Suuraawwan {count} argaman" },
+    "showing": "Suuraawwan {total} keessaa {shown} agarsiifamaa jira",
+    "showMore": { "one": "Suuraa {count} dabalataa agarsiisi", "other": "Suuraawwan {count} dabalataa agarsiisi" }
+  },
+  "footer": {
+    "explore": "Qoradhu",
+    "practice": "Shaakala",
+    "company": "Dhaabbata",
+    "allSurahs": "Suuraawwan hunda",
+    "about": "Waa'ee keenya",
+    "contact": "Nu quunnamaa",
+    "privacy": "Iccitii",
+    "terms": "Haalawwan",
+    "copyright": "© {year} Noor. Mirgi hundi seeraan eegamaadha.",
+    "madeFor": "Dubbistoota addunyaa guutuuf kan hojjetame."
+  },
+  "reader": {
+    "back": "Gara suuraawwan hundaatti deebi'i",
+    "previousSurah": "Suuraa duraa",
+    "nextSurah": "Suuraa itti aanu",
+    "searchInSurah": "Suuraa keessatti barbaadi",
+    "bookmarks": "Mallattoolee",
+    "settings": "Qindaa'ina",
+    "subtitle": "{meaning} · aayaawwan {ayat} · {place} · Juz'ii {juz}",
+    "modeLabel": "Haala dubbisaa",
+    "viewLabel": "Agarsiisa",
+    "modes": { "read": "Dubbisi", "ai": "AI waliin dubbisi", "memorize": "Qalbiin qabadhu" },
+    "views": { "list": "Arabiffaa + Hiikkaa", "flow": "Arabiffaa qofa" },
+    "hints": {
+      "read": "Saffisa keetiin dubbisi. Maayikiraafoonii bani, fuulli sagalee kee hordofa.",
+      "ai": "Sagalee ol kaasii dubbisi. AI jecha hunda sirrii, dogoggora ykn kan irra darbame jedhee mallatteessa.",
+      "memorize": "Aayaawwan dhokataniiru. Jechi hundi yeroo ati qara'attu mul'ata. Yoo gufatte Ilaali fayyadami."
+    },
+    "legendLabel": "Haala jechaa",
+    "legend": {
+      "correct": "Sirrii {count}",
+      "wrong": "Dogoggora {count}",
+      "skipped": "Irra darbame {count}"
+    },
+    "peek": "Ilaali",
+    "hide": "Dhoksi",
+    "peekLabel": "Aayaa {ref} ilaali",
+    "ayahOptions": "Filannoowwan aayaa {ref}",
+    "translationCredit": "Hiikkaa: {source}"
+  },
+  "mic": {
+    "dockLabel": "Shaakala sagaleen",
+    "titles": {
+      "read": ["Hordofi", "Fuulli sagalee kee hordofa"],
+      "ai": ["AI waliin dubbisi", "Sagalee ol kaasii dubbisi. AI jecha hunda mirkaneessa"],
+      "memorize": ["Qalbiidhaan qara'i", "Jechi hundi yeroo ati jettu mul'ata"]
+    },
+    "listening": "Dhaggeeffachaa jira…",
+    "listeningSub": "Saffisa keetiin sagalee ol kaasii dubbisi",
+    "finished": "Xumurameera",
+    "finishedRead": "Dhuma irra geesseetta",
+    "finishedAccuracy": "Sirrummaa {accuracy}%. Irra deebi'uuf tuqi",
+    "start": "Maayikiraafooniin dubbisuu jalqabi",
+    "stop": "Dubbisuu dhaabi",
+    "startOver": "Haaraatti jalqabi",
+    "peekAll": "Aayaawwan hunda ilaali",
+    "hideAll": "Aayaawwan hunda dhoksi",
+    "progress": "Guddina",
+    "askTitle": "Maayikiraafooniif hayyami",
+    "askBody": "Noor yeroo qabduun maayikiraafoonii banamee jiru qofa dhaggeeffata. Dubbisa kee hordofee jecha hunda mirkaneessa.",
+    "askDismiss": "Amma miti",
+    "askAllow": "Maayikiraafoonii hayyami",
+    "askDialogLabel": "Hayyama maayikiraafoonii",
+    "deniedTitle": "Maayikiraafooniin cufameera",
+    "deniedBody": "Noor ammallee si dhagahuu hin danda'u. Maayikiraafoonii deebisii bani, achiis irra deebi'ii yaali.",
+    "deniedSteps": [
+      "Qindaa'ina biraawzarii ykn bilbila keetii bani.",
+      "Gara Site settings deemi, itti aansuun Microphone.",
+      "Noor'iif Allow filadhu."
+    ],
+    "deniedClose": "Cufi",
+    "deniedRetry": "Irra deebi'ii yaali",
+    "deniedDialogLabel": "Maayikiraafooniin cufameera",
+    "preparing": "AI qopheessaa jira…",
+    "preparingOpening": "Moodeelli meeshaa kana irratti banamaa jira",
+    "preparingDownloading": "Al tokko qofa buufama, achii booda interneetii malee hojjeta · {percent}%",
+    "preparingProgress": "Buufannaa moodeela AI",
+    "retry": "Irra deebi'uuf maayikiraafoonii tuqi",
+    "errors": {
+      "not_configured": "Sakatta'iinsi qara'aa ammallee hin qophoofne",
+      "needs_connection": "Moodeela AI buufachuuf interneetiitti walqabadhu",
+      "unsupported": "Biraawzariin kun sakatta'iinsa qara'aa hojjechiisuu hin danda'u",
+      "storage_full": "Meeshaa kana irra moodeela AI'f bakki gahaan hin jiru",
+      "microphone_unavailable": "Meeshaa kana irratti maayikiraafooniin hin argamne",
+      "microphone_denied": "Maayikiraafooniin cufameera",
+      "failed": "Sakatta'iinsi qara'aa osoo hin eegamin dhaabbate"
+    },
+    "disclaimer": "Yaadni ofumaan kennamu dogoggora ta'uu danda'a. Yoo shakkii qabaatte, barsiisaa gaafadhu."
+  },
+  "report": {
+    "title": "Gabaasa yeroo shaakalaa",
+    "progress": "Jechoota {total} keessaa {done}",
+    "pronunciation": "Sagaleessuu",
+    "pronunciationNotes": {
+      "notStarted": "Jecha tokkoon tokkoon hammam ifatti akka sagaleessitu arguuf dubbisuu jalqabi.",
+      "readMode": "Sagaleessuu kee mirkaneessuuf gara \"AI waliin dubbisi\" jijjiiri.",
+      "excellent": "Baay'ee gaarii. Sagaleessuun kee ifaadha.",
+      "good": "Gaarii. Jechoonni muraasni irra deebi'anii yaalamuu qabu.",
+      "practice": "Jechoota diimaan mallatteeffaman shaakaluu itti fufi."
+    },
+    "wpmUnit": "jecha/daq",
+    "speed": "Saffisa dubbii · {pace}",
+    "pace": { "notStarted": "hin jalqabne", "slow": "suuta", "steady": "giddu galeessa", "fast": "ariifataa" },
+    "totalTime": "Yeroo waliigalaa",
+    "correctWords": "Jechoota sirrii",
+    "wrongWords": "Jechoota dogoggoraa",
+    "skippedWords": "Jechoota irra darbaman",
+    "audioTitle": "Sagalee kee dhaggeeffadhu",
+    "audioReady": "Waraabbiin kee qophaa'eera. Dubbisa guutuu ykn sarara kamiyyuu taphachiisi.",
+    "audioEmpty": "Jechoota muraasa dubbisi, waraabbiin kee asitti mul'ata.",
+    "audioViewLabel": "Agarsiisa sagalee",
+    "audioTabs": { "full": "Sagalee guutuu", "lines": "Sarara sararaan" },
+    "playFull": "Waraabbii kee guutuu taphachiisi",
+    "pauseFull": "Waraabbii kee dhaabi",
+    "hearAyah": "Aayaa {ref} dhaggeeffadhu",
+    "ayah": "Aayaa {ref}",
+    "lineStatus": {
+      "notRead": "Ammallee hin dubbifamne",
+      "inProgress": "Itti jira",
+      "recorded": "Waraabameera",
+      "perfect": "Guutuu",
+      "wrong": { "one": "Jecha dogoggoraa {count}", "other": "Jechoota dogoggoraa {count}" },
+      "skipped": { "one": "Jecha irra darbame {count}", "other": "Jechoota irra darbaman {count}" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiira",
+    "open": "Tafsiira aayaa {ref} bani",
+    "close": "Tafsiira cufi",
+    "openFullPage": "Fuula guutuu bani",
+    "source": "Madda: {name}",
+    "comingSoonTitle": "Tafsiirri dhiyootti dhufa",
+    "comingSoonBody": "Tafsiira aayaa kanaa dabalaa jirra. Inshaa'Allaah dhiyootti deebi'ii ilaali.",
+    "pageTitle": "{surah} {ref} · Tafsiira",
+    "backToSurah": "Gara {surah} deebi'i",
+    "previousAyah": "Aayaa duraa",
+    "nextAyah": "Aayaa itti aanu",
+    "ayahHeading": "{surah} · Aayaa {ref}",
+    "readFullSurah": "Suuraa guutuu dubbisi"
+  },
+  "notFound": {
+    "title": "Fuulli hin argamne",
+    "body": "Fuulli ati barbaaddu hin jiru ykn bakka biraatti ce'eera. Duubatti deebi'i, ykn jalqaba irraa haaraatti jalqabi.",
+    "surahTitle": "Suuraan hin argamne",
+    "surahBody": "Suuraan kun ammallee hin argamu. Tarree keessaa kan biraa filadhu.",
+    "back": "Duubatti deebi'i",
+    "home": "Jalqaba",
+    "browseSurahs": "Suuraawwan ilaali"
+  }
+}

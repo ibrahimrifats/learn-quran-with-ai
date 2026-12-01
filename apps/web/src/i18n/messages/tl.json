@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Basahin. Unawain. Magsanay kasama ang AI.",
+    "homeLabel": "Home ng Noor",
+    "description": "Basahin ang Quran, unawain ito, at magsanay kasama ang AI. Libre para sa lahat."
+  },
+  "offline": {
+    "title": "Offline ka.",
+    "home": "Gumagana pa rin ang pagbabasa. Kailangan ng internet ang pagsasanay sa AI.",
+    "reader": "Gumagana pa rin ang pagbabasa. Kailangan ng internet ang Basahin kasama ang AI at Isaulo."
+  },
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "logIn": "Mag-log in",
+    "menu": "Menu",
+    "install": "I-install",
+    "installLabel": "I-install ang app",
+    "mainLabel": "Pangunahin"
+  },
+  "install": {
+    "title": "I-install ang Noor",
+    "body": "Idagdag ang Noor sa iyong device para mabuksan ito na parang app at makapagbasa kahit walang signal.",
+    "action": "I-install ang app",
+    "iosTitle": "Sa iPhone o iPad:",
+    "iosSteps": "i-tap ang Share, pagkatapos ay Add to Home Screen.",
+    "dismiss": "Hindi muna"
+  },
+  "language": {
+    "label": "Wika",
+    "change": "Palitan ang wika, {name}",
+    "search": "Maghanap ng wika",
+    "empty": "Walang nahanap na wika"
+  },
+  "hero": {
+    "titleLine1": "Basahin ang Quran.",
+    "titleLine2": "Magsanay kasama ang AI.",
+    "subtitle": "Maghanap ng kahit anong surah, magbasa sa sarili mong bilis, o magsanay kasama ang isang AI na katuwang. Libre para sa lahat.",
+    "searchLabel": "Maghanap ng surah",
+    "searchPlaceholder": "Maghanap ayon sa pangalan, kahulugan o numero",
+    "searchAction": "Maghanap",
+    "practiceAction": "Magsanay kasama ang AI",
+    "freeBadge": "LIBRE",
+    "browseAction": "Tingnan ang mga surah",
+    "stats": [
+      { "value": "114", "label": "surah" },
+      { "value": "6,236", "label": "ayah" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Mga Surah",
+    "filterLabel": "I-filter ayon sa lugar ng pagkakapahayag",
+    "filters": { "all": "Lahat", "meccan": "Makki", "medinan": "Madani" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayah", "revealed": "Ipinahayag", "juz": "Juz" },
+    "ayatUnit": "ayah",
+    "juzPrefix": "Juz",
+    "startReading": "Magsimulang magbasa",
+    "readWithAi": "Basahin kasama ang AI",
+    "startReadingLabel": "Simulang basahin ang {name}",
+    "readWithAiLabel": "Basahin ang {name} kasama ang AI",
+    "emptyTitle": "Walang nahanap na surah",
+    "emptyBody": "Subukan ang ibang baybay, o maghanap ayon sa numero o kahulugan.",
+    "found": { "one": "{count} surah ang nahanap", "other": "{count} surah ang nahanap" },
+    "showing": "Ipinapakita ang {shown} sa {total} surah",
+    "showMore": { "one": "Ipakita ang {count} pang surah", "other": "Ipakita ang {count} pang surah" }
+  },
+  "footer": {
+    "explore": "Tuklasin",
+    "practice": "Magsanay",
+    "company": "Kumpanya",
+    "allSurahs": "Lahat ng surah",
+    "about": "Tungkol sa amin",
+    "contact": "Makipag-ugnayan",
+    "privacy": "Privacy",
+    "terms": "Mga Tuntunin",
+    "copyright": "© {year} Noor. Nakalaan ang lahat ng karapatan.",
+    "madeFor": "Ginawa para sa mga mambabasa sa buong mundo."
+  },
+  "reader": {
+    "back": "Bumalik sa lahat ng surah",
+    "previousSurah": "Nakaraang surah",
+    "nextSurah": "Susunod na surah",
+    "searchInSurah": "Maghanap sa surah",
+    "bookmarks": "Mga bookmark",
+    "settings": "Mga setting",
+    "subtitle": "{meaning} · {ayat} ayah · {place} · Juz {juz}",
+    "modeLabel": "Paraan ng pagbasa",
+    "viewLabel": "Display",
+    "modes": { "read": "Basahin", "ai": "Basahin kasama ang AI", "memorize": "Isaulo" },
+    "views": { "list": "Arabic + Salin", "flow": "Arabic lamang" },
+    "hints": {
+      "read": "Magbasa sa sarili mong bilis. Buksan ang mic at susundan ng pahina ang iyong boses.",
+      "ai": "Magbasa nang malakas. Mamarkahan ng AI ang bawat salita bilang tama, mali o nalaktawan.",
+      "memorize": "Nakatago ang mga ayah. Lalabas ang bawat salita habang binibigkas mo ito. Gamitin ang Silipin kung ikaw ay natigil."
+    },
+    "legendLabel": "Katayuan ng salita",
+    "legend": {
+      "correct": "Tama {count}",
+      "wrong": "Mali {count}",
+      "skipped": "Nalaktawan {count}"
+    },
+    "peek": "Silipin",
+    "hide": "Itago",
+    "peekLabel": "Silipin ang ayah {ref}",
+    "ayahOptions": "Mga opsyon ng ayah {ref}",
+    "translationCredit": "Salin: {source}"
+  },
+  "mic": {
+    "dockLabel": "Pagsasanay sa boses",
+    "titles": {
+      "read": ["Sumabay", "Sinusundan ng pahina ang iyong boses"],
+      "ai": ["Basahin kasama ang AI", "Magbasa nang malakas. Sinusuri ng AI ang bawat salita"],
+      "memorize": ["Bigkasin mula sa memorya", "Lumalabas ang bawat salita habang sinasabi mo ito"]
+    },
+    "listening": "Nakikinig…",
+    "listeningSub": "Magbasa nang malakas sa sarili mong bilis",
+    "finished": "Tapos na",
+    "finishedRead": "Narating mo ang dulo",
+    "finishedAccuracy": "Katumpakan {accuracy}%. I-tap para subukan muli",
+    "start": "Magsimulang magbasa gamit ang mikropono",
+    "stop": "Ihinto ang pagbasa",
+    "startOver": "Magsimula muli",
+    "peekAll": "Silipin ang lahat ng ayah",
+    "hideAll": "Itago ang lahat ng ayah",
+    "progress": "Progreso",
+    "askTitle": "Payagan ang access sa mikropono",
+    "askBody": "Nakikinig lamang ang Noor habang naka-on ang button ng mic. Sinusundan nito ang iyong pagbasa at sinusuri ang bawat salita.",
+    "askDismiss": "Hindi muna",
+    "askAllow": "Payagan ang mikropono",
+    "askDialogLabel": "Access sa mikropono",
+    "deniedTitle": "Naka-block ang mikropono",
+    "deniedBody": "Hindi ka pa naririnig ng Noor. I-on muli ang mikropono, saka subukan muli.",
+    "deniedSteps": [
+      "Buksan ang settings ng iyong browser o telepono.",
+      "Pumunta sa Site settings, pagkatapos ay Microphone.",
+      "Piliin ang Allow para sa Noor."
+    ],
+    "deniedClose": "Isara",
+    "deniedRetry": "Subukan muli",
+    "deniedDialogLabel": "Naka-block ang mikropono",
+    "preparing": "Inihahanda ang AI…",
+    "preparingOpening": "Binubuksan ang model sa device na ito",
+    "preparingDownloading": "Isang beses lang ida-download, pagkatapos ay gagana offline · {percent}%",
+    "preparingProgress": "Pag-download ng AI model",
+    "retry": "I-tap ang mic para subukan muli",
+    "errors": {
+      "not_configured": "Hindi pa naka-set up ang pagsusuri ng pagbigkas",
+      "needs_connection": "Kumonekta sa internet para i-download ang AI model",
+      "unsupported": "Hindi kayang patakbuhin ng browser na ito ang pagsusuri ng pagbigkas",
+      "storage_full": "Kulang ang storage sa device na ito para sa AI model",
+      "microphone_unavailable": "Walang nahanap na mikropono sa device na ito",
+      "microphone_denied": "Naka-block ang mikropono",
+      "failed": "Biglang huminto ang pagsusuri ng pagbigkas"
+    },
+    "disclaimer": "Maaaring mali ang awtomatikong puna. Kung may duda, magtanong sa isang guro."
+  },
+  "report": {
+    "title": "Ulat ng session",
+    "progress": "{done} sa {total} salita",
+    "pronunciation": "Pagbigkas",
+    "pronunciationNotes": {
+      "notStarted": "Magsimulang magbasa para makita kung gaano kalinaw ang pagbigkas mo sa bawat salita.",
+      "readMode": "Lumipat sa Basahin kasama ang AI para masuri ang iyong pagbigkas.",
+      "excellent": "Napakahusay. Malinaw ang iyong pagbigkas.",
+      "good": "Mabuti. May ilang salita na kailangang ulitin.",
+      "practice": "Patuloy na sanayin ang mga salitang may markang pula."
+    },
+    "wpmUnit": "salita/min",
+    "speed": "Bilis ng pagsasalita · {pace}",
+    "pace": { "notStarted": "hindi pa nagsisimula", "slow": "mabagal", "steady": "tuloy-tuloy", "fast": "mabilis" },
+    "totalTime": "Kabuuang oras",
+    "correctWords": "Tamang salita",
+    "wrongWords": "Maling salita",
+    "skippedWords": "Nalaktawang salita",
+    "audioTitle": "Pakinggan ang iyong boses",
+    "audioReady": "Handa na ang iyong recording. I-play ang buong pagbasa o anumang isang linya.",
+    "audioEmpty": "Magbasa ng ilang salita at lalabas dito ang iyong recording.",
+    "audioViewLabel": "View ng audio",
+    "audioTabs": { "full": "Buong audio", "lines": "Bawat linya" },
+    "playFull": "I-play ang buong recording mo",
+    "pauseFull": "I-pause ang iyong recording",
+    "hearAyah": "Pakinggan ang ayah {ref}",
+    "ayah": "Ayah {ref}",
+    "lineStatus": {
+      "notRead": "Hindi pa nababasa",
+      "inProgress": "Kasalukuyang ginagawa",
+      "recorded": "Na-record",
+      "perfect": "Perpekto",
+      "wrong": { "one": "{count} maling salita", "other": "{count} maling salita" },
+      "skipped": { "one": "{count} nalaktawang salita", "other": "{count} nalaktawang salita" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Buksan ang tafsir para sa ayah {ref}",
+    "close": "Isara ang tafsir",
+    "openFullPage": "Buksan ang buong pahina",
+    "source": "Pinagmulan: {name}",
+    "comingSoonTitle": "Malapit nang dumating ang tafsir",
+    "comingSoonBody": "Idinadagdag namin ang tafsir para sa ayah na ito. Bumalik muli sa lalong madaling panahon, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Bumalik sa {surah}",
+    "previousAyah": "Nakaraang ayah",
+    "nextAyah": "Susunod na ayah",
+    "ayahHeading": "{surah} · Ayah {ref}",
+    "readFullSurah": "Basahin ang buong surah"
+  },
+  "notFound": {
+    "title": "Hindi nahanap ang pahina",
+    "body": "Ang pahinang hinahanap mo ay wala o inilipat na. Bumalik, o magsimula muli sa home.",
+    "surahTitle": "Hindi nahanap ang surah",
+    "surahBody": "Hindi pa available ang surah na ito. Pumili ng iba mula sa listahan.",
+    "back": "Bumalik",
+    "home": "Home",
+    "browseSurahs": "Tingnan ang mga surah"
+  }
+}

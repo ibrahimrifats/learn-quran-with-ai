@@ -4,7 +4,7 @@ import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { SurahSummary } from "@/types/quran";
 
@@ -25,7 +25,7 @@ interface SurahRowProps {
 }
 
 export function SurahRow({ surah, isAiAvailable }: SurahRowProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isMedinan = surah.revelationPlace === "medinan";
 
   return (

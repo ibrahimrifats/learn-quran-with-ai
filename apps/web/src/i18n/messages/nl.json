@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Lees. Begrijp. Oefen met AI.",
+    "homeLabel": "Noor startpagina",
+    "description": "Lees de Koran, begrijp hem en oefen met AI. Gratis voor iedereen."
+  },
+  "offline": {
+    "title": "Je bent offline.",
+    "home": "Lezen werkt nog steeds. Oefenen met AI heeft internet nodig.",
+    "reader": "Lezen werkt nog steeds. Lezen met AI en Memoriseren hebben internet nodig."
+  },
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "logIn": "Inloggen",
+    "menu": "Menu",
+    "install": "Installeren",
+    "installLabel": "App installeren",
+    "mainLabel": "Hoofdmenu"
+  },
+  "install": {
+    "title": "Noor installeren",
+    "body": "Zet Noor op je apparaat om het als een app te openen en door te lezen als je geen bereik hebt.",
+    "action": "App installeren",
+    "iosTitle": "Op iPhone of iPad:",
+    "iosSteps": "tik op Deel en daarna op Zet op beginscherm.",
+    "dismiss": "Niet nu"
+  },
+  "language": {
+    "label": "Taal",
+    "change": "Taal wijzigen, {name}",
+    "search": "Talen zoeken",
+    "empty": "Geen taal gevonden"
+  },
+  "hero": {
+    "titleLine1": "Lees de Koran.",
+    "titleLine2": "Oefen met AI.",
+    "subtitle": "Zoek een soera, lees in je eigen tempo of oefen met een AI-maatje. Gratis voor iedereen.",
+    "searchLabel": "Soera's zoeken",
+    "searchPlaceholder": "Zoek op naam, betekenis of nummer",
+    "searchAction": "Zoeken",
+    "practiceAction": "Oefen met AI",
+    "freeBadge": "GRATIS",
+    "browseAction": "Soera's bekijken",
+    "stats": [
+      { "value": "114", "label": "soera's" },
+      { "value": "6.236", "label": "verzen" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Soera's",
+    "filterLabel": "Filter op plaats van openbaring",
+    "filters": { "all": "Alle", "meccan": "Mekkaans", "medinan": "Medinees" },
+    "columns": { "number": "#", "surah": "Soera", "ayat": "Verzen", "revealed": "Geopenbaard", "juz": "Juz" },
+    "ayatUnit": "verzen",
+    "juzPrefix": "Juz",
+    "startReading": "Begin met lezen",
+    "readWithAi": "Lees met AI",
+    "startReadingLabel": "Begin met lezen van {name}",
+    "readWithAiLabel": "Lees {name} met AI",
+    "emptyTitle": "Geen soera gevonden",
+    "emptyBody": "Probeer een andere spelling, of zoek op nummer of betekenis.",
+    "found": { "one": "{count} soera gevonden", "other": "{count} soera's gevonden" },
+    "showing": "{shown} van {total} soera's weergegeven",
+    "showMore": { "one": "Nog {count} soera tonen", "other": "Nog {count} soera's tonen" }
+  },
+  "footer": {
+    "explore": "Ontdekken",
+    "practice": "Oefenen",
+    "company": "Organisatie",
+    "allSurahs": "Alle soera's",
+    "about": "Over ons",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "copyright": "© {year} Noor. Alle rechten voorbehouden.",
+    "madeFor": "Gemaakt voor lezers over de hele wereld."
+  },
+  "reader": {
+    "back": "Terug naar alle soera's",
+    "previousSurah": "Vorige soera",
+    "nextSurah": "Volgende soera",
+    "searchInSurah": "Zoeken in soera",
+    "bookmarks": "Bladwijzers",
+    "settings": "Instellingen",
+    "subtitle": "{meaning} · {ayat} verzen · {place} · Juz {juz}",
+    "modeLabel": "Leesmodus",
+    "viewLabel": "Weergave",
+    "modes": { "read": "Lezen", "ai": "Lezen met AI", "memorize": "Memoriseren" },
+    "views": { "list": "Arabisch + vertaling", "flow": "Alleen Arabisch" },
+    "hints": {
+      "read": "Lees in je eigen tempo. Zet de microfoon aan en de pagina volgt je stem.",
+      "ai": "Lees hardop. AI markeert elk woord als goed, fout of overgeslagen.",
+      "memorize": "De verzen zijn verborgen. Elk woord verschijnt zodra je het reciteert. Gebruik Spieken als je vastloopt."
+    },
+    "legendLabel": "Woordstatus",
+    "legend": {
+      "correct": "Goed {count}",
+      "wrong": "Fout {count}",
+      "skipped": "Overgeslagen {count}"
+    },
+    "peek": "Spieken",
+    "hide": "Verbergen",
+    "peekLabel": "Spiek bij vers {ref}",
+    "ayahOptions": "Opties voor vers {ref}",
+    "translationCredit": "Vertaling: {source}"
+  },
+  "mic": {
+    "dockLabel": "Spraakoefening",
+    "titles": {
+      "read": ["Meelezen", "De pagina volgt je stem"],
+      "ai": ["Lezen met AI", "Lees hardop. AI controleert elk woord"],
+      "memorize": ["Uit je hoofd reciteren", "Elk woord verschijnt zodra je het zegt"]
+    },
+    "listening": "Aan het luisteren…",
+    "listeningSub": "Lees hardop in je eigen tempo",
+    "finished": "Klaar",
+    "finishedRead": "Je bent aan het einde",
+    "finishedAccuracy": "Nauwkeurigheid {accuracy}%. Tik om opnieuw te proberen",
+    "start": "Begin met lezen met de microfoon",
+    "stop": "Stop met lezen",
+    "startOver": "Opnieuw beginnen",
+    "peekAll": "Alle verzen tonen",
+    "hideAll": "Alle verzen verbergen",
+    "progress": "Voortgang",
+    "askTitle": "Toegang tot microfoon toestaan",
+    "askBody": "Noor luistert alleen als de microfoonknop aan staat. Het volgt je lezen en controleert elk woord.",
+    "askDismiss": "Niet nu",
+    "askAllow": "Microfoon toestaan",
+    "askDialogLabel": "Toegang tot microfoon",
+    "deniedTitle": "Microfoon is geblokkeerd",
+    "deniedBody": "Noor kan je nog niet horen. Zet de microfoon weer aan en probeer het opnieuw.",
+    "deniedSteps": [
+      "Open de instellingen van je browser of telefoon.",
+      "Ga naar Site-instellingen en daarna naar Microfoon.",
+      "Kies Toestaan voor Noor."
+    ],
+    "deniedClose": "Sluiten",
+    "deniedRetry": "Opnieuw proberen",
+    "deniedDialogLabel": "Microfoon geblokkeerd",
+    "preparing": "AI wordt klaargezet…",
+    "preparingOpening": "Model wordt geopend op dit apparaat",
+    "preparingDownloading": "Eenmalig downloaden, daarna werkt het offline · {percent}%",
+    "preparingProgress": "Download AI-model",
+    "retry": "Tik op de microfoon om opnieuw te proberen",
+    "errors": {
+      "not_configured": "De recitatiecontrole is nog niet ingesteld",
+      "needs_connection": "Maak verbinding met internet om het AI-model te downloaden",
+      "unsupported": "Deze browser kan de recitatiecontrole niet uitvoeren",
+      "storage_full": "Niet genoeg opslagruimte op dit apparaat voor het AI-model",
+      "microphone_unavailable": "Geen microfoon gevonden op dit apparaat",
+      "microphone_denied": "Microfoon is geblokkeerd",
+      "failed": "De recitatiecontrole is onverwacht gestopt"
+    },
+    "disclaimer": "Automatische feedback kan fout zijn. Twijfel je, vraag het dan aan een leraar."
+  },
+  "report": {
+    "title": "Sessieverslag",
+    "progress": "{done} van {total} woorden",
+    "pronunciation": "Uitspraak",
+    "pronunciationNotes": {
+      "notStarted": "Begin met lezen om te zien hoe duidelijk je elk woord uitspreekt.",
+      "readMode": "Schakel over naar Lezen met AI om je uitspraak te controleren.",
+      "excellent": "Uitstekend. Je uitspraak is duidelijk.",
+      "good": "Goed. Een paar woorden verdienen nog een poging.",
+      "practice": "Blijf oefenen met de rood gemarkeerde woorden."
+    },
+    "wpmUnit": "wpm",
+    "speed": "Spreektempo · {pace}",
+    "pace": { "notStarted": "niet begonnen", "slow": "langzaam", "steady": "gelijkmatig", "fast": "snel" },
+    "totalTime": "Totale tijd",
+    "correctWords": "Goede woorden",
+    "wrongWords": "Foute woorden",
+    "skippedWords": "Overgeslagen woorden",
+    "audioTitle": "Luister naar je stem",
+    "audioReady": "Je opname is klaar. Speel het hele lezen af of één regel.",
+    "audioEmpty": "Lees een paar woorden en je opname verschijnt hier.",
+    "audioViewLabel": "Audioweergave",
+    "audioTabs": { "full": "Volledige audio", "lines": "Regel voor regel" },
+    "playFull": "Je volledige opname afspelen",
+    "pauseFull": "Je opname pauzeren",
+    "hearAyah": "Vers {ref} beluisteren",
+    "ayah": "Vers {ref}",
+    "lineStatus": {
+      "notRead": "Nog niet gelezen",
+      "inProgress": "Bezig",
+      "recorded": "Opgenomen",
+      "perfect": "Perfect",
+      "wrong": { "one": "{count} fout woord", "other": "{count} foute woorden" },
+      "skipped": { "one": "{count} overgeslagen woord", "other": "{count} overgeslagen woorden" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Tafsir openen voor vers {ref}",
+    "close": "Tafsir sluiten",
+    "openFullPage": "Volledige pagina openen",
+    "source": "Bron: {name}",
+    "comingSoonTitle": "Tafsir komt binnenkort",
+    "comingSoonBody": "We voegen de tafsir voor dit vers toe. Kom binnenkort terug, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Terug naar {surah}",
+    "previousAyah": "Vorig vers",
+    "nextAyah": "Volgend vers",
+    "ayahHeading": "{surah} · Vers {ref}",
+    "readFullSurah": "Lees de hele soera"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "body": "De pagina die je zoekt bestaat niet of is verplaatst. Ga terug of begin opnieuw op de startpagina.",
+    "surahTitle": "Soera niet gevonden",
+    "surahBody": "Deze soera is nog niet beschikbaar. Kies een andere uit de lijst.",
+    "back": "Ga terug",
+    "home": "Home",
+    "browseSurahs": "Soera's bekijken"
+  }
+}

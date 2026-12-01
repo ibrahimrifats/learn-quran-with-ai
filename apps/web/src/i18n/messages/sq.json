@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Lexo. Kupto. Praktiko me AI.",
+    "homeLabel": "Kreu i Noor",
+    "description": "Lexo Kuranin, kuptoje dhe praktiko me AI. Falas për të gjithë."
+  },
+  "offline": {
+    "title": "Je jashtë linje.",
+    "home": "Leximi funksionon ende. Praktika me AI kërkon internet.",
+    "reader": "Leximi funksionon ende. Lexo me AI dhe Mëso përmendësh kërkojnë internet."
+  },
+  "nav": {
+    "home": "Kreu",
+    "blog": "Blogu",
+    "logIn": "Hyr",
+    "menu": "Menyja",
+    "install": "Instalo",
+    "installLabel": "Instalo aplikacionin",
+    "mainLabel": "Kryesore"
+  },
+  "install": {
+    "title": "Instalo Noor",
+    "body": "Shto Noor në pajisjen tënde që ta hapësh si aplikacion dhe të vazhdosh të lexosh edhe pa sinjal.",
+    "action": "Instalo aplikacionin",
+    "iosTitle": "Në iPhone ose iPad:",
+    "iosSteps": "prek Ndaj, pastaj Shto në ekranin bazë.",
+    "dismiss": "Jo tani"
+  },
+  "language": {
+    "label": "Gjuha",
+    "change": "Ndrysho gjuhën, {name}",
+    "search": "Kërko gjuhë",
+    "empty": "Nuk u gjet asnjë gjuhë"
+  },
+  "hero": {
+    "titleLine1": "Lexo Kuranin.",
+    "titleLine2": "Praktiko me AI.",
+    "subtitle": "Kërko çdo sure, lexo me ritmin tënd ose praktiko me një shoqërues AI. Falas për të gjithë.",
+    "searchLabel": "Kërko sure",
+    "searchPlaceholder": "Kërko sipas emrit, kuptimit ose numrit",
+    "searchAction": "Kërko",
+    "practiceAction": "Praktiko me AI",
+    "freeBadge": "FALAS",
+    "browseAction": "Shfleto suret",
+    "stats": [
+      { "value": "114", "label": "sure" },
+      { "value": "6 236", "label": "ajete" },
+      { "value": "30", "label": "xhuze" }
+    ]
+  },
+  "surahs": {
+    "title": "Suret",
+    "filterLabel": "Filtro sipas vendit të shpalljes",
+    "filters": { "all": "Të gjitha", "meccan": "Mekase", "medinan": "Medinase" },
+    "columns": { "number": "#", "surah": "Sureja", "ayat": "Ajete", "revealed": "Shpallur", "juz": "Xhuzi" },
+    "ayatUnit": "ajete",
+    "juzPrefix": "Xhuzi",
+    "startReading": "Fillo leximin",
+    "readWithAi": "Lexo me AI",
+    "startReadingLabel": "Fillo të lexosh {name}",
+    "readWithAiLabel": "Lexo {name} me AI",
+    "emptyTitle": "Nuk u gjet asnjë sure",
+    "emptyBody": "Provo një drejtshkrim tjetër ose kërko sipas numrit apo kuptimit.",
+    "found": { "one": "U gjet {count} sure", "other": "U gjetën {count} sure" },
+    "showing": "Po shfaqen {shown} nga {total} sure",
+    "showMore": { "one": "Shfaq edhe {count} sure", "other": "Shfaq edhe {count} sure" }
+  },
+  "footer": {
+    "explore": "Eksploro",
+    "practice": "Praktiko",
+    "company": "Kompania",
+    "allSurahs": "Të gjitha suret",
+    "about": "Rreth nesh",
+    "contact": "Kontakti",
+    "privacy": "Privatësia",
+    "terms": "Kushtet",
+    "copyright": "© {year} Noor. Të gjitha të drejtat e rezervuara.",
+    "madeFor": "Krijuar për lexuesit në mbarë botën."
+  },
+  "reader": {
+    "back": "Kthehu te të gjitha suret",
+    "previousSurah": "Sureja e mëparshme",
+    "nextSurah": "Sureja tjetër",
+    "searchInSurah": "Kërko në sure",
+    "bookmarks": "Shënuesit",
+    "settings": "Cilësimet",
+    "subtitle": "{meaning} · {ayat} ajete · {place} · Xhuzi {juz}",
+    "modeLabel": "Mënyra e leximit",
+    "viewLabel": "Pamja",
+    "modes": { "read": "Lexo", "ai": "Lexo me AI", "memorize": "Mëso përmendësh" },
+    "views": { "list": "Arabisht + Përkthim", "flow": "Vetëm arabisht" },
+    "hints": {
+      "read": "Lexo me ritmin tënd. Ndiz mikrofonin dhe faqja ndjek zërin tënd.",
+      "ai": "Lexo me zë. AI shënon çdo fjalë si të saktë, të gabuar ose të anashkaluar.",
+      "memorize": "Ajetet janë të fshehura. Çdo fjalë shfaqet kur e recitosh. Përdor Shiko nëse ngec."
+    },
+    "legendLabel": "Gjendja e fjalës",
+    "legend": {
+      "correct": "Të sakta {count}",
+      "wrong": "Të gabuara {count}",
+      "skipped": "Të anashkaluara {count}"
+    },
+    "peek": "Shiko",
+    "hide": "Fshih",
+    "peekLabel": "Shiko ajetin {ref}",
+    "ayahOptions": "Opsionet e ajetit {ref}",
+    "translationCredit": "Përkthimi: {source}"
+  },
+  "mic": {
+    "dockLabel": "Praktikë me zë",
+    "titles": {
+      "read": ["Ndiq leximin", "Faqja ndjek zërin tënd"],
+      "ai": ["Lexo me AI", "Lexo me zë. AI kontrollon çdo fjalë"],
+      "memorize": ["Recito përmendësh", "Çdo fjalë shfaqet kur e thua"]
+    },
+    "listening": "Po dëgjon…",
+    "listeningSub": "Lexo me zë me ritmin tënd",
+    "finished": "Përfundoi",
+    "finishedRead": "Arrite në fund",
+    "finishedAccuracy": "Saktësia {accuracy}%. Prek për të provuar përsëri",
+    "start": "Fillo leximin me mikrofon",
+    "stop": "Ndalo leximin",
+    "startOver": "Fillo nga e para",
+    "peekAll": "Shiko të gjitha ajetet",
+    "hideAll": "Fshih të gjitha ajetet",
+    "progress": "Përparimi",
+    "askTitle": "Lejo qasjen në mikrofon",
+    "askBody": "Noor dëgjon vetëm kur butoni i mikrofonit është i ndezur. Ndjek leximin tënd dhe kontrollon çdo fjalë.",
+    "askDismiss": "Jo tani",
+    "askAllow": "Lejo mikrofonin",
+    "askDialogLabel": "Qasja në mikrofon",
+    "deniedTitle": "Mikrofoni është i bllokuar",
+    "deniedBody": "Noor nuk të dëgjon ende. Ndize përsëri mikrofonin dhe provo sërish.",
+    "deniedSteps": [
+      "Hap cilësimet e shfletuesit ose të telefonit.",
+      "Shko te Cilësimet e sajtit, pastaj Mikrofoni.",
+      "Zgjidh Lejo për Noor."
+    ],
+    "deniedClose": "Mbyll",
+    "deniedRetry": "Provo përsëri",
+    "deniedDialogLabel": "Mikrofoni i bllokuar",
+    "preparing": "Po përgatitet AI…",
+    "preparingOpening": "Po hapet modeli në këtë pajisje",
+    "preparingDownloading": "Shkarkohet një herë, pastaj punon jashtë linje · {percent}%",
+    "preparingProgress": "Shkarkimi i modelit AI",
+    "retry": "Prek mikrofonin për të provuar përsëri",
+    "errors": {
+      "not_configured": "Kontrolli i recitimit nuk është konfiguruar ende",
+      "needs_connection": "Lidhu me internetin për të shkarkuar modelin AI",
+      "unsupported": "Ky shfletues nuk mund ta ekzekutojë kontrollin e recitimit",
+      "storage_full": "Nuk ka hapësirë të mjaftueshme në këtë pajisje për modelin AI",
+      "microphone_unavailable": "Nuk u gjet mikrofon në këtë pajisje",
+      "microphone_denied": "Mikrofoni është i bllokuar",
+      "failed": "Kontrolli i recitimit ndaloi papritur"
+    },
+    "disclaimer": "Vlerësimi automatik mund të gabojë. Kur ke dyshime, pyet një mësues."
+  },
+  "report": {
+    "title": "Raporti i seancës",
+    "progress": "{done} nga {total} fjalë",
+    "pronunciation": "Shqiptimi",
+    "pronunciationNotes": {
+      "notStarted": "Fillo të lexosh për të parë sa qartë e shqipton çdo fjalë.",
+      "readMode": "Kalo te Lexo me AI për të kontrolluar shqiptimin.",
+      "excellent": "Shkëlqyeshëm. Shqiptimi yt është i qartë.",
+      "good": "Mirë. Disa fjalë duan edhe një provë.",
+      "practice": "Vazhdo të praktikosh fjalët e shënuara me të kuqe."
+    },
+    "wpmUnit": "fjalë/min",
+    "speed": "Shpejtësia e të folurit · {pace}",
+    "pace": { "notStarted": "pa filluar", "slow": "e ngadaltë", "steady": "e qëndrueshme", "fast": "e shpejtë" },
+    "totalTime": "Koha totale",
+    "correctWords": "Fjalë të sakta",
+    "wrongWords": "Fjalë të gabuara",
+    "skippedWords": "Fjalë të anashkaluara",
+    "audioTitle": "Dëgjo zërin tënd",
+    "audioReady": "Regjistrimi yt është gati. Luaj gjithë leximin ose një rresht të vetëm.",
+    "audioEmpty": "Lexo disa fjalë dhe regjistrimi yt shfaqet këtu.",
+    "audioViewLabel": "Pamja e audios",
+    "audioTabs": { "full": "Audio e plotë", "lines": "Rresht pas rreshti" },
+    "playFull": "Luaj regjistrimin e plotë",
+    "pauseFull": "Ndalo regjistrimin",
+    "hearAyah": "Dëgjo ajetin {ref}",
+    "ayah": "Ajeti {ref}",
+    "lineStatus": {
+      "notRead": "Ende pa lexuar",
+      "inProgress": "Në vazhdim",
+      "recorded": "Regjistruar",
+      "perfect": "Përsosur",
+      "wrong": { "one": "{count} fjalë e gabuar", "other": "{count} fjalë të gabuara" },
+      "skipped": { "one": "{count} fjalë e anashkaluar", "other": "{count} fjalë të anashkaluara" }
+    }
+  },
+  "tafseer": {
+    "title": "Tefsiri",
+    "open": "Hap tefsirin e ajetit {ref}",
+    "close": "Mbyll tefsirin",
+    "openFullPage": "Hap faqen e plotë",
+    "source": "Burimi: {name}",
+    "comingSoonTitle": "Tefsiri vjen së shpejti",
+    "comingSoonBody": "Po shtojmë tefsirin për këtë ajet. Kthehu së shpejti, inshaAllah.",
+    "pageTitle": "{surah} {ref} · Tefsiri",
+    "backToSurah": "Kthehu te {surah}",
+    "previousAyah": "Ajeti i mëparshëm",
+    "nextAyah": "Ajeti tjetër",
+    "ayahHeading": "{surah} · Ajeti {ref}",
+    "readFullSurah": "Lexo suren e plotë"
+  },
+  "notFound": {
+    "title": "Faqja nuk u gjet",
+    "body": "Faqja që kërkon nuk ekziston ose është zhvendosur. Kthehu mbrapa ose fillo sërish nga kreu.",
+    "surahTitle": "Sureja nuk u gjet",
+    "surahBody": "Kjo sure nuk është ende e disponueshme. Zgjidh një tjetër nga lista.",
+    "back": "Kthehu mbrapa",
+    "home": "Kreu",
+    "browseSurahs": "Shfleto suret"
+  }
+}

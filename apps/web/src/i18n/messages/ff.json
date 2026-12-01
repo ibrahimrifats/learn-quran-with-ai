@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Janngu. Faamu. Ekkitor e AI.",
+    "homeLabel": "Jaaɓnirgal Noor",
+    "description": "Janngu Alkur'aana, faamu ɗum, ekkitoraa e AI. Alaa njoɓdi, ko wonande kala neɗɗo."
+  },
+  "offline": {
+    "title": "A seertii e geese.",
+    "home": "Jaŋde ina gollira tawo. Ekkitaade e AI ina sokli enternet.",
+    "reader": "Jaŋde ina gollira tawo. Janngu e AI e Hiifde ina sokli enternet."
+  },
+  "nav": {
+    "home": "Jaaɓnirgal",
+    "blog": "Bulog",
+    "logIn": "Seŋo",
+    "menu": "Dosol",
+    "install": "Aaf",
+    "installLabel": "Aaf jaaɓngal ngal",
+    "mainLabel": "Dosol mawngol"
+  },
+  "install": {
+    "title": "Aaf Noor",
+    "body": "Ɓeydu Noor e kaɓirgol maa ngam udditde ɗum no jaaɓngal, jokkaa jaŋde hay so geese alaa.",
+    "action": "Aaf jaaɓngal ngal",
+    "iosTitle": "E iPhone walla iPad:",
+    "iosSteps": "ñoƴƴu Share, refti Add to Home Screen.",
+    "dismiss": "Wonaa jooni"
+  },
+  "language": {
+    "label": "Ɗemngal",
+    "change": "Waylu ɗemngal, {name}",
+    "search": "Yiylo ɗemɗe",
+    "empty": "Alaa ɗemngal tawaangal"
+  },
+  "hero": {
+    "titleLine1": "Janngu Alkur'aana.",
+    "titleLine2": "Ekkitor e AI.",
+    "subtitle": "Yiylo simoore fof, janngu no njiɗɗaa, walla ekkitor e wallitoowo AI. Alaa njoɓdi, ko wonande kala neɗɗo.",
+    "searchLabel": "Yiylo cimooje",
+    "searchPlaceholder": "Yiylo e innde, firo walla limoore",
+    "searchAction": "Yiylo",
+    "practiceAction": "Ekkitor e AI",
+    "freeBadge": "ALAA NJOƁDI",
+    "browseAction": "Yiy cimooje",
+    "stats": [
+      { "value": "114", "label": "cimooje" },
+      { "value": "6 236", "label": "aayeeje" },
+      { "value": "30", "label": "juzu" }
+    ]
+  },
+  "surahs": {
+    "title": "Cimooje",
+    "filterLabel": "Suɓo e nokku jippineede",
+    "filters": { "all": "Fof", "meccan": "Makka", "medinan": "Madiina" },
+    "columns": { "number": "#", "surah": "Simoore", "ayat": "Aayeeje", "revealed": "Jippinaa", "juz": "Juzu" },
+    "ayatUnit": "aayeeje",
+    "juzPrefix": "Juzu",
+    "startReading": "Fuɗɗo jaŋde",
+    "readWithAi": "Janngu e AI",
+    "startReadingLabel": "Fuɗɗo jaŋde {name}",
+    "readWithAiLabel": "Janngu {name} e AI",
+    "emptyTitle": "Alaa simoore tawaande",
+    "emptyBody": "Etoo binndol goɗngol, walla yiylo e limoore walla firo.",
+    "found": { "one": "Simoore {count} tawaama", "other": "Cimooje {count} tawaama" },
+    "showing": "Ina hollira cimooje {shown} e {total}",
+    "showMore": { "one": "Hollu simoore {count} kadi", "other": "Hollu cimooje {count} kadi" }
+  },
+  "footer": {
+    "explore": "Yiylo",
+    "practice": "Ekkitaade",
+    "company": "Fedde",
+    "allSurahs": "Cimooje fof",
+    "about": "Baɗte amen",
+    "contact": "Jokkondir e amen",
+    "privacy": "Suturo",
+    "terms": "Sarɗiiji",
+    "copyright": "© {year} Noor. Hakkeeji fof ndeenaama.",
+    "madeFor": "Waɗaa ngam janngooɓe aduna on fof."
+  },
+  "reader": {
+    "back": "Rutto e cimooje fof",
+    "previousSurah": "Simoore adiinde",
+    "nextSurah": "Simoore aroore",
+    "searchInSurah": "Yiylo e nder simoore",
+    "bookmarks": "Maandeeji",
+    "settings": "Teelte",
+    "subtitle": "{meaning} · aayeeje {ayat} · {place} · Juzu {juz}",
+    "modeLabel": "Mbaydi jaŋde",
+    "viewLabel": "Hollirde",
+    "modes": { "read": "Janngu", "ai": "Janngu e AI", "memorize": "Hiifde" },
+    "views": { "list": "Aarabeere + Firo", "flow": "Aarabeere tan" },
+    "hints": {
+      "read": "Janngu no njiɗɗaa. Huɓɓu mikoro oo, hello ngoo ina rewa hito maa.",
+      "ai": "Janngu e hito toowngo. AI ina maandina kala konngol: moƴƴi, juumi walla accaama.",
+      "memorize": "Aayeeje ɗee suuɗaama. Kala konngol ina feeɲa so a janngii ngol. Huutoro Ndaaru so a haɗaama."
+    },
+    "legendLabel": "Ngonka konngol",
+    "legend": {
+      "correct": "Moƴƴi {count}",
+      "wrong": "Juumi {count}",
+      "skipped": "Accaama {count}"
+    },
+    "peek": "Ndaaru",
+    "hide": "Suuɗ",
+    "peekLabel": "Ndaaru aaye {ref}",
+    "ayahOptions": "Cuɓe aaye {ref}",
+    "translationCredit": "Firo: {source}"
+  },
+  "mic": {
+    "dockLabel": "Ekkitaade e hito",
+    "titles": {
+      "read": ["Rew jaŋde nde", "Hello ngoo ina rewa hito maa"],
+      "ai": ["Janngu e AI", "Janngu e hito toowngo. AI ina ƴeewa kala konngol"],
+      "memorize": ["Janngu e hiite", "Kala konngol ina feeɲa so a wiyii ngol"]
+    },
+    "listening": "Ina heglaa…",
+    "listeningSub": "Janngu e hito toowngo no njiɗɗaa",
+    "finished": "Gasii",
+    "finishedRead": "A yettiima gasirde",
+    "finishedAccuracy": "Peewal {accuracy}%. Ñoƴƴu ngam etaade kadi",
+    "start": "Fuɗɗo jaŋde e mikoro",
+    "stop": "Dartin jaŋde",
+    "startOver": "Fuɗɗito",
+    "peekAll": "Hollu aayeeje fof",
+    "hideAll": "Suuɗ aayeeje fof",
+    "progress": "Yahrude yeeso",
+    "askTitle": "Yamir mikoro",
+    "askBody": "Noor ina heglaa tan so butoŋ mikoro oo ina huɓɓi. Ina rewa jaŋde maa, ina ƴeewa kala konngol.",
+    "askDismiss": "Wonaa jooni",
+    "askAllow": "Yamir mikoro",
+    "askDialogLabel": "Yamiroore mikoro",
+    "deniedTitle": "Mikoro oo haɗaama",
+    "deniedBody": "Noor nanataa ma tawo. Huɓɓito mikoro oo, refti etoo kadi.",
+    "deniedSteps": [
+      "Uddit teelte wanngorde maa walla telefon maa.",
+      "Yah to Teelte lowre, refti Mikoro.",
+      "Suɓo Yamir ngam Noor."
+    ],
+    "deniedClose": "Uddu",
+    "deniedRetry": "Etoo kadi",
+    "deniedDialogLabel": "Mikoro haɗaama",
+    "preparing": "AI ina heboo…",
+    "preparingOpening": "Ina uddita modeel oo e kaɓirgol ngol",
+    "preparingDownloading": "Aawto laawol gooto, refti ina gollira hay alaa enternet · {percent}%",
+    "preparingProgress": "Aawtagol modeel AI",
+    "retry": "Ñoƴƴu mikoro oo ngam etaade kadi",
+    "errors": {
+      "not_configured": "Ƴeewndo jaŋde nde teeltaaka tawo",
+      "needs_connection": "Seŋo e enternet ngam aawtaade modeel AI",
+      "unsupported": "Wanngorde ndee waawaa huutoraade ƴeewndo jaŋde",
+      "storage_full": "Nokku heewaani e kaɓirgol ngol ngam modeel AI",
+      "microphone_unavailable": "Alaa mikoro tawaa e kaɓirgol ngol",
+      "microphone_denied": "Mikoro oo haɗaama",
+      "failed": "Ƴeewndo jaŋde dartii ko alaa ko haldi"
+    },
+    "disclaimer": "Jaabawol masiŋ ina waawi juumde. So a sikkii, ƴeew e jannginoowo."
+  },
+  "report": {
+    "title": "Ciimtol jaŋde",
+    "progress": "Konnguɗi {done} e {total}",
+    "pronunciation": "Wowlugol",
+    "pronunciationNotes": {
+      "notStarted": "Fuɗɗo jaŋde ngam yiyde no wowlirtaa kala konngol laaɓɗi.",
+      "readMode": "Yah to Janngu e AI ngam ƴeewde wowlugol maa.",
+      "excellent": "Moƴƴi masin. Wowlugol maa laaɓii.",
+      "good": "Moƴƴi. Konnguɗi seeɗa ina sokli etaade kadi.",
+      "practice": "Jokku ekkitaade konnguɗi maandinaaɗi e boɗeejum."
+    },
+    "wpmUnit": "k/m",
+    "speed": "Yaawre haala · {pace}",
+    "pace": { "notStarted": "fuɗɗaaka", "slow": "leeloo", "steady": "fooɗtii", "fast": "yaawi" },
+    "totalTime": "Waktu fof",
+    "correctWords": "Konnguɗi moƴƴi",
+    "wrongWords": "Konnguɗi juumi",
+    "skippedWords": "Konnguɗi accaaɗi",
+    "audioTitle": "Heɗto hito maa",
+    "audioReady": "Winndannde hito maa ina heboo. Fijir jaŋde nde fof walla gori gooto.",
+    "audioEmpty": "Janngu konnguɗi seeɗa, winndannde hito maa ina feeɲa ɗoo.",
+    "audioViewLabel": "Hollirde sawto",
+    "audioTabs": { "full": "Sawto timmuɗo", "lines": "Gori e gori" },
+    "playFull": "Fijir winndannde hito maa fof",
+    "pauseFull": "Dartin winndannde hito maa",
+    "hearAyah": "Heɗto aaye {ref}",
+    "ayah": "Aaye {ref}",
+    "lineStatus": {
+      "notRead": "Janngaaka tawo",
+      "inProgress": "Ina yaha",
+      "recorded": "Winndanaama",
+      "perfect": "Timmii",
+      "wrong": { "one": "Konngol {count} juumngol", "other": "Konnguɗi {count} juumuɗi" },
+      "skipped": { "one": "Konngol {count} accaangol", "other": "Konnguɗi {count} accaaɗi" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiir",
+    "open": "Uddit tafsiir aaye {ref}",
+    "close": "Uddu tafsiir",
+    "openFullPage": "Uddit hello timmuɗo",
+    "source": "Iwdi: {name}",
+    "comingSoonTitle": "Tafsiir ina ara ɗoo e sahaa",
+    "comingSoonBody": "Ina min ɓeyda tafsiir aaye ndee. Artu ɗoo e sahaa, so Alla jaɓii.",
+    "pageTitle": "{surah} {ref} · Tafsiir",
+    "backToSurah": "Rutto e {surah}",
+    "previousAyah": "Aaye adiinde",
+    "nextAyah": "Aaye aroore",
+    "ayahHeading": "{surah} · Aaye {ref}",
+    "readFullSurah": "Janngu simoore nde fof"
+  },
+  "notFound": {
+    "title": "Hello ngoo tawaaka",
+    "body": "Hello ngo njiylotaa ngoo woodaani walla ngo dirtinaama. Rutto, walla fuɗɗito e jaaɓnirgal.",
+    "surahTitle": "Simoore nde tawaaka",
+    "surahBody": "Simoore ndee heɓotaako tawo. Suɓo goɗnde e doggol ngol.",
+    "back": "Rutto",
+    "home": "Jaaɓnirgal",
+    "browseSurahs": "Yiy cimooje"
+  }
+}

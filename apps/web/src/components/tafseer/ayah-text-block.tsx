@@ -24,7 +24,7 @@ export function AyahTextBlock({ ayah, reference, size = "default", className }: 
         <AyahNumberMark number={ayah.number} reference={reference} />
       </p>
 
-      <p dir="ltr" className="mt-3 text-left text-[15px] leading-relaxed text-muted tablet:text-base">
+      <p dir="auto" className="mt-3 text-start text-[15px] leading-relaxed text-muted tablet:text-base">
         {ayah.translation}
       </p>
     </div>

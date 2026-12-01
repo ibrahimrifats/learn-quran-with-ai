@@ -1,12 +1,12 @@
 import { cacheLife } from "next/cache";
 
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 
 export async function CopyrightYear() {
   "use cache";
   cacheLife("days");
 
-  const text = getUiText();
+  const text = await getServerUiText();
 
   return <span>{text.footer.copyright(new Date().getFullYear())}</span>;
 }

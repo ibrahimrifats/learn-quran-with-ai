@@ -5,17 +5,17 @@ import { locale as getLocale } from "next/root-params";
 import { AyahTafseerScreen } from "@/components/tafseer/ayah-tafseer-screen";
 import { routes } from "@/config/site-navigation";
 import { quranRepository } from "@/data/quran-repository";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { withLocale } from "@/lib/locale-path";
 
 const DEFAULT_LANGUAGE_CODE = "en";
 const META_DESCRIPTION_LENGTH = 160;
 
-async function loadAyah(slug: string, ayahParam: string) {
+async function loadAyah(slug: string, ayahParam: string, locale: string) {
   const ayahNumber = Number(ayahParam);
   if (!Number.isInteger(ayahNumber) || ayahNumber < 1) return null;
 
-  const surah = await quranRepository.getSurahBySlug(slug);
+  const surah = await quranRepository.getSurahBySlug(slug, locale);
   const ayah = surah?.ayat.find((item) => item.number === ayahNumber);
   if (!surah || !ayah) return null;
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/surah/[slug]/[ayah]">): Promise<Metadata> {
   const [{ slug, ayah: ayahParam }, locale] = await Promise.all([params, getLocale()]);
-  const data = await loadAyah(slug, ayahParam);
+  const data = await loadAyah(slug, ayahParam, locale);
   if (!data) return {};
 
   const { surah, ayah, tafseer } = data;
@@ -40,15 +40,15 @@ export async function generateMetadata({
   const description = [ayah.translation, tafseer?.paragraphs[0]].filter(Boolean).join(" ");
 
   return {
-    title: getUiText().tafseer.pageTitle(surah.nameTransliterated, reference),
+    title: (await getServerUiText()).tafseer.pageTitle(surah.nameTransliterated, reference),
     description: truncate(description, META_DESCRIPTION_LENGTH),
     alternates: { canonical: withLocale(locale, routes.ayah(surah.slug, ayah.number)) },
   };
 }
 
 export default async function AyahTafseerPage({ params }: PageProps<"/[locale]/surah/[slug]/[ayah]">) {
-  const { slug, ayah: ayahParam } = await params;
-  const data = await loadAyah(slug, ayahParam);
+  const [{ slug, ayah: ayahParam }, locale] = await Promise.all([params, getLocale()]);
+  const data = await loadAyah(slug, ayahParam, locale);
 
   if (!data) notFound();
 

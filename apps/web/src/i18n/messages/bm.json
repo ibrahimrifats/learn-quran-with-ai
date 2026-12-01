@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "A kalan. A faamu. A degi ni AI ye.",
+    "homeLabel": "Noor ka daminɛ",
+    "description": "Kurana kalan, a kɔrɔ faamu, ani ka degi ni AI ye. Fu don bɛɛ ye."
+  },
+  "offline": {
+    "title": "I tɛ ɛntɛrinɛti kan.",
+    "home": "Kalan bɛ se ka kɛ hali bi. AI degili mago bɛ ɛntɛrinɛti la.",
+    "reader": "Kalan bɛ se ka kɛ hali bi. Kalan ni AI ye ani Kunnafɔlɔ mago bɛ ɛntɛrinɛti la."
+  },
+  "nav": {
+    "home": "Daminɛ",
+    "blog": "Bulɔgu",
+    "logIn": "Don",
+    "menu": "Menu",
+    "install": "A bila",
+    "installLabel": "Application bila",
+    "mainLabel": "Kunba"
+  },
+  "install": {
+    "title": "Noor bila",
+    "body": "Noor fara i ka minɛn kan walasa k'a da i n'a fɔ application, ani ka kalan kɛ hali ni rezo tɛ yen.",
+    "action": "Application bila",
+    "iosTitle": "iPhone walima iPad kan:",
+    "iosSteps": "Share digi, o kɔfɛ Add to Home Screen.",
+    "dismiss": "Sisan tɛ"
+  },
+  "language": {
+    "label": "Kan",
+    "change": "Kan yɛlɛma, {name}",
+    "search": "Kan ɲini",
+    "empty": "Kan si ma sɔrɔ"
+  },
+  "hero": {
+    "titleLine1": "Kurana kalan.",
+    "titleLine2": "A degi ni AI ye.",
+    "subtitle": "Surati o surati ɲini, a kalan i yɛrɛ teliya la, walima ka degi ni AI jɛɲɔgɔn ye. Fu don bɛɛ ye.",
+    "searchLabel": "Suratiw ɲini",
+    "searchPlaceholder": "A ɲini tɔgɔ, kɔrɔ walima nimɔrɔ la",
+    "searchAction": "Ɲini",
+    "practiceAction": "A degi ni AI ye",
+    "freeBadge": "FU",
+    "browseAction": "Suratiw lajɛ",
+    "stats": [
+      { "value": "114", "label": "suratiw" },
+      { "value": "6,236", "label": "ayatiw" },
+      { "value": "30", "label": "juzuw" }
+    ]
+  },
+  "surahs": {
+    "title": "Suratiw",
+    "filterLabel": "A sugandi a jiginyɔrɔ la",
+    "filters": { "all": "U bɛɛ", "meccan": "Makka ta", "medinan": "Madina ta" },
+    "columns": { "number": "#", "surah": "Surati", "ayat": "Ayatiw", "revealed": "Jiginyɔrɔ", "juz": "Juzu" },
+    "ayatUnit": "ayatiw",
+    "juzPrefix": "Juzu",
+    "startReading": "Kalan daminɛ",
+    "readWithAi": "Kalan ni AI ye",
+    "startReadingLabel": "{name} kalan daminɛ",
+    "readWithAiLabel": "{name} kalan ni AI ye",
+    "emptyTitle": "Surati si ma sɔrɔ",
+    "emptyBody": "Sɛbɛnni wɛrɛ kɔrɔbɔ, walima a ɲini nimɔrɔ walima kɔrɔ la.",
+    "found": { "other": "Surati {count} sɔrɔla" },
+    "showing": "Surati {shown} bɛ jira {total} la",
+    "showMore": { "other": "Surati {count} wɛrɛ jira" }
+  },
+  "footer": {
+    "explore": "Lajɛ",
+    "practice": "Degili",
+    "company": "Jɛkulu",
+    "allSurahs": "Suratiw bɛɛ",
+    "about": "An ko",
+    "contact": "An wele",
+    "privacy": "Gundo marali",
+    "terms": "Sariyaw",
+    "copyright": "© {year} Noor. Josira bɛɛ lakanana.",
+    "madeFor": "A dilanna diɲɛ kalanbaaw bɛɛ ye."
+  },
+  "reader": {
+    "back": "Segin suratiw bɛɛ ma",
+    "previousSurah": "Surati tɛmɛnen",
+    "nextSurah": "Surati nata",
+    "searchInSurah": "Ɲini surati kɔnɔ",
+    "bookmarks": "Taamasiyɛnw",
+    "settings": "Labɛnni",
+    "subtitle": "{meaning} · ayati {ayat} · {place} · Juzu {juz}",
+    "modeLabel": "Kalan cogoya",
+    "viewLabel": "Jiracogo",
+    "modes": { "read": "Kalan", "ai": "Kalan ni AI ye", "memorize": "Kunnafɔlɔ" },
+    "views": { "list": "Arabukan + Bayɛlɛmani", "flow": "Arabukan dɔrɔn" },
+    "hints": {
+      "read": "A kalan i yɛrɛ teliya la. Mikoro dayɛlɛ, ɲɛ bɛna tugu i kumakan kɔ.",
+      "ai": "A kalan ni kan ye. AI bɛ kuma kelen kelen bɛɛ taamasiyɛn ko a ɲɛna, a ma ɲɛ walima a tɛmɛna.",
+      "memorize": "Ayatiw dogolen don. Kuma kelen kelen bɛɛ bɛ bɔ i k'a fɔ tuma min na. Ni i jɔra, Lajɛ kɛ."
+    },
+    "legendLabel": "Kuma cogoya",
+    "legend": {
+      "correct": "A ɲɛna {count}",
+      "wrong": "A ma ɲɛ {count}",
+      "skipped": "A tɛmɛna {count}"
+    },
+    "peek": "Lajɛ",
+    "hide": "A dogo",
+    "peekLabel": "Ayati {ref} lajɛ",
+    "ayahOptions": "Ayati {ref} sugandiliw",
+    "translationCredit": "Bayɛlɛmani: {source}"
+  },
+  "mic": {
+    "dockLabel": "Kumakan degili",
+    "titles": {
+      "read": ["Tugu a kɔ", "Ɲɛ bɛ tugu i kumakan kɔ"],
+      "ai": ["Kalan ni AI ye", "A kalan ni kan ye. AI bɛ kuma bɛɛ lajɛ"],
+      "memorize": ["A fɔ i kun na", "Kuma kelen kelen bɛɛ bɛ bɔ i k'a fɔ tuma min na"]
+    },
+    "listening": "A bɛ lamɛnni na…",
+    "listeningSub": "A kalan ni kan ye i yɛrɛ teliya la",
+    "finished": "A banna",
+    "finishedRead": "I sera a laban na",
+    "finishedAccuracy": "Tilennenya {accuracy}%. A digi ka segin a kan",
+    "start": "Kalan daminɛ ni mikoro ye",
+    "stop": "Kalan jɔ",
+    "startOver": "A daminɛ kokura",
+    "peekAll": "Ayatiw bɛɛ lajɛ",
+    "hideAll": "Ayatiw bɛɛ dogo",
+    "progress": "Ɲɛtaa",
+    "askTitle": "Sira di mikoro ma",
+    "askBody": "Noor bɛ lamɛnni kɛ dɔrɔn ni mikoro butɔn dayɛlɛlen don. A bɛ tugu i ka kalan kɔ ani ka kuma bɛɛ lajɛ.",
+    "askDismiss": "Sisan tɛ",
+    "askAllow": "Sira di mikoro ma",
+    "askDialogLabel": "Mikoro sira",
+    "deniedTitle": "Mikoro datugulen don",
+    "deniedBody": "Noor tɛ se ka i mɛn fɔlɔ. Mikoro dayɛlɛ kokura, o kɔfɛ i ka segin a kan.",
+    "deniedSteps": [
+      "I ka navigatɛri walima i ka telefɔni labɛnni da.",
+      "Taa Site settings la, o kɔfɛ Microphone.",
+      "Allow sugandi Noor ye."
+    ],
+    "deniedClose": "A datugu",
+    "deniedRetry": "Segin a kan",
+    "deniedDialogLabel": "Mikoro datugulen",
+    "preparing": "AI bɛ labɛn…",
+    "preparingOpening": "Modɛli bɛ dayɛlɛ nin minɛn kan",
+    "preparingDownloading": "A bɛ jigin siɲɛ kelen, o kɔfɛ a bɛ baara kɛ ɛntɛrinɛti kɔ · {percent}%",
+    "preparingProgress": "AI modɛli jiginni",
+    "retry": "Mikoro digi ka segin a kan",
+    "errors": {
+      "not_configured": "Kalan lajɛli ma labɛn fɔlɔ",
+      "needs_connection": "I siri ɛntɛrinɛti la walasa ka AI modɛli jigin",
+      "unsupported": "Nin navigatɛri tɛ se ka kalan lajɛli kɛ",
+      "storage_full": "Yɔrɔ ma caya nin minɛn kan AI modɛli kama",
+      "microphone_unavailable": "Mikoro si ma sɔrɔ nin minɛn kan",
+      "microphone_denied": "Mikoro datugulen don",
+      "failed": "Kalan lajɛli jɔra k'a sɔrɔ a ma kɔn"
+    },
+    "disclaimer": "Masin ka jaabi bɛ se ka fili. Ni sigan bɛ i la, karamɔgɔ ɲininka."
+  },
+  "report": {
+    "title": "Degili jate",
+    "progress": "Kuma {done} kuma {total} la",
+    "pronunciation": "Fɔcogo",
+    "pronunciationNotes": {
+      "notStarted": "Kalan daminɛ walasa ka a lajɛ i bɛ kuma kelen kelen bɛɛ fɔ cogo jɛlen min na.",
+      "readMode": "Taa Kalan ni AI ye la walasa ka i ka fɔcogo lajɛ.",
+      "excellent": "A ka ɲi kosɛbɛ. I ka fɔcogo jɛlen don.",
+      "good": "A ka ɲi. Kuma dɔw mago bɛ segin na.",
+      "practice": "Taa a fɛ ka kuma bilennenw degi."
+    },
+    "wpmUnit": "kuma/miniti",
+    "speed": "Kuma teliya · {pace}",
+    "pace": { "notStarted": "a ma daminɛ", "slow": "a ka suma", "steady": "a cɛmancɛ", "fast": "a ka teli" },
+    "totalTime": "Waati bɛɛ lajɛlen",
+    "correctWords": "Kuma ɲumanw",
+    "wrongWords": "Kuma filinenw",
+    "skippedWords": "Kuma tɛmɛnenw",
+    "audioTitle": "I kumakan lamɛn",
+    "audioReady": "I ka kumakan sɛbɛnnen labɛnnen don. Kalan bɛɛ lamɛn walima sira kelen o kelen.",
+    "audioEmpty": "Kuma dama dɔ kalan, i ka kumakan sɛbɛnnen bɛna bɔ yan.",
+    "audioViewLabel": "Kumakan jiracogo",
+    "audioTabs": { "full": "Kumakan bɛɛ", "lines": "Sira ni sira" },
+    "playFull": "I ka kumakan bɛɛ lamɛn",
+    "pauseFull": "I ka kumakan jɔ dɔɔnin",
+    "hearAyah": "Ayati {ref} lamɛn",
+    "ayah": "Ayati {ref}",
+    "lineStatus": {
+      "notRead": "A ma kalan fɔlɔ",
+      "inProgress": "A bɛ taa a fɛ",
+      "recorded": "A sɛbɛnna",
+      "perfect": "A dafalen don",
+      "wrong": { "other": "Kuma filinen {count}" },
+      "skipped": { "other": "Kuma tɛmɛnen {count}" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiri",
+    "open": "Ayati {ref} tafsiri da",
+    "close": "Tafsiri datugu",
+    "openFullPage": "Ɲɛ bɛɛ da",
+    "source": "Bɔyɔrɔ: {name}",
+    "comingSoonTitle": "Tafsiri bɛ na sɔɔni",
+    "comingSoonBody": "An bɛ nin ayati tafsiri farala. Segin sɔɔni, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsiri",
+    "backToSurah": "Segin {surah} ma",
+    "previousAyah": "Ayati tɛmɛnen",
+    "nextAyah": "Ayati nata",
+    "ayahHeading": "{surah} · Ayati {ref}",
+    "readFullSurah": "Surati bɛɛ kalan"
+  },
+  "notFound": {
+    "title": "Ɲɛ ma sɔrɔ",
+    "body": "I bɛ ɲɛ min ɲini, o tɛ yen walima a yɔrɔ yɛlɛmana. Segin kɔ, walima a daminɛ kokura daminɛ ɲɛ la.",
+    "surahTitle": "Surati ma sɔrɔ",
+    "surahBody": "Nin surati tɛ sɔrɔ fɔlɔ. Wɛrɛ sugandi lisi kɔnɔ.",
+    "back": "Segin kɔ",
+    "home": "Daminɛ",
+    "browseSurahs": "Suratiw lajɛ"
+  }
+}

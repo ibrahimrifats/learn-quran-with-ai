@@ -8,7 +8,7 @@ import { TafseerContent } from "@/components/tafseer/tafseer-content";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { Ayah, SurahDetail, Tafseer } from "@/types/quran";
 
 interface TafseerSheetProps {
@@ -19,7 +19,7 @@ interface TafseerSheetProps {
 }
 
 export function TafseerSheet({ surah, ayah, tafseer, onClose }: TafseerSheetProps) {
-  const text = getUiText();
+  const text = useUiText();
   const reference = ayah ? `${surah.number}:${ayah.number}` : "";
 
   return (

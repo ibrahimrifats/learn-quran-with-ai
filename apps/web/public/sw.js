@@ -1,4 +1,15 @@
-const CACHE_VERSION = "noor-v3";
+/**
+ * The app version arrives in the worker's own URL (/sw.js?v=0.2.0, set by
+ * service-worker-register.tsx from NEXT_PUBLIC_APP_VERSION). A new version
+ * is a new URL, so the browser installs a new worker, and `activate` below
+ * deletes every cache from older versions.
+ *
+ * The recitation model is NOT in these caches: the TajweedFormer SDK keeps
+ * it in Quran Lab's frame, on Quran Lab's origin, which this worker cannot
+ * touch. A version bump never forces the 55 MB model to download again.
+ */
+const APP_VERSION = new URL(self.location.href).searchParams.get("v") ?? "dev";
+const CACHE_VERSION = `noor-${APP_VERSION}`;
 const DEFAULT_LOCALE_HOME = "/";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
@@ -30,7 +41,10 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => !key.startsWith(CACHE_VERSION)).map((key) => caches.delete(key)),
+          // Exact match, not startsWith: "noor-1.1" must not keep "noor-1.10-pages".
+          keys
+            .filter((key) => key !== PAGE_CACHE && key !== ASSET_CACHE)
+            .map((key) => caches.delete(key)),
         ),
       )
       .then(() => self.clients.claim()),

@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Leia. Entenda. Pratique com IA.",
+    "homeLabel": "Início do Noor",
+    "description": "Leia o Alcorão, entenda e pratique com IA. Grátis para todos."
+  },
+  "offline": {
+    "title": "Você está offline.",
+    "home": "A leitura continua funcionando. A prática com IA precisa de internet.",
+    "reader": "A leitura continua funcionando. Ler com IA e Memorizar precisam de internet."
+  },
+  "nav": {
+    "home": "Início",
+    "blog": "Blog",
+    "logIn": "Entrar",
+    "menu": "Menu",
+    "install": "Instalar",
+    "installLabel": "Instalar app",
+    "mainLabel": "Principal"
+  },
+  "install": {
+    "title": "Instale o Noor",
+    "body": "Adicione o Noor ao seu dispositivo para abri-lo como um app e continuar lendo mesmo sem sinal.",
+    "action": "Instalar app",
+    "iosTitle": "No iPhone ou iPad:",
+    "iosSteps": "toque em Compartilhar e depois em Adicionar à Tela de Início.",
+    "dismiss": "Agora não"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Mudar idioma, {name}",
+    "search": "Buscar idiomas",
+    "empty": "Nenhum idioma encontrado"
+  },
+  "hero": {
+    "titleLine1": "Leia o Alcorão.",
+    "titleLine2": "Pratique com IA.",
+    "subtitle": "Busque qualquer surata, leia no seu ritmo ou pratique com um companheiro de IA. Grátis para todos.",
+    "searchLabel": "Buscar suratas",
+    "searchPlaceholder": "Busque por nome, significado ou número",
+    "searchAction": "Buscar",
+    "practiceAction": "Praticar com IA",
+    "freeBadge": "GRÁTIS",
+    "browseAction": "Ver suratas",
+    "stats": [
+      { "value": "114", "label": "suratas" },
+      { "value": "6.236", "label": "versículos" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Suratas",
+    "filterLabel": "Filtrar por local da revelação",
+    "filters": { "all": "Todas", "meccan": "Mecanas", "medinan": "Medinenses" },
+    "columns": { "number": "#", "surah": "Surata", "ayat": "Versículos", "revealed": "Revelada", "juz": "Juz" },
+    "ayatUnit": "versículos",
+    "juzPrefix": "Juz",
+    "startReading": "Começar a ler",
+    "readWithAi": "Ler com IA",
+    "startReadingLabel": "Começar a ler {name}",
+    "readWithAiLabel": "Ler {name} com IA",
+    "emptyTitle": "Nenhuma surata encontrada",
+    "emptyBody": "Tente outra grafia, ou busque por número ou significado.",
+    "found": { "one": "{count} surata encontrada", "many": "{count} suratas encontradas", "other": "{count} suratas encontradas" },
+    "showing": "Mostrando {shown} de {total} suratas",
+    "showMore": { "one": "Mostrar mais {count} surata", "many": "Mostrar mais {count} suratas", "other": "Mostrar mais {count} suratas" }
+  },
+  "footer": {
+    "explore": "Explorar",
+    "practice": "Praticar",
+    "company": "Empresa",
+    "allSurahs": "Todas as suratas",
+    "about": "Sobre",
+    "contact": "Contato",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "copyright": "© {year} Noor. Todos os direitos reservados.",
+    "madeFor": "Feito para leitores do mundo todo."
+  },
+  "reader": {
+    "back": "Voltar para todas as suratas",
+    "previousSurah": "Surata anterior",
+    "nextSurah": "Próxima surata",
+    "searchInSurah": "Buscar na surata",
+    "bookmarks": "Favoritos",
+    "settings": "Configurações",
+    "subtitle": "{meaning} · {ayat} versículos · {place} · Juz {juz}",
+    "modeLabel": "Modo de leitura",
+    "viewLabel": "Exibição",
+    "modes": { "read": "Ler", "ai": "Ler com IA", "memorize": "Memorizar" },
+    "views": { "list": "Árabe + tradução", "flow": "Só árabe" },
+    "hints": {
+      "read": "Leia no seu ritmo. Ative o microfone e a página acompanha a sua voz.",
+      "ai": "Leia em voz alta. A IA marca cada palavra como certa, errada ou pulada.",
+      "memorize": "Os versículos ficam ocultos. Cada palavra aparece quando você a recita. Use Espiar se travar."
+    },
+    "legendLabel": "Status das palavras",
+    "legend": {
+      "correct": "Certas {count}",
+      "wrong": "Erradas {count}",
+      "skipped": "Puladas {count}"
+    },
+    "peek": "Espiar",
+    "hide": "Ocultar",
+    "peekLabel": "Espiar o versículo {ref}",
+    "ayahOptions": "Opções do versículo {ref}",
+    "translationCredit": "Tradução: {source}"
+  },
+  "mic": {
+    "dockLabel": "Prática com voz",
+    "titles": {
+      "read": ["Acompanhe a leitura", "A página acompanha a sua voz"],
+      "ai": ["Ler com IA", "Leia em voz alta. A IA confere cada palavra"],
+      "memorize": ["Recite de memória", "Cada palavra aparece quando você a diz"]
+    },
+    "listening": "Ouvindo…",
+    "listeningSub": "Leia em voz alta no seu ritmo",
+    "finished": "Concluído",
+    "finishedRead": "Você chegou ao fim",
+    "finishedAccuracy": "Precisão de {accuracy}%. Toque para tentar de novo",
+    "start": "Começar a ler com o microfone",
+    "stop": "Parar de ler",
+    "startOver": "Recomeçar",
+    "peekAll": "Espiar todos os versículos",
+    "hideAll": "Ocultar todos os versículos",
+    "progress": "Progresso",
+    "askTitle": "Permita o acesso ao microfone",
+    "askBody": "O Noor só escuta enquanto o botão do microfone está ligado. Ele acompanha a sua leitura e confere cada palavra.",
+    "askDismiss": "Agora não",
+    "askAllow": "Permitir microfone",
+    "askDialogLabel": "Acesso ao microfone",
+    "deniedTitle": "O microfone está bloqueado",
+    "deniedBody": "O Noor ainda não consegue ouvir você. Ative o microfone de novo e tente outra vez.",
+    "deniedSteps": [
+      "Abra as configurações do navegador ou do celular.",
+      "Vá em Configurações do site e depois em Microfone.",
+      "Escolha Permitir para o Noor."
+    ],
+    "deniedClose": "Fechar",
+    "deniedRetry": "Tentar de novo",
+    "deniedDialogLabel": "Microfone bloqueado",
+    "preparing": "Preparando a IA…",
+    "preparingOpening": "Abrindo o modelo neste dispositivo",
+    "preparingDownloading": "Baixa só uma vez e depois funciona offline · {percent}%",
+    "preparingProgress": "Download do modelo de IA",
+    "retry": "Toque no microfone para tentar de novo",
+    "errors": {
+      "not_configured": "A verificação da recitação ainda não foi configurada",
+      "needs_connection": "Conecte-se à internet para baixar o modelo de IA",
+      "unsupported": "Este navegador não consegue executar a verificação da recitação",
+      "storage_full": "Não há espaço suficiente neste dispositivo para o modelo de IA",
+      "microphone_unavailable": "Nenhum microfone encontrado neste dispositivo",
+      "microphone_denied": "O microfone está bloqueado",
+      "failed": "A verificação da recitação parou inesperadamente"
+    },
+    "disclaimer": "A correção automática pode errar. Na dúvida, confira com um professor."
+  },
+  "report": {
+    "title": "Relatório da sessão",
+    "progress": "{done} de {total} palavras",
+    "pronunciation": "Pronúncia",
+    "pronunciationNotes": {
+      "notStarted": "Comece a ler para ver com que clareza você pronuncia cada palavra.",
+      "readMode": "Mude para Ler com IA para conferir sua pronúncia.",
+      "excellent": "Excelente. Sua pronúncia está clara.",
+      "good": "Bom. Algumas palavras precisam de mais uma tentativa.",
+      "practice": "Continue praticando as palavras marcadas em vermelho."
+    },
+    "wpmUnit": "ppm",
+    "speed": "Velocidade da fala · {pace}",
+    "pace": { "notStarted": "não iniciada", "slow": "lenta", "steady": "constante", "fast": "rápida" },
+    "totalTime": "Tempo total",
+    "correctWords": "Palavras certas",
+    "wrongWords": "Palavras erradas",
+    "skippedWords": "Palavras puladas",
+    "audioTitle": "Ouça a sua voz",
+    "audioReady": "Sua gravação está pronta. Toque a leitura inteira ou qualquer linha.",
+    "audioEmpty": "Leia algumas palavras e sua gravação aparece aqui.",
+    "audioViewLabel": "Visualização do áudio",
+    "audioTabs": { "full": "Áudio completo", "lines": "Linha por linha" },
+    "playFull": "Tocar sua gravação completa",
+    "pauseFull": "Pausar sua gravação",
+    "hearAyah": "Ouvir o versículo {ref}",
+    "ayah": "Versículo {ref}",
+    "lineStatus": {
+      "notRead": "Ainda não lido",
+      "inProgress": "Em andamento",
+      "recorded": "Gravado",
+      "perfect": "Perfeito",
+      "wrong": { "one": "{count} palavra errada", "many": "{count} palavras erradas", "other": "{count} palavras erradas" },
+      "skipped": { "one": "{count} palavra pulada", "many": "{count} palavras puladas", "other": "{count} palavras puladas" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Abrir o tafsir do versículo {ref}",
+    "close": "Fechar tafsir",
+    "openFullPage": "Abrir página inteira",
+    "source": "Fonte: {name}",
+    "comingSoonTitle": "Tafsir em breve",
+    "comingSoonBody": "Estamos adicionando o tafsir deste versículo. Volte em breve, in sha Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Voltar para {surah}",
+    "previousAyah": "Versículo anterior",
+    "nextAyah": "Próximo versículo",
+    "ayahHeading": "{surah} · Versículo {ref}",
+    "readFullSurah": "Ler a surata inteira"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "A página que você procura não existe ou mudou de lugar. Volte, ou comece de novo pelo início.",
+    "surahTitle": "Surata não encontrada",
+    "surahBody": "Esta surata ainda não está disponível. Escolha outra da lista.",
+    "back": "Voltar",
+    "home": "Início",
+    "browseSurahs": "Ver suratas"
+  }
+}

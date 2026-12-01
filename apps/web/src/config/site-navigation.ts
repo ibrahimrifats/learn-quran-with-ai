@@ -1,4 +1,4 @@
-import { getUiText } from "@/i18n/ui-text";
+import type { UiText } from "@/i18n/ui-text/build-ui-text";
 
 export interface NavigationLink {
   label: string;
@@ -25,14 +25,13 @@ export const routes = {
   ayah: (slug: string, ayahNumber: number) => `/surah/${slug}/${ayahNumber}`,
 } as const;
 
-const text = getUiText();
-
-export const headerLinks: NavigationLink[] = [
+// Functions, not constants: the labels depend on the visitor's language.
+export const getHeaderLinks = (text: UiText): NavigationLink[] => [
   { label: text.nav.home, href: routes.home },
   { label: text.nav.blog, href: routes.blog },
 ];
 
-export const footerGroups: NavigationGroup[] = [
+export const getFooterGroups = (text: UiText): NavigationGroup[] => [
   {
     title: text.footer.explore,
     links: [

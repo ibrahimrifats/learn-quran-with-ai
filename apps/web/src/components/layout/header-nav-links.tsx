@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 
 import { LocaleLink, useCurrentLocale } from "@/components/navigation/locale-link";
-import { headerLinks } from "@/config/site-navigation";
+import { getHeaderLinks } from "@/config/site-navigation";
+import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ interface NavLinkListProps {
 
 function NavLinkList({ activePath, className }: NavLinkListProps) {
   const locale = useCurrentLocale();
+  const headerLinks = getHeaderLinks(useUiText());
 
   return (
     <div className={cn("flex gap-1", className)}>

@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Đọc. Hiểu. Luyện tập cùng AI.",
+    "homeLabel": "Trang chủ Noor",
+    "description": "Đọc Kinh Qur'an, hiểu ý nghĩa và luyện tập cùng AI. Miễn phí cho mọi người."
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến.",
+    "home": "Vẫn có thể đọc. Luyện tập với AI cần có internet.",
+    "reader": "Vẫn có thể đọc. Đọc cùng AI và Học thuộc cần có internet."
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "blog": "Blog",
+    "logIn": "Đăng nhập",
+    "menu": "Menu",
+    "install": "Cài đặt",
+    "installLabel": "Cài đặt ứng dụng",
+    "mainLabel": "Chính"
+  },
+  "install": {
+    "title": "Cài đặt Noor",
+    "body": "Thêm Noor vào thiết bị để mở như một ứng dụng và tiếp tục đọc ngay cả khi không có sóng.",
+    "action": "Cài đặt ứng dụng",
+    "iosTitle": "Trên iPhone hoặc iPad:",
+    "iosSteps": "nhấn Chia sẻ, sau đó chọn Thêm vào MH chính.",
+    "dismiss": "Để sau"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "change": "Đổi ngôn ngữ, {name}",
+    "search": "Tìm ngôn ngữ",
+    "empty": "Không tìm thấy ngôn ngữ"
+  },
+  "hero": {
+    "titleLine1": "Đọc Kinh Qur'an.",
+    "titleLine2": "Luyện tập cùng AI.",
+    "subtitle": "Tìm bất kỳ chương surah nào, đọc theo tốc độ của bạn, hoặc luyện tập cùng trợ lý AI. Miễn phí cho mọi người.",
+    "searchLabel": "Tìm surah",
+    "searchPlaceholder": "Tìm theo tên, ý nghĩa hoặc số",
+    "searchAction": "Tìm kiếm",
+    "practiceAction": "Luyện tập cùng AI",
+    "freeBadge": "MIỄN PHÍ",
+    "browseAction": "Xem các surah",
+    "stats": [
+      { "value": "114", "label": "surah" },
+      { "value": "6.236", "label": "câu kinh" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Các surah",
+    "filterLabel": "Lọc theo nơi mặc khải",
+    "filters": { "all": "Tất cả", "meccan": "Makkah", "medinan": "Madinah" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Câu", "revealed": "Mặc khải", "juz": "Juz" },
+    "ayatUnit": "câu",
+    "juzPrefix": "Juz",
+    "startReading": "Bắt đầu đọc",
+    "readWithAi": "Đọc cùng AI",
+    "startReadingLabel": "Bắt đầu đọc {name}",
+    "readWithAiLabel": "Đọc {name} cùng AI",
+    "emptyTitle": "Không tìm thấy surah",
+    "emptyBody": "Hãy thử cách viết khác, hoặc tìm theo số hay ý nghĩa.",
+    "found": { "other": "Tìm thấy {count} surah" },
+    "showing": "Đang hiển thị {shown} trên {total} surah",
+    "showMore": { "other": "Hiển thị thêm {count} surah" }
+  },
+  "footer": {
+    "explore": "Khám phá",
+    "practice": "Luyện tập",
+    "company": "Công ty",
+    "allSurahs": "Tất cả surah",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "copyright": "© {year} Noor. Bảo lưu mọi quyền.",
+    "madeFor": "Dành cho người đọc trên khắp thế giới."
+  },
+  "reader": {
+    "back": "Quay lại tất cả surah",
+    "previousSurah": "Surah trước",
+    "nextSurah": "Surah tiếp theo",
+    "searchInSurah": "Tìm trong surah",
+    "bookmarks": "Dấu trang",
+    "settings": "Cài đặt",
+    "subtitle": "{meaning} · {ayat} câu · {place} · Juz {juz}",
+    "modeLabel": "Chế độ đọc",
+    "viewLabel": "Hiển thị",
+    "modes": { "read": "Đọc", "ai": "Đọc cùng AI", "memorize": "Học thuộc" },
+    "views": { "list": "Tiếng Ả Rập + Bản dịch", "flow": "Chỉ tiếng Ả Rập" },
+    "hints": {
+      "read": "Đọc theo tốc độ của bạn. Bật micrô và trang sẽ theo giọng đọc của bạn.",
+      "ai": "Đọc to lên. AI đánh dấu từng từ là đúng, sai hoặc bỏ qua.",
+      "memorize": "Các câu kinh được ẩn. Mỗi từ hiện ra khi bạn đọc. Dùng Xem nhanh nếu bạn bị vấp."
+    },
+    "legendLabel": "Trạng thái từ",
+    "legend": {
+      "correct": "Đúng {count}",
+      "wrong": "Sai {count}",
+      "skipped": "Bỏ qua {count}"
+    },
+    "peek": "Xem nhanh",
+    "hide": "Ẩn",
+    "peekLabel": "Xem nhanh câu {ref}",
+    "ayahOptions": "Tùy chọn câu {ref}",
+    "translationCredit": "Bản dịch: {source}"
+  },
+  "mic": {
+    "dockLabel": "Luyện giọng đọc",
+    "titles": {
+      "read": ["Đọc theo", "Trang theo giọng đọc của bạn"],
+      "ai": ["Đọc cùng AI", "Đọc to lên. AI kiểm tra từng từ"],
+      "memorize": ["Đọc thuộc lòng", "Mỗi từ hiện ra khi bạn đọc"]
+    },
+    "listening": "Đang nghe…",
+    "listeningSub": "Đọc to theo tốc độ của bạn",
+    "finished": "Hoàn thành",
+    "finishedRead": "Bạn đã đọc đến cuối",
+    "finishedAccuracy": "Độ chính xác {accuracy}%. Nhấn để thử lại",
+    "start": "Bắt đầu đọc bằng micrô",
+    "stop": "Dừng đọc",
+    "startOver": "Bắt đầu lại",
+    "peekAll": "Xem nhanh tất cả câu",
+    "hideAll": "Ẩn tất cả câu",
+    "progress": "Tiến độ",
+    "askTitle": "Cho phép truy cập micrô",
+    "askBody": "Noor chỉ nghe khi nút micrô đang bật. Ứng dụng theo dõi bài đọc và kiểm tra từng từ.",
+    "askDismiss": "Để sau",
+    "askAllow": "Cho phép micrô",
+    "askDialogLabel": "Truy cập micrô",
+    "deniedTitle": "Micrô đang bị chặn",
+    "deniedBody": "Noor chưa nghe được bạn. Hãy bật lại micrô rồi thử lại.",
+    "deniedSteps": [
+      "Mở cài đặt trình duyệt hoặc điện thoại.",
+      "Vào Cài đặt trang web, rồi chọn Micrô.",
+      "Chọn Cho phép cho Noor."
+    ],
+    "deniedClose": "Đóng",
+    "deniedRetry": "Thử lại",
+    "deniedDialogLabel": "Micrô bị chặn",
+    "preparing": "Đang chuẩn bị AI…",
+    "preparingOpening": "Đang mở mô hình trên thiết bị này",
+    "preparingDownloading": "Tải một lần, sau đó dùng ngoại tuyến · {percent}%",
+    "preparingProgress": "Tải mô hình AI",
+    "retry": "Nhấn micrô để thử lại",
+    "errors": {
+      "not_configured": "Tính năng kiểm tra đọc chưa được thiết lập",
+      "needs_connection": "Hãy kết nối internet để tải mô hình AI",
+      "unsupported": "Trình duyệt này không chạy được tính năng kiểm tra đọc",
+      "storage_full": "Thiết bị không đủ dung lượng cho mô hình AI",
+      "microphone_unavailable": "Không tìm thấy micrô trên thiết bị này",
+      "microphone_denied": "Micrô đang bị chặn",
+      "failed": "Tính năng kiểm tra đọc đã dừng đột ngột"
+    },
+    "disclaimer": "Nhận xét tự động có thể sai. Khi còn băn khoăn, hãy hỏi lại thầy cô."
+  },
+  "report": {
+    "title": "Báo cáo buổi luyện",
+    "progress": "{done} trên {total} từ",
+    "pronunciation": "Phát âm",
+    "pronunciationNotes": {
+      "notStarted": "Bắt đầu đọc để xem bạn phát âm từng từ rõ đến đâu.",
+      "readMode": "Chuyển sang Đọc cùng AI để kiểm tra phát âm.",
+      "excellent": "Xuất sắc. Phát âm của bạn rất rõ.",
+      "good": "Tốt. Một vài từ cần thử lại.",
+      "practice": "Hãy tiếp tục luyện những từ được đánh dấu đỏ."
+    },
+    "wpmUnit": "từ/phút",
+    "speed": "Tốc độ đọc · {pace}",
+    "pace": { "notStarted": "chưa bắt đầu", "slow": "chậm", "steady": "đều", "fast": "nhanh" },
+    "totalTime": "Tổng thời gian",
+    "correctWords": "Từ đúng",
+    "wrongWords": "Từ sai",
+    "skippedWords": "Từ bỏ qua",
+    "audioTitle": "Nghe giọng của bạn",
+    "audioReady": "Bản ghi âm đã sẵn sàng. Phát toàn bộ bài đọc hoặc từng dòng.",
+    "audioEmpty": "Đọc vài từ và bản ghi âm sẽ hiện ở đây.",
+    "audioViewLabel": "Chế độ xem âm thanh",
+    "audioTabs": { "full": "Toàn bộ", "lines": "Từng dòng" },
+    "playFull": "Phát toàn bộ bản ghi âm",
+    "pauseFull": "Tạm dừng bản ghi âm",
+    "hearAyah": "Nghe câu {ref}",
+    "ayah": "Câu {ref}",
+    "lineStatus": {
+      "notRead": "Chưa đọc",
+      "inProgress": "Đang đọc",
+      "recorded": "Đã ghi âm",
+      "perfect": "Hoàn hảo",
+      "wrong": { "other": "{count} từ sai" },
+      "skipped": { "other": "{count} từ bỏ qua" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Mở tafsir câu {ref}",
+    "close": "Đóng tafsir",
+    "openFullPage": "Mở toàn trang",
+    "source": "Nguồn: {name}",
+    "comingSoonTitle": "Tafsir sắp có",
+    "comingSoonBody": "Chúng tôi đang bổ sung tafsir cho câu này. Hãy quay lại sớm nhé, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Quay lại {surah}",
+    "previousAyah": "Câu trước",
+    "nextAyah": "Câu tiếp theo",
+    "ayahHeading": "{surah} · Câu {ref}",
+    "readFullSurah": "Đọc toàn bộ surah"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Hãy quay lại, hoặc bắt đầu lại từ trang chủ.",
+    "surahTitle": "Không tìm thấy surah",
+    "surahBody": "Surah này chưa có sẵn. Hãy chọn một surah khác trong danh sách.",
+    "back": "Quay lại",
+    "home": "Trang chủ",
+    "browseSurahs": "Xem các surah"
+  }
+}

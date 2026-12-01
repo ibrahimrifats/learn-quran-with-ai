@@ -1,7 +1,7 @@
 import { Check, Minus, X } from "lucide-react";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import {
   ONLINE_ONLY_MODES,
   READER_MODES,
@@ -32,7 +32,7 @@ export function ReaderControls({
   onModeChange,
   onViewChange,
 }: ReaderControlsProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isChecking = mode !== "read";
 
   const modeOptions = READER_MODES.map((value) => ({

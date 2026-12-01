@@ -1,17 +1,15 @@
+import { AuthButton } from "@/components/auth/auth-button";
 import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { LocaleLink } from "@/components/navigation/locale-link";
-import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
-import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 
 import { HeaderNavLinks } from "./header-nav-links";
 import { InstallAppPopover } from "./install-app-popover";
 import { MobileMenu } from "./mobile-menu";
 
-export function SiteHeader() {
-  const text = getUiText();
+export async function SiteHeader() {
+  const text = await getServerUiText();
 
   return (
     <div className={layoutClasses.pageContainer}>
@@ -28,9 +26,7 @@ export function SiteHeader() {
 
           <LanguageSwitcher className="max-tablet:hidden" />
 
-          <Button asChild variant="ghost">
-            <LocaleLink href={routes.login}>{text.nav.logIn}</LocaleLink>
-          </Button>
+          <AuthButton />
 
           <MobileMenu className="tablet:hidden" />
         </div>

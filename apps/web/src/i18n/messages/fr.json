@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Lisez. Comprenez. Pratiquez avec l'IA.",
+    "homeLabel": "Accueil Noor",
+    "description": "Lisez le Coran, comprenez-le et pratiquez avec l'IA. Gratuit pour tous."
+  },
+  "offline": {
+    "title": "Vous êtes hors ligne.",
+    "home": "La lecture fonctionne toujours. La pratique avec l'IA nécessite Internet.",
+    "reader": "La lecture fonctionne toujours. Lire avec l'IA et Mémoriser nécessitent Internet."
+  },
+  "nav": {
+    "home": "Accueil",
+    "blog": "Blog",
+    "logIn": "Se connecter",
+    "menu": "Menu",
+    "install": "Installer",
+    "installLabel": "Installer l'application",
+    "mainLabel": "Principal"
+  },
+  "install": {
+    "title": "Installer Noor",
+    "body": "Ajoutez Noor à votre appareil pour l'ouvrir comme une application et continuer à lire même sans réseau.",
+    "action": "Installer l'application",
+    "iosTitle": "Sur iPhone ou iPad :",
+    "iosSteps": "touchez Partager, puis Sur l'écran d'accueil.",
+    "dismiss": "Plus tard"
+  },
+  "language": {
+    "label": "Langue",
+    "change": "Changer de langue, {name}",
+    "search": "Rechercher une langue",
+    "empty": "Aucune langue trouvée"
+  },
+  "hero": {
+    "titleLine1": "Lisez le Coran.",
+    "titleLine2": "Pratiquez avec l'IA.",
+    "subtitle": "Recherchez une sourate, lisez à votre rythme ou pratiquez avec un compagnon IA. Gratuit pour tous.",
+    "searchLabel": "Rechercher des sourates",
+    "searchPlaceholder": "Rechercher par nom, sens ou numéro",
+    "searchAction": "Rechercher",
+    "practiceAction": "Pratiquer avec l'IA",
+    "freeBadge": "GRATUIT",
+    "browseAction": "Parcourir les sourates",
+    "stats": [
+      { "value": "114", "label": "sourates" },
+      { "value": "6 236", "label": "versets" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Sourates",
+    "filterLabel": "Filtrer par lieu de révélation",
+    "filters": { "all": "Toutes", "meccan": "Mecquoises", "medinan": "Médinoises" },
+    "columns": { "number": "N°", "surah": "Sourate", "ayat": "Versets", "revealed": "Révélée", "juz": "Juz" },
+    "ayatUnit": "versets",
+    "juzPrefix": "Juz",
+    "startReading": "Commencer la lecture",
+    "readWithAi": "Lire avec l'IA",
+    "startReadingLabel": "Commencer la lecture de {name}",
+    "readWithAiLabel": "Lire {name} avec l'IA",
+    "emptyTitle": "Aucune sourate trouvée",
+    "emptyBody": "Essayez une autre orthographe, ou recherchez par numéro ou par sens.",
+    "found": { "one": "{count} sourate trouvée", "many": "{count} de sourates trouvées", "other": "{count} sourates trouvées" },
+    "showing": "{shown} sourates affichées sur {total}",
+    "showMore": { "one": "Afficher {count} sourate de plus", "many": "Afficher {count} de sourates de plus", "other": "Afficher {count} sourates de plus" }
+  },
+  "footer": {
+    "explore": "Explorer",
+    "practice": "Pratiquer",
+    "company": "À propos de nous",
+    "allSurahs": "Toutes les sourates",
+    "about": "À propos",
+    "contact": "Contact",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "copyright": "© {year} Noor. Tous droits réservés.",
+    "madeFor": "Conçu pour les lecteurs du monde entier."
+  },
+  "reader": {
+    "back": "Retour à toutes les sourates",
+    "previousSurah": "Sourate précédente",
+    "nextSurah": "Sourate suivante",
+    "searchInSurah": "Rechercher dans la sourate",
+    "bookmarks": "Favoris",
+    "settings": "Paramètres",
+    "subtitle": "{meaning} · {ayat} versets · {place} · Juz {juz}",
+    "modeLabel": "Mode de lecture",
+    "viewLabel": "Affichage",
+    "modes": { "read": "Lire", "ai": "Lire avec l'IA", "memorize": "Mémoriser" },
+    "views": { "list": "Arabe + traduction", "flow": "Arabe uniquement" },
+    "hints": {
+      "read": "Lisez à votre rythme. Activez le micro et la page suit votre voix.",
+      "ai": "Lisez à voix haute. L'IA marque chaque mot comme correct, faux ou sauté.",
+      "memorize": "Les versets sont masqués. Chaque mot apparaît quand vous le récitez. Utilisez Aperçu si vous bloquez."
+    },
+    "legendLabel": "État des mots",
+    "legend": {
+      "correct": "Corrects {count}",
+      "wrong": "Faux {count}",
+      "skipped": "Sautés {count}"
+    },
+    "peek": "Aperçu",
+    "hide": "Masquer",
+    "peekLabel": "Aperçu du verset {ref}",
+    "ayahOptions": "Options du verset {ref}",
+    "translationCredit": "Traduction : {source}"
+  },
+  "mic": {
+    "dockLabel": "Pratique vocale",
+    "titles": {
+      "read": ["Suivre la lecture", "La page suit votre voix"],
+      "ai": ["Lire avec l'IA", "Lisez à voix haute. L'IA vérifie chaque mot"],
+      "memorize": ["Réciter de mémoire", "Chaque mot apparaît quand vous le dites"]
+    },
+    "listening": "Écoute en cours…",
+    "listeningSub": "Lisez à voix haute à votre rythme",
+    "finished": "Terminé",
+    "finishedRead": "Vous êtes arrivé à la fin",
+    "finishedAccuracy": "Précision {accuracy} %. Touchez pour réessayer",
+    "start": "Commencer à lire avec le microphone",
+    "stop": "Arrêter la lecture",
+    "startOver": "Recommencer",
+    "peekAll": "Afficher tous les versets",
+    "hideAll": "Masquer tous les versets",
+    "progress": "Progression",
+    "askTitle": "Autoriser l'accès au microphone",
+    "askBody": "Noor n'écoute que lorsque le bouton du micro est activé. Il suit votre lecture et vérifie chaque mot.",
+    "askDismiss": "Plus tard",
+    "askAllow": "Autoriser le microphone",
+    "askDialogLabel": "Accès au microphone",
+    "deniedTitle": "Le microphone est bloqué",
+    "deniedBody": "Noor ne vous entend pas encore. Réactivez le microphone, puis réessayez.",
+    "deniedSteps": [
+      "Ouvrez les paramètres de votre navigateur ou de votre téléphone.",
+      "Allez dans Paramètres du site, puis Microphone.",
+      "Choisissez Autoriser pour Noor."
+    ],
+    "deniedClose": "Fermer",
+    "deniedRetry": "Réessayer",
+    "deniedDialogLabel": "Microphone bloqué",
+    "preparing": "Préparation de l'IA…",
+    "preparingOpening": "Ouverture du modèle sur cet appareil",
+    "preparingDownloading": "Téléchargement unique, puis fonctionne hors ligne · {percent} %",
+    "preparingProgress": "Téléchargement du modèle d'IA",
+    "retry": "Touchez le micro pour réessayer",
+    "errors": {
+      "not_configured": "La vérification de la récitation n'est pas encore configurée",
+      "needs_connection": "Connectez-vous à Internet pour télécharger le modèle d'IA",
+      "unsupported": "Ce navigateur ne peut pas exécuter la vérification de la récitation",
+      "storage_full": "Espace de stockage insuffisant sur cet appareil pour le modèle d'IA",
+      "microphone_unavailable": "Aucun microphone trouvé sur cet appareil",
+      "microphone_denied": "Le microphone est bloqué",
+      "failed": "La vérification de la récitation s'est arrêtée de façon inattendue"
+    },
+    "disclaimer": "Les retours automatiques peuvent se tromper. En cas de doute, vérifiez auprès d'un enseignant."
+  },
+  "report": {
+    "title": "Bilan de la séance",
+    "progress": "{done} mots sur {total}",
+    "pronunciation": "Prononciation",
+    "pronunciationNotes": {
+      "notStarted": "Commencez à lire pour voir avec quelle clarté vous prononcez chaque mot.",
+      "readMode": "Passez à Lire avec l'IA pour vérifier votre prononciation.",
+      "excellent": "Excellent. Votre prononciation est claire.",
+      "good": "Bien. Quelques mots méritent un nouvel essai.",
+      "practice": "Continuez à travailler les mots marqués en rouge."
+    },
+    "wpmUnit": "mots/min",
+    "speed": "Débit · {pace}",
+    "pace": { "notStarted": "pas commencé", "slow": "lent", "steady": "régulier", "fast": "rapide" },
+    "totalTime": "Durée totale",
+    "correctWords": "Mots corrects",
+    "wrongWords": "Mots faux",
+    "skippedWords": "Mots sautés",
+    "audioTitle": "Écoutez votre voix",
+    "audioReady": "Votre enregistrement est prêt. Écoutez toute la lecture ou une seule ligne.",
+    "audioEmpty": "Lisez quelques mots et votre enregistrement apparaîtra ici.",
+    "audioViewLabel": "Vue audio",
+    "audioTabs": { "full": "Audio complet", "lines": "Ligne par ligne" },
+    "playFull": "Écouter votre enregistrement complet",
+    "pauseFull": "Mettre en pause votre enregistrement",
+    "hearAyah": "Écouter le verset {ref}",
+    "ayah": "Verset {ref}",
+    "lineStatus": {
+      "notRead": "Pas encore lu",
+      "inProgress": "En cours",
+      "recorded": "Enregistré",
+      "perfect": "Parfait",
+      "wrong": { "one": "{count} mot faux", "many": "{count} de mots faux", "other": "{count} mots faux" },
+      "skipped": { "one": "{count} mot sauté", "many": "{count} de mots sautés", "other": "{count} mots sautés" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Ouvrir le tafsir du verset {ref}",
+    "close": "Fermer le tafsir",
+    "openFullPage": "Ouvrir en pleine page",
+    "source": "Source : {name}",
+    "comingSoonTitle": "Tafsir bientôt disponible",
+    "comingSoonBody": "Nous ajoutons le tafsir de ce verset. Revenez bientôt, incha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Retour à {surah}",
+    "previousAyah": "Verset précédent",
+    "nextAyah": "Verset suivant",
+    "ayahHeading": "{surah} · Verset {ref}",
+    "readFullSurah": "Lire toute la sourate"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "La page que vous cherchez n'existe pas ou a été déplacée. Revenez en arrière ou repartez de l'accueil.",
+    "surahTitle": "Sourate introuvable",
+    "surahBody": "Cette sourate n'est pas encore disponible. Choisissez-en une autre dans la liste.",
+    "back": "Retour",
+    "home": "Accueil",
+    "browseSurahs": "Parcourir les sourates"
+  }
+}

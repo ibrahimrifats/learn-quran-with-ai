@@ -1,8 +1,8 @@
 import { NotFoundScreen } from "@/components/errors/not-found-screen";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 
-export default function SurahNotFound() {
-  const text = getUiText();
+export default async function SurahNotFound() {
+  const text = await getServerUiText();
 
   return <NotFoundScreen title={text.notFound.surahTitle} body={text.notFound.surahBody} showBrowseSurahs />;
 }

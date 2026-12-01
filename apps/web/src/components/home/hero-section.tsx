@@ -4,7 +4,7 @@ import { LoopingVideo } from "@/components/media/looping-video";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 import { HeroSearchForm, SURAH_LIST_ANCHOR_ID } from "./hero-search-form";
@@ -12,8 +12,8 @@ import { HeroSearchForm, SURAH_LIST_ANCHOR_ID } from "./hero-search-form";
 const HERO_VIDEO_SRC = "/quran-hero-720p.webm";
 const HERO_POSTER_SRC = "/quran-hero-poster.jpg";
 
-export function HeroSection() {
-  const text = getUiText();
+export async function HeroSection() {
+  const text = await getServerUiText();
   const surahListHref = `#${SURAH_LIST_ANCHOR_ID}`;
 
   return (

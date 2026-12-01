@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import {
   buildSearchIndex,
   countByRevelation,
@@ -26,7 +26,7 @@ interface SurahBrowserProps {
 }
 
 export function SurahBrowser({ surahs }: SurahBrowserProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isOffline = useOffline();
   const { query } = useSurahSearch();
 

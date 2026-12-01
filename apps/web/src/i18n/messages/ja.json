@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "読む。理解する。AIと練習する。",
+    "homeLabel": "Noor ホーム",
+    "description": "クルアーンを読み、理解し、AIと練習しましょう。すべての人に無料です。"
+  },
+  "offline": {
+    "title": "オフラインです。",
+    "home": "読むことはできます。AIとの練習にはインターネットが必要です。",
+    "reader": "読むことはできます。「AIと読む」と「暗唱」にはインターネットが必要です。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "blog": "ブログ",
+    "logIn": "ログイン",
+    "menu": "メニュー",
+    "install": "インストール",
+    "installLabel": "アプリをインストール",
+    "mainLabel": "メイン"
+  },
+  "install": {
+    "title": "Noor をインストール",
+    "body": "Noor を端末に追加すると、アプリのように開けて、電波がないときも読み続けられます。",
+    "action": "アプリをインストール",
+    "iosTitle": "iPhone または iPad の場合：",
+    "iosSteps": "共有をタップし、「ホーム画面に追加」を選びます。",
+    "dismiss": "今はしない"
+  },
+  "language": {
+    "label": "言語",
+    "change": "言語を変更、{name}",
+    "search": "言語を検索",
+    "empty": "言語が見つかりません"
+  },
+  "hero": {
+    "titleLine1": "クルアーンを読もう。",
+    "titleLine2": "AIと練習しよう。",
+    "subtitle": "スーラを検索して、自分のペースで読んだり、AIパートナーと練習したりできます。すべての人に無料です。",
+    "searchLabel": "スーラを検索",
+    "searchPlaceholder": "名前、意味、番号で検索",
+    "searchAction": "検索",
+    "practiceAction": "AIと練習",
+    "freeBadge": "無料",
+    "browseAction": "スーラ一覧",
+    "stats": [
+      { "value": "114", "label": "スーラ" },
+      { "value": "6,236", "label": "アーヤ" },
+      { "value": "30", "label": "ジュズ" }
+    ]
+  },
+  "surahs": {
+    "title": "スーラ",
+    "filterLabel": "啓示の場所で絞り込む",
+    "filters": { "all": "すべて", "meccan": "マッカ啓示", "medinan": "マディーナ啓示" },
+    "columns": { "number": "#", "surah": "スーラ", "ayat": "アーヤ", "revealed": "啓示", "juz": "ジュズ" },
+    "ayatUnit": "アーヤ",
+    "juzPrefix": "ジュズ",
+    "startReading": "読み始める",
+    "readWithAi": "AIと読む",
+    "startReadingLabel": "{name} を読み始める",
+    "readWithAiLabel": "{name} をAIと読む",
+    "emptyTitle": "スーラが見つかりません",
+    "emptyBody": "別のつづりで試すか、番号や意味で検索してください。",
+    "found": { "other": "{count} 件のスーラが見つかりました" },
+    "showing": "{total} 件中 {shown} 件のスーラを表示",
+    "showMore": { "other": "さらに {count} 件のスーラを表示" }
+  },
+  "footer": {
+    "explore": "探す",
+    "practice": "練習",
+    "company": "運営",
+    "allSurahs": "すべてのスーラ",
+    "about": "概要",
+    "contact": "お問い合わせ",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "copyright": "© {year} Noor. 無断転載を禁じます。",
+    "madeFor": "世界中の読者のために。"
+  },
+  "reader": {
+    "back": "すべてのスーラに戻る",
+    "previousSurah": "前のスーラ",
+    "nextSurah": "次のスーラ",
+    "searchInSurah": "スーラ内を検索",
+    "bookmarks": "ブックマーク",
+    "settings": "設定",
+    "subtitle": "{meaning} · {ayat} アーヤ · {place} · ジュズ {juz}",
+    "modeLabel": "読むモード",
+    "viewLabel": "表示",
+    "modes": { "read": "読む", "ai": "AIと読む", "memorize": "暗唱" },
+    "views": { "list": "アラビア語＋翻訳", "flow": "アラビア語のみ" },
+    "hints": {
+      "read": "自分のペースで読みましょう。マイクをオンにすると、ページがあなたの声についてきます。",
+      "ai": "声に出して読みましょう。AIが各単語を正しい・間違い・飛ばしに分けて表示します。",
+      "memorize": "アーヤは隠されています。唱えると単語が一つずつ表示されます。詰まったら「のぞく」を使いましょう。"
+    },
+    "legendLabel": "単語の状態",
+    "legend": {
+      "correct": "正しい {count}",
+      "wrong": "間違い {count}",
+      "skipped": "飛ばし {count}"
+    },
+    "peek": "のぞく",
+    "hide": "隠す",
+    "peekLabel": "アーヤ {ref} をのぞく",
+    "ayahOptions": "アーヤ {ref} のオプション",
+    "translationCredit": "翻訳：{source}"
+  },
+  "mic": {
+    "dockLabel": "音声練習",
+    "titles": {
+      "read": ["一緒に読む", "ページがあなたの声についてきます"],
+      "ai": ["AIと読む", "声に出して読むと、AIが各単語を確認します"],
+      "memorize": ["暗記で唱える", "言うたびに単語が表示されます"]
+    },
+    "listening": "聞いています…",
+    "listeningSub": "自分のペースで声に出して読みましょう",
+    "finished": "完了",
+    "finishedRead": "最後まで読みました",
+    "finishedAccuracy": "正確さ {accuracy}%。タップしてもう一度",
+    "start": "マイクで読み始める",
+    "stop": "読むのをやめる",
+    "startOver": "最初からやり直す",
+    "peekAll": "すべてのアーヤを表示",
+    "hideAll": "すべてのアーヤを隠す",
+    "progress": "進み具合",
+    "askTitle": "マイクへのアクセスを許可",
+    "askBody": "Noor はマイクボタンがオンのときだけ聞き取ります。あなたの読みについていき、各単語を確認します。",
+    "askDismiss": "今はしない",
+    "askAllow": "マイクを許可",
+    "askDialogLabel": "マイクへのアクセス",
+    "deniedTitle": "マイクがブロックされています",
+    "deniedBody": "Noor にはまだあなたの声が聞こえません。マイクをオンに戻してから、もう一度お試しください。",
+    "deniedSteps": [
+      "ブラウザまたはスマートフォンの設定を開きます。",
+      "「サイトの設定」から「マイク」を開きます。",
+      "Noor に対して「許可」を選びます。"
+    ],
+    "deniedClose": "閉じる",
+    "deniedRetry": "もう一度試す",
+    "deniedDialogLabel": "マイクがブロックされています",
+    "preparing": "AIを準備しています…",
+    "preparingOpening": "この端末でモデルを開いています",
+    "preparingDownloading": "初回のみダウンロード、その後はオフラインで使えます · {percent}%",
+    "preparingProgress": "AIモデルのダウンロード",
+    "retry": "マイクをタップしてもう一度",
+    "errors": {
+      "not_configured": "読誦チェックはまだ設定されていません",
+      "needs_connection": "AIモデルをダウンロードするにはインターネットに接続してください",
+      "unsupported": "このブラウザでは読誦チェックを実行できません",
+      "storage_full": "この端末にはAIモデルを保存する空き容量が足りません",
+      "microphone_unavailable": "この端末にマイクが見つかりません",
+      "microphone_denied": "マイクがブロックされています",
+      "failed": "読誦チェックが予期せず停止しました"
+    },
+    "disclaimer": "自動のフィードバックは間違うことがあります。迷ったときは先生に確認しましょう。"
+  },
+  "report": {
+    "title": "セッションのレポート",
+    "progress": "{total} 語中 {done} 語",
+    "pronunciation": "発音",
+    "pronunciationNotes": {
+      "notStarted": "読み始めると、各単語をどれだけはっきり発音できているかがわかります。",
+      "readMode": "発音を確認するには「AIと読む」に切り替えてください。",
+      "excellent": "素晴らしい。発音がはっきりしています。",
+      "good": "いいですね。いくつかの単語はもう一度練習しましょう。",
+      "practice": "赤く表示された単語の練習を続けましょう。"
+    },
+    "wpmUnit": "語/分",
+    "speed": "話す速さ · {pace}",
+    "pace": { "notStarted": "未開始", "slow": "ゆっくり", "steady": "安定", "fast": "速い" },
+    "totalTime": "合計時間",
+    "correctWords": "正しい単語",
+    "wrongWords": "間違えた単語",
+    "skippedWords": "飛ばした単語",
+    "audioTitle": "自分の声を聞く",
+    "audioReady": "録音の準備ができました。全体または任意の1行を再生できます。",
+    "audioEmpty": "いくつか単語を読むと、ここに録音が表示されます。",
+    "audioViewLabel": "音声の表示",
+    "audioTabs": { "full": "全体の音声", "lines": "1行ずつ" },
+    "playFull": "録音全体を再生",
+    "pauseFull": "録音を一時停止",
+    "hearAyah": "アーヤ {ref} を聞く",
+    "ayah": "アーヤ {ref}",
+    "lineStatus": {
+      "notRead": "まだ読んでいません",
+      "inProgress": "進行中",
+      "recorded": "録音済み",
+      "perfect": "完璧",
+      "wrong": { "other": "間違い {count} 語" },
+      "skipped": { "other": "飛ばし {count} 語" }
+    }
+  },
+  "tafseer": {
+    "title": "タフスィール",
+    "open": "アーヤ {ref} のタフスィールを開く",
+    "close": "タフスィールを閉じる",
+    "openFullPage": "全画面で開く",
+    "source": "出典：{name}",
+    "comingSoonTitle": "タフスィールは近日公開",
+    "comingSoonBody": "このアーヤのタフスィールを追加しています。インシャーアッラー、近いうちにまたご覧ください。",
+    "pageTitle": "{surah} {ref} · タフスィール",
+    "backToSurah": "{surah} に戻る",
+    "previousAyah": "前のアーヤ",
+    "nextAyah": "次のアーヤ",
+    "ayahHeading": "{surah} · アーヤ {ref}",
+    "readFullSurah": "スーラ全体を読む"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "body": "お探しのページは存在しないか、移動しました。前のページに戻るか、ホームからやり直してください。",
+    "surahTitle": "スーラが見つかりません",
+    "surahBody": "このスーラはまだ利用できません。一覧から別のスーラを選んでください。",
+    "back": "戻る",
+    "home": "ホーム",
+    "browseSurahs": "スーラ一覧"
+  }
+}

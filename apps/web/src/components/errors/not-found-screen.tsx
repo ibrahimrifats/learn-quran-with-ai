@@ -7,7 +7,7 @@ import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 import { BackButton } from "./back-button";
@@ -21,8 +21,8 @@ interface NotFoundScreenProps {
   showBrowseSurahs?: boolean;
 }
 
-export function NotFoundScreen({ title, body, showBrowseSurahs = false }: NotFoundScreenProps) {
-  const text = getUiText();
+export async function NotFoundScreen({ title, body, showBrowseSurahs = false }: NotFoundScreenProps) {
+  const text = await getServerUiText();
 
   return (
     <>

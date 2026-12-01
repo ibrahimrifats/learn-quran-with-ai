@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Oxu. Anla. Süni intellektlə məşq et.",
+    "homeLabel": "Noor ana səhifə",
+    "description": "Quranı oxu, anla və süni intellektlə məşq et. Hamı üçün pulsuz."
+  },
+  "offline": {
+    "title": "İnternet bağlantısı yoxdur.",
+    "home": "Oxumaq yenə də mümkündür. Süni intellektlə məşq üçün internet lazımdır.",
+    "reader": "Oxumaq yenə də mümkündür. Süni intellektlə oxu və Əzbərlə rejimləri üçün internet lazımdır."
+  },
+  "nav": {
+    "home": "Ana səhifə",
+    "blog": "Bloq",
+    "logIn": "Daxil ol",
+    "menu": "Menyu",
+    "install": "Quraşdır",
+    "installLabel": "Tətbiqi quraşdır",
+    "mainLabel": "Əsas"
+  },
+  "install": {
+    "title": "Noor-u quraşdır",
+    "body": "Noor-u cihazına əlavə et ki, onu tətbiq kimi açasan və siqnal olmayanda da oxumağa davam edəsən.",
+    "action": "Tətbiqi quraşdır",
+    "iosTitle": "iPhone və ya iPad-də:",
+    "iosSteps": "Paylaş düyməsinə, sonra Əsas ekrana əlavə et seçiminə toxun.",
+    "dismiss": "İndi yox"
+  },
+  "language": {
+    "label": "Dil",
+    "change": "Dili dəyiş, {name}",
+    "search": "Dil axtar",
+    "empty": "Dil tapılmadı"
+  },
+  "hero": {
+    "titleLine1": "Quranı oxu.",
+    "titleLine2": "Süni intellektlə məşq et.",
+    "subtitle": "İstənilən surəni tap, öz tempinlə oxu və ya süni intellekt köməkçisi ilə məşq et. Hamı üçün pulsuz.",
+    "searchLabel": "Surə axtar",
+    "searchPlaceholder": "Ad, məna və ya nömrə ilə axtar",
+    "searchAction": "Axtar",
+    "practiceAction": "Süni intellektlə məşq et",
+    "freeBadge": "PULSUZ",
+    "browseAction": "Surələrə bax",
+    "stats": [
+      { "value": "114", "label": "surə" },
+      { "value": "6.236", "label": "ayə" },
+      { "value": "30", "label": "cüz" }
+    ]
+  },
+  "surahs": {
+    "title": "Surələr",
+    "filterLabel": "Nazil olma yerinə görə süz",
+    "filters": { "all": "Hamısı", "meccan": "Məkki", "medinan": "Mədəni" },
+    "columns": { "number": "#", "surah": "Surə", "ayat": "Ayələr", "revealed": "Nazil olub", "juz": "Cüz" },
+    "ayatUnit": "ayə",
+    "juzPrefix": "Cüz",
+    "startReading": "Oxumağa başla",
+    "readWithAi": "Süni intellektlə oxu",
+    "startReadingLabel": "{name} surəsini oxumağa başla",
+    "readWithAiLabel": "{name} surəsini süni intellektlə oxu",
+    "emptyTitle": "Surə tapılmadı",
+    "emptyBody": "Başqa yazılışı yoxla və ya nömrə, yaxud məna ilə axtar.",
+    "found": { "one": "{count} surə tapıldı", "other": "{count} surə tapıldı" },
+    "showing": "{total} surədən {shown} göstərilir",
+    "showMore": { "one": "Daha {count} surə göstər", "other": "Daha {count} surə göstər" }
+  },
+  "footer": {
+    "explore": "Kəşf et",
+    "practice": "Məşq",
+    "company": "Şirkət",
+    "allSurahs": "Bütün surələr",
+    "about": "Haqqımızda",
+    "contact": "Əlaqə",
+    "privacy": "Məxfilik",
+    "terms": "Şərtlər",
+    "copyright": "© {year} Noor. Bütün hüquqlar qorunur.",
+    "madeFor": "Dünyanın hər yerindəki oxucular üçün hazırlanıb."
+  },
+  "reader": {
+    "back": "Bütün surələrə qayıt",
+    "previousSurah": "Əvvəlki surə",
+    "nextSurah": "Növbəti surə",
+    "searchInSurah": "Surədə axtar",
+    "bookmarks": "Əlfəcinlər",
+    "settings": "Ayarlar",
+    "subtitle": "{meaning} · {ayat} ayə · {place} · Cüz {juz}",
+    "modeLabel": "Oxu rejimi",
+    "viewLabel": "Görünüş",
+    "modes": { "read": "Oxu", "ai": "Süni intellektlə oxu", "memorize": "Əzbərlə" },
+    "views": { "list": "Ərəbcə + Tərcümə", "flow": "Yalnız ərəbcə" },
+    "hints": {
+      "read": "Öz tempinlə oxu. Mikrofonu aç, səhifə səsini izləsin.",
+      "ai": "Ucadan oxu. Süni intellekt hər sözü düzgün, səhv və ya buraxılmış kimi qeyd edir.",
+      "memorize": "Ayələr gizlədilib. Hər söz onu oxuduqca görünür. Çətinlik çəksən Bax düyməsindən istifadə et."
+    },
+    "legendLabel": "Sözün vəziyyəti",
+    "legend": {
+      "correct": "Düzgün {count}",
+      "wrong": "Səhv {count}",
+      "skipped": "Buraxılmış {count}"
+    },
+    "peek": "Bax",
+    "hide": "Gizlət",
+    "peekLabel": "{ref} ayəsinə bax",
+    "ayahOptions": "{ref} ayəsinin seçimləri",
+    "translationCredit": "Tərcümə: {source}"
+  },
+  "mic": {
+    "dockLabel": "Səsli məşq",
+    "titles": {
+      "read": ["Birlikdə izlə", "Səhifə səsini izləyir"],
+      "ai": ["Süni intellektlə oxu", "Ucadan oxu. Süni intellekt hər sözü yoxlayır"],
+      "memorize": ["Əzbərdən oxu", "Hər söz onu dedikcə görünür"]
+    },
+    "listening": "Dinləyir…",
+    "listeningSub": "Öz tempinlə ucadan oxu",
+    "finished": "Bitdi",
+    "finishedRead": "Sona çatdın",
+    "finishedAccuracy": "Dəqiqlik {accuracy}%. Yenidən cəhd üçün toxun",
+    "start": "Mikrofonla oxumağa başla",
+    "stop": "Oxumağı dayandır",
+    "startOver": "Yenidən başla",
+    "peekAll": "Bütün ayələrə bax",
+    "hideAll": "Bütün ayələri gizlət",
+    "progress": "İrəliləyiş",
+    "askTitle": "Mikrofona icazə ver",
+    "askBody": "Noor yalnız mikrofon düyməsi açıq olanda dinləyir. Oxumağını izləyir və hər sözü yoxlayır.",
+    "askDismiss": "İndi yox",
+    "askAllow": "Mikrofona icazə ver",
+    "askDialogLabel": "Mikrofon icazəsi",
+    "deniedTitle": "Mikrofon bloklanıb",
+    "deniedBody": "Noor hələ səni eşitmir. Mikrofonu yenidən aç, sonra təkrar cəhd et.",
+    "deniedSteps": [
+      "Brauzerinin və ya telefonunun ayarlarını aç.",
+      "Sayt ayarlarına, sonra Mikrofon bölməsinə keç.",
+      "Noor üçün İcazə ver seç."
+    ],
+    "deniedClose": "Bağla",
+    "deniedRetry": "Yenidən cəhd et",
+    "deniedDialogLabel": "Mikrofon bloklanıb",
+    "preparing": "Süni intellekt hazırlanır…",
+    "preparingOpening": "Model bu cihazda açılır",
+    "preparingDownloading": "Bir dəfə yüklənir, sonra oflayn işləyir · {percent}%",
+    "preparingProgress": "Süni intellekt modelinin yüklənməsi",
+    "retry": "Yenidən cəhd üçün mikrofona toxun",
+    "errors": {
+      "not_configured": "Tilavət yoxlaması hələ qurulmayıb",
+      "needs_connection": "Süni intellekt modelini yükləmək üçün internetə qoşul",
+      "unsupported": "Bu brauzer tilavət yoxlamasını işlədə bilmir",
+      "storage_full": "Bu cihazda süni intellekt modeli üçün kifayət qədər yer yoxdur",
+      "microphone_unavailable": "Bu cihazda mikrofon tapılmadı",
+      "microphone_denied": "Mikrofon bloklanıb",
+      "failed": "Tilavət yoxlaması gözlənilmədən dayandı"
+    },
+    "disclaimer": "Avtomatik qiymətləndirmə səhv ola bilər. Şübhə olduqda müəllimə müraciət et."
+  },
+  "report": {
+    "title": "Sessiya hesabatı",
+    "progress": "{total} sözdən {done}",
+    "pronunciation": "Tələffüz",
+    "pronunciationNotes": {
+      "notStarted": "Hər sözü nə qədər aydın tələffüz etdiyini görmək üçün oxumağa başla.",
+      "readMode": "Tələffüzünü yoxlamaq üçün Süni intellektlə oxu rejiminə keç.",
+      "excellent": "Əla. Tələffüzün aydındır.",
+      "good": "Yaxşı. Bir neçə sözü yenidən oxumaq lazımdır.",
+      "practice": "Qırmızı ilə işarələnmiş sözlər üzərində məşq etməyə davam et."
+    },
+    "wpmUnit": "söz/dəq",
+    "speed": "Danışıq sürəti · {pace}",
+    "pace": { "notStarted": "başlanmayıb", "slow": "yavaş", "steady": "sabit", "fast": "sürətli" },
+    "totalTime": "Ümumi vaxt",
+    "correctWords": "Düzgün sözlər",
+    "wrongWords": "Səhv sözlər",
+    "skippedWords": "Buraxılmış sözlər",
+    "audioTitle": "Səsini dinlə",
+    "audioReady": "Qeydin hazırdır. Bütün oxunu və ya istənilən bir sətri dinlə.",
+    "audioEmpty": "Bir neçə söz oxu, qeydin burada görünəcək.",
+    "audioViewLabel": "Audio görünüşü",
+    "audioTabs": { "full": "Tam audio", "lines": "Sətir-sətir" },
+    "playFull": "Tam qeydini dinlə",
+    "pauseFull": "Qeydini dayandır",
+    "hearAyah": "{ref} ayəsini dinlə",
+    "ayah": "Ayə {ref}",
+    "lineStatus": {
+      "notRead": "Hələ oxunmayıb",
+      "inProgress": "Davam edir",
+      "recorded": "Qeydə alınıb",
+      "perfect": "Mükəmməl",
+      "wrong": { "one": "{count} səhv söz", "other": "{count} səhv söz" },
+      "skipped": { "one": "{count} buraxılmış söz", "other": "{count} buraxılmış söz" }
+    }
+  },
+  "tafseer": {
+    "title": "Təfsir",
+    "open": "{ref} ayəsinin təfsirini aç",
+    "close": "Təfsiri bağla",
+    "openFullPage": "Tam səhifəni aç",
+    "source": "Mənbə: {name}",
+    "comingSoonTitle": "Təfsir tezliklə",
+    "comingSoonBody": "Bu ayənin təfsirini əlavə edirik. Tezliklə yenidən bax, inşallah.",
+    "pageTitle": "{surah} {ref} · Təfsir",
+    "backToSurah": "{surah} surəsinə qayıt",
+    "previousAyah": "Əvvəlki ayə",
+    "nextAyah": "Növbəti ayə",
+    "ayahHeading": "{surah} · Ayə {ref}",
+    "readFullSurah": "Bütün surəni oxu"
+  },
+  "notFound": {
+    "title": "Səhifə tapılmadı",
+    "body": "Axtardığın səhifə mövcud deyil və ya köçürülüb. Geri qayıt və ya ana səhifədən yenidən başla.",
+    "surahTitle": "Surə tapılmadı",
+    "surahBody": "Bu surə hələ mövcud deyil. Siyahıdan başqasını seç.",
+    "back": "Geri qayıt",
+    "home": "Ana səhifə",
+    "browseSurahs": "Surələrə bax"
+  }
+}

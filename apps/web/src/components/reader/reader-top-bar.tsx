@@ -1,10 +1,11 @@
 import { Bookmark, ChevronDown, ChevronLeft, ChevronUp, Search, Settings } from "lucide-react";
 
 import { NoorLogo } from "@/components/brand/noor-logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { SurahDetail } from "@/types/quran";
 
 interface ReaderTopBarProps {
@@ -40,7 +41,7 @@ function SurahStepLink({
 }
 
 export function ReaderTopBar({ surah, previousSlug, nextSlug }: ReaderTopBarProps) {
-  const text = getUiText();
+  const text = useUiText();
   const place = text.surahs.filters[surah.revelationPlace];
 
   return (
@@ -52,7 +53,7 @@ export function ReaderTopBar({ surah, previousSlug, nextSlug }: ReaderTopBarProp
           </LocaleLink>
         </Button>
 
-        <NoorLogo compact className="ml-2 gap-2.5 max-tablet:hidden" />
+        <NoorLogo compact className="ms-2 gap-2.5 max-tablet:hidden" />
       </div>
 
       <div className="flex items-center justify-center gap-2">
@@ -75,6 +76,9 @@ export function ReaderTopBar({ surah, previousSlug, nextSlug }: ReaderTopBarProp
       </div>
 
       <div className="flex items-center justify-end gap-2">
+        {/* Switching here reloads this surah with the new language's translation. */}
+        <LanguageSwitcher compact />
+
         <Button variant="icon" size="icon" aria-label={text.reader.searchInSurah} className="max-tablet:hidden">
           <Search aria-hidden="true" className="size-[18px]" strokeWidth={2} />
         </Button>

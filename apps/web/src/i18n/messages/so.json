@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Akhri. Fahan. Ku tababar AI.",
+    "homeLabel": "Bogga hore ee Noor",
+    "description": "Akhri Quraanka, fahan, oo ku tababar AI. Bilaash qof walba."
+  },
+  "offline": {
+    "title": "Internet kuma xidhnid.",
+    "home": "Akhrintu weli way shaqaynaysaa. Tababarka AI wuxuu u baahan yahay internet.",
+    "reader": "Akhrintu weli way shaqaynaysaa. \"Ku akhri AI\" iyo \"Xifdi\" waxay u baahan yihiin internet."
+  },
+  "nav": {
+    "home": "Bogga hore",
+    "blog": "Blog",
+    "logIn": "Gal",
+    "menu": "Liiska",
+    "install": "Ku rakib",
+    "installLabel": "Ku rakib app-ka",
+    "mainLabel": "Muhiim"
+  },
+  "install": {
+    "title": "Ku rakib Noor",
+    "body": "Ku dar Noor qalabkaaga si aad ugu furto sida app oo kale, oo aad u sii akhrido xitaa marka aanad shabakad haysan.",
+    "action": "Ku rakib app-ka",
+    "iosTitle": "iPhone ama iPad:",
+    "iosSteps": "taabo Share, kadib Add to Home Screen.",
+    "dismiss": "Hadda maya"
+  },
+  "language": {
+    "label": "Luqadda",
+    "change": "Beddel luqadda, {name}",
+    "search": "Raadi luqado",
+    "empty": "Luqad lama helin"
+  },
+  "hero": {
+    "titleLine1": "Akhri Quraanka.",
+    "titleLine2": "Ku tababar AI.",
+    "subtitle": "Raadi suurad kasta, ku akhri xawaarahaaga, ama ku tababar saaxiib AI ah. Bilaash qof walba.",
+    "searchLabel": "Raadi suuradaha",
+    "searchPlaceholder": "Ku raadi magac, macne ama lambar",
+    "searchAction": "Raadi",
+    "practiceAction": "Ku tababar AI",
+    "freeBadge": "BILAASH",
+    "browseAction": "Daalaco suuradaha",
+    "stats": [
+      { "value": "114", "label": "suurad" },
+      { "value": "6,236", "label": "aayadood" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Suuradaha",
+    "filterLabel": "Ku kala sooc meesha ay ku soo degtay",
+    "filters": { "all": "Dhammaan", "meccan": "Makki", "medinan": "Madani" },
+    "columns": { "number": "#", "surah": "Suurad", "ayat": "Aayadood", "revealed": "Soo degtay", "juz": "Juz" },
+    "ayatUnit": "aayadood",
+    "juzPrefix": "Juz",
+    "startReading": "Bilow akhriska",
+    "readWithAi": "Ku akhri AI",
+    "startReadingLabel": "Bilow akhriska {name}",
+    "readWithAiLabel": "{name} ku akhri AI",
+    "emptyTitle": "Suurad lama helin",
+    "emptyBody": "Isku day higgaad kale, ama ku raadi lambar ama macne.",
+    "found": { "one": "{count} suurad ayaa la helay", "other": "{count} suuradood ayaa la helay" },
+    "showing": "Waxaa la muujinayaa {shown} ka mid ah {total} suuradood",
+    "showMore": { "one": "Muuji {count} suurad oo kale", "other": "Muuji {count} suuradood oo kale" }
+  },
+  "footer": {
+    "explore": "Sahami",
+    "practice": "Tababar",
+    "company": "Shirkadda",
+    "allSurahs": "Dhammaan suuradaha",
+    "about": "Nagu saabsan",
+    "contact": "La xidhiidh",
+    "privacy": "Asturnaanta",
+    "terms": "Shuruudaha",
+    "copyright": "© {year} Noor. Xuquuqda oo dhan way dhowran tahay.",
+    "madeFor": "Waxaa loo sameeyay akhristayaasha adduunka oo dhan."
+  },
+  "reader": {
+    "back": "Ku noqo dhammaan suuradaha",
+    "previousSurah": "Suuradda hore",
+    "nextSurah": "Suuradda xigta",
+    "searchInSurah": "Ka raadi suuradda",
+    "bookmarks": "Calaamadaha",
+    "settings": "Dejinta",
+    "subtitle": "{meaning} · {ayat} aayadood · {place} · Juz {juz}",
+    "modeLabel": "Habka akhriska",
+    "viewLabel": "Muuqaalka",
+    "modes": { "read": "Akhri", "ai": "Ku akhri AI", "memorize": "Xifdi" },
+    "views": { "list": "Carabi + Turjumaad", "flow": "Carabi keliya" },
+    "hints": {
+      "read": "Ku akhri xawaarahaaga. Shid makarafoonka, boggana wuxuu raacayaa codkaaga.",
+      "ai": "Kor u akhri. AI wuxuu erey kasta u calaamadeeyaa sax, khalad ama laga booday.",
+      "memorize": "Aayadaha waa la qariyay. Erey kasta wuu soo baxaa marka aad akhrido. Isticmaal Eeg haddii aad xayirantid."
+    },
+    "legendLabel": "Xaaladda ereyga",
+    "legend": {
+      "correct": "Sax {count}",
+      "wrong": "Khalad {count}",
+      "skipped": "Laga booday {count}"
+    },
+    "peek": "Eeg",
+    "hide": "Qari",
+    "peekLabel": "Eeg aayadda {ref}",
+    "ayahOptions": "Doorashooyinka aayadda {ref}",
+    "translationCredit": "Turjumaad: {source}"
+  },
+  "mic": {
+    "dockLabel": "Tababarka codka",
+    "titles": {
+      "read": ["La soco", "Boggu wuxuu raacayaa codkaaga"],
+      "ai": ["Ku akhri AI", "Kor u akhri. AI wuxuu hubiyaa erey kasta"],
+      "memorize": ["Ka akhri xifdi", "Erey kasta wuu soo baxaa marka aad tidhaahdo"]
+    },
+    "listening": "Waa dhegaysanayaa…",
+    "listeningSub": "Kor u akhri xawaarahaaga",
+    "finished": "Waa dhammaatay",
+    "finishedRead": "Waxaad gaadhay dhammaadka",
+    "finishedAccuracy": "Saxnaanta {accuracy}%. Taabo si aad mar kale isugu daydo",
+    "start": "Ku bilow akhriska makarafoonka",
+    "stop": "Jooji akhriska",
+    "startOver": "Dib u bilow",
+    "peekAll": "Eeg dhammaan aayadaha",
+    "hideAll": "Qari dhammaan aayadaha",
+    "progress": "Horumarka",
+    "askTitle": "Oggolow makarafoonka",
+    "askBody": "Noor wuxuu dhegaystaa oo keliya marka badhanka makarafoonku shidan yahay. Wuxuu raacaa akhriskaaga oo hubiyaa erey kasta.",
+    "askDismiss": "Hadda maya",
+    "askAllow": "Oggolow makarafoonka",
+    "askDialogLabel": "Gelitaanka makarafoonka",
+    "deniedTitle": "Makarafoonka waa la xannibay",
+    "deniedBody": "Noor weli kuma maqli karo. Dib u shid makarafoonka, kadib isku day mar kale.",
+    "deniedSteps": [
+      "Fur dejinta browser-kaaga ama taleefankaaga.",
+      "Tag Site settings, kadib Microphone.",
+      "Dooro Allow ee Noor."
+    ],
+    "deniedClose": "Xidh",
+    "deniedRetry": "Isku day mar kale",
+    "deniedDialogLabel": "Makarafoonka waa xannibban yahay",
+    "preparing": "AI-ga waa la diyaarinayaa…",
+    "preparingOpening": "Moodelka waa laga furayaa qalabkan",
+    "preparingDownloading": "Hal mar ayaa la soo dejinayaa, kadibna internet la'aan ayuu shaqeeyaa · {percent}%",
+    "preparingProgress": "Soo dejinta moodelka AI",
+    "retry": "Taabo makarafoonka si aad mar kale isugu daydo",
+    "errors": {
+      "not_configured": "Hubinta tilaawadda weli lama dejin",
+      "needs_connection": "Ku xidh internet-ka si aad u soo dejiso moodelka AI",
+      "unsupported": "Browser-kan ma socodsiin karo hubinta tilaawadda",
+      "storage_full": "Qalabkan kuma filna meel loogu talagalay moodelka AI",
+      "microphone_unavailable": "Makarafoon laguma helin qalabkan",
+      "microphone_denied": "Makarafoonka waa la xannibay",
+      "failed": "Hubinta tilaawadda si lama filaan ah ayay u istaagtay"
+    },
+    "disclaimer": "Jawaab-celinta tooska ah way khaldami kartaa. Haddii aad shaki qabto, la xaqiiji macallin."
+  },
+  "report": {
+    "title": "Warbixinta fadhiga",
+    "progress": "{done} ka mid ah {total} erey",
+    "pronunciation": "Ku dhawaaqista",
+    "pronunciationNotes": {
+      "notStarted": "Bilow akhriska si aad u aragto sida aad erey kasta si cad ugu dhawaaqdo.",
+      "readMode": "U beddel \"Ku akhri AI\" si aad u hubiso ku dhawaaqistaada.",
+      "excellent": "Aad u fiican. Ku dhawaaqistaadu way cad tahay.",
+      "good": "Fiican. Ereyo yar ayaa u baahan isku day kale.",
+      "practice": "Sii wad ku tababarka ereyada lagu calaamadeeyay casaanka."
+    },
+    "wpmUnit": "erey/daq",
+    "speed": "Xawaaraha hadalka · {pace}",
+    "pace": { "notStarted": "lama bilaabin", "slow": "gaabis", "steady": "dhexdhexaad", "fast": "degdeg" },
+    "totalTime": "Wadarta waqtiga",
+    "correctWords": "Ereyada saxda ah",
+    "wrongWords": "Ereyada khaldan",
+    "skippedWords": "Ereyada laga booday",
+    "audioTitle": "Maqal codkaaga",
+    "audioReady": "Duubistaadu waa diyaar. Daar akhriska oo dhan ama sadar kasta.",
+    "audioEmpty": "Akhri dhawr erey, duubistaaduna halkan ayay ka soo muuqan doontaa.",
+    "audioViewLabel": "Muuqaalka codka",
+    "audioTabs": { "full": "Codka oo dhammaystiran", "lines": "Sadar sadar" },
+    "playFull": "Daar duubistaada oo dhammaystiran",
+    "pauseFull": "Hakad geli duubistaada",
+    "hearAyah": "Maqal aayadda {ref}",
+    "ayah": "Aayadda {ref}",
+    "lineStatus": {
+      "notRead": "Weli lama akhrin",
+      "inProgress": "Socda",
+      "recorded": "La duubay",
+      "perfect": "Kaamil",
+      "wrong": { "one": "{count} erey oo khaldan", "other": "{count} erey oo khaldan" },
+      "skipped": { "one": "{count} erey oo laga booday", "other": "{count} erey oo laga booday" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiir",
+    "open": "Fur tafsiirka aayadda {ref}",
+    "close": "Xidh tafsiirka",
+    "openFullPage": "Fur bogga oo dhan",
+    "source": "Isha: {name}",
+    "comingSoonTitle": "Tafsiirku dhawaan ayuu imanayaa",
+    "comingSoonBody": "Waxaan ku darraynaa tafsiirka aayaddan. Dhawaan soo noqo, haddii Alle idmo.",
+    "pageTitle": "{surah} {ref} · Tafsiir",
+    "backToSurah": "Ku noqo {surah}",
+    "previousAyah": "Aayadda hore",
+    "nextAyah": "Aayadda xigta",
+    "ayahHeading": "{surah} · Aayadda {ref}",
+    "readFullSurah": "Akhri suuradda oo dhan"
+  },
+  "notFound": {
+    "title": "Bogga lama helin",
+    "body": "Bogga aad raadinayso ma jiro ama waa la wareejiyay. Dib u noqo, ama ka bilow bogga hore.",
+    "surahTitle": "Suuradda lama helin",
+    "surahBody": "Suuraddan weli lama heli karo. Liiska ka dooro mid kale.",
+    "back": "Dib u noqo",
+    "home": "Bogga hore",
+    "browseSurahs": "Daalaco suuradaha"
+  }
+}

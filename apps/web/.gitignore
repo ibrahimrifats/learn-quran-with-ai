@@ -45,3 +45,9 @@ pnpm-lock.yaml
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated Quran data: rebuild with `pnpm data:translations <csv-folder>`.
+# Only Arabic + English Saheeh (~4 MB) are committed, as the default text a
+# fresh clone always has; the other 76 translations (~150 MB) stay out of git.
+/public/quran/translations/*
+!/public/quran/translations/english_saheeh/

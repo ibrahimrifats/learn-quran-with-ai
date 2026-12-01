@@ -1,0 +1,98 @@
+import type en from "@/i18n/messages/en.json";
+
+import { format, formatPlural, type PluralForms } from "./format";
+
+/**
+ * The shape every `src/i18n/messages/{code}.json` follows. `en.json` is the
+ * source of truth: add a key there first, then translate it.
+ */
+export type Messages = typeof en;
+
+/**
+ * Turns plain JSON messages into the object components use, e.g.
+ * `text.surahs.found(3)`. Messages with placeholders become functions here,
+ * so components never deal with formatting, and the JSON stays data that
+ * can be sent from the server to the browser.
+ *
+ * Pure and small: safe to run on the server and in the browser.
+ */
+export function buildUiText(messages: Messages, locale: string) {
+  const m = messages;
+  const plural = (forms: PluralForms, count: number) => formatPlural(locale, forms, count);
+
+  return {
+    ...m,
+
+    language: {
+      ...m.language,
+      change: (name: string) => format(m.language.change, { name }),
+    },
+
+    surahs: {
+      ...m.surahs,
+      startReadingLabel: (name: string) => format(m.surahs.startReadingLabel, { name }),
+      readWithAiLabel: (name: string) => format(m.surahs.readWithAiLabel, { name }),
+      found: (count: number) => plural(m.surahs.found, count),
+      showing: (shown: number, total: number) => format(m.surahs.showing, { shown, total }),
+      showMore: (count: number) => plural(m.surahs.showMore, count),
+    },
+
+    footer: {
+      ...m.footer,
+      copyright: (year: number) => format(m.footer.copyright, { year }),
+    },
+
+    reader: {
+      ...m.reader,
+      subtitle: (meaning: string, ayat: number, place: string, juz: number) =>
+        format(m.reader.subtitle, { meaning, ayat, place, juz }),
+      legend: {
+        correct: (count: number) => format(m.reader.legend.correct, { count }),
+        wrong: (count: number) => format(m.reader.legend.wrong, { count }),
+        skipped: (count: number) => format(m.reader.legend.skipped, { count }),
+      },
+      peekLabel: (ref: string) => format(m.reader.peekLabel, { ref }),
+      ayahOptions: (ref: string) => format(m.reader.ayahOptions, { ref }),
+      translationCredit: (source: string) => format(m.reader.translationCredit, { source }),
+    },
+
+    mic: {
+      ...m.mic,
+      finishedAccuracy: (accuracy: number) => format(m.mic.finishedAccuracy, { accuracy }),
+      preparingDetail: (percent: number | null) =>
+        percent === null || percent >= 100
+          ? m.mic.preparingOpening
+          : format(m.mic.preparingDownloading, { percent }),
+    },
+
+    report: {
+      ...m.report,
+      progress: (done: number, total: number) => format(m.report.progress, { done, total }),
+      speed: (pace: string) => format(m.report.speed, { pace }),
+      hearAyah: (ref: string) => format(m.report.hearAyah, { ref }),
+      ayah: (ref: string) => format(m.report.ayah, { ref }),
+      lineStatus: {
+        ...m.report.lineStatus,
+        wrong: (count: number) => plural(m.report.lineStatus.wrong, count),
+        skipped: (count: number) => plural(m.report.lineStatus.skipped, count),
+      },
+    },
+
+    auth: {
+      ...m.auth,
+      accountLabel: (name: string) => format(m.auth.accountLabel, { name }),
+      signedInAs: (email: string) => format(m.auth.signedInAs, { email }),
+    },
+
+    tafseer: {
+      ...m.tafseer,
+      open: (ref: string) => format(m.tafseer.open, { ref }),
+      source: (name: string) => format(m.tafseer.source, { name }),
+      pageTitle: (surah: string, ref: string) => format(m.tafseer.pageTitle, { surah, ref }),
+      backToSurah: (surah: string) => format(m.tafseer.backToSurah, { surah }),
+      ayahHeading: (surah: string, ref: string) => format(m.tafseer.ayahHeading, { surah, ref }),
+    },
+  };
+}
+
+export type UiText = ReturnType<typeof buildUiText>;

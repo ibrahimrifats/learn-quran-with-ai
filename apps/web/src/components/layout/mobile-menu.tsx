@@ -7,12 +7,12 @@ import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
-import { headerLinks } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { getHeaderLinks } from "@/config/site-navigation";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 export function MobileMenu({ className }: { className?: string }) {
-  const text = getUiText();
+  const text = useUiText();
 
   return (
     <Popover>
@@ -24,7 +24,7 @@ export function MobileMenu({ className }: { className?: string }) {
 
       <PopoverContent className={cn("p-2", layoutClasses.popover.mobileMenu)}>
         <nav aria-label={text.nav.menu}>
-          {headerLinks.map((link) => (
+          {getHeaderLinks(text).map((link) => (
             <PopoverClose asChild key={link.href}>
               <LocaleLink
                 href={link.href}

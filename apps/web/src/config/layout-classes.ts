@@ -23,6 +23,11 @@ export const layoutClasses = {
     install: "w-[min(340px,calc(100vw-32px))]",
     mobileMenu: "w-[min(280px,calc(100vw-32px))]",
     language: "w-[min(320px,calc(100vw-32px))]",
+    account: "w-[min(280px,calc(100vw-32px))]",
+  },
+
+  auth: {
+    card: "w-full max-w-[420px]",
   },
 
   surahTable: {

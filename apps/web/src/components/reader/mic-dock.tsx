@@ -2,7 +2,8 @@ import { Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import type { UiText } from "@/i18n/ui-text/build-ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import type { ReaderSession } from "./hooks/use-reader-session";
@@ -17,8 +18,8 @@ function toPercent(progress: number | null) {
   return progress === null ? null : Math.round(progress * 100);
 }
 
-function getDockCopy(session: ReaderSession) {
-  const text = getUiText();
+// Text is passed in (not read here) because hooks only work inside components.
+function getDockCopy(session: ReaderSession, text: UiText) {
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
@@ -41,8 +42,8 @@ function getDockCopy(session: ReaderSession) {
 }
 
 export function MicDock({ session, className }: MicDockProps) {
-  const text = getUiText();
-  const [title, subtitle] = getDockCopy(session);
+  const text = useUiText();
+  const [title, subtitle] = getDockCopy(session, text);
   const { isListening, stats, permissionDialog, engineState } = session;
 
   const isPreparing = engineState.status === "loading";

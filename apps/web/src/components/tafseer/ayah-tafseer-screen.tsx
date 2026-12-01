@@ -7,7 +7,7 @@ import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 import type { Ayah, SurahDetail, Tafseer } from "@/types/quran";
 
@@ -57,8 +57,8 @@ function AyahStepLink({
   );
 }
 
-export function AyahTafseerScreen({ surah, ayah, tafseer }: AyahTafseerScreenProps) {
-  const text = getUiText();
+export async function AyahTafseerScreen({ surah, ayah, tafseer }: AyahTafseerScreenProps) {
+  const text = await getServerUiText();
   const reference = `${surah.number}:${ayah.number}`;
   const isFirst = ayah.number === 1;
   const isLast = ayah.number === surah.ayahCount;

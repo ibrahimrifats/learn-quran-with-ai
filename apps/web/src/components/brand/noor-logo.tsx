@@ -1,7 +1,9 @@
+"use client";
+
 import Image from "next/image";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 const LOGO_SOURCES = {
@@ -47,7 +49,7 @@ export function NoorLogo({
   hideNameOnMobile = false,
   className,
 }: NoorLogoProps) {
-  const text = getUiText();
+  const text = useUiText();
 
   return (
     <LocaleLink

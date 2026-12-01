@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Läs. Förstå. Öva med AI.",
+    "homeLabel": "Noor startsida",
+    "description": "Läs Koranen, förstå den och öva med AI. Gratis för alla."
+  },
+  "offline": {
+    "title": "Du är offline.",
+    "home": "Läsningen fungerar fortfarande. Övning med AI kräver internet.",
+    "reader": "Läsningen fungerar fortfarande. Läs med AI och Memorera kräver internet."
+  },
+  "nav": {
+    "home": "Hem",
+    "blog": "Blogg",
+    "logIn": "Logga in",
+    "menu": "Meny",
+    "install": "Installera",
+    "installLabel": "Installera appen",
+    "mainLabel": "Huvudmeny"
+  },
+  "install": {
+    "title": "Installera Noor",
+    "body": "Lägg till Noor på din enhet så öppnas den som en app och du kan läsa vidare även utan täckning.",
+    "action": "Installera appen",
+    "iosTitle": "På iPhone eller iPad:",
+    "iosSteps": "tryck på Dela och sedan Lägg till på hemskärmen.",
+    "dismiss": "Inte nu"
+  },
+  "language": {
+    "label": "Språk",
+    "change": "Byt språk, {name}",
+    "search": "Sök språk",
+    "empty": "Inget språk hittades"
+  },
+  "hero": {
+    "titleLine1": "Läs Koranen.",
+    "titleLine2": "Öva med AI.",
+    "subtitle": "Sök efter valfri sura, läs i din egen takt eller öva med en AI-kompanjon. Gratis för alla.",
+    "searchLabel": "Sök suror",
+    "searchPlaceholder": "Sök på namn, betydelse eller nummer",
+    "searchAction": "Sök",
+    "practiceAction": "Öva med AI",
+    "freeBadge": "GRATIS",
+    "browseAction": "Bläddra bland suror",
+    "stats": [
+      { "value": "114", "label": "suror" },
+      { "value": "6 236", "label": "verser" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Suror",
+    "filterLabel": "Filtrera efter uppenbarelseplats",
+    "filters": { "all": "Alla", "meccan": "Mekkanska", "medinan": "Medinska" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Verser", "revealed": "Uppenbarad", "juz": "Juz" },
+    "ayatUnit": "verser",
+    "juzPrefix": "Juz",
+    "startReading": "Börja läsa",
+    "readWithAi": "Läs med AI",
+    "startReadingLabel": "Börja läsa {name}",
+    "readWithAiLabel": "Läs {name} med AI",
+    "emptyTitle": "Ingen sura hittades",
+    "emptyBody": "Prova en annan stavning, eller sök på nummer eller betydelse.",
+    "found": { "one": "{count} sura hittades", "other": "{count} suror hittades" },
+    "showing": "Visar {shown} av {total} suror",
+    "showMore": { "one": "Visa {count} sura till", "other": "Visa {count} suror till" }
+  },
+  "footer": {
+    "explore": "Utforska",
+    "practice": "Öva",
+    "company": "Företaget",
+    "allSurahs": "Alla suror",
+    "about": "Om oss",
+    "contact": "Kontakt",
+    "privacy": "Integritet",
+    "terms": "Villkor",
+    "copyright": "© {year} Noor. Alla rättigheter förbehållna.",
+    "madeFor": "Gjord för läsare över hela världen."
+  },
+  "reader": {
+    "back": "Tillbaka till alla suror",
+    "previousSurah": "Föregående sura",
+    "nextSurah": "Nästa sura",
+    "searchInSurah": "Sök i suran",
+    "bookmarks": "Bokmärken",
+    "settings": "Inställningar",
+    "subtitle": "{meaning} · {ayat} verser · {place} · Juz {juz}",
+    "modeLabel": "Läsläge",
+    "viewLabel": "Visning",
+    "modes": { "read": "Läs", "ai": "Läs med AI", "memorize": "Memorera" },
+    "views": { "list": "Arabiska + översättning", "flow": "Endast arabiska" },
+    "hints": {
+      "read": "Läs i din egen takt. Slå på mikrofonen så följer sidan din röst.",
+      "ai": "Läs högt. AI markerar varje ord som rätt, fel eller överhoppat.",
+      "memorize": "Verserna är dolda. Varje ord visas när du reciterar det. Använd Kika om du kör fast."
+    },
+    "legendLabel": "Ordstatus",
+    "legend": {
+      "correct": "Rätt {count}",
+      "wrong": "Fel {count}",
+      "skipped": "Överhoppade {count}"
+    },
+    "peek": "Kika",
+    "hide": "Dölj",
+    "peekLabel": "Kika på vers {ref}",
+    "ayahOptions": "Alternativ för vers {ref}",
+    "translationCredit": "Översättning: {source}"
+  },
+  "mic": {
+    "dockLabel": "Röstövning",
+    "titles": {
+      "read": ["Följ med", "Sidan följer din röst"],
+      "ai": ["Läs med AI", "Läs högt. AI kontrollerar varje ord"],
+      "memorize": ["Recitera ur minnet", "Varje ord visas när du säger det"]
+    },
+    "listening": "Lyssnar…",
+    "listeningSub": "Läs högt i din egen takt",
+    "finished": "Klart",
+    "finishedRead": "Du har nått slutet",
+    "finishedAccuracy": "Träffsäkerhet {accuracy} %. Tryck för att försöka igen",
+    "start": "Börja läsa med mikrofonen",
+    "stop": "Sluta läsa",
+    "startOver": "Börja om",
+    "peekAll": "Kika på alla verser",
+    "hideAll": "Dölj alla verser",
+    "progress": "Framsteg",
+    "askTitle": "Tillåt åtkomst till mikrofonen",
+    "askBody": "Noor lyssnar bara medan mikrofonknappen är på. Den följer din läsning och kontrollerar varje ord.",
+    "askDismiss": "Inte nu",
+    "askAllow": "Tillåt mikrofon",
+    "askDialogLabel": "Mikrofonåtkomst",
+    "deniedTitle": "Mikrofonen är blockerad",
+    "deniedBody": "Noor kan inte höra dig än. Slå på mikrofonen igen och försök sedan på nytt.",
+    "deniedSteps": [
+      "Öppna inställningarna i webbläsaren eller telefonen.",
+      "Gå till Webbplatsinställningar och sedan Mikrofon.",
+      "Välj Tillåt för Noor."
+    ],
+    "deniedClose": "Stäng",
+    "deniedRetry": "Försök igen",
+    "deniedDialogLabel": "Mikrofonen är blockerad",
+    "preparing": "Gör AI:n redo…",
+    "preparingOpening": "Öppnar modellen på den här enheten",
+    "preparingDownloading": "Laddas ner en gång, sedan fungerar den offline · {percent} %",
+    "preparingProgress": "Nedladdning av AI-modellen",
+    "retry": "Tryck på mikrofonen för att försöka igen",
+    "errors": {
+      "not_configured": "Recitationskontrollen är inte konfigurerad än",
+      "needs_connection": "Anslut till internet för att ladda ner AI-modellen",
+      "unsupported": "Den här webbläsaren kan inte köra recitationskontrollen",
+      "storage_full": "Det finns inte tillräckligt med lagringsutrymme på enheten för AI-modellen",
+      "microphone_unavailable": "Ingen mikrofon hittades på den här enheten",
+      "microphone_denied": "Mikrofonen är blockerad",
+      "failed": "Recitationskontrollen stoppades oväntat"
+    },
+    "disclaimer": "Automatisk återkoppling kan vara fel. Fråga en lärare om du är osäker."
+  },
+  "report": {
+    "title": "Sessionsrapport",
+    "progress": "{done} av {total} ord",
+    "pronunciation": "Uttal",
+    "pronunciationNotes": {
+      "notStarted": "Börja läsa för att se hur tydligt du uttalar varje ord.",
+      "readMode": "Byt till Läs med AI för att kontrollera ditt uttal.",
+      "excellent": "Utmärkt. Ditt uttal är tydligt.",
+      "good": "Bra. Några ord behöver ett nytt försök.",
+      "practice": "Fortsätt öva på orden som är markerade i rött."
+    },
+    "wpmUnit": "ord/min",
+    "speed": "Taltempo · {pace}",
+    "pace": { "notStarted": "inte påbörjat", "slow": "långsamt", "steady": "jämnt", "fast": "snabbt" },
+    "totalTime": "Total tid",
+    "correctWords": "Rätta ord",
+    "wrongWords": "Felaktiga ord",
+    "skippedWords": "Överhoppade ord",
+    "audioTitle": "Hör din röst",
+    "audioReady": "Din inspelning är klar. Spela upp hela läsningen eller valfri rad.",
+    "audioEmpty": "Läs några ord så visas din inspelning här.",
+    "audioViewLabel": "Ljudvy",
+    "audioTabs": { "full": "Hela ljudet", "lines": "Rad för rad" },
+    "playFull": "Spela upp hela inspelningen",
+    "pauseFull": "Pausa inspelningen",
+    "hearAyah": "Hör vers {ref}",
+    "ayah": "Vers {ref}",
+    "lineStatus": {
+      "notRead": "Inte läst än",
+      "inProgress": "Pågår",
+      "recorded": "Inspelad",
+      "perfect": "Perfekt",
+      "wrong": { "one": "{count} fel ord", "other": "{count} fel ord" },
+      "skipped": { "one": "{count} överhoppat ord", "other": "{count} överhoppade ord" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Öppna tafsir för vers {ref}",
+    "close": "Stäng tafsir",
+    "openFullPage": "Öppna hela sidan",
+    "source": "Källa: {name}",
+    "comingSoonTitle": "Tafsir kommer snart",
+    "comingSoonBody": "Vi lägger till tafsir för den här versen. Titta in snart igen, inshallah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Tillbaka till {surah}",
+    "previousAyah": "Föregående vers",
+    "nextAyah": "Nästa vers",
+    "ayahHeading": "{surah} · Vers {ref}",
+    "readFullSurah": "Läs hela suran"
+  },
+  "notFound": {
+    "title": "Sidan hittades inte",
+    "body": "Sidan du letar efter finns inte eller har flyttats. Gå tillbaka eller börja om från startsidan.",
+    "surahTitle": "Suran hittades inte",
+    "surahBody": "Den här suran är inte tillgänglig än. Välj en annan i listan.",
+    "back": "Gå tillbaka",
+    "home": "Hem",
+    "browseSurahs": "Bläddra bland suror"
+  }
+}

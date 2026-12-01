@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "ያንብቡ። ይረዱ። በAI ይለማመዱ።",
+    "homeLabel": "የNoor መነሻ ገጽ",
+    "description": "ቁርኣንን ያንብቡ፣ ይረዱ፣ በAI ይለማመዱ። ለሁሉም በነጻ።"
+  },
+  "offline": {
+    "title": "ከመስመር ውጭ ነዎት።",
+    "home": "ማንበብ አሁንም ይሰራል። የAI ልምምድ ኢንተርኔት ይፈልጋል።",
+    "reader": "ማንበብ አሁንም ይሰራል። በAI ማንበብ እና ሂፍዝ ኢንተርኔት ይፈልጋሉ።"
+  },
+  "nav": {
+    "home": "መነሻ",
+    "blog": "ብሎግ",
+    "logIn": "ግባ",
+    "menu": "ምናሌ",
+    "install": "ጫን",
+    "installLabel": "መተግበሪያውን ጫን",
+    "mainLabel": "ዋና"
+  },
+  "install": {
+    "title": "Noorን ይጫኑ",
+    "body": "Noorን ወደ መሳሪያዎ ያክሉ፤ እንደ መተግበሪያ ይክፈቱት፣ ኔትወርክ በሌለበትም ማንበብ ይቀጥሉ።",
+    "action": "መተግበሪያውን ጫን",
+    "iosTitle": "በiPhone ወይም iPad ላይ፦",
+    "iosSteps": "Share ን ይንኩ፣ ከዚያ Add to Home Screen ን ይምረጡ።",
+    "dismiss": "አሁን አይደለም"
+  },
+  "language": {
+    "label": "ቋንቋ",
+    "change": "ቋንቋ ቀይር፣ {name}",
+    "search": "ቋንቋ ፈልግ",
+    "empty": "ምንም ቋንቋ አልተገኘም"
+  },
+  "hero": {
+    "titleLine1": "ቁርኣንን ያንብቡ።",
+    "titleLine2": "በAI ይለማመዱ።",
+    "subtitle": "ማንኛውንም ሱራ ይፈልጉ፣ በራስዎ ፍጥነት ያንብቡ፣ ወይም ከAI አጋር ጋር ይለማመዱ። ለሁሉም በነጻ።",
+    "searchLabel": "ሱራዎችን ፈልግ",
+    "searchPlaceholder": "በስም፣ በትርጉም ወይም በቁጥር ይፈልጉ",
+    "searchAction": "ፈልግ",
+    "practiceAction": "በAI ይለማመዱ",
+    "freeBadge": "ነጻ",
+    "browseAction": "ሱራዎችን ይመልከቱ",
+    "stats": [
+      { "value": "114", "label": "ሱራዎች" },
+      { "value": "6,236", "label": "አያት" },
+      { "value": "30", "label": "ጁዝ" }
+    ]
+  },
+  "surahs": {
+    "title": "ሱራዎች",
+    "filterLabel": "በወረደበት ቦታ አጣራ",
+    "filters": { "all": "ሁሉም", "meccan": "መካ", "medinan": "መዲና" },
+    "columns": { "number": "#", "surah": "ሱራ", "ayat": "አያት", "revealed": "የወረደበት", "juz": "ጁዝ" },
+    "ayatUnit": "አያት",
+    "juzPrefix": "ጁዝ",
+    "startReading": "ማንበብ ጀምር",
+    "readWithAi": "በAI አንብብ",
+    "startReadingLabel": "{name} ማንበብ ጀምር",
+    "readWithAiLabel": "{name}ን በAI አንብብ",
+    "emptyTitle": "ምንም ሱራ አልተገኘም",
+    "emptyBody": "የተለየ አጻጻፍ ይሞክሩ፣ ወይም በቁጥር ወይም በትርጉም ይፈልጉ።",
+    "found": { "one": "{count} ሱራ ተገኝቷል", "other": "{count} ሱራዎች ተገኝተዋል" },
+    "showing": "ከ{total} ሱራዎች {shown} እየታዩ ነው",
+    "showMore": { "one": "ተጨማሪ {count} ሱራ አሳይ", "other": "ተጨማሪ {count} ሱራዎች አሳይ" }
+  },
+  "footer": {
+    "explore": "ያስሱ",
+    "practice": "ልምምድ",
+    "company": "ድርጅት",
+    "allSurahs": "ሁሉም ሱራዎች",
+    "about": "ስለ እኛ",
+    "contact": "ያግኙን",
+    "privacy": "ግላዊነት",
+    "terms": "ውሎች",
+    "copyright": "© {year} Noor። መብቱ በሕግ የተጠበቀ ነው።",
+    "madeFor": "በዓለም ዙሪያ ላሉ አንባቢዎች የተሰራ።"
+  },
+  "reader": {
+    "back": "ወደ ሁሉም ሱራዎች ተመለስ",
+    "previousSurah": "ቀዳሚ ሱራ",
+    "nextSurah": "ቀጣይ ሱራ",
+    "searchInSurah": "በሱራው ውስጥ ፈልግ",
+    "bookmarks": "ዕልባቶች",
+    "settings": "ቅንብሮች",
+    "subtitle": "{meaning} · {ayat} አያት · {place} · ጁዝ {juz}",
+    "modeLabel": "የንባብ ሁነታ",
+    "viewLabel": "ማሳያ",
+    "modes": { "read": "አንብብ", "ai": "በAI አንብብ", "memorize": "ሂፍዝ" },
+    "views": { "list": "ዐረብኛ + ትርጉም", "flow": "ዐረብኛ ብቻ" },
+    "hints": {
+      "read": "በራስዎ ፍጥነት ያንብቡ። ማይክሮፎኑን ያብሩ፣ ገጹ ድምጽዎን ይከተላል።",
+      "ai": "ጮክ ብለው ያንብቡ። AI እያንዳንዱን ቃል ትክክል፣ ስህተት ወይም የተዘለለ ብሎ ምልክት ያደርጋል።",
+      "memorize": "አያቶቹ ተደብቀዋል። እያንዳንዱ ቃል ሲቀሩት ይታያል። ከተቸገሩ ተመልከት ይጠቀሙ።"
+    },
+    "legendLabel": "የቃል ሁኔታ",
+    "legend": {
+      "correct": "ትክክል {count}",
+      "wrong": "ስህተት {count}",
+      "skipped": "የተዘለለ {count}"
+    },
+    "peek": "ተመልከት",
+    "hide": "ደብቅ",
+    "peekLabel": "አያ {ref}ን ተመልከት",
+    "ayahOptions": "የአያ {ref} አማራጮች",
+    "translationCredit": "ትርጉም፦ {source}"
+  },
+  "mic": {
+    "dockLabel": "የድምጽ ልምምድ",
+    "titles": {
+      "read": ["አብረው ይከታተሉ", "ገጹ ድምጽዎን ይከተላል"],
+      "ai": ["በAI አንብብ", "ጮክ ብለው ያንብቡ። AI እያንዳንዱን ቃል ይፈትሻል"],
+      "memorize": ["ከቃል ይቅሩ", "እያንዳንዱ ቃል ሲናገሩት ይታያል"]
+    },
+    "listening": "እያዳመጠ ነው…",
+    "listeningSub": "በራስዎ ፍጥነት ጮክ ብለው ያንብቡ",
+    "finished": "ተጠናቋል",
+    "finishedRead": "መጨረሻው ደርሰዋል",
+    "finishedAccuracy": "ትክክለኛነት {accuracy}%። እንደገና ለመሞከር ይንኩ",
+    "start": "በማይክሮፎን ማንበብ ጀምር",
+    "stop": "ማንበብ አቁም",
+    "startOver": "እንደገና ጀምር",
+    "peekAll": "ሁሉንም አያት ተመልከት",
+    "hideAll": "ሁሉንም አያት ደብቅ",
+    "progress": "እድገት",
+    "askTitle": "ማይክሮፎን እንዲጠቀም ይፍቀዱ",
+    "askBody": "Noor የሚያዳምጠው የማይክሮፎን ቁልፉ ሲበራ ብቻ ነው። ንባብዎን ይከተላል፣ እያንዳንዱን ቃል ይፈትሻል።",
+    "askDismiss": "አሁን አይደለም",
+    "askAllow": "ማይክሮፎን ፍቀድ",
+    "askDialogLabel": "የማይክሮፎን ፈቃድ",
+    "deniedTitle": "ማይክሮፎኑ ታግዷል",
+    "deniedBody": "Noor ገና ሊሰማዎት አይችልም። ማይክሮፎኑን መልሰው ያብሩ፣ ከዚያ እንደገና ይሞክሩ።",
+    "deniedSteps": [
+      "የብራውዘርዎን ወይም የስልክዎን ቅንብሮች ይክፈቱ።",
+      "ወደ የጣቢያ ቅንብሮች፣ ከዚያ ማይክሮፎን ይሂዱ።",
+      "ለNoor ፍቀድ የሚለውን ይምረጡ።"
+    ],
+    "deniedClose": "ዝጋ",
+    "deniedRetry": "እንደገና ሞክር",
+    "deniedDialogLabel": "ማይክሮፎን ታግዷል",
+    "preparing": "AI እየተዘጋጀ ነው…",
+    "preparingOpening": "ሞዴሉ በዚህ መሳሪያ ላይ እየተከፈተ ነው",
+    "preparingDownloading": "አንድ ጊዜ ይወርዳል፣ ከዚያ ያለ ኢንተርኔት ይሰራል · {percent}%",
+    "preparingProgress": "የAI ሞዴል ማውረድ",
+    "retry": "እንደገና ለመሞከር ማይክሮፎኑን ይንኩ",
+    "errors": {
+      "not_configured": "የቂርኣት ፍተሻ ገና አልተዘጋጀም",
+      "needs_connection": "የAI ሞዴሉን ለማውረድ ከኢንተርኔት ጋር ይገናኙ",
+      "unsupported": "ይህ ብራውዘር የቂርኣት ፍተሻን ማስኬድ አይችልም",
+      "storage_full": "በዚህ መሳሪያ ላይ ለAI ሞዴሉ በቂ ቦታ የለም",
+      "microphone_unavailable": "በዚህ መሳሪያ ላይ ማይክሮፎን አልተገኘም",
+      "microphone_denied": "ማይክሮፎኑ ታግዷል",
+      "failed": "የቂርኣት ፍተሻው ሳይታሰብ ቆሟል"
+    },
+    "disclaimer": "አውቶማቲክ ግምገማ ሊሳሳት ይችላል። ጥርጣሬ ካለዎት አስተማሪ ይጠይቁ።"
+  },
+  "report": {
+    "title": "የክፍለ ጊዜ ሪፖርት",
+    "progress": "ከ{total} ቃላት {done}",
+    "pronunciation": "አነባበብ",
+    "pronunciationNotes": {
+      "notStarted": "እያንዳንዱን ቃል ምን ያህል በግልጽ እንደሚያነቡ ለማየት ማንበብ ይጀምሩ።",
+      "readMode": "አነባበብዎን ለመፈተሽ ወደ በAI አንብብ ይቀይሩ።",
+      "excellent": "በጣም ጥሩ። አነባበብዎ ግልጽ ነው።",
+      "good": "ጥሩ። ጥቂት ቃላት እንደገና መሞከር ያስፈልጋቸዋል።",
+      "practice": "በቀይ የተለዩትን ቃላት መለማመድዎን ይቀጥሉ።"
+    },
+    "wpmUnit": "ቃላት/ደቂቃ",
+    "speed": "የንባብ ፍጥነት · {pace}",
+    "pace": { "notStarted": "አልተጀመረም", "slow": "ቀርፋፋ", "steady": "መካከለኛ", "fast": "ፈጣን" },
+    "totalTime": "ጠቅላላ ጊዜ",
+    "correctWords": "ትክክለኛ ቃላት",
+    "wrongWords": "የተሳሳቱ ቃላት",
+    "skippedWords": "የተዘለሉ ቃላት",
+    "audioTitle": "ድምጽዎን ያዳምጡ",
+    "audioReady": "ቅጂዎ ዝግጁ ነው። ሙሉውን ንባብ ወይም ማንኛውንም አንድ መስመር ያጫውቱ።",
+    "audioEmpty": "ጥቂት ቃላት ያንብቡ፣ ቅጂዎ እዚህ ይታያል።",
+    "audioViewLabel": "የድምጽ እይታ",
+    "audioTabs": { "full": "ሙሉ ድምጽ", "lines": "መስመር በመስመር" },
+    "playFull": "ሙሉ ቅጂዎን ያጫውቱ",
+    "pauseFull": "ቅጂዎን ለአፍታ ያቁሙ",
+    "hearAyah": "አያ {ref}ን ያዳምጡ",
+    "ayah": "አያ {ref}",
+    "lineStatus": {
+      "notRead": "ገና አልተነበበም",
+      "inProgress": "በሂደት ላይ",
+      "recorded": "ተቀድቷል",
+      "perfect": "እንከን የለሽ",
+      "wrong": { "one": "{count} የተሳሳተ ቃል", "other": "{count} የተሳሳቱ ቃላት" },
+      "skipped": { "one": "{count} የተዘለለ ቃል", "other": "{count} የተዘለሉ ቃላት" }
+    }
+  },
+  "tafseer": {
+    "title": "ተፍሲር",
+    "open": "የአያ {ref} ተፍሲርን ክፈት",
+    "close": "ተፍሲርን ዝጋ",
+    "openFullPage": "ሙሉ ገጽ ክፈት",
+    "source": "ምንጭ፦ {name}",
+    "comingSoonTitle": "ተፍሲር በቅርቡ ይመጣል",
+    "comingSoonBody": "ለዚህ አያ ተፍሲር እያከልን ነው። ኢንሻአላህ በቅርቡ ተመልሰው ይመልከቱ።",
+    "pageTitle": "{surah} {ref} · ተፍሲር",
+    "backToSurah": "ወደ {surah} ተመለስ",
+    "previousAyah": "ቀዳሚ አያ",
+    "nextAyah": "ቀጣይ አያ",
+    "ayahHeading": "{surah} · አያ {ref}",
+    "readFullSurah": "ሙሉውን ሱራ አንብብ"
+  },
+  "notFound": {
+    "title": "ገጹ አልተገኘም",
+    "body": "የሚፈልጉት ገጽ የለም ወይም ተዛውሯል። ይመለሱ፣ ወይም ከመነሻ ገጽ እንደገና ይጀምሩ።",
+    "surahTitle": "ሱራው አልተገኘም",
+    "surahBody": "ይህ ሱራ ገና አልቀረበም። ከዝርዝሩ ሌላ ይምረጡ።",
+    "back": "ተመለስ",
+    "home": "መነሻ",
+    "browseSurahs": "ሱራዎችን ይመልከቱ"
+  }
+}

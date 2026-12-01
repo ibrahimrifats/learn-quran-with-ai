@@ -1,0 +1,231 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Tángá. Sosolá. Meká na AI.",
+    "homeLabel": "Ebandeli ya Noor",
+    "description": "Tángá Korani, sosolá yangó, mpe meká na AI. Ofelé mpo na bato nyonso."
+  },
+  "offline": {
+    "title": "Ozali na internet té.",
+    "home": "Kotánga ezali kaka kosala. Komeka na AI esɛngi internet.",
+    "reader": "Kotánga ezali kaka kosala. Kotánga na AI mpe Koyekola na motó esɛngi internet."
+  },
+  "nav": {
+    "home": "Ebandeli",
+    "blog": "Blog",
+    "logIn": "Kokɔta",
+    "menu": "Menu",
+    "install": "Kotya",
+    "installLabel": "Kotya application",
+    "mainLabel": "Ya liboso"
+  },
+  "install": {
+    "title": "Tyá Noor",
+    "body": "Bakisá Noor na esaleli na yo mpo na kofungola yangó lokola application mpe kokoba kotánga ata soki réseau ezali té.",
+    "action": "Kotya application",
+    "iosTitle": "Na iPhone to iPad:",
+    "iosSteps": "finá Kokabola, sima Kobakisa na ecran ya ebandeli.",
+    "dismiss": "Sikoyo té"
+  },
+  "language": {
+    "label": "Lokótá",
+    "change": "Kobongola lokótá, {name}",
+    "search": "Koluka nkótá",
+    "empty": "Lokótá emonani té"
+  },
+  "hero": {
+    "titleLine1": "Tángá Korani.",
+    "titleLine2": "Meká na AI.",
+    "subtitle": "Luká sura nyonso olingi, tángá na lombángu na yo, to meká elongo na moninga AI. Ofelé mpo na bato nyonso.",
+    "searchLabel": "Koluka basura",
+    "searchPlaceholder": "Luká na nkómbó, ndimbola to nimero",
+    "searchAction": "Koluka",
+    "practiceAction": "Meká na AI",
+    "freeBadge": "OFELÉ",
+    "browseAction": "Talá basura",
+    "stats": [
+      { "value": "114", "label": "basura" },
+      { "value": "6.236", "label": "baaya" },
+      { "value": "30", "label": "bajuz" }
+    ]
+  },
+  "surahs": {
+    "title": "Basura",
+    "filterLabel": "Pona na esika oyo ekitaki",
+    "filters": { "all": "Nyonso", "meccan": "Ya Meka", "medinan": "Ya Medina" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Baaya", "revealed": "Ekitaki", "juz": "Juz" },
+    "ayatUnit": "baaya",
+    "juzPrefix": "Juz",
+    "startReading": "Bandá kotánga",
+    "readWithAi": "Tángá na AI",
+    "startReadingLabel": "Bandá kotánga {name}",
+    "readWithAiLabel": "Tángá {name} na AI",
+    "emptyTitle": "Sura emonani té",
+    "emptyBody": "Meká kokoma na lolenge mosusu, to luká na nimero to ndimbola.",
+    "found": { "one": "Sura {count} emonani", "other": "Basura {count} emonani" },
+    "showing": "Emonisami {shown} kati na basura {total}",
+    "showMore": { "one": "Monisá sura {count} lisusu", "other": "Monisá basura {count} lisusu" }
+  },
+  "footer": {
+    "explore": "Koluka",
+    "practice": "Komeka",
+    "company": "Kompanyi",
+    "allSurahs": "Basura nyonso",
+    "about": "Na ntina na biso",
+    "contact": "Kosolola na biso",
+    "privacy": "Sekele",
+    "terms": "Mibeko",
+    "copyright": "© {year} Noor. Makoki nyonso ebatelami.",
+    "madeFor": "Esalemi mpo na batángi ya mokili mobimba."
+  },
+  "reader": {
+    "back": "Zongá na basura nyonso",
+    "previousSurah": "Sura ya liboso",
+    "nextSurah": "Sura oyo elandi",
+    "searchInSurah": "Luká kati na sura",
+    "bookmarks": "Bilembo",
+    "settings": "Paramètres",
+    "subtitle": "{meaning} · baaya {ayat} · {place} · Juz {juz}",
+    "modeLabel": "Lolenge ya kotánga",
+    "viewLabel": "Komonisa",
+    "modes": { "read": "Kotánga", "ai": "Kotánga na AI", "memorize": "Koyekola na motó" },
+    "views": { "list": "Arabe + Libongoli", "flow": "Arabe kaka" },
+    "hints": {
+      "read": "Tángá na lombángu na yo. Pelisá micro, lokásá ekolanda mongongo na yo.",
+      "ai": "Tángá na mongongo makási. AI ekotya elembo na liloba moko na moko: malamu, mabe to elekisami.",
+      "memorize": "Baaya ebombami. Liloba moko na moko ekobima ntango ozali kotánga yangó. Salelá Talá moke soki okangami."
+    },
+    "legendLabel": "Ezalela ya liloba",
+    "legend": {
+      "correct": "Malamu {count}",
+      "wrong": "Mabe {count}",
+      "skipped": "Elekisami {count}"
+    },
+    "peek": "Talá moke",
+    "hide": "Bomba",
+    "peekLabel": "Talá moke aya {ref}",
+    "ayahOptions": "Maponi ya aya {ref}",
+    "translationCredit": "Libongoli: {source}"
+  },
+  "mic": {
+    "dockLabel": "Komeka na mongongo",
+    "titles": {
+      "read": ["Landá", "Lokásá ekolanda mongongo na yo"],
+      "ai": ["Kotánga na AI", "Tángá na mongongo makási. AI ekotala liloba moko na moko"],
+      "memorize": ["Tángá na motó", "Liloba moko na moko ekobima ntango olobi yangó"]
+    },
+    "listening": "Ezali koyoka…",
+    "listeningSub": "Tángá na mongongo makási na lombángu na yo",
+    "finished": "Esili",
+    "finishedRead": "Okómi na nsúka",
+    "finishedAccuracy": "Bosikisiki {accuracy}%. Finá mpo na komeka lisusu",
+    "start": "Bandá kotánga na micro",
+    "stop": "Telemisá kotánga",
+    "startOver": "Bandá lisusu",
+    "peekAll": "Talá baaya nyonso",
+    "hideAll": "Bomba baaya nyonso",
+    "progress": "Bokóli",
+    "askTitle": "Pesá nzela na micro",
+    "askBody": "Noor ekoyoka kaka ntango bouton ya micro epelisami. Ekolanda kotánga na yo mpe ekotala liloba moko na moko.",
+    "askDismiss": "Sikoyo té",
+    "askAllow": "Pesá nzela na micro",
+    "askDialogLabel": "Nzela ya micro",
+    "deniedTitle": "Micro ekangami",
+    "deniedBody": "Noor ezali naino koyoka yo té. Pelisá micro lisusu, sima meká lisusu.",
+    "deniedSteps": [
+      "Fungolá paramètres ya navigateur to ya telefone na yo.",
+      "Kɛndɛ́ na Paramètres ya site, sima Micro.",
+      "Pona Pesá nzela mpo na Noor."
+    ],
+    "deniedClose": "Kanga",
+    "deniedRetry": "Meká lisusu",
+    "deniedDialogLabel": "Micro ekangami",
+    "preparing": "AI ezali kobongisama…",
+    "preparingOpening": "Modèle ezali kofungwama na esaleli oyo",
+    "preparingDownloading": "Ekokita mbala moko, sima ekosala kozanga internet · {percent}%",
+    "preparingProgress": "Kokitisa modèle ya AI",
+    "retry": "Finá micro mpo na komeka lisusu",
+    "errors": {
+      "not_configured": "Botali ya kotánga ebongisami naino té",
+      "needs_connection": "Kangisá internet mpo na kokitisa modèle ya AI",
+      "unsupported": "Navigateur oyo ekoki kosalisa botali ya kotánga té",
+      "storage_full": "Esika ekoki té na esaleli oyo mpo na modèle ya AI",
+      "microphone_unavailable": "Micro emonani té na esaleli oyo",
+      "microphone_denied": "Micro ekangami",
+      "failed": "Botali ya kotánga etelemi na mbalakaka"
+    },
+    "disclaimer": "Biyano ya otomatiki ekoki kozala mabe. Soki ozali na ntembe, tuná molakisi."
+  },
+  "report": {
+    "title": "Lapolo ya komeka",
+    "progress": "Maloba {done} kati na {total}",
+    "pronunciation": "Bolobi",
+    "pronunciationNotes": {
+      "notStarted": "Bandá kotánga mpo na komona ndenge olobi liloba moko na moko polele.",
+      "readMode": "Kɛndɛ́ na Kotánga na AI mpo na kotala bolobi na yo.",
+      "excellent": "Malamu mingi. Bolobi na yo ezali polele.",
+      "good": "Malamu. Maloba mwa moke esɛngi komeka lisusu.",
+      "practice": "Kobá komeka maloba oyo etyami elembo ya motane."
+    },
+    "wpmUnit": "maloba/miniti",
+    "speed": "Lombángu ya koloba · {pace}",
+    "pace": { "notStarted": "ebandi naino té", "slow": "malɛmbɛ", "steady": "malamu", "fast": "noki" },
+    "totalTime": "Ntango nyonso",
+    "correctWords": "Maloba ya malamu",
+    "wrongWords": "Maloba ya mabe",
+    "skippedWords": "Maloba elekisami",
+    "audioTitle": "Yoká mongongo na yo",
+    "audioReady": "Enregistrement na yo ezali prêt. Yoká kotánga mobimba to molɔngɔ moko.",
+    "audioEmpty": "Tángá maloba mwa moke mpe enregistrement na yo ekobima awa.",
+    "audioViewLabel": "Komonisa audio",
+    "audioTabs": { "full": "Audio mobimba", "lines": "Molɔngɔ na molɔngɔ" },
+    "playFull": "Yoká enregistrement na yo mobimba",
+    "pauseFull": "Telemisá enregistrement na yo",
+    "hearAyah": "Yoká aya {ref}",
+    "ayah": "Aya {ref}",
+    "lineStatus": {
+      "notRead": "Etángami naino té",
+      "inProgress": "Ezali kokende",
+      "recorded": "Ekangami",
+      "perfect": "Malamu nyɛ",
+      "wrong": { "one": "Liloba {count} ya mabe", "other": "Maloba {count} ya mabe" },
+      "skipped": { "one": "Liloba {count} elekisami", "other": "Maloba {count} elekisami" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiri",
+    "open": "Fungolá tafsiri ya aya {ref}",
+    "close": "Kanga tafsiri",
+    "openFullPage": "Fungolá lokásá mobimba",
+    "source": "Esika ewutí: {name}",
+    "comingSoonTitle": "Tafsiri ekoya noki",
+    "comingSoonBody": "Tozali kobakisa tafsiri ya aya oyo. Zongá noki, Inshallah.",
+    "pageTitle": "{surah} {ref} · Tafsiri",
+    "backToSurah": "Zongá na {surah}",
+    "previousAyah": "Aya ya liboso",
+    "nextAyah": "Aya oyo elandi",
+    "ayahHeading": "{surah} · Aya {ref}",
+    "readFullSurah": "Tángá sura mobimba"
+  },
+  "auth": {
+    "title": "Kɔtá na Noor",
+    "subtitle": "Kofina mbala moko na compte na yo ya Google. Mot de passe ya kobosana té.",
+    "google": "Kobá na Google",
+    "redirecting": "Google ezali kofungwama…",
+    "error": "Kokɔta esilaki té. Svp meká lisusu.",
+    "notConfigured": "Kokɔta ebongisami naino té na serveur oyo.",
+    "privacy": "Tobombaka kaka nkómbó, email mpe foto na yo ya Google, mpo na kobomba bokóli na yo.",
+    "accountLabel": "Menu ya compte, {name}",
+    "signedInAs": "Okɔti lokola {email}",
+    "signOut": "Kobima"
+  },
+  "notFound": {
+    "title": "Lokásá emonani té",
+    "body": "Lokásá ozali koluka ezali té to ebongwani esika. Zongá sima, to bandá lisusu na ebandeli.",
+    "surahTitle": "Sura emonani té",
+    "surahBody": "Sura oyo ezali naino té. Pona mosusu na liste.",
+    "back": "Zongá sima",
+    "home": "Ebandeli",
+    "browseSurahs": "Talá basura"
+  }
+}

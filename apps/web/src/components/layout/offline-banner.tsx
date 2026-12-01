@@ -3,10 +3,10 @@
 import { WifiOff } from "lucide-react";
 import { useOffline } from "next/offline";
 
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 
 export function OfflineBanner({ message }: { message: string }) {
-  const text = getUiText();
+  const text = useUiText();
   const isOffline = useOffline();
 
   if (!isOffline) return null;

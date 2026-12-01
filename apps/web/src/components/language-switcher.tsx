@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { Language } from "@/types/language";
 
@@ -14,6 +14,8 @@ type TriggerVariant = "pill" | "menu-item";
 
 interface LanguageSwitcherProps {
   variant?: TriggerVariant;
+  /** Flag only below tablet width, for tight bars like the reader's. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -22,8 +24,8 @@ function matchesQuery(language: Language, query: string) {
   return haystack.toLowerCase().includes(query.toLowerCase());
 }
 
-export function LanguageSwitcher({ variant = "pill", className }: LanguageSwitcherProps) {
-  const text = getUiText();
+export function LanguageSwitcher({ variant = "pill", compact = false, className }: LanguageSwitcherProps) {
+  const text = useUiText();
   const { languages, currentLanguage, setLanguage } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -52,21 +54,26 @@ export function LanguageSwitcher({ variant = "pill", className }: LanguageSwitch
             aria-label={triggerLabel}
             className={cn(
               "glass inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-text transition-colors duration-200 hover:glass-hover",
+              compact && "max-tablet:size-10 max-tablet:justify-center max-tablet:px-0",
               className,
             )}
           >
             <span aria-hidden="true" className="text-lg leading-none">
               {currentLanguage.flag}
             </span>
-            <span className="text-sm font-semibold">{codeLabel}</span>
-            <ChevronDown aria-hidden="true" className="size-4" strokeWidth={2} />
+            <span className={cn("text-sm font-semibold", compact && "max-tablet:hidden")}>{codeLabel}</span>
+            <ChevronDown
+              aria-hidden="true"
+              className={cn("size-4", compact && "max-tablet:hidden")}
+              strokeWidth={2}
+            />
           </button>
         ) : (
           <button
             type="button"
             aria-label={triggerLabel}
             className={cn(
-              "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-base font-medium text-text hover:bg-surface-2",
+              "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-start text-base font-medium text-text hover:bg-surface-2",
               className,
             )}
           >
@@ -105,7 +112,7 @@ export function LanguageSwitcher({ variant = "pill", className }: LanguageSwitch
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleSelect(language.code)}
-                  className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-surface-2"
+                  className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start hover:bg-surface-2"
                 >
                   <span aria-hidden="true" className="text-lg leading-none">
                     {language.flag}

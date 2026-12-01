@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Soma. Elewa. Fanya mazoezi na AI.",
+    "homeLabel": "Ukurasa wa mwanzo wa Noor",
+    "description": "Soma Qur'an, ielewe, na ufanye mazoezi na AI. Bure kwa kila mtu."
+  },
+  "offline": {
+    "title": "Huna mtandao.",
+    "home": "Bado unaweza kusoma. Mazoezi na AI yanahitaji intaneti.",
+    "reader": "Bado unaweza kusoma. Soma na AI na Hifadhi zinahitaji intaneti."
+  },
+  "nav": {
+    "home": "Mwanzo",
+    "blog": "Blogu",
+    "logIn": "Ingia",
+    "menu": "Menyu",
+    "install": "Sakinisha",
+    "installLabel": "Sakinisha programu",
+    "mainLabel": "Kuu"
+  },
+  "install": {
+    "title": "Sakinisha Noor",
+    "body": "Ongeza Noor kwenye kifaa chako ili uifungue kama programu na uendelee kusoma hata bila mtandao.",
+    "action": "Sakinisha programu",
+    "iosTitle": "Kwenye iPhone au iPad:",
+    "iosSteps": "gusa Shiriki, kisha Ongeza kwenye Skrini ya Mwanzo.",
+    "dismiss": "Si sasa"
+  },
+  "language": {
+    "label": "Lugha",
+    "change": "Badilisha lugha, {name}",
+    "search": "Tafuta lugha",
+    "empty": "Hakuna lugha iliyopatikana"
+  },
+  "hero": {
+    "titleLine1": "Soma Qur'an.",
+    "titleLine2": "Fanya mazoezi na AI.",
+    "subtitle": "Tafuta sura yoyote, soma kwa kasi yako, au fanya mazoezi na msaidizi wa AI. Bure kwa kila mtu.",
+    "searchLabel": "Tafuta sura",
+    "searchPlaceholder": "Tafuta kwa jina, maana au namba",
+    "searchAction": "Tafuta",
+    "practiceAction": "Fanya mazoezi na AI",
+    "freeBadge": "BURE",
+    "browseAction": "Vinjari sura",
+    "stats": [
+      { "value": "114", "label": "sura" },
+      { "value": "6,236", "label": "aya" },
+      { "value": "30", "label": "juzuu" }
+    ]
+  },
+  "surahs": {
+    "title": "Sura",
+    "filterLabel": "Chuja kwa mahali pa kushuka",
+    "filters": { "all": "Zote", "meccan": "Za Makka", "medinan": "Za Madina" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Aya", "revealed": "Ilishuka", "juz": "Juzuu" },
+    "ayatUnit": "aya",
+    "juzPrefix": "Juzuu",
+    "startReading": "Anza kusoma",
+    "readWithAi": "Soma na AI",
+    "startReadingLabel": "Anza kusoma {name}",
+    "readWithAiLabel": "Soma {name} na AI",
+    "emptyTitle": "Hakuna sura iliyopatikana",
+    "emptyBody": "Jaribu tahajia nyingine, au tafuta kwa namba au maana.",
+    "found": { "one": "Sura {count} imepatikana", "other": "Sura {count} zimepatikana" },
+    "showing": "Inaonyesha sura {shown} kati ya {total}",
+    "showMore": { "one": "Onyesha sura {count} zaidi", "other": "Onyesha sura {count} zaidi" }
+  },
+  "footer": {
+    "explore": "Gundua",
+    "practice": "Mazoezi",
+    "company": "Kampuni",
+    "allSurahs": "Sura zote",
+    "about": "Kuhusu",
+    "contact": "Wasiliana nasi",
+    "privacy": "Faragha",
+    "terms": "Masharti",
+    "copyright": "© {year} Noor. Haki zote zimehifadhiwa.",
+    "madeFor": "Imetengenezwa kwa wasomaji kote duniani."
+  },
+  "reader": {
+    "back": "Rudi kwenye sura zote",
+    "previousSurah": "Sura iliyotangulia",
+    "nextSurah": "Sura inayofuata",
+    "searchInSurah": "Tafuta ndani ya sura",
+    "bookmarks": "Alamisho",
+    "settings": "Mipangilio",
+    "subtitle": "{meaning} · aya {ayat} · {place} · Juzuu {juz}",
+    "modeLabel": "Hali ya kusoma",
+    "viewLabel": "Mwonekano",
+    "modes": { "read": "Soma", "ai": "Soma na AI", "memorize": "Hifadhi" },
+    "views": { "list": "Kiarabu + Tafsiri", "flow": "Kiarabu pekee" },
+    "hints": {
+      "read": "Soma kwa kasi yako. Washa maikrofoni na ukurasa utafuata sauti yako.",
+      "ai": "Soma kwa sauti. AI inaweka alama kila neno kuwa sahihi, kosa au limerukwa.",
+      "memorize": "Aya zimefichwa. Kila neno linaonekana unapolisoma. Tumia Chungulia ukikwama."
+    },
+    "legendLabel": "Hali ya maneno",
+    "legend": {
+      "correct": "Sahihi {count}",
+      "wrong": "Makosa {count}",
+      "skipped": "Yaliyorukwa {count}"
+    },
+    "peek": "Chungulia",
+    "hide": "Ficha",
+    "peekLabel": "Chungulia aya {ref}",
+    "ayahOptions": "Chaguo za aya {ref}",
+    "translationCredit": "Tafsiri: {source}"
+  },
+  "mic": {
+    "dockLabel": "Mazoezi ya sauti",
+    "titles": {
+      "read": ["Fuatilia", "Ukurasa unafuata sauti yako"],
+      "ai": ["Soma na AI", "Soma kwa sauti. AI inakagua kila neno"],
+      "memorize": ["Soma kwa moyo", "Kila neno linaonekana unapolitamka"]
+    },
+    "listening": "Inasikiliza…",
+    "listeningSub": "Soma kwa sauti kwa kasi yako",
+    "finished": "Imekamilika",
+    "finishedRead": "Umefika mwisho",
+    "finishedAccuracy": "Usahihi {accuracy}%. Gusa ujaribu tena",
+    "start": "Anza kusoma kwa maikrofoni",
+    "stop": "Acha kusoma",
+    "startOver": "Anza upya",
+    "peekAll": "Chungulia aya zote",
+    "hideAll": "Ficha aya zote",
+    "progress": "Maendeleo",
+    "askTitle": "Ruhusu ufikiaji wa maikrofoni",
+    "askBody": "Noor inasikiliza tu kitufe cha maikrofoni kikiwa kimewashwa. Inafuata usomaji wako na kukagua kila neno.",
+    "askDismiss": "Si sasa",
+    "askAllow": "Ruhusu maikrofoni",
+    "askDialogLabel": "Ufikiaji wa maikrofoni",
+    "deniedTitle": "Maikrofoni imezuiwa",
+    "deniedBody": "Noor bado haikusikii. Washa maikrofoni tena, kisha ujaribu tena.",
+    "deniedSteps": [
+      "Fungua mipangilio ya kivinjari au simu yako.",
+      "Nenda kwenye Mipangilio ya tovuti, kisha Maikrofoni.",
+      "Chagua Ruhusu kwa Noor."
+    ],
+    "deniedClose": "Funga",
+    "deniedRetry": "Jaribu tena",
+    "deniedDialogLabel": "Maikrofoni imezuiwa",
+    "preparing": "Inaandaa AI…",
+    "preparingOpening": "Inafungua modeli kwenye kifaa hiki",
+    "preparingDownloading": "Inapakuliwa mara moja tu, kisha inafanya kazi bila mtandao · {percent}%",
+    "preparingProgress": "Upakuaji wa modeli ya AI",
+    "retry": "Gusa maikrofoni ujaribu tena",
+    "errors": {
+      "not_configured": "Ukaguzi wa kisomo bado haujawekwa",
+      "needs_connection": "Unganisha kwenye intaneti ili kupakua modeli ya AI",
+      "unsupported": "Kivinjari hiki hakiwezi kuendesha ukaguzi wa kisomo",
+      "storage_full": "Hakuna nafasi ya kutosha kwenye kifaa hiki kwa modeli ya AI",
+      "microphone_unavailable": "Hakuna maikrofoni iliyopatikana kwenye kifaa hiki",
+      "microphone_denied": "Maikrofoni imezuiwa",
+      "failed": "Ukaguzi wa kisomo umesimama ghafla"
+    },
+    "disclaimer": "Maoni ya kiotomatiki yanaweza kukosea. Ukiwa na shaka, muulize mwalimu."
+  },
+  "report": {
+    "title": "Ripoti ya kipindi",
+    "progress": "Maneno {done} kati ya {total}",
+    "pronunciation": "Matamshi",
+    "pronunciationNotes": {
+      "notStarted": "Anza kusoma uone jinsi unavyotamka kila neno kwa uwazi.",
+      "readMode": "Badili kwenda Soma na AI ili kukagua matamshi yako.",
+      "excellent": "Bora kabisa. Matamshi yako ni wazi.",
+      "good": "Vizuri. Maneno machache yanahitaji kujaribiwa tena.",
+      "practice": "Endelea kufanya mazoezi ya maneno yaliyowekwa alama nyekundu."
+    },
+    "wpmUnit": "maneno/dak",
+    "speed": "Kasi ya kusoma · {pace}",
+    "pace": { "notStarted": "haijaanza", "slow": "polepole", "steady": "wastani", "fast": "haraka" },
+    "totalTime": "Muda wote",
+    "correctWords": "Maneno sahihi",
+    "wrongWords": "Maneno yenye makosa",
+    "skippedWords": "Maneno yaliyorukwa",
+    "audioTitle": "Sikia sauti yako",
+    "audioReady": "Rekodi yako iko tayari. Cheza usomaji wote au mstari wowote mmoja.",
+    "audioEmpty": "Soma maneno machache na rekodi yako itaonekana hapa.",
+    "audioViewLabel": "Mwonekano wa sauti",
+    "audioTabs": { "full": "Sauti kamili", "lines": "Mstari kwa mstari" },
+    "playFull": "Cheza rekodi yako kamili",
+    "pauseFull": "Sitisha rekodi yako",
+    "hearAyah": "Sikiliza aya {ref}",
+    "ayah": "Aya {ref}",
+    "lineStatus": {
+      "notRead": "Bado haijasomwa",
+      "inProgress": "Inaendelea",
+      "recorded": "Imerekodiwa",
+      "perfect": "Kamili",
+      "wrong": { "one": "Neno {count} lenye kosa", "other": "Maneno {count} yenye makosa" },
+      "skipped": { "one": "Neno {count} lililorukwa", "other": "Maneno {count} yaliyorukwa" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiri",
+    "open": "Fungua tafsiri ya aya {ref}",
+    "close": "Funga tafsiri",
+    "openFullPage": "Fungua ukurasa kamili",
+    "source": "Chanzo: {name}",
+    "comingSoonTitle": "Tafsiri inakuja hivi karibuni",
+    "comingSoonBody": "Tunaongeza tafsiri ya aya hii. Rudi hivi karibuni, in shaa Allah.",
+    "pageTitle": "{surah} {ref} · Tafsiri",
+    "backToSurah": "Rudi kwenye {surah}",
+    "previousAyah": "Aya iliyotangulia",
+    "nextAyah": "Aya inayofuata",
+    "ayahHeading": "{surah} · Aya {ref}",
+    "readFullSurah": "Soma sura nzima"
+  },
+  "notFound": {
+    "title": "Ukurasa haukupatikana",
+    "body": "Ukurasa unaoutafuta haupo au umehamishwa. Rudi nyuma, au anza tena kutoka mwanzo.",
+    "surahTitle": "Sura haikupatikana",
+    "surahBody": "Sura hii bado haipatikani. Chagua nyingine kutoka kwenye orodha.",
+    "back": "Rudi nyuma",
+    "home": "Mwanzo",
+    "browseSurahs": "Vinjari sura"
+  }
+}

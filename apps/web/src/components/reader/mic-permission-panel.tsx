@@ -1,7 +1,7 @@
 import { Mic, MicOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { PermissionDialog } from "@/lib/reader/reader-types";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ interface MicPermissionPanelProps {
 }
 
 export function MicPermissionPanel({ dialog, onAllow, onDismiss }: MicPermissionPanelProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isDenied = dialog === "denied";
 
   return (
@@ -43,7 +43,7 @@ export function MicPermissionPanel({ dialog, onAllow, onDismiss }: MicPermission
       </p>
 
       {isDenied && (
-        <ol className="mt-3 list-decimal pl-5 text-sm leading-[1.7]">
+        <ol className="mt-3 list-decimal ps-5 text-sm leading-[1.7]">
           {text.mic.deniedSteps.map((step) => (
             <li key={step}>{step}</li>
           ))}

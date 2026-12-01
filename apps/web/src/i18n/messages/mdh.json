@@ -1,0 +1,231 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Basa. Katawi. Praktis kauyag su AI.",
+    "homeLabel": "Home nu Noor",
+    "description": "Basaka su Qur'an, katawi su maana, endu praktis kauyag su AI. Libri pantag kanu langon."
+  },
+  "offline": {
+    "title": "Dala internet nengka.",
+    "home": "Makagkabasa ka pan. Su praktis kauyag su AI na kailangan su internet.",
+    "reader": "Makagkabasa ka pan. Su Basa kauyag su AI endu Pagapal na kailangan su internet."
+  },
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "logIn": "Log in",
+    "menu": "Menu",
+    "install": "I-install",
+    "installLabel": "I-install su app",
+    "mainLabel": "Ulu"
+  },
+  "install": {
+    "title": "I-install su Noor",
+    "body": "Isulud su Noor sa device nengka andu mapukas ka sa lagid na app, endu makabasa ka bu amayka dala signal.",
+    "action": "I-install su app",
+    "iosTitle": "Sa iPhone atawka iPad:",
+    "iosSteps": "pindut ka sa Share, mawli na Add to Home Screen.",
+    "dismiss": "Di pan saguna"
+  },
+  "language": {
+    "label": "Basa",
+    "change": "Saliyan su basa, {name}",
+    "search": "Pangilay sa basa",
+    "empty": "Dala nailay a basa"
+  },
+  "hero": {
+    "titleLine1": "Basaka su Qur'an.",
+    "titleLine2": "Praktis kauyag su AI.",
+    "subtitle": "Pangilay sa maski ngin a surah, basaka sa kapaguyan nengka, atawka praktis kauyag su AI a pagali. Libri pantag kanu langon.",
+    "searchLabel": "Pangilay sa surah",
+    "searchPlaceholder": "Pangilay sa ngala, maana atawka numiru",
+    "searchAction": "Pangilay",
+    "practiceAction": "Praktis kauyag su AI",
+    "freeBadge": "LIBRI",
+    "browseAction": "Ilay ka sa mga surah",
+    "stats": [
+      { "value": "114", "label": "surah" },
+      { "value": "6,236", "label": "ayat" },
+      { "value": "30", "label": "juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Mga Surah",
+    "filterLabel": "Pilian sa nakaugpakan a lugar",
+    "filters": { "all": "Langon", "meccan": "Makkiyyah", "medinan": "Madaniyyah" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayat", "revealed": "Nakaugpak", "juz": "Juz" },
+    "ayatUnit": "ayat",
+    "juzPrefix": "Juz",
+    "startReading": "Magumpisa sa pagbasa",
+    "readWithAi": "Basa kauyag su AI",
+    "startReadingLabel": "Magumpisa sa pagbasa sa {name}",
+    "readWithAiLabel": "Basaka su {name} kauyag su AI",
+    "emptyTitle": "Dala nailay a surah",
+    "emptyBody": "Subuki su salakaw a kasulat, atawka pangilay sa numiru atawka maana.",
+    "found": { "one": "{count} surah i nailay", "other": "{count} surah i nailay" },
+    "showing": "Pailay sa {shown} kanu {total} surah",
+    "showMore": { "one": "Pailay pan sa {count} surah", "other": "Pailay pan sa {count} surah" }
+  },
+  "footer": {
+    "explore": "Pangilay",
+    "practice": "Praktis",
+    "company": "Kumpaniya",
+    "allSurahs": "Langon a surah",
+    "about": "Tungkul salkami",
+    "contact": "Kontak",
+    "privacy": "Privacy",
+    "terms": "Mga kasugudan",
+    "copyright": "© {year} Noor. Langon a katenged na nakatagu.",
+    "madeFor": "Nagbaal pantag kanu mga pembasa sa langon a dunya."
+  },
+  "reader": {
+    "back": "Uli sa langon a surah",
+    "previousSurah": "Nauna a surah",
+    "nextSurah": "Sunod a surah",
+    "searchInSurah": "Pangilay sa lusud nu surah",
+    "bookmarks": "Mga tanda",
+    "settings": "Settings",
+    "subtitle": "{meaning} · {ayat} ayat · {place} · Juz {juz}",
+    "modeLabel": "Kapagbasa",
+    "viewLabel": "Kapailay",
+    "modes": { "read": "Basa", "ai": "Basa kauyag su AI", "memorize": "Pagapal" },
+    "views": { "list": "Arabik + Tarjamah", "flow": "Arabik bu" },
+    "hints": {
+      "read": "Basaka sa kapaguyan nengka. Pagabri su mikropon, na su pahina na undug sa tingeg nengka.",
+      "ai": "Basaka sa matanug. Su AI na tandaan nin su uman kataga: tidtu, sala, atawka nalampasan.",
+      "memorize": "Nakatagu su mga ayat. Su uman kataga na lumyu amayka ipedtalu nengka. Gamita su Ilay amayka makatanggil ka."
+    },
+    "legendLabel": "Kanu kataga",
+    "legend": {
+      "correct": "Tidtu {count}",
+      "wrong": "Sala {count}",
+      "skipped": "Nalampasan {count}"
+    },
+    "peek": "Ilay",
+    "hide": "Tagui",
+    "peekLabel": "Ilay ka sa ayat {ref}",
+    "ayahOptions": "Mga pilian sa ayat {ref}",
+    "translationCredit": "Tarjamah: {source}"
+  },
+  "mic": {
+    "dockLabel": "Praktis sa tingeg",
+    "titles": {
+      "read": ["Undug ka", "Su pahina na undug sa tingeg nengka"],
+      "ai": ["Basa kauyag su AI", "Basaka sa matanug. Su AI na suriin nin su uman kataga"],
+      "memorize": ["Bacha sa ulu", "Su uman kataga na lumyu amayka ipedtalu nengka"]
+    },
+    "listening": "Pagkineg…",
+    "listeningSub": "Basaka sa matanug sa kapaguyan nengka",
+    "finished": "Nakapupus",
+    "finishedRead": "Nakadtakaw ka sa ulian",
+    "finishedAccuracy": "Katidtuan {accuracy}%. Pindut ka andu subukan manem",
+    "start": "Magumpisa sa pagbasa sa mikropon",
+    "stop": "Itigil su pagbasa",
+    "startOver": "Magumpisa manem",
+    "peekAll": "Pailay su langon a ayat",
+    "hideAll": "Tagui su langon a ayat",
+    "progress": "Kapanguna",
+    "askTitle": "Itugut su mikropon",
+    "askBody": "Su Noor na pakinegan bu amayka nakaabri su button nu mikropon. Undugan nin su pagbasa nengka endu suriin nin su uman kataga.",
+    "askDismiss": "Di pan saguna",
+    "askAllow": "Itugut su mikropon",
+    "askDialogLabel": "Kagamit sa mikropon",
+    "deniedTitle": "Naka-block su mikropon",
+    "deniedBody": "Di pan makakineg kanengka su Noor. Abrii manem su mikropon, mawli na subukan manem.",
+    "deniedSteps": [
+      "Abrii su settings nu browser atawka phone nengka.",
+      "Pakadtu ka sa Site settings, mawli na Microphone.",
+      "Pilia su Allow pantag sa Noor."
+    ],
+    "deniedClose": "Tutupi",
+    "deniedRetry": "Subuki manem",
+    "deniedDialogLabel": "Naka-block su mikropon",
+    "preparing": "Pagsakapen su AI…",
+    "preparingOpening": "Pagabriin su model sa device a nya",
+    "preparingDownloading": "Isa bu a download, mawli na makagana sa dala internet · {percent}%",
+    "preparingProgress": "Download nu AI model",
+    "retry": "Pindut ka sa mikropon andu subukan manem",
+    "errors": {
+      "not_configured": "Di pan naka-set up su pagsuri sa pagbasa",
+      "needs_connection": "Ikunikta sa internet andu ma-download su AI model",
+      "unsupported": "Di makagana su pagsuri sa pagbasa sa browser a nya",
+      "storage_full": "Di makatabuk su storage nu device a nya pantag sa AI model",
+      "microphone_unavailable": "Dala nailay a mikropon sa device a nya",
+      "microphone_denied": "Naka-block su mikropon",
+      "failed": "Natigil su pagsuri sa pagbasa sa di naikandayan"
+    },
+    "disclaimer": "Mapakay a sala su automatic a pagsuri. Amayka di ka matanto, idsa ka sa ustadz."
+  },
+  "report": {
+    "title": "Report nu session",
+    "progress": "{done} kanu {total} kataga",
+    "pronunciation": "Kapagtalu",
+    "pronunciationNotes": {
+      "notStarted": "Magumpisa ka sa pagbasa andu mailay nengka i kalinaw nu kapagtalu nengka sa uman kataga.",
+      "readMode": "Pakadtu ka sa Basa kauyag su AI andu masuri su kapagtalu nengka.",
+      "excellent": "Mapia ta. Malinaw su kapagtalu nengka.",
+      "good": "Mapia. Aden pan a pila kataga a kailangan subukan manem.",
+      "practice": "Ipadayun su praktis kanu mga kataga a natandaan sa mariga."
+    },
+    "wpmUnit": "kataga/minuto",
+    "speed": "Kapaguyan nu kapagtalu · {pace}",
+    "pace": { "notStarted": "di pan nagumpisa", "slow": "malanat", "steady": "dalem", "fast": "magaan" },
+    "totalTime": "Langon a timpu",
+    "correctWords": "Tidtu a kataga",
+    "wrongWords": "Sala a kataga",
+    "skippedWords": "Nalampasan a kataga",
+    "audioTitle": "Pakinegi su tingeg nengka",
+    "audioReady": "Nakasakap su recording nengka. Pakinegi su langon a pagbasa atawka maski isa a linya.",
+    "audioEmpty": "Basaka su pila kataga, na lumyu dini su recording nengka.",
+    "audioViewLabel": "Kapailay nu audio",
+    "audioTabs": { "full": "Langon a audio", "lines": "Linya sa linya" },
+    "playFull": "Pakinegi su langon a recording nengka",
+    "pauseFull": "I-pause su recording nengka",
+    "hearAyah": "Pakinegi su ayat {ref}",
+    "ayah": "Ayat {ref}",
+    "lineStatus": {
+      "notRead": "Di pan nabasa",
+      "inProgress": "Pagkagkapadayun",
+      "recorded": "Na-record",
+      "perfect": "Mapia ta",
+      "wrong": { "one": "{count} sala a kataga", "other": "{count} sala a kataga" },
+      "skipped": { "one": "{count} nalampasan a kataga", "other": "{count} nalampasan a kataga" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Abrii su tafsir nu ayat {ref}",
+    "close": "Tutupi su tafsir",
+    "openFullPage": "Abrii su langon a pahina",
+    "source": "Pinakagunan: {name}",
+    "comingSoonTitle": "Makauma den su tafsir",
+    "comingSoonBody": "Pagsulud kami sa tafsir nu ayat a nya. Kumbalingka sa di malugay, insya Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Uli sa {surah}",
+    "previousAyah": "Nauna a ayat",
+    "nextAyah": "Sunod a ayat",
+    "ayahHeading": "{surah} · Ayat {ref}",
+    "readFullSurah": "Basaka su langon a surah"
+  },
+  "auth": {
+    "title": "Log in sa Noor",
+    "subtitle": "Isa bu a pindut sa Google account nengka. Dala password a tadmanen.",
+    "google": "Ipadayun sa Google",
+    "redirecting": "Pagabriin su Google…",
+    "error": "Di nakapupus su pag-log in. Subuki manem.",
+    "notConfigured": "Di pan naka-set up su pag-log in sa server a nya.",
+    "privacy": "Su ngala, email endu litrato nengka bu i tagun nami a pon sa Google, andu matagu su kapanguna nengka.",
+    "accountLabel": "Menu nu account, {name}",
+    "signedInAs": "Naka-log in sa lagid na {email}",
+    "signOut": "Log out"
+  },
+  "notFound": {
+    "title": "Dala nailay a pahina",
+    "body": "Su pahina a pangilayan nengka na dala atawka nalin. Uli ka, atawka magumpisa manem sa Home.",
+    "surahTitle": "Dala nailay a surah",
+    "surahBody": "Di pan makagamit su surah a nya. Pamili ka sa salakaw sa listaan.",
+    "back": "Uli",
+    "home": "Home",
+    "browseSurahs": "Ilay ka sa mga surah"
+  }
+}

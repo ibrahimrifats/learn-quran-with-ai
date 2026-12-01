@@ -1,5 +1,5 @@
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { SurahDetail } from "@/types/quran";
 
@@ -16,7 +16,7 @@ interface AyahListProps {
 }
 
 export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isFlow = session.view === "flow";
 
   return (

@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Basaha. Sabta. Pagpraktis uban sa AI.",
+    "homeLabel": "Panid sa Noor",
+    "description": "Basaha ang Quran, sabta kini, ug pagpraktis uban sa AI. Libre para sa tanan."
+  },
+  "offline": {
+    "title": "Offline ka.",
+    "home": "Mahimo gihapon ang pagbasa. Ang praktis sa AI nagkinahanglan og internet.",
+    "reader": "Mahimo gihapon ang pagbasa. Ang Basa uban sa AI ug Sag-ulo nagkinahanglan og internet."
+  },
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "logIn": "Mag-log in",
+    "menu": "Menu",
+    "install": "I-install",
+    "installLabel": "I-install ang app",
+    "mainLabel": "Panguna"
+  },
+  "install": {
+    "title": "I-install ang Noor",
+    "body": "Idugang ang Noor sa imong device aron maablihan kini sama sa app ug makapadayon ka sa pagbasa bisan walay signal.",
+    "action": "I-install ang app",
+    "iosTitle": "Sa iPhone o iPad:",
+    "iosSteps": "i-tap ang Share, dayon Add to Home Screen.",
+    "dismiss": "Dili pa karon"
+  },
+  "language": {
+    "label": "Pinulongan",
+    "change": "Usba ang pinulongan, {name}",
+    "search": "Pangitaa ang pinulongan",
+    "empty": "Walay nakit-ang pinulongan"
+  },
+  "hero": {
+    "titleLine1": "Basaha ang Quran.",
+    "titleLine2": "Pagpraktis uban sa AI.",
+    "subtitle": "Pangitaa bisan unsang surah, basaha sa imong kaugalingong dagan, o pagpraktis uban sa usa ka AI nga kauban. Libre para sa tanan.",
+    "searchLabel": "Pangitaa ang mga surah",
+    "searchPlaceholder": "Pangitaa pinaagi sa ngalan, kahulogan o numero",
+    "searchAction": "Pangita",
+    "practiceAction": "Pagpraktis uban sa AI",
+    "freeBadge": "LIBRE",
+    "browseAction": "Tan-awa ang mga surah",
+    "stats": [
+      { "value": "114", "label": "mga surah" },
+      { "value": "6,236", "label": "mga ayat" },
+      { "value": "30", "label": "mga juz" }
+    ]
+  },
+  "surahs": {
+    "title": "Mga Surah",
+    "filterLabel": "Salaa sumala sa lugar sa pagpadayag",
+    "filters": { "all": "Tanan", "meccan": "Makkan", "medinan": "Madinan" },
+    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayat", "revealed": "Gipadayag", "juz": "Juz" },
+    "ayatUnit": "ayat",
+    "juzPrefix": "Juz",
+    "startReading": "Sugdi ang pagbasa",
+    "readWithAi": "Basaha uban sa AI",
+    "startReadingLabel": "Sugdi ang pagbasa sa {name}",
+    "readWithAiLabel": "Basaha ang {name} uban sa AI",
+    "emptyTitle": "Walay nakit-ang surah",
+    "emptyBody": "Sulayi ang laing espeling, o pangitaa pinaagi sa numero o kahulogan.",
+    "found": { "one": "{count} ka surah ang nakit-an", "other": "{count} ka mga surah ang nakit-an" },
+    "showing": "Gipakita ang {shown} sa {total} ka mga surah",
+    "showMore": { "one": "Ipakita ang {count} pa ka surah", "other": "Ipakita ang {count} pa ka mga surah" }
+  },
+  "footer": {
+    "explore": "Susiha",
+    "practice": "Praktis",
+    "company": "Kompanya",
+    "allSurahs": "Tanang surah",
+    "about": "Mahitungod",
+    "contact": "Kontaka",
+    "privacy": "Privacy",
+    "terms": "Mga Termino",
+    "copyright": "© {year} Noor. Tanang katungod gireserba.",
+    "madeFor": "Gihimo para sa mga magbabasa sa tibuok kalibotan."
+  },
+  "reader": {
+    "back": "Balik sa tanang surah",
+    "previousSurah": "Miaging surah",
+    "nextSurah": "Sunod nga surah",
+    "searchInSurah": "Pangita sa surah",
+    "bookmarks": "Mga Bookmark",
+    "settings": "Mga Setting",
+    "subtitle": "{meaning} · {ayat} ka ayat · {place} · Juz {juz}",
+    "modeLabel": "Paagi sa pagbasa",
+    "viewLabel": "Pagpakita",
+    "modes": { "read": "Basa", "ai": "Basa uban sa AI", "memorize": "Sag-ulo" },
+    "views": { "list": "Arabiko + Hubad", "flow": "Arabiko lang" },
+    "hints": {
+      "read": "Basaha sa imong kaugalingong dagan. I-on ang mic ug ang panid mosunod sa imong tingog.",
+      "ai": "Basaha og kusog. Ang AI magmarka sa matag pulong kon husto, sayop o nalaktawan.",
+      "memorize": "Natago ang mga ayat. Ang matag pulong mogawas samtang imong ginabasa. Gamita ang Lili kon ma-stuck ka."
+    },
+    "legendLabel": "Kahimtang sa pulong",
+    "legend": {
+      "correct": "Husto {count}",
+      "wrong": "Sayop {count}",
+      "skipped": "Nalaktawan {count}"
+    },
+    "peek": "Lili",
+    "hide": "Itago",
+    "peekLabel": "Lili-a ang ayah {ref}",
+    "ayahOptions": "Mga opsyon sa ayah {ref}",
+    "translationCredit": "Hubad: {source}"
+  },
+  "mic": {
+    "dockLabel": "Praktis sa tingog",
+    "titles": {
+      "read": ["Sunod-sunod", "Ang panid mosunod sa imong tingog"],
+      "ai": ["Basa uban sa AI", "Basaha og kusog. Susihon sa AI ang matag pulong"],
+      "memorize": ["Basaha gikan sa memorya", "Ang matag pulong mogawas samtang imong gisulti"]
+    },
+    "listening": "Naminaw…",
+    "listeningSub": "Basaha og kusog sa imong dagan",
+    "finished": "Nahuman",
+    "finishedRead": "Naabot nimo ang katapusan",
+    "finishedAccuracy": "Katukma {accuracy}%. I-tap aron sulayan pag-usab",
+    "start": "Sugdi ang pagbasa gamit ang mikropono",
+    "stop": "Hunonga ang pagbasa",
+    "startOver": "Sugod pag-usab",
+    "peekAll": "Lili-a ang tanang ayat",
+    "hideAll": "Itago ang tanang ayat",
+    "progress": "Pag-uswag",
+    "askTitle": "Tugoti ang paggamit sa mikropono",
+    "askBody": "Naminaw lang ang Noor samtang naka-on ang mic button. Mosunod kini sa imong pagbasa ug susihon ang matag pulong.",
+    "askDismiss": "Dili pa karon",
+    "askAllow": "Tugoti ang mikropono",
+    "askDialogLabel": "Access sa mikropono",
+    "deniedTitle": "Gi-block ang mikropono",
+    "deniedBody": "Dili pa ka madungog sa Noor. I-on pag-usab ang mikropono, dayon sulayi pag-usab.",
+    "deniedSteps": [
+      "Ablihi ang settings sa imong browser o telepono.",
+      "Adto sa Site settings, dayon Microphone.",
+      "Pilia ang Allow para sa Noor."
+    ],
+    "deniedClose": "Sirad-i",
+    "deniedRetry": "Sulayi pag-usab",
+    "deniedDialogLabel": "Gi-block ang mikropono",
+    "preparing": "Giandam ang AI…",
+    "preparingOpening": "Giablihan ang model niining device",
+    "preparingDownloading": "Usa ra ka higayon i-download, dayon mogana bisan offline · {percent}%",
+    "preparingProgress": "Pag-download sa AI model",
+    "retry": "I-tap ang mic aron sulayan pag-usab",
+    "errors": {
+      "not_configured": "Wala pa ma-set up ang pagsusi sa pagbasa",
+      "needs_connection": "Magkonektar sa internet aron ma-download ang AI model",
+      "unsupported": "Dili mapadagan niining browser ang pagsusi sa pagbasa",
+      "storage_full": "Kulang ang storage niining device para sa AI model",
+      "microphone_unavailable": "Walay nakit-ang mikropono niining device",
+      "microphone_denied": "Gi-block ang mikropono",
+      "failed": "Kalit nga mihunong ang pagsusi sa pagbasa"
+    },
+    "disclaimer": "Mahimong sayop ang awtomatikong feedback. Kon nagduhaduha, pangutana sa usa ka magtutudlo."
+  },
+  "report": {
+    "title": "Report sa sesyon",
+    "progress": "{done} sa {total} ka pulong",
+    "pronunciation": "Paglitok",
+    "pronunciationNotes": {
+      "notStarted": "Sugdi ang pagbasa aron makita kon unsa ka klaro ang imong paglitok sa matag pulong.",
+      "readMode": "Balhin sa Basa uban sa AI aron masusi ang imong paglitok.",
+      "excellent": "Maayo kaayo. Klaro ang imong paglitok.",
+      "good": "Maayo. Pipila ka pulong ang kinahanglan sulayan pag-usab.",
+      "practice": "Padayon sa pagpraktis sa mga pulong nga gimarkahan og pula."
+    },
+    "wpmUnit": "pulong/min",
+    "speed": "Kapaspas sa pagbasa · {pace}",
+    "pace": { "notStarted": "wala pa gisugdan", "slow": "hinay", "steady": "kasarangan", "fast": "paspas" },
+    "totalTime": "Kinatibuk-ang oras",
+    "correctWords": "Hustong pulong",
+    "wrongWords": "Sayop nga pulong",
+    "skippedWords": "Nalaktawang pulong",
+    "audioTitle": "Paminawa ang imong tingog",
+    "audioReady": "Andam na ang imong recording. Patokara ang tibuok pagbasa o bisan unsang linya.",
+    "audioEmpty": "Basaha ang pipila ka pulong ug mogawas dinhi ang imong recording.",
+    "audioViewLabel": "Pagtan-aw sa audio",
+    "audioTabs": { "full": "Kompletong audio", "lines": "Linya por linya" },
+    "playFull": "Patokara ang imong kompletong recording",
+    "pauseFull": "I-pause ang imong recording",
+    "hearAyah": "Paminawa ang ayah {ref}",
+    "ayah": "Ayah {ref}",
+    "lineStatus": {
+      "notRead": "Wala pa mabasa",
+      "inProgress": "Nagpadayon",
+      "recorded": "Na-record",
+      "perfect": "Perpekto",
+      "wrong": { "one": "{count} ka sayop nga pulong", "other": "{count} ka sayop nga mga pulong" },
+      "skipped": { "one": "{count} ka nalaktawang pulong", "other": "{count} ka nalaktawang mga pulong" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "Ablihi ang tafsir sa ayah {ref}",
+    "close": "Sirad-i ang tafsir",
+    "openFullPage": "Ablihi ang tibuok panid",
+    "source": "Tinubdan: {name}",
+    "comingSoonTitle": "Moabot na ang tafsir",
+    "comingSoonBody": "Gidugang namo ang tafsir para niining ayah. Balik dayon, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "Balik sa {surah}",
+    "previousAyah": "Miaging ayah",
+    "nextAyah": "Sunod nga ayah",
+    "ayahHeading": "{surah} · Ayah {ref}",
+    "readFullSurah": "Basaha ang tibuok surah"
+  },
+  "notFound": {
+    "title": "Wala makit-i ang panid",
+    "body": "Ang panid nga imong gipangita wala o gibalhin na. Balik, o sugod pag-usab gikan sa home.",
+    "surahTitle": "Wala makit-i ang surah",
+    "surahBody": "Wala pa magamit kining surah. Pagpili og lain gikan sa listahan.",
+    "back": "Balik",
+    "home": "Home",
+    "browseSurahs": "Tan-awa ang mga surah"
+  }
+}

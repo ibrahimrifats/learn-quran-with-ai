@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { locale as getLocale } from "next/root-params";
 
 import { HeroSearchForm } from "@/components/home/hero-search-form";
 import { SurahBrowser } from "@/components/home/surah-browser/surah-browser";
@@ -8,16 +9,16 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { layoutClasses } from "@/config/layout-classes";
 import { quranRepository } from "@/data/quran-repository";
-import { getUiText } from "@/i18n/ui-text";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: getUiText().footer.allSurahs,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getServerUiText()).footer.allSurahs };
+}
 
 export default async function SurahListPage() {
-  const text = getUiText();
-  const surahs = await quranRepository.getSurahList();
+  const text = await getServerUiText();
+  const surahs = await quranRepository.getSurahList(await getLocale());
 
   return (
     <SurahSearchProvider>

@@ -1,0 +1,231 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Soma. Tahura. Imenyereze ukoresheje AI.",
+    "homeLabel": "Intango ya Noor",
+    "description": "Soma Qor'ani, uyitahure, kandi wimenyereze ukoresheje AI. Ni ku buntu ku bantu bose."
+  },
+  "offline": {
+    "title": "Nta interineti ufise.",
+    "home": "Gusoma biracakora. Kwimenyereza ukoresheje AI bisaba interineti.",
+    "reader": "Gusoma biracakora. Gusoma ukoresheje AI no Gufata ku mutwe bisaba interineti."
+  },
+  "nav": {
+    "home": "Intango",
+    "blog": "Blogu",
+    "logIn": "Injira",
+    "menu": "Menu",
+    "install": "Shiramwo",
+    "installLabel": "Shiramwo porogarama",
+    "mainLabel": "Ibikuru"
+  },
+  "install": {
+    "title": "Shiramwo Noor",
+    "body": "Ongera Noor ku gikoresho cawe kugira ngo uyugurure nka porogarama kandi ubandanye gusoma naho woba udafise umurongo.",
+    "action": "Shiramwo porogarama",
+    "iosTitle": "Kuri iPhone canke iPad:",
+    "iosSteps": "fyonda Sangiza, hanyuma Ongera ku Ntango.",
+    "dismiss": "Si ubu"
+  },
+  "language": {
+    "label": "Ururimi",
+    "change": "Hindura ururimi, {name}",
+    "search": "Rondera indimi",
+    "empty": "Nta rurimi rwabonetse"
+  },
+  "hero": {
+    "titleLine1": "Soma Qor'ani.",
+    "titleLine2": "Imenyereze ukoresheje AI.",
+    "subtitle": "Rondera isura iyo ari yo yose, soma ku muvuduko wawe, canke wimenyereze uri kumwe na AI. Ni ku buntu ku bantu bose.",
+    "searchLabel": "Rondera amasura",
+    "searchPlaceholder": "Rondera ukoresheje izina, insiguro canke inomero",
+    "searchAction": "Rondera",
+    "practiceAction": "Imenyereze ukoresheje AI",
+    "freeBadge": "KU BUNTU",
+    "browseAction": "Raba amasura",
+    "stats": [
+      { "value": "114", "label": "amasura" },
+      { "value": "6.236", "label": "imirongo" },
+      { "value": "30", "label": "juzu" }
+    ]
+  },
+  "surahs": {
+    "title": "Amasura",
+    "filterLabel": "Tandukanya ukurikije aho yamanukiye",
+    "filters": { "all": "Yose", "meccan": "Ay'i Maka", "medinan": "Ay'i Madina" },
+    "columns": { "number": "#", "surah": "Isura", "ayat": "Imirongo", "revealed": "Yamanukiye", "juz": "Juzu" },
+    "ayatUnit": "imirongo",
+    "juzPrefix": "Juzu",
+    "startReading": "Tangura gusoma",
+    "readWithAi": "Soma ukoresheje AI",
+    "startReadingLabel": "Tangura gusoma {name}",
+    "readWithAiLabel": "Soma {name} ukoresheje AI",
+    "emptyTitle": "Nta sura yabonetse",
+    "emptyBody": "Gerageza kwandika ukundi, canke urondere ukoresheje inomero canke insiguro.",
+    "found": { "one": "Isura {count} yabonetse", "other": "Amasura {count} yabonetse" },
+    "showing": "Herekanywe {shown} muri {total} y'amasura",
+    "showMore": { "one": "Erekana isura {count} yindi", "other": "Erekana ayandi masura {count}" }
+  },
+  "footer": {
+    "explore": "Rondera",
+    "practice": "Imyimenyerezo",
+    "company": "Ikigo",
+    "allSurahs": "Amasura yose",
+    "about": "Abo turi bo",
+    "contact": "Twandikire",
+    "privacy": "Ibanga",
+    "terms": "Amategeko",
+    "copyright": "© {year} Noor. Uburenganzira bwose burazigamwe.",
+    "madeFor": "Yakorewe abasomyi bo kw'isi yose."
+  },
+  "reader": {
+    "back": "Subira ku masura yose",
+    "previousSurah": "Isura ibanza",
+    "nextSurah": "Isura ikurikira",
+    "searchInSurah": "Rondera mu isura",
+    "bookmarks": "Ivyerekano",
+    "settings": "Ingene bitunganijwe",
+    "subtitle": "{meaning} · imirongo {ayat} · {place} · Juzu {juz}",
+    "modeLabel": "Uburyo bwo gusoma",
+    "viewLabel": "Ukwerekana",
+    "modes": { "read": "Soma", "ai": "Soma ukoresheje AI", "memorize": "Fata ku mutwe" },
+    "views": { "list": "Icarabu + Ihinduro", "flow": "Icarabu gusa" },
+    "hints": {
+      "read": "Soma ku muvuduko wawe. Ugurura mikoro, urupapuro rukurikire ijwi ryawe.",
+      "ai": "Soma n'ijwi ryumvikana. AI ishira ikimenyetso kuri buri jambo: ni vyo, si vyo, canke ryasimbuwe.",
+      "memorize": "Imirongo iranyegejwe. Buri jambo riboneka uko urivuze. Koresha Rabako nimba wibagiye."
+    },
+    "legendLabel": "Ingene ijambo rimeze",
+    "legend": {
+      "correct": "Ni vyo {count}",
+      "wrong": "Si vyo {count}",
+      "skipped": "Vyasimbuwe {count}"
+    },
+    "peek": "Rabako",
+    "hide": "Nyegeza",
+    "peekLabel": "Rabako umurongo {ref}",
+    "ayahOptions": "Ivyo uhitamwo ku murongo {ref}",
+    "translationCredit": "Ihinduro: {source}"
+  },
+  "mic": {
+    "dockLabel": "Imyimenyerezo y'ijwi",
+    "titles": {
+      "read": ["Kurikira", "Urupapuro rukurikira ijwi ryawe"],
+      "ai": ["Soma ukoresheje AI", "Soma n'ijwi ryumvikana. AI isuzuma buri jambo"],
+      "memorize": ["Soma ku mutwe", "Buri jambo riboneka uko urivuze"]
+    },
+    "listening": "Ndiko ndumviriza…",
+    "listeningSub": "Soma n'ijwi ryumvikana ku muvuduko wawe",
+    "finished": "Vyarangiye",
+    "finishedRead": "Washitse ku musozo",
+    "finishedAccuracy": "Ukuri {accuracy}%. Fyonda usubire ugerageze",
+    "start": "Tangura gusoma ukoresheje mikoro",
+    "stop": "Hagarika gusoma",
+    "startOver": "Subira utangure",
+    "peekAll": "Rabako imirongo yose",
+    "hideAll": "Nyegeza imirongo yose",
+    "progress": "Aho ugeze",
+    "askTitle": "Emera gukoresha mikoro",
+    "askBody": "Noor yumviriza gusa igihe buto ya mikoro yuguruye. Ikurikira uko usoma kandi igasuzuma buri jambo.",
+    "askDismiss": "Si ubu",
+    "askAllow": "Emera mikoro",
+    "askDialogLabel": "Gukoresha mikoro",
+    "deniedTitle": "Mikoro irabujijwe",
+    "deniedBody": "Noor ntirakwumva. Subira wugurure mikoro, hanyuma usubire ugerageze.",
+    "deniedSteps": [
+      "Ugurura ivyagenwe vya browser canke vya terefone yawe.",
+      "Ja ku Vyagenwe vy'urubuga, hanyuma Mikoro.",
+      "Hitamwo Emera kuri Noor."
+    ],
+    "deniedClose": "Ugara",
+    "deniedRetry": "Subira ugerageze",
+    "deniedDialogLabel": "Mikoro irabujijwe",
+    "preparing": "AI iriko irategurwa…",
+    "preparingOpening": "Turiko turugurura moderi kuri iki gikoresho",
+    "preparingDownloading": "Ikururwa rimwe gusa, hanyuma igakora ata interineti · {percent}%",
+    "preparingProgress": "Gukurura moderi ya AI",
+    "retry": "Fyonda mikoro usubire ugerageze",
+    "errors": {
+      "not_configured": "Isuzuma ry'isomwa ntiriratunganywa",
+      "needs_connection": "Fata interineti kugira ngo ukurure moderi ya AI",
+      "unsupported": "Iyi browser ntishobora gukoresha isuzuma ry'isomwa",
+      "storage_full": "Nta kibanza gihagije kiri kuri iki gikoresho ca moderi ya AI",
+      "microphone_unavailable": "Nta mikoro yabonetse kuri iki gikoresho",
+      "microphone_denied": "Mikoro irabujijwe",
+      "failed": "Isuzuma ry'isomwa ryahagaze ata wiyumviriye"
+    },
+    "disclaimer": "Inyishu zikora zonyene zishobora kuba atari zo. Nimba ukekeranya, baza umwigisha."
+  },
+  "report": {
+    "title": "Icegeranyo c'imyimenyerezo",
+    "progress": "Amajambo {done} muri {total}",
+    "pronunciation": "Imivugire",
+    "pronunciationNotes": {
+      "notStarted": "Tangura gusoma urabe ingene uvuga buri jambo neza.",
+      "readMode": "Hindukira kuri Soma ukoresheje AI kugira ngo usuzume imivugire yawe.",
+      "excellent": "Ni vyiza cane. Imivugire yawe irumvikana.",
+      "good": "Ni vyiza. Amajambo makeyi akeneye gusubirwamwo.",
+      "practice": "Bandanya wimenyereza amajambo yashizweko ibara ritukura."
+    },
+    "wpmUnit": "amajambo/umunota",
+    "speed": "Umuvuduko wo kuvuga · {pace}",
+    "pace": { "notStarted": "ntiharatangura", "slow": "buhoro", "steady": "bigereranye", "fast": "vuba" },
+    "totalTime": "Umwanya wose",
+    "correctWords": "Amajambo ari yo",
+    "wrongWords": "Amajambo atari yo",
+    "skippedWords": "Amajambo yasimbuwe",
+    "audioTitle": "Umviriza ijwi ryawe",
+    "audioReady": "Ijwi ryawe ryafashwe riteguye. Umviriza isomwa ryose canke umurongo umwe.",
+    "audioEmpty": "Soma amajambo makeyi, ijwi ryawe riraboneka ng'aha.",
+    "audioViewLabel": "Ukwerekana ijwi",
+    "audioTabs": { "full": "Ijwi ryose", "lines": "Umurongo ku murongo" },
+    "playFull": "Umviriza ijwi ryawe ryose",
+    "pauseFull": "Hagarika ijwi ryawe",
+    "hearAyah": "Umviriza umurongo {ref}",
+    "ayah": "Umurongo {ref}",
+    "lineStatus": {
+      "notRead": "Ntiriraasomwa",
+      "inProgress": "Biriko birabandanya",
+      "recorded": "Ryafashwe",
+      "perfect": "Ata kosa",
+      "wrong": { "one": "Ijambo {count} atari ryo", "other": "Amajambo {count} atari yo" },
+      "skipped": { "one": "Ijambo {count} ryasimbuwe", "other": "Amajambo {count} yasimbuwe" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiri",
+    "open": "Ugurura tafsiri y'umurongo {ref}",
+    "close": "Ugara tafsiri",
+    "openFullPage": "Ugurura urupapuro rwose",
+    "source": "Isoko: {name}",
+    "comingSoonTitle": "Tafsiri iraza vuba",
+    "comingSoonBody": "Turiko turongeramwo tafsiri y'uyu murongo. Uzogaruke vuba, Inshallah.",
+    "pageTitle": "{surah} {ref} · Tafsiri",
+    "backToSurah": "Subira kuri {surah}",
+    "previousAyah": "Umurongo ubanza",
+    "nextAyah": "Umurongo ukurikira",
+    "ayahHeading": "{surah} · Umurongo {ref}",
+    "readFullSurah": "Soma isura yose"
+  },
+  "auth": {
+    "title": "Injira muri Noor",
+    "subtitle": "Fyonda rimwe ukoresheje konte yawe ya Google. Nta jambo ry'ibanga ukeneye kwibuka.",
+    "google": "Bandanya na Google",
+    "redirecting": "Turiko turugurura Google…",
+    "error": "Kwinjira ntivyarangiye. Subira ugerageze.",
+    "notConfigured": "Kwinjira ntikuratunganywa kuri iyi seriveri.",
+    "privacy": "Tuzigama gusa izina ryawe, imeyili n'ifoto biva kuri Google, kugira ngo tuzigame aho ugeze.",
+    "accountLabel": "Menu ya konte, {name}",
+    "signedInAs": "Winjiye nka {email}",
+    "signOut": "Sohoka"
+  },
+  "notFound": {
+    "title": "Urupapuro ntirwabonetse",
+    "body": "Urupapuro urondera ntiruriho canke rwimuwe. Subira inyuma, canke utangurire ku ntango.",
+    "surahTitle": "Isura ntiyabonetse",
+    "surahBody": "Iyi sura ntiraboneka. Hitamwo iyindi ku rutonde.",
+    "back": "Subira inyuma",
+    "home": "Intango",
+    "browseSurahs": "Raba amasura"
+  }
+}

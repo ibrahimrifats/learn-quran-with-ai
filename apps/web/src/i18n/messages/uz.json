@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "O‘qing. Tushuning. AI bilan mashq qiling.",
+    "homeLabel": "Noor bosh sahifasi",
+    "description": "Qur’onni o‘qing, tushuning va AI bilan mashq qiling. Hamma uchun bepul."
+  },
+  "offline": {
+    "title": "Siz oflaynsiz.",
+    "home": "O‘qish ishlayveradi. AI bilan mashq uchun internet kerak.",
+    "reader": "O‘qish ishlayveradi. “AI bilan o‘qish” va “Yodlash” uchun internet kerak."
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "blog": "Blog",
+    "logIn": "Kirish",
+    "menu": "Menyu",
+    "install": "O‘rnatish",
+    "installLabel": "Ilovani o‘rnatish",
+    "mainLabel": "Asosiy"
+  },
+  "install": {
+    "title": "Noor’ni o‘rnating",
+    "body": "Noor’ni qurilmangizga qo‘shing: uni ilova kabi oching va signal bo‘lmaganda ham o‘qishda davom eting.",
+    "action": "Ilovani o‘rnatish",
+    "iosTitle": "iPhone yoki iPad’da:",
+    "iosSteps": "Ulashish tugmasini, so‘ng “Bosh ekranga qo‘shish”ni bosing.",
+    "dismiss": "Hozir emas"
+  },
+  "language": {
+    "label": "Til",
+    "change": "Tilni o‘zgartirish, {name}",
+    "search": "Tillarni qidirish",
+    "empty": "Til topilmadi"
+  },
+  "hero": {
+    "titleLine1": "Qur’onni o‘qing.",
+    "titleLine2": "AI bilan mashq qiling.",
+    "subtitle": "Istalgan surani qidiring, o‘z sur’atingizda o‘qing yoki AI hamroh bilan mashq qiling. Hamma uchun bepul.",
+    "searchLabel": "Suralarni qidirish",
+    "searchPlaceholder": "Nomi, ma’nosi yoki raqami bo‘yicha qidiring",
+    "searchAction": "Qidirish",
+    "practiceAction": "AI bilan mashq qilish",
+    "freeBadge": "BEPUL",
+    "browseAction": "Suralarni ko‘rish",
+    "stats": [
+      { "value": "114", "label": "sura" },
+      { "value": "6 236", "label": "oyat" },
+      { "value": "30", "label": "pora" }
+    ]
+  },
+  "surahs": {
+    "title": "Suralar",
+    "filterLabel": "Nozil bo‘lgan joyi bo‘yicha saralash",
+    "filters": { "all": "Barchasi", "meccan": "Makkiy", "medinan": "Madaniy" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Oyatlar", "revealed": "Nozil bo‘lgan", "juz": "Pora" },
+    "ayatUnit": "oyat",
+    "juzPrefix": "Pora",
+    "startReading": "O‘qishni boshlash",
+    "readWithAi": "AI bilan o‘qish",
+    "startReadingLabel": "{name} surasini o‘qishni boshlash",
+    "readWithAiLabel": "{name} surasini AI bilan o‘qish",
+    "emptyTitle": "Sura topilmadi",
+    "emptyBody": "Boshqa yozilishni sinab ko‘ring yoki raqami yoki ma’nosi bo‘yicha qidiring.",
+    "found": { "one": "{count} ta sura topildi", "other": "{count} ta sura topildi" },
+    "showing": "{total} ta suradan {shown} tasi ko‘rsatilmoqda",
+    "showMore": { "one": "Yana {count} ta surani ko‘rsatish", "other": "Yana {count} ta surani ko‘rsatish" }
+  },
+  "footer": {
+    "explore": "Ko‘rib chiqish",
+    "practice": "Mashq",
+    "company": "Kompaniya",
+    "allSurahs": "Barcha suralar",
+    "about": "Biz haqimizda",
+    "contact": "Aloqa",
+    "privacy": "Maxfiylik",
+    "terms": "Shartlar",
+    "copyright": "© {year} Noor. Barcha huquqlar himoyalangan.",
+    "madeFor": "Butun dunyodagi o‘quvchilar uchun yaratilgan."
+  },
+  "reader": {
+    "back": "Barcha suralarga qaytish",
+    "previousSurah": "Oldingi sura",
+    "nextSurah": "Keyingi sura",
+    "searchInSurah": "Surada qidirish",
+    "bookmarks": "Xatcho‘plar",
+    "settings": "Sozlamalar",
+    "subtitle": "{meaning} · {ayat} oyat · {place} · {juz}-pora",
+    "modeLabel": "O‘qish rejimi",
+    "viewLabel": "Ko‘rinish",
+    "modes": { "read": "O‘qish", "ai": "AI bilan o‘qish", "memorize": "Yodlash" },
+    "views": { "list": "Arabcha + Tarjima", "flow": "Faqat arabcha" },
+    "hints": {
+      "read": "O‘z sur’atingizda o‘qing. Mikrofonni yoqing, sahifa ovozingizga ergashadi.",
+      "ai": "Ovoz chiqarib o‘qing. AI har bir so‘zni to‘g‘ri, xato yoki tashlab ketilgan deb belgilaydi.",
+      "memorize": "Oyatlar yashirilgan. Har bir so‘z siz o‘qiganingizda paydo bo‘ladi. To‘xtab qolsangiz, “Ko‘z tashlash”dan foydalaning."
+    },
+    "legendLabel": "So‘z holati",
+    "legend": {
+      "correct": "To‘g‘ri {count}",
+      "wrong": "Xato {count}",
+      "skipped": "Tashlab ketilgan {count}"
+    },
+    "peek": "Ko‘z tashlash",
+    "hide": "Yashirish",
+    "peekLabel": "{ref}-oyatga ko‘z tashlash",
+    "ayahOptions": "{ref}-oyat parametrlari",
+    "translationCredit": "Tarjima: {source}"
+  },
+  "mic": {
+    "dockLabel": "Ovozli mashq",
+    "titles": {
+      "read": ["Birga o‘qing", "Sahifa ovozingizga ergashadi"],
+      "ai": ["AI bilan o‘qish", "Ovoz chiqarib o‘qing. AI har bir so‘zni tekshiradi"],
+      "memorize": ["Yoddan o‘qing", "Har bir so‘z aytganingizda paydo bo‘ladi"]
+    },
+    "listening": "Tinglanmoqda…",
+    "listeningSub": "O‘z sur’atingizda ovoz chiqarib o‘qing",
+    "finished": "Tugadi",
+    "finishedRead": "Oxiriga yetdingiz",
+    "finishedAccuracy": "Aniqlik {accuracy}%. Qayta urinish uchun bosing",
+    "start": "Mikrofon bilan o‘qishni boshlash",
+    "stop": "O‘qishni to‘xtatish",
+    "startOver": "Qaytadan boshlash",
+    "peekAll": "Barcha oyatlarga ko‘z tashlash",
+    "hideAll": "Barcha oyatlarni yashirish",
+    "progress": "Jarayon",
+    "askTitle": "Mikrofonga ruxsat bering",
+    "askBody": "Noor faqat mikrofon tugmasi yoqilganda tinglaydi. U o‘qishingizni kuzatib, har bir so‘zni tekshiradi.",
+    "askDismiss": "Hozir emas",
+    "askAllow": "Mikrofonga ruxsat berish",
+    "askDialogLabel": "Mikrofonga ruxsat",
+    "deniedTitle": "Mikrofon bloklangan",
+    "deniedBody": "Noor sizni hali eshitmayapti. Mikrofonni qayta yoqing va yana urinib ko‘ring.",
+    "deniedSteps": [
+      "Brauzer yoki telefon sozlamalarini oching.",
+      "Sayt sozlamalariga, so‘ng Mikrofon bo‘limiga o‘ting.",
+      "Noor uchun “Ruxsat berish”ni tanlang."
+    ],
+    "deniedClose": "Yopish",
+    "deniedRetry": "Qayta urinish",
+    "deniedDialogLabel": "Mikrofon bloklangan",
+    "preparing": "AI tayyorlanmoqda…",
+    "preparingOpening": "Model shu qurilmada ochilmoqda",
+    "preparingDownloading": "Bir marta yuklab olinadi, keyin oflayn ishlaydi · {percent}%",
+    "preparingProgress": "AI modelini yuklab olish",
+    "retry": "Qayta urinish uchun mikrofonni bosing",
+    "errors": {
+      "not_configured": "Qiroat tekshiruvi hali sozlanmagan",
+      "needs_connection": "AI modelini yuklab olish uchun internetga ulaning",
+      "unsupported": "Bu brauzer qiroat tekshiruvini ishga tushira olmaydi",
+      "storage_full": "Bu qurilmada AI modeli uchun joy yetarli emas",
+      "microphone_unavailable": "Bu qurilmada mikrofon topilmadi",
+      "microphone_denied": "Mikrofon bloklangan",
+      "failed": "Qiroat tekshiruvi kutilmaganda to‘xtadi"
+    },
+    "disclaimer": "Avtomatik baho xato bo‘lishi mumkin. Shubha bo‘lsa, ustozga murojaat qiling."
+  },
+  "report": {
+    "title": "Mashg‘ulot hisoboti",
+    "progress": "{total} ta so‘zdan {done} tasi",
+    "pronunciation": "Talaffuz",
+    "pronunciationNotes": {
+      "notStarted": "Har bir so‘zni qanchalik aniq talaffuz qilishingizni ko‘rish uchun o‘qishni boshlang.",
+      "readMode": "Talaffuzingizni tekshirish uchun “AI bilan o‘qish”ga o‘ting.",
+      "excellent": "A’lo. Talaffuzingiz aniq.",
+      "good": "Yaxshi. Bir nechta so‘zni qayta o‘qish kerak.",
+      "practice": "Qizil bilan belgilangan so‘zlarni mashq qilishda davom eting."
+    },
+    "wpmUnit": "so‘z/daq",
+    "speed": "Nutq sur’ati · {pace}",
+    "pace": { "notStarted": "boshlanmagan", "slow": "sekin", "steady": "bir maromda", "fast": "tez" },
+    "totalTime": "Umumiy vaqt",
+    "correctWords": "To‘g‘ri so‘zlar",
+    "wrongWords": "Xato so‘zlar",
+    "skippedWords": "Tashlab ketilgan so‘zlar",
+    "audioTitle": "Ovozingizni tinglang",
+    "audioReady": "Yozuvingiz tayyor. Butun o‘qishni yoki istalgan bitta qatorni eshiting.",
+    "audioEmpty": "Bir necha so‘z o‘qing, yozuvingiz shu yerda paydo bo‘ladi.",
+    "audioViewLabel": "Audio ko‘rinishi",
+    "audioTabs": { "full": "To‘liq audio", "lines": "Qatorma-qator" },
+    "playFull": "To‘liq yozuvingizni ijro etish",
+    "pauseFull": "Yozuvingizni pauza qilish",
+    "hearAyah": "{ref}-oyatni tinglash",
+    "ayah": "{ref}-oyat",
+    "lineStatus": {
+      "notRead": "Hali o‘qilmagan",
+      "inProgress": "Jarayonda",
+      "recorded": "Yozib olindi",
+      "perfect": "Mukammal",
+      "wrong": { "one": "{count} ta xato so‘z", "other": "{count} ta xato so‘z" },
+      "skipped": { "one": "{count} ta tashlab ketilgan so‘z", "other": "{count} ta tashlab ketilgan so‘z" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsir",
+    "open": "{ref}-oyat tafsirini ochish",
+    "close": "Tafsirni yopish",
+    "openFullPage": "To‘liq sahifani ochish",
+    "source": "Manba: {name}",
+    "comingSoonTitle": "Tafsir tez orada",
+    "comingSoonBody": "Bu oyat uchun tafsir qo‘shmoqdamiz. Tez orada qayta kiring, inshaalloh.",
+    "pageTitle": "{surah} {ref} · Tafsir",
+    "backToSurah": "{surah} surasiga qaytish",
+    "previousAyah": "Oldingi oyat",
+    "nextAyah": "Keyingi oyat",
+    "ayahHeading": "{surah} · {ref}-oyat",
+    "readFullSurah": "To‘liq surani o‘qish"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "body": "Siz qidirayotgan sahifa mavjud emas yoki ko‘chirilgan. Ortga qayting yoki bosh sahifadan qaytadan boshlang.",
+    "surahTitle": "Sura topilmadi",
+    "surahBody": "Bu sura hali mavjud emas. Ro‘yxatdan boshqasini tanlang.",
+    "back": "Ortga",
+    "home": "Bosh sahifa",
+    "browseSurahs": "Suralarni ko‘rish"
+  }
+}

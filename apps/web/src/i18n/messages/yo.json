@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Ka á. Lóye rẹ̀. Fi AI ṣe àdánwò.",
+    "homeLabel": "Ojú-ìwé àkọ́kọ́ Noor",
+    "description": "Ka Al-Kùránì, lóye rẹ̀, kí o sì fi AI ṣe àdánwò. Ọ̀fẹ́ ni fún gbogbo ènìyàn."
+  },
+  "offline": {
+    "title": "O kò sí lórí ayélujára.",
+    "home": "Kíkà ṣì ń ṣiṣẹ́. Àdánwò pẹ̀lú AI nílò íntánẹ́ẹ̀tì.",
+    "reader": "Kíkà ṣì ń ṣiṣẹ́. Ka pẹ̀lú AI àti Há sórí nílò íntánẹ́ẹ̀tì."
+  },
+  "nav": {
+    "home": "Ilé",
+    "blog": "Búlọ́ọ̀gì",
+    "logIn": "Wọlé",
+    "menu": "Àkójọ",
+    "install": "Fi sórí ẹ̀rọ",
+    "installLabel": "Fi áàpù sórí ẹ̀rọ",
+    "mainLabel": "Àkọ́kọ́"
+  },
+  "install": {
+    "title": "Fi Noor sórí ẹ̀rọ",
+    "body": "Ṣàfikún Noor sí ẹ̀rọ rẹ láti ṣí i bí áàpù, kí o sì máa kà á nìṣó nígbà tí kò bá sí nẹ́tíwọ̀ọ̀kì.",
+    "action": "Fi áàpù sórí ẹ̀rọ",
+    "iosTitle": "Lórí iPhone tàbí iPad:",
+    "iosSteps": "tẹ Share, lẹ́yìn náà Add to Home Screen.",
+    "dismiss": "Kì í ṣe báyìí"
+  },
+  "language": {
+    "label": "Èdè",
+    "change": "Yí èdè padà, {name}",
+    "search": "Wá èdè",
+    "empty": "A kò rí èdè kankan"
+  },
+  "hero": {
+    "titleLine1": "Ka Al-Kùránì.",
+    "titleLine2": "Fi AI ṣe àdánwò.",
+    "subtitle": "Wá sura èyíkéyìí, kà á bí o ṣe fẹ́, tàbí ṣe àdánwò pẹ̀lú olùrànlọ́wọ́ AI. Ọ̀fẹ́ ni fún gbogbo ènìyàn.",
+    "searchLabel": "Wá àwọn sura",
+    "searchPlaceholder": "Wá pẹ̀lú orúkọ, ìtumọ̀ tàbí nọ́mbà",
+    "searchAction": "Wá",
+    "practiceAction": "Fi AI ṣe àdánwò",
+    "freeBadge": "Ọ̀FẸ́",
+    "browseAction": "Wo àwọn sura",
+    "stats": [
+      { "value": "114", "label": "sura" },
+      { "value": "6,236", "label": "aaya" },
+      { "value": "30", "label": "jusu" }
+    ]
+  },
+  "surahs": {
+    "title": "Àwọn sura",
+    "filterLabel": "Ṣàyẹ̀wò gẹ́gẹ́ bí ibi tí a ti sọ̀ ọ́ kalẹ̀",
+    "filters": { "all": "Gbogbo", "meccan": "Ti Mẹ́kà", "medinan": "Ti Mẹdina" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Aaya", "revealed": "Ibi ìsọ̀kalẹ̀", "juz": "Jusu" },
+    "ayatUnit": "aaya",
+    "juzPrefix": "Jusu",
+    "startReading": "Bẹ̀rẹ̀ kíkà",
+    "readWithAi": "Ka pẹ̀lú AI",
+    "startReadingLabel": "Bẹ̀rẹ̀ kíka {name}",
+    "readWithAiLabel": "Ka {name} pẹ̀lú AI",
+    "emptyTitle": "A kò rí sura kankan",
+    "emptyBody": "Gbìyànjú àkọtọ́ mìíràn, tàbí wá pẹ̀lú nọ́mbà tàbí ìtumọ̀.",
+    "found": { "other": "A rí sura {count}" },
+    "showing": "À ń fi {shown} hàn nínú sura {total}",
+    "showMore": { "other": "Fi sura {count} sí i hàn" }
+  },
+  "footer": {
+    "explore": "Ṣàwárí",
+    "practice": "Àdánwò",
+    "company": "Ilé-iṣẹ́",
+    "allSurahs": "Gbogbo sura",
+    "about": "Nípa wa",
+    "contact": "Kàn sí wa",
+    "privacy": "Ìpamọ́",
+    "terms": "Àwọn òfin",
+    "copyright": "© {year} Noor. Gbogbo ẹ̀tọ́ wà ní ìpamọ́.",
+    "madeFor": "A ṣe é fún àwọn òǹkàwé kárí ayé."
+  },
+  "reader": {
+    "back": "Padà sí gbogbo sura",
+    "previousSurah": "Sura tó ṣáájú",
+    "nextSurah": "Sura tó kàn",
+    "searchInSurah": "Wá nínú sura",
+    "bookmarks": "Àwọn àmì ìwé",
+    "settings": "Ètò",
+    "subtitle": "{meaning} · aaya {ayat} · {place} · Jusu {juz}",
+    "modeLabel": "Ọ̀nà kíkà",
+    "viewLabel": "Ìfihàn",
+    "modes": { "read": "Kà", "ai": "Ka pẹ̀lú AI", "memorize": "Há sórí" },
+    "views": { "list": "Lárúbáwá + Ìtumọ̀", "flow": "Lárúbáwá nìkan" },
+    "hints": {
+      "read": "Kà á bí o ṣe fẹ́. Tan máíkì, ojú-ìwé náà yóò sì tẹ̀lé ohùn rẹ.",
+      "ai": "Kà á sókè. AI yóò sàmì sí ọ̀rọ̀ kọ̀ọ̀kan pé ó tọ́, kò tọ́ tàbí a fò ó.",
+      "memorize": "A fi àwọn aaya pamọ́. Ọ̀rọ̀ kọ̀ọ̀kan yóò hàn bí o ṣe ń ké e. Lo Yọjú wò tí o bá dúró."
+    },
+    "legendLabel": "Ipò ọ̀rọ̀",
+    "legend": {
+      "correct": "Ó tọ́ {count}",
+      "wrong": "Kò tọ́ {count}",
+      "skipped": "A fò ó {count}"
+    },
+    "peek": "Yọjú wò",
+    "hide": "Fi pamọ́",
+    "peekLabel": "Yọjú wo aaya {ref}",
+    "ayahOptions": "Àwọn àṣàyàn aaya {ref}",
+    "translationCredit": "Ìtumọ̀: {source}"
+  },
+  "mic": {
+    "dockLabel": "Àdánwò ohùn",
+    "titles": {
+      "read": ["Tẹ̀lé e", "Ojú-ìwé náà ń tẹ̀lé ohùn rẹ"],
+      "ai": ["Ka pẹ̀lú AI", "Kà á sókè. AI ń ṣàyẹ̀wò ọ̀rọ̀ kọ̀ọ̀kan"],
+      "memorize": ["Ké e láti orí", "Ọ̀rọ̀ kọ̀ọ̀kan ń hàn bí o ṣe ń sọ ọ́"]
+    },
+    "listening": "Ó ń gbọ́…",
+    "listeningSub": "Kà á sókè bí o ṣe fẹ́",
+    "finished": "Ó ti parí",
+    "finishedRead": "O ti dé òpin",
+    "finishedAccuracy": "Ìpéye {accuracy}%. Tẹ̀ láti gbìyànjú lẹ́ẹ̀kan sí i",
+    "start": "Bẹ̀rẹ̀ kíkà pẹ̀lú máíkírófóònù",
+    "stop": "Dá kíkà dúró",
+    "startOver": "Bẹ̀rẹ̀ lákọ̀tun",
+    "peekAll": "Yọjú wo gbogbo aaya",
+    "hideAll": "Fi gbogbo aaya pamọ́",
+    "progress": "Ìlọsíwájú",
+    "askTitle": "Fún wa láàyè láti lo máíkírófóònù",
+    "askBody": "Noor ń gbọ́ nìkan nígbà tí bọ́tìnnì máíkì bá wà ní títàn. Ó ń tẹ̀lé kíkà rẹ, ó sì ń ṣàyẹ̀wò ọ̀rọ̀ kọ̀ọ̀kan.",
+    "askDismiss": "Kì í ṣe báyìí",
+    "askAllow": "Gba máíkírófóònù láàyè",
+    "askDialogLabel": "Ìwọlé máíkírófóònù",
+    "deniedTitle": "A ti dí máíkírófóònù",
+    "deniedBody": "Noor kò tíì lè gbọ́ ọ. Tan máíkírófóònù padà, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.",
+    "deniedSteps": [
+      "Ṣí ètò bùráwúsà tàbí fóònù rẹ.",
+      "Lọ sí Site settings, lẹ́yìn náà Microphone.",
+      "Yan Allow fún Noor."
+    ],
+    "deniedClose": "Pa á dé",
+    "deniedRetry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "deniedDialogLabel": "A ti dí máíkírófóònù",
+    "preparing": "À ń pèsè AI sílẹ̀…",
+    "preparingOpening": "À ń ṣí àwòṣe náà lórí ẹ̀rọ yìí",
+    "preparingDownloading": "Ìgbà kan ni a ó gbà á sílẹ̀, lẹ́yìn náà yóò ṣiṣẹ́ láìsí íntánẹ́ẹ̀tì · {percent}%",
+    "preparingProgress": "Gbígba àwòṣe AI sílẹ̀",
+    "retry": "Tẹ máíkì láti gbìyànjú lẹ́ẹ̀kan sí i",
+    "errors": {
+      "not_configured": "A kò tíì ṣètò àyẹ̀wò kíkà",
+      "needs_connection": "Sopọ̀ mọ́ íntánẹ́ẹ̀tì láti gba àwòṣe AI sílẹ̀",
+      "unsupported": "Bùráwúsà yìí kò lè ṣe àyẹ̀wò kíkà",
+      "storage_full": "Kò sí àyè tó tó lórí ẹ̀rọ yìí fún àwòṣe AI",
+      "microphone_unavailable": "A kò rí máíkírófóònù lórí ẹ̀rọ yìí",
+      "microphone_denied": "A ti dí máíkírófóònù",
+      "failed": "Àyẹ̀wò kíkà dúró lójijì"
+    },
+    "disclaimer": "Èsì aládàáṣe lè ṣàṣìṣe. Tí o bá ṣiyèméjì, bi olùkọ́ kan léèrè."
+  },
+  "report": {
+    "title": "Ìròyìn ìgbà àdánwò",
+    "progress": "{done} nínú ọ̀rọ̀ {total}",
+    "pronunciation": "Ìpè ọ̀rọ̀",
+    "pronunciationNotes": {
+      "notStarted": "Bẹ̀rẹ̀ kíkà láti rí bí o ṣe ń pe ọ̀rọ̀ kọ̀ọ̀kan kedere tó.",
+      "readMode": "Yí padà sí Ka pẹ̀lú AI láti ṣàyẹ̀wò ìpè ọ̀rọ̀ rẹ.",
+      "excellent": "Ó dára jù. Ìpè ọ̀rọ̀ rẹ yé kedere.",
+      "good": "Ó dára. Ọ̀rọ̀ díẹ̀ nílò àtúnṣe.",
+      "practice": "Máa bá a lọ láti dá àwọn ọ̀rọ̀ tí a sàmì sí ní pupa lẹ́kọ̀ọ́."
+    },
+    "wpmUnit": "ọ̀rọ̀/ìṣ",
+    "speed": "Ìyára ọ̀rọ̀ sísọ · {pace}",
+    "pace": { "notStarted": "kò tíì bẹ̀rẹ̀", "slow": "lọ́ra", "steady": "déédéé", "fast": "yára" },
+    "totalTime": "Àpapọ̀ àkókò",
+    "correctWords": "Ọ̀rọ̀ tó tọ́",
+    "wrongWords": "Ọ̀rọ̀ tí kò tọ́",
+    "skippedWords": "Ọ̀rọ̀ tí a fò",
+    "audioTitle": "Gbọ́ ohùn rẹ",
+    "audioReady": "Ohùn tí o gbà sílẹ̀ ti ṣetán. Gbọ́ gbogbo kíkà náà tàbí ìlà kan ṣoṣo.",
+    "audioEmpty": "Ka ọ̀rọ̀ díẹ̀, ohùn tí o gbà sílẹ̀ yóò sì hàn níbí.",
+    "audioViewLabel": "Ìfihàn ohùn",
+    "audioTabs": { "full": "Gbogbo ohùn", "lines": "Ìlà kọ̀ọ̀kan" },
+    "playFull": "Gbọ́ gbogbo ohùn tí o gbà sílẹ̀",
+    "pauseFull": "Dá ohùn tí o gbà sílẹ̀ dúró díẹ̀",
+    "hearAyah": "Gbọ́ aaya {ref}",
+    "ayah": "Aaya {ref}",
+    "lineStatus": {
+      "notRead": "A kò tíì kà á",
+      "inProgress": "Ó ń lọ lọ́wọ́",
+      "recorded": "A ti gbà á sílẹ̀",
+      "perfect": "Ó pé pérépéré",
+      "wrong": { "other": "Ọ̀rọ̀ {count} tí kò tọ́" },
+      "skipped": { "other": "Ọ̀rọ̀ {count} tí a fò" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiiru",
+    "open": "Ṣí tafsiiru aaya {ref}",
+    "close": "Pa tafsiiru dé",
+    "openFullPage": "Ṣí ojú-ìwé kíkún",
+    "source": "Orísun: {name}",
+    "comingSoonTitle": "Tafsiiru ń bọ̀ láìpẹ́",
+    "comingSoonBody": "À ń ṣàfikún tafsiiru fún aaya yìí. Padà wá láìpẹ́, insha'Allah.",
+    "pageTitle": "{surah} {ref} · Tafsiiru",
+    "backToSurah": "Padà sí {surah}",
+    "previousAyah": "Aaya tó ṣáájú",
+    "nextAyah": "Aaya tó kàn",
+    "ayahHeading": "{surah} · Aaya {ref}",
+    "readFullSurah": "Ka gbogbo sura náà"
+  },
+  "notFound": {
+    "title": "A kò rí ojú-ìwé náà",
+    "body": "Ojú-ìwé tí ò ń wá kò sí tàbí a ti gbé e lọ. Padà sẹ́yìn, tàbí bẹ̀rẹ̀ lákọ̀tun láti Ilé.",
+    "surahTitle": "A kò rí sura náà",
+    "surahBody": "Sura yìí kò tíì sí. Yan òmíràn láti inú àkójọ.",
+    "back": "Padà sẹ́yìn",
+    "home": "Ilé",
+    "browseSurahs": "Wo àwọn sura"
+  }
+}

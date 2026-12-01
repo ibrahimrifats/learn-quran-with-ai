@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { OfflineBanner } from "@/components/layout/offline-banner";
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
 import { ONLINE_ONLY_MODES, type ReaderMode } from "@/lib/reader/reader-types";
 import { splitAyahWords, type SessionStats } from "@/lib/reader/session-stats";
@@ -39,7 +39,7 @@ export function ReaderScreen({
   initialMode,
   engine,
 }: ReaderScreenProps) {
-  const text = getUiText();
+  const text = useUiText();
   const isOffline = useOffline();
 
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);

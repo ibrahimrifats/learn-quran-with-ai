@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 
-import { getUiText } from "@/i18n/ui-text";
+import en from "@/i18n/messages/en.json";
+import { buildUiText } from "@/i18n/ui-text/build-ui-text";
 
 const BRAND_BACKGROUND = "#07090b";
 
 export default function manifest(): MetadataRoute.Manifest {
-  const text = getUiText();
+  // The manifest is one file for every visitor (outside [locale]), so English.
+  const text = buildUiText(en, "en");
 
   return {
     id: "/",

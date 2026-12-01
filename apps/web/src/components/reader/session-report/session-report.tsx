@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { SessionStats } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ export function SessionReport({
   playback,
   className,
 }: SessionReportProps) {
-  const text = getUiText();
+  const text = useUiText();
   const [audioTab, setAudioTab] = useState<AudioTab>("full");
 
   const hasRecording = stats.elapsedSeconds > 0;

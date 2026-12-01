@@ -1,0 +1,251 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Skaitykite. Supraskite. Praktikuokitės su AI.",
+    "homeLabel": "Noor pradžia",
+    "description": "Skaitykite Koraną, supraskite jį ir praktikuokitės su AI. Nemokamai visiems."
+  },
+  "offline": {
+    "title": "Esate neprisijungę.",
+    "home": "Skaityti vis tiek galima. Praktikai su AI reikia interneto.",
+    "reader": "Skaityti vis tiek galima. Režimams „Skaityti su AI“ ir „Mintinai“ reikia interneto."
+  },
+  "nav": {
+    "home": "Pradžia",
+    "blog": "Tinklaraštis",
+    "logIn": "Prisijungti",
+    "menu": "Meniu",
+    "install": "Įdiegti",
+    "installLabel": "Įdiegti programėlę",
+    "mainLabel": "Pagrindinis"
+  },
+  "install": {
+    "title": "Įdiekite Noor",
+    "body": "Pridėkite Noor prie savo įrenginio, kad atidarytumėte kaip programėlę ir galėtumėte skaityti net be ryšio.",
+    "action": "Įdiegti programėlę",
+    "iosTitle": "„iPhone“ ar „iPad“:",
+    "iosSteps": "bakstelėkite „Bendrinti“, tada „Pridėti prie pradžios ekrano“.",
+    "dismiss": "Ne dabar"
+  },
+  "language": {
+    "label": "Kalba",
+    "change": "Keisti kalbą, {name}",
+    "search": "Ieškoti kalbų",
+    "empty": "Kalba nerasta"
+  },
+  "hero": {
+    "titleLine1": "Skaitykite Koraną.",
+    "titleLine2": "Praktikuokitės su AI.",
+    "subtitle": "Raskite bet kurią sūrą, skaitykite savo tempu arba praktikuokitės su AI pagalbininku. Nemokamai visiems.",
+    "searchLabel": "Ieškoti sūrų",
+    "searchPlaceholder": "Ieškokite pagal pavadinimą, reikšmę ar numerį",
+    "searchAction": "Ieškoti",
+    "practiceAction": "Praktikuotis su AI",
+    "freeBadge": "NEMOKAMA",
+    "browseAction": "Naršyti sūras",
+    "stats": [
+      { "value": "114", "label": "sūrų" },
+      { "value": "6 236", "label": "ajatai" },
+      { "value": "30", "label": "džuzų" }
+    ]
+  },
+  "surahs": {
+    "title": "Sūros",
+    "filterLabel": "Filtruoti pagal apreiškimo vietą",
+    "filters": { "all": "Visos", "meccan": "Mekos", "medinan": "Medinos" },
+    "columns": { "number": "#", "surah": "Sūra", "ayat": "Ajatai", "revealed": "Apreikšta", "juz": "Džuzas" },
+    "ayatUnit": "ajatai",
+    "juzPrefix": "Džuzas",
+    "startReading": "Pradėti skaityti",
+    "readWithAi": "Skaityti su AI",
+    "startReadingLabel": "Pradėti skaityti: {name}",
+    "readWithAiLabel": "Skaityti su AI: {name}",
+    "emptyTitle": "Sūra nerasta",
+    "emptyBody": "Pabandykite parašyti kitaip arba ieškokite pagal numerį ar reikšmę.",
+    "found": {
+      "one": "Rasta {count} sūra",
+      "few": "Rastos {count} sūros",
+      "many": "Rasta {count} sūros",
+      "other": "Rasta {count} sūrų"
+    },
+    "showing": "Rodoma {shown} iš {total} sūrų",
+    "showMore": {
+      "one": "Rodyti dar {count} sūrą",
+      "few": "Rodyti dar {count} sūras",
+      "many": "Rodyti dar {count} sūros",
+      "other": "Rodyti dar {count} sūrų"
+    }
+  },
+  "footer": {
+    "explore": "Naršyti",
+    "practice": "Praktika",
+    "company": "Apie projektą",
+    "allSurahs": "Visos sūros",
+    "about": "Apie",
+    "contact": "Kontaktai",
+    "privacy": "Privatumas",
+    "terms": "Sąlygos",
+    "copyright": "© {year} Noor. Visos teisės saugomos.",
+    "madeFor": "Sukurta skaitytojams visame pasaulyje."
+  },
+  "reader": {
+    "back": "Atgal į visas sūras",
+    "previousSurah": "Ankstesnė sūra",
+    "nextSurah": "Kita sūra",
+    "searchInSurah": "Ieškoti sūroje",
+    "bookmarks": "Žymės",
+    "settings": "Nustatymai",
+    "subtitle": "{meaning} · ajatų: {ayat} · {place} · Džuzas {juz}",
+    "modeLabel": "Skaitymo režimas",
+    "viewLabel": "Rodinys",
+    "modes": { "read": "Skaityti", "ai": "Skaityti su AI", "memorize": "Mintinai" },
+    "views": { "list": "Arabų + vertimas", "flow": "Tik arabų" },
+    "hints": {
+      "read": "Skaitykite savo tempu. Įjunkite mikrofoną, ir puslapis seks jūsų balsą.",
+      "ai": "Skaitykite garsiai. AI kiekvieną žodį pažymi kaip teisingą, klaidingą ar praleistą.",
+      "memorize": "Ajatai paslėpti. Kiekvienas žodis atsiranda, kai jį ištariate. Jei užstrigote, spauskite „Žvilgtelėti“."
+    },
+    "legendLabel": "Žodžio būsena",
+    "legend": {
+      "correct": "Teisingi {count}",
+      "wrong": "Klaidingi {count}",
+      "skipped": "Praleisti {count}"
+    },
+    "peek": "Žvilgtelėti",
+    "hide": "Slėpti",
+    "peekLabel": "Žvilgtelėti į ajatą {ref}",
+    "ayahOptions": "Ajato {ref} parinktys",
+    "translationCredit": "Vertimas: {source}"
+  },
+  "mic": {
+    "dockLabel": "Balso praktika",
+    "titles": {
+      "read": ["Sekite tekstą", "Puslapis seka jūsų balsą"],
+      "ai": ["Skaityti su AI", "Skaitykite garsiai. AI tikrina kiekvieną žodį"],
+      "memorize": ["Deklamuokite mintinai", "Kiekvienas žodis atsiranda, kai jį ištariate"]
+    },
+    "listening": "Klausomasi…",
+    "listeningSub": "Skaitykite garsiai savo tempu",
+    "finished": "Baigta",
+    "finishedRead": "Pasiekėte pabaigą",
+    "finishedAccuracy": "Tikslumas {accuracy}%. Bakstelėkite, kad bandytumėte dar kartą",
+    "start": "Pradėti skaityti su mikrofonu",
+    "stop": "Sustabdyti skaitymą",
+    "startOver": "Pradėti iš naujo",
+    "peekAll": "Rodyti visus ajatus",
+    "hideAll": "Slėpti visus ajatus",
+    "progress": "Eiga",
+    "askTitle": "Leiskite naudoti mikrofoną",
+    "askBody": "Noor klausosi tik tada, kai įjungtas mikrofono mygtukas. Jis seka jūsų skaitymą ir tikrina kiekvieną žodį.",
+    "askDismiss": "Ne dabar",
+    "askAllow": "Leisti mikrofoną",
+    "askDialogLabel": "Prieiga prie mikrofono",
+    "deniedTitle": "Mikrofonas užblokuotas",
+    "deniedBody": "Noor kol kas jūsų negirdi. Vėl įjunkite mikrofoną ir bandykite dar kartą.",
+    "deniedSteps": [
+      "Atidarykite naršyklės arba telefono nustatymus.",
+      "Eikite į „Svetainės nustatymai“, tada „Mikrofonas“.",
+      "Pasirinkite „Leisti“ svetainei Noor."
+    ],
+    "deniedClose": "Uždaryti",
+    "deniedRetry": "Bandyti dar kartą",
+    "deniedDialogLabel": "Mikrofonas užblokuotas",
+    "preparing": "Ruošiamas AI…",
+    "preparingOpening": "Modelis atidaromas šiame įrenginyje",
+    "preparingDownloading": "Atsisiunčiama vieną kartą, vėliau veiks be interneto · {percent}%",
+    "preparingProgress": "AI modelio atsisiuntimas",
+    "retry": "Bakstelėkite mikrofoną, kad bandytumėte dar kartą",
+    "errors": {
+      "not_configured": "Skaitymo tikrinimas dar nesukonfigūruotas",
+      "needs_connection": "Prisijunkite prie interneto, kad atsisiųstumėte AI modelį",
+      "unsupported": "Ši naršyklė negali paleisti skaitymo tikrinimo",
+      "storage_full": "Šiame įrenginyje nepakanka vietos AI modeliui",
+      "microphone_unavailable": "Šiame įrenginyje mikrofonas nerastas",
+      "microphone_denied": "Mikrofonas užblokuotas",
+      "failed": "Skaitymo tikrinimas netikėtai sustojo"
+    },
+    "disclaimer": "Automatinis vertinimas gali klysti. Jei abejojate, pasitarkite su mokytoju."
+  },
+  "report": {
+    "title": "Sesijos ataskaita",
+    "progress": "{done} iš {total} žodžių",
+    "pronunciation": "Tarimas",
+    "pronunciationNotes": {
+      "notStarted": "Pradėkite skaityti, kad pamatytumėte, kaip aiškiai tariate kiekvieną žodį.",
+      "readMode": "Perjunkite į „Skaityti su AI“, kad patikrintumėte tarimą.",
+      "excellent": "Puiku. Jūsų tarimas aiškus.",
+      "good": "Gerai. Keletą žodžių verta pabandyti dar kartą.",
+      "practice": "Toliau praktikuokite raudonai pažymėtus žodžius."
+    },
+    "wpmUnit": "žod./min.",
+    "speed": "Kalbėjimo greitis · {pace}",
+    "pace": { "notStarted": "nepradėta", "slow": "lėtas", "steady": "tolygus", "fast": "greitas" },
+    "totalTime": "Bendras laikas",
+    "correctWords": "Teisingi žodžiai",
+    "wrongWords": "Klaidingi žodžiai",
+    "skippedWords": "Praleisti žodžiai",
+    "audioTitle": "Išgirskite savo balsą",
+    "audioReady": "Jūsų įrašas paruoštas. Paleiskite visą skaitymą arba bet kurią eilutę.",
+    "audioEmpty": "Perskaitykite kelis žodžius, ir jūsų įrašas atsiras čia.",
+    "audioViewLabel": "Garso rodinys",
+    "audioTabs": { "full": "Visas įrašas", "lines": "Eilutė po eilutės" },
+    "playFull": "Paleisti visą įrašą",
+    "pauseFull": "Pristabdyti įrašą",
+    "hearAyah": "Klausyti ajato {ref}",
+    "ayah": "Ajatas {ref}",
+    "lineStatus": {
+      "notRead": "Dar neskaityta",
+      "inProgress": "Vyksta",
+      "recorded": "Įrašyta",
+      "perfect": "Puikiai",
+      "wrong": {
+        "one": "{count} klaidingas žodis",
+        "few": "{count} klaidingi žodžiai",
+        "many": "{count} klaidingo žodžio",
+        "other": "{count} klaidingų žodžių"
+      },
+      "skipped": {
+        "one": "{count} praleistas žodis",
+        "few": "{count} praleisti žodžiai",
+        "many": "{count} praleisto žodžio",
+        "other": "{count} praleistų žodžių"
+      }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsyras",
+    "open": "Atidaryti ajato {ref} tafsyrą",
+    "close": "Uždaryti tafsyrą",
+    "openFullPage": "Atidaryti visą puslapį",
+    "source": "Šaltinis: {name}",
+    "comingSoonTitle": "Tafsyras netrukus",
+    "comingSoonBody": "Ruošiame šio ajato tafsyrą. Užsukite netrukus, jei Dievas leis (inša Allah).",
+    "pageTitle": "{surah} {ref} · Tafsyras",
+    "backToSurah": "Atgal į {surah}",
+    "previousAyah": "Ankstesnis ajatas",
+    "nextAyah": "Kitas ajatas",
+    "ayahHeading": "{surah} · Ajatas {ref}",
+    "readFullSurah": "Skaityti visą sūrą"
+  },
+  "auth": {
+    "title": "Prisijunkite prie Noor",
+    "subtitle": "Vienas paspaudimas su „Google“ paskyra. Nereikia prisiminti slaptažodžio.",
+    "google": "Tęsti su „Google“",
+    "redirecting": "Atidaroma „Google“…",
+    "error": "Prisijungti nepavyko. Bandykite dar kartą.",
+    "notConfigured": "Prisijungimas šiame serveryje dar nesukonfigūruotas.",
+    "privacy": "Iš „Google“ saugome tik jūsų vardą, el. paštą ir nuotrauką, kad išsaugotume jūsų pažangą.",
+    "accountLabel": "Paskyros meniu, {name}",
+    "signedInAs": "Prisijungta kaip {email}",
+    "signOut": "Atsijungti"
+  },
+  "notFound": {
+    "title": "Puslapis nerastas",
+    "body": "Ieškomo puslapio nėra arba jis perkeltas. Grįžkite atgal arba pradėkite iš pradžios.",
+    "surahTitle": "Sūra nerasta",
+    "surahBody": "Ši sūra dar neprieinama. Pasirinkite kitą iš sąrašo.",
+    "back": "Grįžti atgal",
+    "home": "Pradžia",
+    "browseSurahs": "Naršyti sūras"
+  }
+}

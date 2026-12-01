@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "Karanta. Fahimta. Yi aiki da AI.",
+    "homeLabel": "Shafin farko na Noor",
+    "description": "Karanta Alƙur'ani, ka fahimce shi, ka kuma yi aiki da AI. Kyauta ga kowa."
+  },
+  "offline": {
+    "title": "Ba ka da intanet.",
+    "home": "Karatu yana aiki har yanzu. Aiki da AI yana buƙatar intanet.",
+    "reader": "Karatu yana aiki har yanzu. Karatu da AI da Haddacewa suna buƙatar intanet."
+  },
+  "nav": {
+    "home": "Gida",
+    "blog": "Bulogi",
+    "logIn": "Shiga",
+    "menu": "Menu",
+    "install": "Saka",
+    "installLabel": "Saka manhaja",
+    "mainLabel": "Babban menu"
+  },
+  "install": {
+    "title": "Saka Noor",
+    "body": "Ƙara Noor a na'urarka don buɗe shi kamar manhaja, ka ci gaba da karatu ko da babu sabis.",
+    "action": "Saka manhaja",
+    "iosTitle": "A iPhone ko iPad:",
+    "iosSteps": "danna Share, sannan Add to Home Screen.",
+    "dismiss": "Ba yanzu ba"
+  },
+  "language": {
+    "label": "Harshe",
+    "change": "Canja harshe, {name}",
+    "search": "Nemo harsuna",
+    "empty": "Ba a sami harshe ba"
+  },
+  "hero": {
+    "titleLine1": "Karanta Alƙur'ani.",
+    "titleLine2": "Yi aiki da AI.",
+    "subtitle": "Nemo kowace sura, karanta yadda kake so, ko ka yi aiki tare da abokin AI. Kyauta ga kowa.",
+    "searchLabel": "Nemo surori",
+    "searchPlaceholder": "Nemo da suna, ma'ana ko lamba",
+    "searchAction": "Nemo",
+    "practiceAction": "Yi aiki da AI",
+    "freeBadge": "KYAUTA",
+    "browseAction": "Duba surori",
+    "stats": [
+      { "value": "114", "label": "surori" },
+      { "value": "6,236", "label": "ayoyi" },
+      { "value": "30", "label": "juzu'i" }
+    ]
+  },
+  "surahs": {
+    "title": "Surori",
+    "filterLabel": "Tace ta wurin saukarwa",
+    "filters": { "all": "Duka", "meccan": "Makkiya", "medinan": "Madaniya" },
+    "columns": { "number": "#", "surah": "Sura", "ayat": "Ayoyi", "revealed": "Saukarwa", "juz": "Juzu'i" },
+    "ayatUnit": "ayoyi",
+    "juzPrefix": "Juzu'i",
+    "startReading": "Fara karatu",
+    "readWithAi": "Karanta da AI",
+    "startReadingLabel": "Fara karanta {name}",
+    "readWithAiLabel": "Karanta {name} da AI",
+    "emptyTitle": "Ba a sami sura ba",
+    "emptyBody": "Gwada wani rubutu daban, ko ka nema da lamba ko ma'ana.",
+    "found": { "one": "An sami sura {count}", "other": "An sami surori {count}" },
+    "showing": "Ana nuna surori {shown} daga cikin {total}",
+    "showMore": { "one": "Nuna ƙarin sura {count}", "other": "Nuna ƙarin surori {count}" }
+  },
+  "footer": {
+    "explore": "Bincika",
+    "practice": "Aiki",
+    "company": "Kamfani",
+    "allSurahs": "Duk surori",
+    "about": "Game da mu",
+    "contact": "Tuntuɓe mu",
+    "privacy": "Sirri",
+    "terms": "Sharuɗɗa",
+    "copyright": "© {year} Noor. Duk haƙƙoƙi an kiyaye su.",
+    "madeFor": "An yi shi don masu karatu a duk faɗin duniya."
+  },
+  "reader": {
+    "back": "Koma zuwa duk surori",
+    "previousSurah": "Surar da ta gabata",
+    "nextSurah": "Sura ta gaba",
+    "searchInSurah": "Nemo a cikin sura",
+    "bookmarks": "Alamomi",
+    "settings": "Saituna",
+    "subtitle": "{meaning} · ayoyi {ayat} · {place} · Juzu'i {juz}",
+    "modeLabel": "Yanayin karatu",
+    "viewLabel": "Nuni",
+    "modes": { "read": "Karanta", "ai": "Karanta da AI", "memorize": "Haddacewa" },
+    "views": { "list": "Larabci + Fassara", "flow": "Larabci kawai" },
+    "hints": {
+      "read": "Karanta yadda kake so. Kunna makirufo, shafin zai bi muryarka.",
+      "ai": "Karanta da babbar murya. AI zai yi wa kowace kalma alama: daidai, kuskure ko an tsallake.",
+      "memorize": "An ɓoye ayoyi. Kowace kalma tana bayyana idan ka karanta ta. Yi amfani da Leƙa idan ka makale."
+    },
+    "legendLabel": "Matsayin kalma",
+    "legend": {
+      "correct": "Daidai {count}",
+      "wrong": "Kuskure {count}",
+      "skipped": "An tsallake {count}"
+    },
+    "peek": "Leƙa",
+    "hide": "Ɓoye",
+    "peekLabel": "Leƙa aya ta {ref}",
+    "ayahOptions": "Zaɓuɓɓukan aya ta {ref}",
+    "translationCredit": "Fassara: {source}"
+  },
+  "mic": {
+    "dockLabel": "Aikin murya",
+    "titles": {
+      "read": ["Bi karatu", "Shafin yana bin muryarka"],
+      "ai": ["Karanta da AI", "Karanta da babbar murya. AI yana duba kowace kalma"],
+      "memorize": ["Karanta daga ka", "Kowace kalma tana bayyana idan ka faɗe ta"]
+    },
+    "listening": "Ana saurare…",
+    "listeningSub": "Karanta da babbar murya yadda kake so",
+    "finished": "An gama",
+    "finishedRead": "Ka kai ƙarshe",
+    "finishedAccuracy": "Daidaito {accuracy}%. Danna don sake gwadawa",
+    "start": "Fara karatu da makirufo",
+    "stop": "Dakatar da karatu",
+    "startOver": "Sake farawa",
+    "peekAll": "Nuna duk ayoyi",
+    "hideAll": "Ɓoye duk ayoyi",
+    "progress": "Ci gaba",
+    "askTitle": "Ba da izinin makirufo",
+    "askBody": "Noor yana saurare ne kawai idan maɓallin makirufo yana kunne. Yana bin karatunka kuma yana duba kowace kalma.",
+    "askDismiss": "Ba yanzu ba",
+    "askAllow": "Ba da izinin makirufo",
+    "askDialogLabel": "Izinin makirufo",
+    "deniedTitle": "An toshe makirufo",
+    "deniedBody": "Noor bai ji ka ba tukuna. Sake kunna makirufo, sannan ka sake gwadawa.",
+    "deniedSteps": [
+      "Buɗe saitunan burauzarka ko wayarka.",
+      "Je zuwa Saitunan shafi, sannan Makirufo.",
+      "Zaɓi Ba da izini ga Noor."
+    ],
+    "deniedClose": "Rufe",
+    "deniedRetry": "Sake gwadawa",
+    "deniedDialogLabel": "An toshe makirufo",
+    "preparing": "Ana shirya AI…",
+    "preparingOpening": "Ana buɗe samfurin a wannan na'urar",
+    "preparingDownloading": "Ana saukewa sau ɗaya, sannan zai yi aiki ba tare da intanet ba · {percent}%",
+    "preparingProgress": "Saukar da samfurin AI",
+    "retry": "Danna makirufo don sake gwadawa",
+    "errors": {
+      "not_configured": "Ba a shirya duba karatu ba tukuna",
+      "needs_connection": "Haɗa da intanet don sauke samfurin AI",
+      "unsupported": "Wannan burauza ba ta iya gudanar da duba karatu",
+      "storage_full": "Babu isasshen wuri a wannan na'urar don samfurin AI",
+      "microphone_unavailable": "Ba a sami makirufo a wannan na'urar ba",
+      "microphone_denied": "An toshe makirufo",
+      "failed": "Duba karatu ya tsaya ba zato ba tsammani"
+    },
+    "disclaimer": "Ra'ayin na'ura zai iya yin kuskure. Idan kana shakka, tambayi malami."
+  },
+  "report": {
+    "title": "Rahoton zama",
+    "progress": "Kalmomi {done} daga cikin {total}",
+    "pronunciation": "Furuci",
+    "pronunciationNotes": {
+      "notStarted": "Fara karatu don ganin yadda kake furta kowace kalma a fili.",
+      "readMode": "Koma zuwa Karanta da AI don duba furucinka.",
+      "excellent": "Madalla. Furucinka a fili yake.",
+      "good": "Da kyau. Wasu kalmomi suna buƙatar sake gwadawa.",
+      "practice": "Ci gaba da aiki a kan kalmomin da aka yi wa alama da ja."
+    },
+    "wpmUnit": "k/m",
+    "speed": "Saurin magana · {pace}",
+    "pace": { "notStarted": "ba a fara ba", "slow": "a hankali", "steady": "daidai", "fast": "da sauri" },
+    "totalTime": "Jimlar lokaci",
+    "correctWords": "Kalmomi daidai",
+    "wrongWords": "Kalmomi masu kuskure",
+    "skippedWords": "Kalmomin da aka tsallake",
+    "audioTitle": "Ji muryarka",
+    "audioReady": "Rikodinka ya shirya. Kunna duka karatun ko kowane layi ɗaya.",
+    "audioEmpty": "Karanta wasu kalmomi, rikodinka zai bayyana a nan.",
+    "audioViewLabel": "Duban sauti",
+    "audioTabs": { "full": "Cikakken sauti", "lines": "Layi bayan layi" },
+    "playFull": "Kunna cikakken rikodinka",
+    "pauseFull": "Dakatar da rikodinka",
+    "hearAyah": "Ji aya ta {ref}",
+    "ayah": "Aya ta {ref}",
+    "lineStatus": {
+      "notRead": "Ba a karanta ba tukuna",
+      "inProgress": "Ana ci gaba",
+      "recorded": "An yi rikodi",
+      "perfect": "Babu kuskure",
+      "wrong": { "one": "Kalma {count} mai kuskure", "other": "Kalmomi {count} masu kuskure" },
+      "skipped": { "one": "Kalma {count} da aka tsallake", "other": "Kalmomi {count} da aka tsallake" }
+    }
+  },
+  "tafseer": {
+    "title": "Tafsiri",
+    "open": "Buɗe tafsirin aya ta {ref}",
+    "close": "Rufe tafsiri",
+    "openFullPage": "Buɗe cikakken shafi",
+    "source": "Tushe: {name}",
+    "comingSoonTitle": "Tafsiri yana zuwa nan ba da daɗewa ba",
+    "comingSoonBody": "Muna ƙara tafsirin wannan aya. Ka dawo nan ba da daɗewa ba, in sha Allahu.",
+    "pageTitle": "{surah} {ref} · Tafsiri",
+    "backToSurah": "Koma zuwa {surah}",
+    "previousAyah": "Ayar da ta gabata",
+    "nextAyah": "Aya ta gaba",
+    "ayahHeading": "{surah} · Aya ta {ref}",
+    "readFullSurah": "Karanta cikakkiyar sura"
+  },
+  "notFound": {
+    "title": "Ba a sami shafin ba",
+    "body": "Shafin da kake nema babu shi ko an mayar da shi wani wuri. Koma baya, ko ka sake farawa daga gida.",
+    "surahTitle": "Ba a sami sura ba",
+    "surahBody": "Wannan sura ba ta samu ba tukuna. Zaɓi wata daga jerin.",
+    "back": "Koma baya",
+    "home": "Gida",
+    "browseSurahs": "Duba surori"
+  }
+}

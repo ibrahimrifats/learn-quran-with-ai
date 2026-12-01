@@ -1,0 +1,219 @@
+{
+  "brand": {
+    "name": "Noor",
+    "tagline": "ولولئ. پوه شئ. له AI سره تمرين وکړئ.",
+    "homeLabel": "د Noor کور پاڼه",
+    "description": "قرآن ولولئ، پرې پوه شئ او له AI سره تمرين وکړئ. د ټولو لپاره وړيا."
+  },
+  "offline": {
+    "title": "تاسو آفلاین یاست.",
+    "home": "لوستل لا هم کار کوي. له AI سره تمرين انټرنېټ ته اړتيا لري.",
+    "reader": "لوستل لا هم کار کوي. «له AI سره لوستل» او «حفظ» انټرنېټ ته اړتيا لري."
+  },
+  "nav": {
+    "home": "کور",
+    "blog": "بلاګ",
+    "logIn": "ننوتل",
+    "menu": "مېنو",
+    "install": "نصبول",
+    "installLabel": "اپ نصب کړئ",
+    "mainLabel": "اصلي"
+  },
+  "install": {
+    "title": "Noor نصب کړئ",
+    "body": "Noor خپل وسيلې ته ور زيات کړئ ترڅو د يو اپ په څېر پرانيستل شي او پرته له سيګنال هم لوستل جاري وساتئ.",
+    "action": "اپ نصب کړئ",
+    "iosTitle": "په iPhone يا iPad کې:",
+    "iosSteps": "په Share ټک وکړئ، بيا Add to Home Screen وټاکئ.",
+    "dismiss": "اوس نه"
+  },
+  "language": {
+    "label": "ژبه",
+    "change": "ژبه بدله کړئ، {name}",
+    "search": "ژبې ولټوئ",
+    "empty": "هېڅ ژبه ونه موندل شوه"
+  },
+  "hero": {
+    "titleLine1": "قرآن ولولئ.",
+    "titleLine2": "له AI سره تمرين وکړئ.",
+    "subtitle": "هر سورت ولټوئ، په خپل سرعت يې ولولئ، يا له يو AI ملګري سره تمرين وکړئ. د ټولو لپاره وړيا.",
+    "searchLabel": "سورتونه ولټوئ",
+    "searchPlaceholder": "د نوم، مانا يا شمېرې له مخې ولټوئ",
+    "searchAction": "لټون",
+    "practiceAction": "له AI سره تمرين",
+    "freeBadge": "وړيا",
+    "browseAction": "سورتونه وګورئ",
+    "stats": [
+      { "value": "۱۱۴", "label": "سورتونه" },
+      { "value": "۶٬۲۳۶", "label": "آيتونه" },
+      { "value": "۳۰", "label": "پارې" }
+    ]
+  },
+  "surahs": {
+    "title": "سورتونه",
+    "filterLabel": "د نزول د ځای له مخې فلټر",
+    "filters": { "all": "ټول", "meccan": "مکي", "medinan": "مدني" },
+    "columns": { "number": "#", "surah": "سورت", "ayat": "آيتونه", "revealed": "نازل شوی", "juz": "پاره" },
+    "ayatUnit": "آيتونه",
+    "juzPrefix": "پاره",
+    "startReading": "لوستل پيل کړئ",
+    "readWithAi": "له AI سره لوستل",
+    "startReadingLabel": "د {name} لوستل پيل کړئ",
+    "readWithAiLabel": "{name} له AI سره ولولئ",
+    "emptyTitle": "هېڅ سورت ونه موندل شو",
+    "emptyBody": "بل املا وازمويئ، يا د شمېرې يا مانا له مخې ولټوئ.",
+    "found": { "one": "{count} سورت وموندل شو", "other": "{count} سورتونه وموندل شول" },
+    "showing": "له {total} سورتونو څخه {shown} ښودل کېږي",
+    "showMore": { "one": "{count} نور سورت وښياست", "other": "{count} نور سورتونه وښياست" }
+  },
+  "footer": {
+    "explore": "وپلټئ",
+    "practice": "تمرين",
+    "company": "شرکت",
+    "allSurahs": "ټول سورتونه",
+    "about": "زموږ په اړه",
+    "contact": "اړيکه",
+    "privacy": "محرمیت",
+    "terms": "شرطونه",
+    "copyright": "© {year} Noor. ټول حقونه خوندي دي.",
+    "madeFor": "د نړۍ د لوستونکو لپاره جوړ شوی."
+  },
+  "reader": {
+    "back": "ټولو سورتونو ته بېرته",
+    "previousSurah": "مخکنی سورت",
+    "nextSurah": "بل سورت",
+    "searchInSurah": "په سورت کې لټون",
+    "bookmarks": "نښې",
+    "settings": "تنظيمات",
+    "subtitle": "{meaning} · {ayat} آيتونه · {place} · پاره {juz}",
+    "modeLabel": "د لوستلو حالت",
+    "viewLabel": "ښودنه",
+    "modes": { "read": "لوستل", "ai": "له AI سره لوستل", "memorize": "حفظ" },
+    "views": { "list": "عربي + ژباړه", "flow": "يوازې عربي" },
+    "hints": {
+      "read": "په خپل سرعت ولولئ. مايکروفون چالان کړئ او پاڼه به ستاسو غږ تعقيب کړي.",
+      "ai": "په لوړ غږ ولولئ. AI هره کلمه سمه، غلطه يا پرېښودل شوې په نښه کوي.",
+      "memorize": "آيتونه پټ دي. هره کلمه هغه وخت ښکاري چې تاسو يې تلاوت کړئ. که ودرېدئ، «کتل» وکاروئ."
+    },
+    "legendLabel": "د کلمې حالت",
+    "legend": {
+      "correct": "سمې {count}",
+      "wrong": "غلطې {count}",
+      "skipped": "پرېښودل شوې {count}"
+    },
+    "peek": "کتل",
+    "hide": "پټول",
+    "peekLabel": "آيت {ref} ته وګورئ",
+    "ayahOptions": "د آيت {ref} اختيارونه",
+    "translationCredit": "ژباړه: {source}"
+  },
+  "mic": {
+    "dockLabel": "غږيز تمرين",
+    "titles": {
+      "read": ["ورسره لاړ شئ", "پاڼه ستاسو غږ تعقيبوي"],
+      "ai": ["له AI سره لوستل", "په لوړ غږ ولولئ. AI هره کلمه ګوري"],
+      "memorize": ["له حفظه تلاوت وکړئ", "هره کلمه د ويلو پر مهال ښکاري"]
+    },
+    "listening": "اورېدل کېږي…",
+    "listeningSub": "په خپل سرعت په لوړ غږ ولولئ",
+    "finished": "پای ته ورسېد",
+    "finishedRead": "تاسو پای ته ورسېدئ",
+    "finishedAccuracy": "دقت {accuracy}٪. د بيا هڅې لپاره ټک وکړئ",
+    "start": "له مايکروفون سره لوستل پيل کړئ",
+    "stop": "لوستل ودروئ",
+    "startOver": "له سره پيل",
+    "peekAll": "ټول آيتونه وګورئ",
+    "hideAll": "ټول آيتونه پټ کړئ",
+    "progress": "پرمختګ",
+    "askTitle": "مايکروفون ته اجازه ورکړئ",
+    "askBody": "Noor يوازې هغه وخت اوري چې د مايکروفون تڼۍ چالانه وي. ستاسو لوستل تعقيبوي او هره کلمه ګوري.",
+    "askDismiss": "اوس نه",
+    "askAllow": "مايکروفون ته اجازه",
+    "askDialogLabel": "مايکروفون ته لاسرسی",
+    "deniedTitle": "مايکروفون بند دی",
+    "deniedBody": "Noor لا تاسو نه شي اورېدلی. مايکروفون بېرته چالان کړئ، بيا يې وازمويئ.",
+    "deniedSteps": [
+      "د خپل براوزر يا ټيليفون تنظيمات پرانيزئ.",
+      "Site settings ته لاړ شئ، بيا Microphone.",
+      "د Noor لپاره Allow وټاکئ."
+    ],
+    "deniedClose": "بندول",
+    "deniedRetry": "بيا هڅه وکړئ",
+    "deniedDialogLabel": "مايکروفون بند دی",
+    "preparing": "AI چمتو کېږي…",
+    "preparingOpening": "په دې وسيله کې ماډل پرانيستل کېږي",
+    "preparingDownloading": "يو ځل ډاونلوډ کېږي، بيا آفلاین کار کوي · {percent}٪",
+    "preparingProgress": "د AI ماډل ډاونلوډ",
+    "retry": "د بيا هڅې لپاره پر مايکروفون ټک وکړئ",
+    "errors": {
+      "not_configured": "د تلاوت کتنه لا نه ده جوړه شوې",
+      "needs_connection": "د AI ماډل د ډاونلوډ لپاره انټرنېټ ته وصل شئ",
+      "unsupported": "دا براوزر د تلاوت کتنه نه شي چلولی",
+      "storage_full": "په دې وسيله کې د AI ماډل لپاره کافي ځای نشته",
+      "microphone_unavailable": "په دې وسيله کې هېڅ مايکروفون ونه موندل شو",
+      "microphone_denied": "مايکروفون بند دی",
+      "failed": "د تلاوت کتنه ناڅاپه ودرېده"
+    },
+    "disclaimer": "اتومات نظر کېدای شي غلط وي. که شک لرئ، له يو استاد سره يې وګورئ."
+  },
+  "report": {
+    "title": "د ناستې راپور",
+    "progress": "له {total} کلمو څخه {done}",
+    "pronunciation": "تلفظ",
+    "pronunciationNotes": {
+      "notStarted": "لوستل پيل کړئ ترڅو وګورئ چې هره کلمه څومره روښانه تلفظ کوئ.",
+      "readMode": "د تلفظ د کتلو لپاره «له AI سره لوستل» ته واوړئ.",
+      "excellent": "ډېر ښه. ستاسو تلفظ روښانه دی.",
+      "good": "ښه. يو څو کلمې بيا هڅې ته اړتيا لري.",
+      "practice": "په سور رنګ نښه شوو کلمو تمرين ته دوام ورکړئ."
+    },
+    "wpmUnit": "کلمې/دقيقه",
+    "speed": "د خبرو سرعت · {pace}",
+    "pace": { "notStarted": "نه دی پيل شوی", "slow": "ورو", "steady": "برابر", "fast": "چټک" },
+    "totalTime": "ټول وخت",
+    "correctWords": "سمې کلمې",
+    "wrongWords": "غلطې کلمې",
+    "skippedWords": "پرېښودل شوې کلمې",
+    "audioTitle": "خپل غږ واورئ",
+    "audioReady": "ستاسو ثبت چمتو دی. ټول لوستل يا هره کرښه غږوئ.",
+    "audioEmpty": "يو څو کلمې ولولئ او ستاسو ثبت به دلته ښکاره شي.",
+    "audioViewLabel": "د غږ ښودنه",
+    "audioTabs": { "full": "بشپړ غږ", "lines": "کرښه په کرښه" },
+    "playFull": "خپل بشپړ ثبت وغږوئ",
+    "pauseFull": "خپل ثبت ودروئ",
+    "hearAyah": "آيت {ref} واورئ",
+    "ayah": "آيت {ref}",
+    "lineStatus": {
+      "notRead": "لا نه دی لوستل شوی",
+      "inProgress": "روان دی",
+      "recorded": "ثبت شوی",
+      "perfect": "بشپړ سم",
+      "wrong": { "one": "{count} غلطه کلمه", "other": "{count} غلطې کلمې" },
+      "skipped": { "one": "{count} پرېښودل شوې کلمه", "other": "{count} پرېښودل شوې کلمې" }
+    }
+  },
+  "tafseer": {
+    "title": "تفسير",
+    "open": "د آيت {ref} تفسير پرانيزئ",
+    "close": "تفسير بند کړئ",
+    "openFullPage": "بشپړه پاڼه پرانيزئ",
+    "source": "سرچينه: {name}",
+    "comingSoonTitle": "تفسير ژر راځي",
+    "comingSoonBody": "موږ د دې آيت تفسير ور زياتوو. ان شاء الله ژر بېرته راشئ.",
+    "pageTitle": "{surah} {ref} · تفسير",
+    "backToSurah": "{surah} ته بېرته",
+    "previousAyah": "مخکنی آيت",
+    "nextAyah": "بل آيت",
+    "ayahHeading": "{surah} · آيت {ref}",
+    "readFullSurah": "بشپړ سورت ولولئ"
+  },
+  "notFound": {
+    "title": "پاڼه ونه موندل شوه",
+    "body": "هغه پاڼه چې تاسو يې لټوئ نشته يا بل ځای ته وړل شوې. بېرته لاړ شئ، يا له کور پاڼې بيا پيل وکړئ.",
+    "surahTitle": "سورت ونه موندل شو",
+    "surahBody": "دا سورت لا شتون نه لري. له لړليک څخه بل وټاکئ.",
+    "back": "بېرته",
+    "home": "کور",
+    "browseSurahs": "سورتونه وګورئ"
+  }
+}

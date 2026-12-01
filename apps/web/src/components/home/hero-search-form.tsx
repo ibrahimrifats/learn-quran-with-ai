@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import { useSurahSearch } from "./surah-search-context";
@@ -13,7 +13,7 @@ import { useSurahSearch } from "./surah-search-context";
 export const SURAH_LIST_ANCHOR_ID = "surahs";
 
 export function HeroSearchForm() {
-  const text = getUiText();
+  const text = useUiText();
   const { query, setQuery } = useSurahSearch();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -26,7 +26,7 @@ export function HeroSearchForm() {
       role="search"
       onSubmit={handleSubmit}
       className={cn(
-        "mx-auto mt-9 flex items-center gap-3 rounded-[22px] border border-line-2 bg-surface py-2 pr-2 pl-3.5 shadow-elevation tablet:pl-5",
+        "mx-auto mt-9 flex items-center gap-3 rounded-[22px] border border-line-2 bg-surface py-2 pe-2 ps-3.5 shadow-elevation tablet:ps-5",
         "focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--tint),var(--elevation)]",
         layoutClasses.hero.searchBar,
       )}

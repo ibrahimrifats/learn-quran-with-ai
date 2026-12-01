@@ -1,4 +1,5 @@
-import { getUiText } from "@/i18n/ui-text";
+import type { UiText } from "@/i18n/ui-text/build-ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { SessionStats } from "@/lib/reader/session-stats";
 
 const RING_RADIUS = 15.9155;
@@ -8,8 +9,11 @@ interface PronunciationScoreProps {
   isChecking: boolean;
 }
 
-function getPronunciationNote(stats: SessionStats, isChecking: boolean) {
-  const notes = getUiText().report.pronunciationNotes;
+function getPronunciationNote(
+  stats: SessionStats,
+  isChecking: boolean,
+  notes: UiText["report"]["pronunciationNotes"],
+) {
   const score = stats.pronunciationPercent ?? 0;
 
   if (!stats.processedWords) return notes.notStarted;
@@ -20,7 +24,7 @@ function getPronunciationNote(stats: SessionStats, isChecking: boolean) {
 }
 
 export function PronunciationScore({ stats, isChecking }: PronunciationScoreProps) {
-  const text = getUiText();
+  const text = useUiText();
   const score = isChecking ? stats.pronunciationPercent : null;
 
   return (
@@ -50,7 +54,7 @@ export function PronunciationScore({ stats, isChecking }: PronunciationScoreProp
       <div>
         <b className="block text-base font-semibold">{text.report.pronunciation}</b>
         <span className="mt-1 block text-sm leading-normal text-muted">
-          {getPronunciationNote(stats, isChecking)}
+          {getPronunciationNote(stats, isChecking, text.report.pronunciationNotes)}
         </span>
       </div>
     </div>

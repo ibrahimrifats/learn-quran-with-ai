@@ -1,6 +1,7 @@
 import { Pause, Play } from "lucide-react";
 
-import { getUiText } from "@/i18n/ui-text";
+import type { UiText } from "@/i18n/ui-text/build-ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import { formatDuration } from "@/lib/format";
 import type { AyahProgress } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ export function FullRecordingPlayer({
   isPlaying,
   onToggle,
 }: FullRecordingPlayerProps) {
-  const text = getUiText();
+  const text = useUiText();
   const playedFraction = isPlaying && durationSeconds > 0 ? positionSeconds / durationSeconds : 0;
 
   return (
@@ -75,8 +76,12 @@ interface LineStatus {
   tone: "ok" | "bad" | "warn" | "muted";
 }
 
-function getLineStatus(progress: AyahProgress, isChecking: boolean): LineStatus {
-  const status = getUiText().report.lineStatus;
+// Text is passed in (not read here) because hooks only work inside components.
+function getLineStatus(
+  progress: AyahProgress,
+  isChecking: boolean,
+  status: UiText["report"]["lineStatus"],
+): LineStatus {
 
   if (progress.recordedWords === 0) return { label: status.notRead, tone: "muted" };
 
@@ -116,14 +121,14 @@ export function LineByLinePlayer({
   positionSeconds,
   onToggle,
 }: LineByLinePlayerProps) {
-  const text = getUiText();
+  const text = useUiText();
 
   return (
     <div className="mt-3 overflow-hidden rounded-2xl border border-line">
       {perAyah.map((progress, ayahIndex) => {
         const reference = `${surahNumber}:${ayahIndex + 1}`;
         const isPlaying = playingTarget === ayahIndex;
-        const status = getLineStatus(progress, isChecking);
+        const status = getLineStatus(progress, isChecking, text.report.lineStatus);
 
         const duration = isPlaying
           ? `${formatDuration(positionSeconds)} / ${formatDuration(progress.durationSeconds)}`
@@ -133,7 +138,7 @@ export function LineByLinePlayer({
           <div
             key={reference}
             className={cn(
-              "flex items-center gap-2.5 border-b border-line py-1.5 pr-3.5 pl-1.5 last:border-b-0",
+              "flex items-center gap-2.5 border-b border-line py-1.5 pe-3.5 ps-1.5 last:border-b-0",
               isPlaying && "bg-tint",
             )}
           >

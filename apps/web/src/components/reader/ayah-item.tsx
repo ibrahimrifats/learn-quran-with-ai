@@ -6,7 +6,7 @@ import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { getUiText } from "@/i18n/ui-text";
+import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
 import { wordKey } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
@@ -46,7 +46,7 @@ export function AyahItem({
   onTogglePeek,
   onOpenTafseer,
 }: AyahItemProps) {
-  const text = getUiText();
+  const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
   const isFlow = view === "flow";
 
@@ -134,8 +134,8 @@ export function AyahItem({
 
       {!isFlow && (
         <p
-          dir="ltr"
-          className={cn("mt-3 text-left leading-relaxed text-muted", layoutClasses.reader.translation)}
+          dir="auto"
+          className={cn("mt-3 text-start leading-relaxed text-muted", layoutClasses.reader.translation)}
         >
           {ayah.translation}
         </p>
