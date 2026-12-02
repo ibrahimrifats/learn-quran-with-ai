@@ -15,6 +15,7 @@ import type { ReaderSettings } from "@/lib/reader/reader-settings";
 import type { TranslationOption } from "@/lib/reader/translation-options";
 import type { SurahDetail, SurahSummary, Tafseer } from "@/types/quran";
 
+import { AyahAudioProvider } from "./audio/ayah-audio-context";
 import { AyahList } from "./ayah-list";
 import { useReaderSession } from "./hooks/use-reader-session";
 import { useSimulatedPlayback, type PlaybackTarget } from "./hooks/use-simulated-playback";
@@ -44,7 +45,9 @@ interface ReaderScreenProps {
 export function ReaderScreen({ initialSettings, translationOptions, ...props }: ReaderScreenProps) {
   return (
     <ReaderSettingsProvider initialSettings={initialSettings} translationOptions={translationOptions}>
-      <ReaderLayout {...props} />
+      <AyahAudioProvider>
+        <ReaderLayout {...props} />
+      </AyahAudioProvider>
     </ReaderSettingsProvider>
   );
 }
@@ -160,7 +163,6 @@ function ReaderLayout({
               ayatWords={ayatWords}
               session={session}
               onOpenTafseer={setTafseerAyahIndex}
-              isPlain={isFocusMode}
               className={
                 isPanelVisible
                   ? layoutClasses.reader.ayahColumn

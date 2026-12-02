@@ -1,6 +1,7 @@
 import { AuthButton } from "@/components/auth/auth-button";
 import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { layoutClasses } from "@/config/layout-classes";
 import { getServerUiText } from "@/i18n/ui-text/server";
 
@@ -25,6 +26,8 @@ export async function SiteHeader() {
           <InstallAppPopover />
 
           <LanguageSwitcher className="max-tablet:hidden" />
+
+          <ThemeToggle />
 
           <AuthButton />
 

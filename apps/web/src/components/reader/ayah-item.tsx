@@ -12,6 +12,7 @@ import type { WordStatus } from "@/types/pronunciation";
 import type { Ayah } from "@/types/quran";
 
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
+import { AyahPlayButton } from "./audio/ayah-play-button";
 import { AyahWord } from "./ayah-word";
 import { useReaderTypography } from "./settings/use-reader-typography";
 
@@ -90,6 +91,8 @@ export function AyahItem({
               {isPeeked ? text.reader.hide : text.reader.peek}
             </button>
           )}
+
+          <AyahPlayButton surah={surahNumber} ayah={ayah.number} reference={reference} />
 
           <LocaleLink
             href={routes.ayah(surahSlug, ayah.number)}

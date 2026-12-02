@@ -3,6 +3,37 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root,
+[data-theme="light"] {
+  /* Day mode (default): cream paper, black text, for long calm reading. */
+  --bg: #faf6ec;
+  --surface: #fffdf7;
+  --surface-2: #f2ecdd;
+  --line: rgb(40 30 10 / 0.1);
+  --line-2: rgb(40 30 10 / 0.18);
+  --text: #111111;
+  --muted: #5e584b;
+  --accent: #0b7a55;
+  --tint: rgb(11 122 85 / 0.09);
+  --gold: #7a5c0b;
+  --gradient-from: #047857;
+  --gradient-to: #0e7490;
+  --on-gradient: #ffffff;
+  --glow: rgb(16 185 129 / 0.16);
+  --ring-pulse: rgb(4 120 87 / 0.3);
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #92400e;
+  --elevation: 0 24px 60px rgb(60 45 15 / 0.12);
+  --tab-shadow: 0 1px 0 var(--line-2), 0 4px 14px rgb(60 45 15 / 0.08);
+  --glass-fill: rgb(255 253 247 / 0.7);
+  --glass-fill-hover: rgb(255 253 247 / 0.9);
+  --glass-fill-active: rgb(255 253 247 / 1);
+  --glass-edge: rgb(40 30 10 / 0.1);
+  --glass-sheen: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(60 45 15 / 0.06);
+
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
   --bg: #07090b;
   --surface: #0e1216;
@@ -33,35 +64,7 @@
   color-scheme: dark;
 }
 
-[data-theme="light"] {
-  --bg: #fafbfa;
-  --surface: #ffffff;
-  --surface-2: #f2f5f4;
-  --line: rgb(10 24 18 / 0.09);
-  --line-2: rgb(10 24 18 / 0.18);
-  --text: #0b1210;
-  --muted: #55625c;
-  --accent: #0b7a55;
-  --tint: rgb(11 122 85 / 0.09);
-  --gold: #7a5c0b;
-  --gradient-from: #047857;
-  --gradient-to: #0e7490;
-  --on-gradient: #ffffff;
-  --glow: rgb(16 185 129 / 0.16);
-  --ring-pulse: rgb(4 120 87 / 0.3);
-  --ok: #15803d;
-  --bad: #b91c1c;
-  --warn: #92400e;
-  --elevation: 0 24px 60px rgb(16 40 30 / 0.1);
-  --tab-shadow: 0 1px 0 var(--line-2), 0 4px 14px rgb(16 40 30 / 0.08);
-  --glass-fill: rgb(255 255 255 / 0.6);
-  --glass-fill-hover: rgb(255 255 255 / 0.85);
-  --glass-fill-active: rgb(255 255 255 / 0.95);
-  --glass-edge: rgb(10 24 18 / 0.08);
-  --glass-sheen: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(16 40 30 / 0.06);
 
-  color-scheme: light;
-}
 
 @theme inline {
   --breakpoint-tablet: 641px;

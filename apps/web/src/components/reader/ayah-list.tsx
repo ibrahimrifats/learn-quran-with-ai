@@ -13,26 +13,16 @@ interface AyahListProps {
   ayatWords: string[][];
   session: ReaderSession;
   onOpenTafseer: (ayahIndex: number) => void;
-  /** Focus mode: no card background or border, just the words (tablet+). */
-  isPlain?: boolean;
   className?: string;
 }
 
-export function AyahList({ surah, ayatWords, session, onOpenTafseer, isPlain = false, className }: AyahListProps) {
+export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
   const text = useUiText();
   const isFlow = session.view === "flow";
   const typography = useReaderTypography();
 
   return (
-    <section
-      aria-label={surah.nameTransliterated}
-      className={cn(
-        "rounded-[20px] border border-line bg-surface tablet:rounded-3xl",
-        isPlain && "tablet:border-transparent tablet:bg-transparent",
-        layoutClasses.reader.page,
-        className,
-      )}
-    >
+    <section aria-label={surah.nameTransliterated} className={cn(layoutClasses.reader.page, className)}>
       <SurahTitleBanner titleArabic={surah.titleArabic} />
 
       <div

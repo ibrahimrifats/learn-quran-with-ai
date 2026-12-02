@@ -10,6 +10,7 @@ import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register"
 import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
+import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 import { fontVariables } from "../fonts";
@@ -38,7 +39,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#07090b",
+  // Day mode is the default; the inline theme script switches it for dark.
+  themeColor: THEME_COLORS.light,
 };
 
 export async function generateStaticParams() {
@@ -48,10 +50,7 @@ export async function generateStaticParams() {
 
 export default async function LocaleRootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const [languages, { messages, isTranslated }] = await Promise.all([
-    services.languages.list(),
-    loadMessages(locale),
-  ]);
+  const [languages, { messages, isTranslated }] = await Promise.all([services.languages.list(), loadMessages(locale)]);
 
   const language = languages.find((item) => item.code === locale);
   if (!language) notFound();
@@ -61,7 +60,12 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
   const direction = isTranslated ? language.direction : "ltr";
 
   return (
-    <html lang={locale} dir={direction} data-theme="dark" className={cn(fontVariables, "h-full")}>
+    // suppressHydrationWarning: the theme script sets data-theme before React
+    // loads, so <html> intentionally differs from the server HTML.
+    <html lang={locale} dir={direction} className={cn(fontVariables, "h-full")} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col safe-area-y">
         <LocaleProvider locale={locale}>
           <UiTextProvider locale={locale} messages={messages}>

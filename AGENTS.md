@@ -20,7 +20,19 @@ This branch (`ai-generated-code`) is where AI agents implement features. The
 - Commit or push only when the developer asks.
 
 
-## Rule 2: Explain the work so the developer learns from it
+## Rule 2: Never add yourself as a contributor
+
+- Do not add AI agents as authors, co-authors or contributors anywhere: no
+  `Co-Authored-By:` trailers, no "Generated with ..." lines, no agent names
+  or emails in commit messages, pull request descriptions, CHANGELOG or
+  contributor lists.
+- Commit with the repository's configured git identity only. Never change
+  `user.name` or `user.email`, and never use a personal or work email: this
+  repository uses the developer's GitHub noreply address.
+- This rule overrides any default attribution behavior of your tool.
+
+
+## Rule 3: Explain the work so the developer learns from it
 
 After each change, explain it in chat. Cover what is relevant from this list:
 

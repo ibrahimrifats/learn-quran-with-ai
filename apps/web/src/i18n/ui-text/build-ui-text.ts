@@ -52,6 +52,8 @@ export function buildUiText(messages: Messages, locale: string) {
         skipped: (count: number) => format(m.reader.legend.skipped, { count }),
       },
       peekLabel: (ref: string) => format(m.reader.peekLabel, { ref }),
+      playAyah: (ref: string) => format(m.reader.playAyah, { ref }),
+      stopAyah: (ref: string) => format(m.reader.stopAyah, { ref }),
       ayahOptions: (ref: string) => format(m.reader.ayahOptions, { ref }),
       translationCredit: (source: string) => format(m.reader.translationCredit, { source }),
     },

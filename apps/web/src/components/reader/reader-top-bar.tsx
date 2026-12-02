@@ -13,6 +13,7 @@ import {
 
 import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/site-navigation";
@@ -137,6 +138,8 @@ export function ReaderTopBar({
             )}
           </Button>
         )}
+
+        <ThemeToggle className="@max-[720px]:hidden" />
 
         <Button variant="icon" size="icon" aria-label={text.reader.settings} onClick={onOpenSettings}>
           <Settings aria-hidden="true" className="size-[18px]" strokeWidth={2} />

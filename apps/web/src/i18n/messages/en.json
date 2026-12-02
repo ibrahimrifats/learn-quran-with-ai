@@ -141,7 +141,10 @@
     "hideSurahList": "Hide surah list",
     "showSurahList": "Show surah list",
     "hidePanel": "Hide practice panel",
-    "showPanel": "Show practice panel"
+    "showPanel": "Show practice panel",
+    "playAyah": "Play ayah {ref}",
+    "stopAyah": "Stop ayah {ref}",
+    "audioError": "Couldn't play this recitation. Check your connection."
   },
   "mic": {
     "dockLabel": "Voice practice",
@@ -329,6 +332,9 @@
   },
   "sidebar": {
     "label": "All surahs"
+  },
+  "theme": {
+    "dark": "Dark mode"
   },
   "notFound": {
     "title": "Page not found",

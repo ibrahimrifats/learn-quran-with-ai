@@ -66,7 +66,8 @@ export const layoutClasses = {
     micColumn: "@min-[860px]:relative @min-[860px]:col-start-2 @min-[860px]:row-start-1",
     // Focus mode (both sides hidden): one centred column at a comfortable line length.
     focusColumn: "tablet:mx-auto tablet:w-full tablet:max-w-[860px]",
-    page: "px-4 pt-4 pb-3 tablet:px-6 tablet:pt-6 tablet:pb-5 desktop:px-10 desktop:pt-7 desktop:pb-6",
+    // The Quran text sits on the page itself: no card, so no inner side padding.
+    page: "pt-2 pb-3 tablet:pb-5",
     ayahArabic: "text-[30px] tablet:text-4xl desktop:text-[42px]",
     flowArabic: "text-[30px] tablet:text-[34px] desktop:text-[40px]",
     translation: "text-[15px] tablet:text-base",
