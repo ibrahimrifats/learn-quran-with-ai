@@ -86,6 +86,11 @@ export function buildUiText(messages: Messages, locale: string) {
       translationFontSize: (size: number) => format(m.settings.translationFontSize, { size }),
     },
 
+    privacy: {
+      ...m.privacy,
+      updated: (date: string) => format(m.privacy.updated, { date }),
+    },
+
     auth: {
       ...m.auth,
       accountLabel: (name: string) => format(m.auth.accountLabel, { name }),

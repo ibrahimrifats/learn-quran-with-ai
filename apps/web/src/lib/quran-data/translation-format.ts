@@ -9,3 +9,10 @@ export function formatTranslationName(translationId: string) {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
+
+// Footnote markers like "[2]" point to notes the reader does not show yet.
+const FOOTNOTE_MARKER = /\s?\[\d+\]/g;
+
+export function stripFootnoteMarkers(text: string) {
+  return text.replace(FOOTNOTE_MARKER, "");
+}

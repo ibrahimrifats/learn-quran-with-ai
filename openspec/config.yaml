@@ -1,0 +1,52 @@
+schema: spec-driven
+
+# Constraints an agent cannot infer from the code. The full list of hard rules
+# is INVARIANTS.md; architecture and decisions are in docs/.
+context: |
+  Noor is a free Quran reading and recitation-practice web app (apps/web, Next.js 16).
+  It must serve lakhs to millions of readers from cache on low-end phones and slow networks.
+  Follow INVARIANTS.md: surah pages stay static (no cookies, headers or search params
+  on the server), only the visitor's language is sent, recitation audio stays on the
+  device, Quran text is never edited, every Supabase table has Row Level Security.
+  New data features follow ports, adapters and services (docs/architecture.md, ADR 0001).
+  UI text goes into src/i18n/messages/en.json first; layout must work right to left.
+
+rules:
+  proposal:
+    - Link the GitHub issue.
+    - State one measurable goal (latency, size or user outcome) and what is out of scope.
+    - Compare 2-3 options on latency, bundle size, cacheability, i18n/RTL, privacy and cost; recommend one.
+  tasks:
+    - Each task ends with `make check` passing.
+    - Include tests for new adapters and pure logic.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,6 +1,5 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
 import { NativeSelect } from "@/components/ui/native-select";
@@ -10,6 +9,7 @@ import { ARABIC_FONTS, DEFAULT_READER_SETTINGS, FONT_SIZE_LIMITS, type ArabicFon
 import type { TranslationOption } from "@/lib/reader/translation-options";
 
 import { useReaderSettings } from "./reader-settings-context";
+import { useTranslationOptions } from "./use-translation-options";
 
 // "Reset" restores how text looks but keeps the chosen translation: leaving
 // translationId out also avoids a needless server re-render.
@@ -109,7 +109,8 @@ function SizeSlider({
  */
 export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const text = useUiText();
-  const { settings, translationOptions, update, isApplying } = useReaderSettings();
+  const { settings, update } = useReaderSettings();
+  const translationOptions = useTranslationOptions(open);
   const t = text.settings;
 
   const arabicSize = settings.arabicFontSize ?? FONT_SIZE_LIMITS.arabic.default;
@@ -157,13 +158,6 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
                 </optgroup>
               ))}
             </NativeSelect>
-
-            {isApplying && (
-              <p role="status" className="mt-2 flex items-center gap-2 text-sm text-muted">
-                <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-                {t.applying}
-              </p>
-            )}
 
             <div className="mt-2">
               <ComingSoonRow label={t.tafsirs} hint={t.comingSoon} />

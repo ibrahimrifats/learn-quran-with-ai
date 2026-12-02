@@ -14,7 +14,7 @@ export const THEME_STORAGE_KEY = "noor-theme";
 export const DEFAULT_THEME: Theme = "light";
 
 /** Browser bar colour per theme (matches --bg in globals.css). */
-export const THEME_COLORS: Record<Theme, string> = { light: "#faf6ec", dark: "#07090b" };
+export const THEME_COLORS: Record<Theme, string> = { light: "#ffffff", dark: "#0c1014" };
 
 /**
  * Runs before React, inlined into <head>. Kept tiny and defensive: storage

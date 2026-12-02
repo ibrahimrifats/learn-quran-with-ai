@@ -1,0 +1,52 @@
+# Sensors: every pull request (human- or AI-written) must pass these.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, ai-generated-code]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # The lockfile is not committed yet (see CONTRIBUTING.md), so the
+      # install cannot be frozen.
+      - run: pnpm install --no-frozen-lockfile
+
+      - name: Lint (includes the architecture rules)
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Unit tests (includes the translation guard)
+        run: pnpm test
+
+      - name: Production build
+        run: pnpm build 2>&1 | tee build.log
+
+      # INVARIANTS.md #6: surah pages must stay static and cacheable.
+      - name: Surah pages are static
+        run: grep -E "○ /en/surah/al-fatihah" build.log

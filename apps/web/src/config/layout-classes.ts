@@ -30,6 +30,11 @@ export const layoutClasses = {
     card: "w-full max-w-[420px]",
   },
 
+  content: {
+    // Readable line length for long text (FAQ, privacy policy).
+    column: "max-w-[720px]",
+  },
+
   profilePrompt: {
     card: "tablet:w-[360px]",
   },
@@ -64,8 +69,6 @@ export const layoutClasses = {
     ayahColumn: "@min-[860px]:col-start-1 @min-[860px]:row-span-2 @min-[860px]:row-start-1",
     reportColumn: "@min-[860px]:col-start-2 @min-[860px]:row-start-2",
     micColumn: "@min-[860px]:relative @min-[860px]:col-start-2 @min-[860px]:row-start-1",
-    // Focus mode (both sides hidden): one centred column at a comfortable line length.
-    focusColumn: "tablet:mx-auto tablet:w-full tablet:max-w-[860px]",
     // The Quran text sits on the page itself: no card, so no inner side padding.
     page: "pt-2 pb-3 tablet:pb-5",
     ayahArabic: "text-[30px] tablet:text-4xl desktop:text-[42px]",

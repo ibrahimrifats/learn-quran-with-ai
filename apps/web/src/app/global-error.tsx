@@ -15,7 +15,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <html lang="en">
-      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#07090b", color: "#f4f6f8", fontFamily: "system-ui, sans-serif" }}>
+      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#0c1014", color: "#f4f6f8", fontFamily: "system-ui, sans-serif" }}>
         <main style={{ textAlign: "center", padding: 24 }}>
           <h1 style={{ fontSize: 24, marginBottom: 8 }}>Something went wrong</h1>
           <p style={{ opacity: 0.7, marginBottom: 20 }}>The error was reported. Please try again.</p>

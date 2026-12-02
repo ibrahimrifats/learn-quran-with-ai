@@ -41,10 +41,13 @@ function createHttpSource(baseUrl: string): QuranDataSource {
 }
 
 /**
- * QURAN_DATA_BASE_URL set   → fetch over HTTP (CDN or the deployed site).
- * QURAN_DATA_BASE_URL unset → read `public/quran` from disk (local dev,
+ * NEXT_PUBLIC_QURAN_DATA_BASE_URL set   → fetch over HTTP (CDN). The browser
+ *   uses the same address for files it loads itself (src/config/quran-data.ts).
+ * NEXT_PUBLIC_QURAN_DATA_BASE_URL unset → read `public/quran` from disk (local dev,
  * build-time prerendering, self-hosted `next start`).
  */
-export const quranDataSource: QuranDataSource = process.env.QURAN_DATA_BASE_URL
-  ? createHttpSource(process.env.QURAN_DATA_BASE_URL)
+const publicBaseUrl = process.env.NEXT_PUBLIC_QURAN_DATA_BASE_URL;
+
+export const quranDataSource: QuranDataSource = publicBaseUrl
+  ? createHttpSource(publicBaseUrl)
   : createFileSource(path.join(process.cwd(), "public", "quran"));

@@ -7,6 +7,7 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import type { ReaderSession } from "./hooks/use-reader-session";
+import { useSetupProgress } from "./hooks/use-setup-progress";
 import { MicPermissionPanel } from "./mic-permission-panel";
 
 interface MicDockProps {
@@ -14,16 +15,12 @@ interface MicDockProps {
   className?: string;
 }
 
-function toPercent(progress: number | null) {
-  return progress === null ? null : Math.round(progress * 100);
-}
-
 // Text is passed in (not read here) because hooks only work inside components.
-function getDockCopy(session: ReaderSession, text: UiText) {
+function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number | null) {
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
-    return [text.mic.preparing, text.mic.preparingDetail(toPercent(engineState.progress))];
+    return [text.mic.preparing, text.mic.preparingDetail(setupPercent)];
   }
 
   if (engineState.status === "error" && !isListening) {
@@ -33,8 +30,7 @@ function getDockCopy(session: ReaderSession, text: UiText) {
   if (isListening) return [text.mic.listening, text.mic.listeningSub];
 
   if (stats.isFinished) {
-    const detail =
-      mode === "read" ? text.mic.finishedRead : text.mic.finishedAccuracy(stats.accuracyPercent);
+    const detail = mode === "read" ? text.mic.finishedRead : text.mic.finishedAccuracy(stats.accuracyPercent);
     return [text.mic.finished, detail];
   }
 
@@ -43,12 +39,13 @@ function getDockCopy(session: ReaderSession, text: UiText) {
 
 export function MicDock({ session, className }: MicDockProps) {
   const text = useUiText();
-  const [title, subtitle] = getDockCopy(session, text);
   const { isListening, stats, permissionDialog, engineState } = session;
 
   const isPreparing = engineState.status === "loading";
-  const downloadPercent = isPreparing ? (toPercent(engineState.progress) ?? 0) : null;
-  const barPercent = downloadPercent ?? stats.progressPercent;
+  // Real progress at the start and end, a quicker simulated middle (see setup-progress.ts).
+  const setupPercent = useSetupProgress(isPreparing ? engineState.progress : null, isPreparing);
+  const [title, subtitle] = getDockCopy(session, text, setupPercent);
+  const barPercent = setupPercent ?? stats.progressPercent;
 
   return (
     <aside
@@ -87,16 +84,11 @@ export function MicDock({ session, className }: MicDockProps) {
 
       <div className="min-w-0 [grid-area:txt]">
         <b
-          className={cn(
-            "block text-base font-semibold",
-            engineState.status === "error" && !isListening && "text-bad",
-          )}
+          className={cn("block text-base font-semibold", engineState.status === "error" && !isListening && "text-bad")}
         >
           {title}
         </b>
-        <span className="mt-0.5 block text-sm leading-snug text-muted max-tablet:hidden">
-          {subtitle}
-        </span>
+        <span className="mt-0.5 block text-sm leading-snug text-muted max-tablet:hidden">{subtitle}</span>
       </div>
 
       <div className="flex gap-2 [grid-area:act]">

@@ -33,7 +33,6 @@ function StatTile({ value, unit, label, tone }: StatTileProps) {
 }
 
 function getPaceLabel(stats: SessionStats, pace: UiText["report"]["pace"]) {
-
   if (!stats.processedWords) return pace.notStarted;
   if (stats.wordsPerMinute < SLOW_WPM) return pace.slow;
   if (stats.wordsPerMinute > FAST_WPM) return pace.fast;

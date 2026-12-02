@@ -9,11 +9,7 @@ interface PronunciationScoreProps {
   isChecking: boolean;
 }
 
-function getPronunciationNote(
-  stats: SessionStats,
-  isChecking: boolean,
-  notes: UiText["report"]["pronunciationNotes"],
-) {
+function getPronunciationNote(stats: SessionStats, isChecking: boolean, notes: UiText["report"]["pronunciationNotes"]) {
   const score = stats.pronunciationPercent ?? 0;
 
   if (!stats.processedWords) return notes.notStarted;

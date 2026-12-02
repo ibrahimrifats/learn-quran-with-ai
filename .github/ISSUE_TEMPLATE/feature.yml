@@ -1,0 +1,19 @@
+name: Feature idea
+description: Suggest something new. Approved ideas get an OpenSpec change before code.
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+  - type: input
+    id: goal
+    attributes:
+      label: How would we know it works?
+      placeholder: e.g. "dictionary search answers in under 100 ms on a mid-range phone"

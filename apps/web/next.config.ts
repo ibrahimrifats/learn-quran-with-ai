@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // 153 MB of Quran JSON would blow the serverless size limit if traced into
-  // server bundles. It is served from public/ (CDN) or QURAN_DATA_BASE_URL.
+  // server bundles. It is served from public/ (CDN) or NEXT_PUBLIC_QURAN_DATA_BASE_URL.
   outputFileTracingExcludes: {
     "/*": ["public/quran/**/*"],
   },
@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // Quran JSON (translations, Arabic, names) is read-only between
+        // deploys: browsers keep it a day and CDNs serve it a week while
+        // refreshing in the background, so repeat reads never hit the server.
+        source: "/quran/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800" }],
+      },
       {
         source: "/sw.js",
         headers: [

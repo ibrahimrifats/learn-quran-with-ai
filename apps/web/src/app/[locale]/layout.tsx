@@ -10,6 +10,7 @@ import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register"
 import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
+import { readerSettingsInitScript } from "@/lib/reader/reader-settings-dom";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +65,8 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
     // loads, so <html> intentionally differs from the server HTML.
     <html lang={locale} dir={direction} className={cn(fontVariables, "h-full")} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Both run before paint: theme and reader settings, with no flash and no server cookie read. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + readerSettingsInitScript }} />
       </head>
       <body className="flex min-h-full flex-col safe-area-y">
         <LocaleProvider locale={locale}>

@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { QURAN_DATA_PUBLIC_URL } from "@/config/quran-data";
+import { formatTranslationName, stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import type { SurahDetail } from "@/types/quran";
+import type { TranslationSurahFile } from "@/types/translation";
+
+interface LoadedTranslation {
+  key: string;
+  file: TranslationSurahFile;
+}
+
+/**
+ * The server sends each surah with its language's default translation, so
+ * the page is the same for everyone and cacheable. Readers who picked a
+ * different translation in Settings get it here: one small JSON file
+ * (one surah of one translation) straight from the CDN.
+ *
+ * Any failure keeps the default translation on screen.
+ */
+export function useTranslatedSurah(surah: SurahDetail, preferredId: string | null): SurahDetail {
+  const wantsOther = preferredId !== null && preferredId !== surah.translationId;
+  const key = `${preferredId}/${surah.number}`;
+  const [loaded, setLoaded] = useState<LoadedTranslation | null>(null);
+
+  useEffect(() => {
+    if (!wantsOther) return;
+    const controller = new AbortController();
+
+    fetch(`${QURAN_DATA_PUBLIC_URL}/translations/${preferredId}/${surah.number}.json`, { signal: controller.signal })
+      .then((response) => (response.ok ? (response.json() as Promise<TranslationSurahFile>) : null))
+      .then((file) => file && setLoaded({ key, file }))
+      .catch(() => {
+        // Offline, aborted or missing file: the default translation stays.
+      });
+
+    return () => controller.abort();
+  }, [wantsOther, preferredId, surah.number, key]);
+
+  if (!wantsOther || loaded?.key !== key || !preferredId) return surah;
+
+  const textByAyah = new Map(loaded.file.ayat.map((ayah) => [ayah.ayah, ayah.text]));
+  return {
+    ...surah,
+    translationId: preferredId,
+    translationSource: `${formatTranslationName(preferredId)} · QuranEnc.com`,
+    ayat: surah.ayat.map((ayah) => ({
+      ...ayah,
+      translation: stripFootnoteMarkers(textByAyah.get(ayah.number) ?? ayah.translation),
+    })),
+  };
+}

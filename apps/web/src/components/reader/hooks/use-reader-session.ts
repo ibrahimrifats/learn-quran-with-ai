@@ -5,12 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toPronunciationEngineError } from "@/lib/pronunciation/engine-error";
 import type { PermissionDialog, ReaderMode, ReaderView } from "@/lib/reader/reader-types";
 import { computeSessionStats, globalWordIndex, indexResultsByWord } from "@/lib/reader/session-stats";
-import type {
-  EngineErrorReason,
-  EngineState,
-  PronunciationEngine,
-  WordResult,
-} from "@/types/pronunciation";
+import type { EngineErrorReason, EngineState, PronunciationEngine, WordResult } from "@/types/pronunciation";
 
 interface UseReaderSessionOptions {
   surahNumber: number;
@@ -79,9 +74,7 @@ export function useReaderSession({
         preparingRef.current = null;
       });
 
-    setEngineState((current) =>
-      current.status === "ready" ? current : { status: "loading", progress: null },
-    );
+    setEngineState((current) => (current.status === "ready" ? current : { status: "loading", progress: null }));
 
     return preparingRef.current;
   }, [engine, handleEngineError]);

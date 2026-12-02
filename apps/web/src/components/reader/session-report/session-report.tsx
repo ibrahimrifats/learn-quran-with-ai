@@ -27,13 +27,7 @@ interface SessionReportProps {
   className?: string;
 }
 
-export function SessionReport({
-  surahNumber,
-  stats,
-  isChecking,
-  playback,
-  className,
-}: SessionReportProps) {
+export function SessionReport({ surahNumber, stats, isChecking, playback, className }: SessionReportProps) {
   const text = useUiText();
   const [audioTab, setAudioTab] = useState<AudioTab>("full");
 
@@ -58,9 +52,7 @@ export function SessionReport({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-heading text-[17px] font-semibold tracking-[-0.01em]">
-          {text.report.title}
-        </h2>
+        <h2 className="font-heading text-[17px] font-semibold tracking-[-0.01em]">{text.report.title}</h2>
         <span className="glass rounded-full px-2.5 py-1 text-sm font-medium text-muted tabular-nums">
           {text.report.progress(stats.processedWords, stats.totalWords)}
         </span>

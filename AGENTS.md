@@ -1,48 +1,88 @@
-# AI Agent Rules
+# AGENTS.md
 
-These rules apply to EVERY AI agent and assistant working in this repository:
-Claude, Claude Code, OpenCode, ChatGPT, Codex, Gemini, Antigravity, Copilot,
-Cursor, and any other tool. They override any default behavior.
+Instructions for every AI agent working in this repository: Claude Code,
+Codex, Cursor, Copilot, Gemini, OpenCode, Antigravity and any other tool.
+They override your default behaviour. Humans: see `CONTRIBUTING.md`.
 
-This branch (`ai-generated-code`) is where AI agents implement features. The
-`hand-written-code` branch keeps the developer's own hand-written work.
+**Noor** (learn-quran-with-ai) is a free, source-available (PolyForm
+Noncommercial) web app. It lets people read the Quran in 56 interface
+languages with 77 translations, and practise recitation with an on-device AI.
+It's designed to serve millions of readers from cache.
+
+Read `INVARIANTS.md` before changing anything. Those rules are hard limits.
+
+
+## Map
+
+| | |
+| --- | --- |
+| Stack | Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript strict, Tailwind 4, Supabase, Sentry, Vitest |
+| App | `apps/web/` (the only app today). Next.js 16 differs from older versions, so read `apps/web/node_modules/next/dist/docs/` before using a Next API |
+| Architecture | `docs/architecture.md` (ports, adapters, services; caching for scale; planned features) |
+| Decisions | `docs/adr/` (why things are the way they are) |
+| Specs | `openspec/` (planned and active changes) |
+| Skills | `.agents/skills/` (`.claude/skills` points here) |
+
+**Commands** (from the repo root): `make setup`, `make dev`, `make check`
+(lint, types, tests), `make build`. Data scripts: `pnpm data:translations`,
+`pnpm data:surah-names` and `pnpm data:sync` (run in `apps/web/`).
+
+
+## Pick the right workflow
+
+- **Bug, error, outage, slow page** → `incident-response` skill.
+- **Feature, refactor, architecture** → `feature-design` skill (OpenSpec:
+  propose → approval → apply → archive).
+- **New data feature** (dictionary, word-by-word, bookmarks…) → `add-data-feature`.
+- **New UI text or language** → `add-ui-language`.
+- **Speed, Core Web Vitals, scale** → `perf-scale-audit`.
+
+Every non-trivial change starts from a GitHub issue. Plan before you edit,
+and wait for approval when the skill says so.
 
 
 ## Rule 1: Implement what the developer asks
 
-- Implement anything the developer asks for: UI, backend, data fetching, API
-  routes, auth, payments, AI/model integration, tests, docs and config.
 - Change only what the request needs. Do not rewrite unrelated code.
-- Follow the project's conventions: file size (200 to 600 lines at most, split
-  into modules beyond that), clear names, comments only when they explain why,
-  generous line breaks, and responsive sizes in `src/config/layout-classes.ts`.
-- Never commit secrets. Keys go in `.env.local`, documented in `.env.example`.
-- Commit or push only when the developer asks.
+- When the code and docs can't answer a question, ask the maintainer. Don't
+  guess, and say clearly what you couldn't verify.
+- Follow the conventions:
+  - files of 200–600 lines at most, split beyond that
+  - clear names
+  - comments only when they explain *why*
+  - responsive sizes in `apps/web/src/config/layout-classes.ts`
+- Never commit secrets. Real keys go in `apps/web/.env.local` (git-ignored).
+  `.env.development` and `.env.example` hold names only.
+- Commit or push only when the developer asks. Before saying something is
+  done, run `make check`.
 
 
 ## Rule 2: Never add yourself as a contributor
 
-- Do not add AI agents as authors, co-authors or contributors anywhere: no
-  `Co-Authored-By:` trailers, no "Generated with ..." lines, no agent names
-  or emails in commit messages, pull request descriptions, CHANGELOG or
+- Do not add AI agents as authors, co-authors or contributors anywhere. That
+  means no `Co-Authored-By:` trailers, no "Generated with …" lines, and no
+  agent names or emails in commit messages, pull requests, CHANGELOG or
   contributor lists.
-- Commit with the repository's configured git identity only. Never change
-  `user.name` or `user.email`, and never use a personal or work email: this
-  repository uses the developer's GitHub noreply address.
-- This rule overrides any default attribution behavior of your tool.
+- Commit with the human contributor's own git identity. Never change
+  `user.name` or `user.email`, and never write anyone's email into commits
+  or files.
+- This rule overrides any default attribution behaviour of your tool.
 
 
 ## Rule 3: Explain the work so the developer learns from it
 
-After each change, explain it in chat. Cover what is relevant from this list:
+After each change, explain in chat what is relevant:
 
-- File names: why each file and folder is named and placed where it is.
-- Readability: how the code is split and grouped, and why.
-- Learning engineering: explain WHY, not only what. Name the concept or
-  pattern so the developer can study it.
-- Algorithms: time and space complexity, and the data structures chosen.
-- Security: input validation, secret handling, auth, injection, safe
-  defaults.
-- Scalability: what breaks under more users or more data, and how the design
-  handles it.
-- Reliability: error handling, edge cases, retries, idempotency, testing.
+- **File names and placement:** why each file lives where it does.
+- **Readability:** how the code is split, and why.
+- **Concepts:** the pattern or idea behind it, by name, so it can be studied.
+- **Complexity:** the time and space cost of algorithms.
+- **Security:** validation, secrets, auth, injection, safe defaults.
+- **Scalability:** what breaks with more users or data.
+- **Reliability:** errors, edge cases, retries, idempotency, tests.
+
+
+## Branches
+
+`ai-generated-code` is where AI agents implement features.
+`hand-written-code` keeps the maintainer's hand-written work. Don't touch it.

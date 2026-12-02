@@ -31,6 +31,7 @@ export class QuranScriptureReader implements ScriptureReader {
     return {
       ...summary,
       titleArabic: `سورة ${summary.nameArabic}`,
+      translationId,
       translationSource: this.translations.credit(translationId),
       ayat,
     };

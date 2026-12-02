@@ -82,7 +82,6 @@ function getLineStatus(
   isChecking: boolean,
   status: UiText["report"]["lineStatus"],
 ): LineStatus {
-
   if (progress.recordedWords === 0) return { label: status.notRead, tone: "muted" };
 
   if (!isChecking) {
@@ -154,9 +153,7 @@ export function LineByLinePlayer({
 
             <div className="min-w-0 flex-1">
               <b className="block text-sm font-semibold">{text.report.ayah(reference)}</b>
-              <span className={cn("text-sm font-semibold", TONE_CLASSES[status.tone])}>
-                {status.label}
-              </span>
+              <span className={cn("text-sm font-semibold", TONE_CLASSES[status.tone])}>{status.label}</span>
             </div>
 
             <span className="text-sm text-muted tabular-nums">{duration}</span>

@@ -95,10 +95,10 @@ export async function getSurahNames(languageCode: string): Promise<SurahNamesFil
   return quranDataSource.readJson<SurahNamesFile>(`surah-names/${languageCode}.json`);
 }
 
+import { stripFootnoteMarkers } from "./translation-format";
+
 export { formatTranslationName } from "./translation-format";
 
-// Footnote markers like "[2]" point to notes the reader does not show yet.
-const FOOTNOTE_MARKER = /\s?\[\d+\]/g;
 
 export interface SurahAyatResult {
   ayat: Ayah[];
@@ -127,7 +127,7 @@ export async function getSurahAyat(surah: number, translationId: string): Promis
     ayat: arabic.ayat.map((ayah) => ({
       number: ayah.ayah,
       textArabic: ayah.text,
-      translation: (translationByAyah.get(ayah.ayah) ?? "").replace(FOOTNOTE_MARKER, ""),
+      translation: stripFootnoteMarkers(translationByAyah.get(ayah.ayah) ?? ""),
     })),
   };
 }

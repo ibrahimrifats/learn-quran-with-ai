@@ -1,61 +1,32 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useMemo, useState, useTransition } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-import { serializeReaderSettings, type ReaderSettings } from "@/lib/reader/reader-settings";
-import type { TranslationOption } from "@/lib/reader/translation-options";
-
-interface ReaderSettingsContextValue {
-  settings: ReaderSettings;
-  translationOptions: TranslationOption[];
-  update: (changes: Partial<ReaderSettings>) => void;
-  /** True while the server re-renders with a newly chosen translation. */
-  isApplying: boolean;
-}
-
-const ReaderSettingsContext = createContext<ReaderSettingsContextValue | null>(null);
-
-interface ReaderSettingsProviderProps {
-  initialSettings: ReaderSettings;
-  translationOptions: TranslationOption[];
-  children: React.ReactNode;
-}
+import { DEFAULT_READER_SETTINGS, type ReaderSettings } from "@/lib/reader/reader-settings";
+import {
+  getReaderSettingsSnapshot,
+  saveReaderSettings,
+  subscribeReaderSettings,
+} from "@/lib/reader/reader-settings-dom";
 
 /**
- * Holds the reader's display settings. Visual changes (sizes, font, what to
- * show) apply instantly in the browser. A new translation needs new text, so
- * it saves the cookie and asks the server to re-render (router.refresh),
- * keeping the page's scroll position and state.
+ * The reader's settings, read from the cookie in the browser.
+ *
+ * The server always renders the defaults (getServerSnapshot), so its HTML is
+ * identical for every reader and cacheable; the real values are already on
+ * screen through CSS (applied before paint), and React catches up right
+ * after hydration. No provider is needed: the cookie is the single source.
  */
-export function ReaderSettingsProvider({ initialSettings, translationOptions, children }: ReaderSettingsProviderProps) {
-  const router = useRouter();
-  const [settings, setSettings] = useState(initialSettings);
-  const [isApplying, startTransition] = useTransition();
-
-  const update = useCallback(
-    (changes: Partial<ReaderSettings>) => {
-      setSettings((current) => {
-        const next = { ...current, ...changes };
-        document.cookie = serializeReaderSettings(next);
-        return next;
-      });
-
-      if ("translationId" in changes) startTransition(() => router.refresh());
-    },
-    [router],
-  );
-
-  const value = useMemo(
-    () => ({ settings, translationOptions, update, isApplying }),
-    [settings, translationOptions, update, isApplying],
-  );
-
-  return <ReaderSettingsContext.Provider value={value}>{children}</ReaderSettingsContext.Provider>;
-}
-
 export function useReaderSettings() {
-  const context = useContext(ReaderSettingsContext);
-  if (!context) throw new Error("useReaderSettings must be used inside <ReaderSettingsProvider>");
-  return context;
+  const settings = useSyncExternalStore(
+    subscribeReaderSettings,
+    getReaderSettingsSnapshot,
+    () => DEFAULT_READER_SETTINGS,
+  );
+
+  const update = useCallback((changes: Partial<ReaderSettings>) => {
+    saveReaderSettings({ ...getReaderSettingsSnapshot(), ...changes });
+  }, []);
+
+  return { settings, update };
 }

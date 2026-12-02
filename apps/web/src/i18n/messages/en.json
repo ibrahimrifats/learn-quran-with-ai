@@ -101,7 +101,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "copyright": "© {year} Noor. All rights reserved.",
-    "madeFor": "Made for readers around the world."
+    "madeFor": "Made for readers around the world.",
+    "faq": "FAQ"
   },
   "reader": {
     "back": "Back to all surahs",
@@ -188,9 +189,9 @@
     "deniedClose": "Close",
     "deniedRetry": "Try again",
     "deniedDialogLabel": "Microphone blocked",
-    "preparing": "Getting the AI ready…",
-    "preparingOpening": "Opening the model on this device",
-    "preparingDownloading": "Downloading once, then it works offline · {percent}%",
+    "preparing": "Please wait, environment setup in progress",
+    "preparingOpening": "Almost ready…",
+    "preparingDownloading": "One-time setup, then it works offline · {percent}%",
     "preparingProgress": "AI model download",
     "retry": "Tap the mic to try again",
     "errors": {
@@ -335,6 +336,112 @@
   },
   "theme": {
     "dark": "Dark mode"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "Short answers about reading, practising and your privacy.",
+    "items": [
+      {
+        "q": "What is Noor?",
+        "a": "Noor is a free website for reading the Quran in your language and practising recitation. An AI listens as you read aloud and marks each word as correct, wrong or skipped."
+      },
+      {
+        "q": "Is it really free?",
+        "a": "Yes. Noor is free for everyone and open source. There are no ads. Donations are optional and help pay for servers."
+      },
+      {
+        "q": "Where do the translations come from?",
+        "a": "The 77 translations come from QuranEnc.com and are shown unchanged. Translated surah names come from quran.com. You can pick any translation in Settings."
+      },
+      {
+        "q": "How does Read with AI work?",
+        "a": "A recitation model from Quran Lab runs inside your browser. It follows your voice and compares each word with the text. Automatic feedback can be wrong, so check with a teacher when in doubt."
+      },
+      {
+        "q": "Why does the first AI practice take a while?",
+        "a": "The first time, your browser downloads the AI model (about 55 MB). It is saved on your device, so later sessions start quickly and work offline."
+      },
+      {
+        "q": "Does my voice leave my device?",
+        "a": "No. Your recitation is analysed on your device and is not sent to Noor's servers. Quran Lab may ask you separately whether you want to share recordings to improve its model. That is your choice, and you can turn it off at any time."
+      },
+      {
+        "q": "Do I need an account?",
+        "a": "No. Reading and practising work without one. Signing in with Google, in one click and with no password, lets Noor save your progress."
+      },
+      {
+        "q": "Does Noor work offline?",
+        "a": "Pages you have opened keep working offline. AI practice works offline once the model has been downloaded."
+      },
+      {
+        "q": "Can I change the font size, translation or theme?",
+        "a": "Yes. Open Settings in the reader to change the translation, Arabic font and text sizes. Use the moon button to switch between day and dark mode."
+      },
+      {
+        "q": "I found a mistake. How can I help?",
+        "a": "Noor is open source. Report mistakes or suggest improvements on GitHub. Native speakers who review translations help the most."
+      }
+    ],
+    "contact": "Still have a question? Ask on GitHub."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {date}",
+    "intro": "Noor collects as little as possible. You can read and practise without an account, and we never sell your data or show ads.",
+    "sections": [
+      {
+        "heading": "Without an account",
+        "paragraphs": [
+          "We don't collect personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them."
+        ]
+      },
+      {
+        "heading": "If you sign in with Google",
+        "paragraphs": [
+          "We receive your name, email address and profile photo from Google. You can also tell us your gender and country; both are optional and asked once.",
+          "We record when you first signed in and when you last used Noor, to understand how the service is used."
+        ]
+      },
+      {
+        "heading": "Microphone and recitation",
+        "paragraphs": [
+          "When you practise, your voice is analysed on your device by Quran Lab's recitation model. Your recitation is not sent to Noor's servers.",
+          "The model is downloaded once from Quran Lab. Quran Lab may ask you separately whether to share recordings to improve its model. Sharing is optional, and you can turn it off or delete what you shared in Quran Lab's settings."
+        ]
+      },
+      {
+        "heading": "Error reports",
+        "paragraphs": [
+          "When something breaks, we receive a technical error report through Sentry so we can fix it. It does not include your name, email address, IP address, cookies or what you typed."
+        ]
+      },
+      {
+        "heading": "Services we use",
+        "paragraphs": [
+          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
+        ]
+      },
+      {
+        "heading": "How we use your information",
+        "paragraphs": [
+          "Only to run Noor: to sign you in, save your progress, fix errors, and improve the service for the countries people use it in. We don't use advertising or tracking tools, and we don't sell or share your data for marketing."
+        ]
+      },
+      {
+        "heading": "Keeping and deleting your data",
+        "paragraphs": [
+          "We keep your account data while your account exists. To delete your account and its data, ask us on GitHub and we will remove it.",
+          "If you are under 13, please ask a parent or guardian before creating an account."
+        ]
+      },
+      {
+        "heading": "Changes to this policy",
+        "paragraphs": [
+          "If we change this policy, we will update it here and change the date at the top."
+        ]
+      }
+    ],
+    "contact": "Questions about privacy? Ask on GitHub."
   },
   "notFound": {
     "title": "Page not found",

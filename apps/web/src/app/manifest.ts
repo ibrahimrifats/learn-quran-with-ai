@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import en from "@/i18n/messages/en.json";
 import { buildUiText } from "@/i18n/ui-text/build-ui-text";
 
-const BRAND_BACKGROUND = "#07090b";
+const BRAND_BACKGROUND = "#0c1014";
 
 export default function manifest(): MetadataRoute.Manifest {
   // The manifest is one file for every visitor (outside [locale]), so English.

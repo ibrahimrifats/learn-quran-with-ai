@@ -9,8 +9,11 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { SurahSummary } from "@/types/quran";
 
+/** Only what the list shows: 114 small objects keep every surah page light. */
+export type SidebarSurah = Pick<SurahSummary, "number" | "slug" | "nameTransliterated">;
+
 interface SurahSidebarProps {
-  surahs: SurahSummary[];
+  surahs: SidebarSurah[];
   currentNumber: number;
   className?: string;
 }
@@ -38,7 +41,7 @@ export function SurahSidebar({ surahs, currentNumber, className }: SurahSidebarP
   }, [currentNumber]);
 
   return (
-    <nav aria-label={text.sidebar.label} className={cn(layoutClasses.reader.sidebar, className)}>
+    <nav aria-label={text.sidebar.label} className={cn("reader-sidebar", layoutClasses.reader.sidebar, className)}>
       <div ref={listRef} className="relative h-full overflow-y-auto overscroll-contain py-3 pe-2">
         <ul className="flex flex-col gap-0.5">
           {surahs.map((surah) => {
@@ -62,7 +65,9 @@ export function SurahSidebar({ surahs, currentNumber, className }: SurahSidebarP
                   <span dir="ltr" className="w-7 shrink-0 text-start text-sm tabular-nums">
                     {surah.number}.
                   </span>
-                  <span dir="auto" className="truncate">{surah.nameTransliterated}</span>
+                  <span dir="auto" className="truncate">
+                    {surah.nameTransliterated}
+                  </span>
                 </LocaleLink>
               </li>
             );

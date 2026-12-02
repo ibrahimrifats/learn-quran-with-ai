@@ -5,7 +5,6 @@ import type { SurahDetail } from "@/types/quran";
 
 import { AyahItem } from "./ayah-item";
 import type { ReaderSession } from "./hooks/use-reader-session";
-import { useReaderTypography } from "./settings/use-reader-typography";
 import { SurahTitleBanner } from "./surah-title-banner";
 
 interface AyahListProps {
@@ -19,7 +18,6 @@ interface AyahListProps {
 export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
   const text = useUiText();
   const isFlow = session.view === "flow";
-  const typography = useReaderTypography();
 
   return (
     <section aria-label={surah.nameTransliterated} className={cn(layoutClasses.reader.page, className)}>
@@ -29,8 +27,8 @@ export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }
         dir={isFlow ? "rtl" : undefined}
         className={cn(
           isFlow && "py-4 text-justify leading-[2.3]",
-          isFlow && typography.arabicFamily,
-          isFlow && typography.flowArabicSize,
+          isFlow && "reader-arabic font-quran",
+          isFlow && layoutClasses.reader.flowArabic,
         )}
       >
         {surah.ayat.map((ayah, ayahIndex) => (

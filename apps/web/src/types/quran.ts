@@ -26,6 +26,8 @@ export interface Tafseer {
 
 export interface SurahDetail extends SurahSummary {
   titleArabic: string;
+  /** The translation the ayat carry, e.g. "english_saheeh". */
+  translationId: string;
   translationSource: string;
   ayat: Ayah[];
 }

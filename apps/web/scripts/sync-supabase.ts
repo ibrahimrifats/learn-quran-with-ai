@@ -166,7 +166,7 @@ async function main() {
   await syncDatabase(supabase);
   if (!process.argv.includes("--db-only")) await syncStorage(supabase);
 
-  console.log(`\nDone. Set QURAN_DATA_BASE_URL=${url}/storage/v1/object/public/${BUCKET}`);
+  console.log(`\nDone. Set NEXT_PUBLIC_QURAN_DATA_BASE_URL=${url}/storage/v1/object/public/${BUCKET}`);
 }
 
 main().catch((error: unknown) => {

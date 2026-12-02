@@ -19,6 +19,7 @@ export const routes = {
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",
+  faq: "/faq",
   terms: "/terms",
   surah: (slug: string) => `/surah/${slug}`,
   surahWithAi: (slug: string) => `/surah/${slug}?mode=ai`,
@@ -52,6 +53,7 @@ export const getFooterGroups = (text: UiText): NavigationGroup[] => [
     title: text.footer.company,
     links: [
       { label: text.footer.about, href: routes.about },
+      { label: text.footer.faq, href: routes.faq },
       { label: text.footer.contact, href: routes.contact },
       { label: text.footer.privacy, href: routes.privacy },
       { label: text.footer.terms, href: routes.terms },

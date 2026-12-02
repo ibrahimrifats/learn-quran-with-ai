@@ -121,3 +121,32 @@ same row-level security as `profiles`.
 The `WordAssistant` port hides the model. The first adapter can call an API
 from a Route Handler. Later it can call the FastAPI service from the
 roadmap. The UI doesn't change either way.
+
+## Built for millions of readers
+
+The aim is the same as large feeds like Instagram or Pinterest: **most requests should never reach application code.** Each layer answers what it can, and only misses go one layer deeper.
+
+```
+Browser cache  →  CDN (Cloudflare / Supabase Storage)  →  Next.js cache  →  app code  →  Supabase
+   most hits          most remaining hits                   rare             rarer        rarest
+```
+
+| Decision | Why it scales |
+| --- | --- |
+| **Surah pages are the same HTML for everyone.** No cookies or query string are read on the server. | One render serves every visitor. A CDN can cache each page, so a traffic spike hits the CDN, not the server. |
+| **Popular surahs are prerendered at build time; the rest on first visit (ISR).** | Builds stay short, and every page is still static after its first view. |
+| **Reader settings are applied by CSS, set before paint by an inline script** (`data-reader-*` on `<html>`). | Per-person display without per-person HTML, and no layout shift (CLS). |
+| **A non-default translation is one ~20–60 KB file from the CDN.** | Only readers who change the translation pay for it, and the file is cached at the edge. |
+| **Quran data is per-surah static JSON** (`public/quran` or a CDN via `NEXT_PUBLIC_QURAN_DATA_BASE_URL`), with long cache headers. | Static files are the cheapest thing on the internet to serve. There's no database read on the reading path. |
+| **Only the visitor's language is sent:** one `messages/{code}.json`, plus the translation list only when Settings opens. | Pages stay small, so they're fast on slow phones (good LCP and INP). |
+| **Server data reads use `"use cache"`** (`cacheLife("max")` for Quran text, `"days"` for tafseer). | Supabase is asked once per item, not once per visitor. |
+| **Login state is read in the browser.** | Signed-in users don't make pages dynamic. |
+| **User writes are throttled:** last seen at most every 5 minutes, enforced both in the browser and in the database. | Database writes grow with active users, not with page views. |
+| **The AI runs on the device** (TajweedFormer in the browser). | Recitation checking costs no server CPU, however many people practise. |
+
+### What to add as traffic grows
+
+1. **A CDN in front of the server** (for example Cloudflare). It honours the `Cache-Control` headers Next.js sends for static and ISR pages.
+2. **Quran JSON on object storage** (`pnpm data:sync`, then set `NEXT_PUBLIC_QURAN_DATA_BASE_URL`), so the app server never serves those files.
+3. **Several app instances behind a load balancer.** The app keeps no per-user state, so instances are interchangeable. When there's more than one, share the Next.js cache between them (a custom cache handler, for example Redis) so each page renders once overall rather than once per instance.
+4. **Supabase:** pooled connections and read replicas once signed-in features grow. The reading path doesn't depend on the database.

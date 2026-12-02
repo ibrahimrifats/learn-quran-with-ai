@@ -1,0 +1,25 @@
+name: Bug
+description: Something is broken or slow.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page and language
+      placeholder: /bn/surah/al-baqarah
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 13, Chrome
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce

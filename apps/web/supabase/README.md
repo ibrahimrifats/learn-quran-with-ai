@@ -50,7 +50,7 @@ pnpm data:surah-names                                  # surah names (already co
 pnpm data:sync                                         # tables + ~8,900 files to Storage
 ```
 
-Then set `QURAN_DATA_BASE_URL` in `.env.local` to the URL the script prints:
+Then set `NEXT_PUBLIC_QURAN_DATA_BASE_URL` in `.env.local` to the URL the script prints:
 
 ```
 https://<project>.supabase.co/storage/v1/object/public/quran

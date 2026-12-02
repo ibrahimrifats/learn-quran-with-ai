@@ -1,0 +1,23 @@
+name: Translation fix
+description: A wrong or unnatural word in the interface (not the Quran translation text).
+labels: [i18n]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Bengali (bn)
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it says now, and what it should say
+    validations:
+      required: true
+  - type: checkboxes
+    id: native
+    attributes:
+      label: Speaker
+      options:
+        - label: I'm a native or fluent speaker of this language

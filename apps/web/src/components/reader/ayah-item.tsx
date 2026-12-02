@@ -3,6 +3,7 @@ import type { MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
+import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
@@ -14,7 +15,6 @@ import type { Ayah } from "@/types/quran";
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
 import { AyahPlayButton } from "./audio/ayah-play-button";
 import { AyahWord } from "./ayah-word";
-import { useReaderTypography } from "./settings/use-reader-typography";
 
 interface AyahItemProps {
   ayah: Ayah;
@@ -52,11 +52,9 @@ export function AyahItem({
   const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
   const isFlow = view === "flow";
-  const typography = useReaderTypography();
-
-  // "Hide Arabic" applies to reading only: AI practice and memorizing need
-  // the Arabic on screen to follow the reciter's words.
-  const showArabic = isFlow || mode !== "read" || typography.showArabic;
+  // "Hide Arabic" (a CSS setting) applies to reading only: AI practice and
+  // memorizing need the Arabic on screen to follow the reciter's words.
+  const isArabicHideable = !isFlow && mode === "read";
 
   // The text itself is clickable for mouse/touch users; the Tafseer link
   // below is the keyboard, screen reader and crawler path to the same content.
@@ -115,17 +113,20 @@ export function AyahItem({
         </div>
       )}
 
-      {showArabic && (
+      {
         <div
           lang="ar"
           dir="rtl"
           onClick={openTafseer}
           className={cn(
-            "cursor-pointer transition-colors",
-            typography.arabicFamily,
+            "reader-arabic cursor-pointer font-quran transition-colors",
+            isArabicHideable && "reader-arabic-hideable",
             isFlow
               ? "inline rounded-lg hover:glass-hover"
-              : cn("-mx-3 rounded-2xl px-3 pb-2 text-right leading-[2.1] hover:glass-hover", typography.ayahArabicSize),
+              : cn(
+                  "-mx-3 rounded-2xl px-3 pb-2 text-right leading-[2.1] hover:glass-hover",
+                  layoutClasses.reader.ayahArabic,
+                ),
           )}
         >
           {words.map((word, wordIndex) => {
@@ -147,10 +148,16 @@ export function AyahItem({
 
           <AyahNumberMark number={ayah.number} reference={reference} />
         </div>
-      )}
+      }
 
-      {!isFlow && typography.showTranslation && (
-        <p dir="auto" className={cn("mt-3 text-start leading-relaxed text-muted", typography.translationSize)}>
+      {!isFlow && (
+        <p
+          dir="auto"
+          className={cn(
+            "reader-translation mt-3 text-start leading-relaxed text-muted",
+            layoutClasses.reader.translation,
+          )}
+        >
           {ayah.translation}
         </p>
       )}
