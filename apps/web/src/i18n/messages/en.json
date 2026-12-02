@@ -458,5 +458,10 @@
     "back": "Go back",
     "home": "Home",
     "browseSurahs": "Browse surahs"
+  },
+  "seo": {
+    "surahTitle": "Surah {name} ({meaning})",
+    "surahDescription": "Read Surah {name} ({meaning}): {count} ayat, {place}. Arabic text with translation, audio and recitation practice. Free for everyone.",
+    "surahListDescription": "All 114 surahs of the Quran in Arabic with translation. Search, read, listen and practise recitation. Free for everyone."
   }
 }

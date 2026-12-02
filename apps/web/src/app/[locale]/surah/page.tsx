@@ -8,12 +8,20 @@ import { OfflineBanner } from "@/components/layout/offline-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { layoutClasses } from "@/config/layout-classes";
+import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getServerUiText()).footer.allSurahs };
+  const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
+  return buildPageMetadata({
+    locale,
+    path: routes.surahList,
+    title: text.footer.allSurahs,
+    description: text.seo.surahListDescription,
+  });
 }
 
 export default async function SurahListPage() {

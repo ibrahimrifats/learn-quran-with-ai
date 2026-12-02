@@ -11,6 +11,7 @@ import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
 import { readerSettingsInitScript } from "@/lib/reader/reader-settings-dom";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/site-config";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -18,9 +19,13 @@ import { fontVariables } from "../fonts";
 import "../globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const text = await getServerUiText();
+  const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
 
   return {
+    // Makes every relative URL in metadata (canonical, og:url, og:image) absolute.
+    metadataBase: new URL(SITE_URL),
+    openGraph: { type: "website", siteName: SITE_NAME, locale },
+    twitter: { card: "summary_large_image" },
     title: {
       default: `${text.brand.name} · ${text.hero.titleLine1} ${text.hero.titleLine2}`,
       template: `%s · ${text.brand.name}`,

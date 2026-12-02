@@ -109,6 +109,13 @@ export function buildUiText(messages: Messages, locale: string) {
       readIn: (language: string) => format(m.tafseer.readIn, { language }),
       translateHint: (language: string) => format(m.tafseer.translateHint, { language }),
     },
+
+    seo: {
+      ...m.seo,
+      surahTitle: (name: string, meaning: string) => format(m.seo.surahTitle, { name, meaning }),
+      surahDescription: (name: string, meaning: string, count: number, place: string) =>
+        format(m.seo.surahDescription, { name, meaning, count, place }),
+    },
   };
 }
 

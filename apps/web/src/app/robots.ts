@@ -1,11 +1,16 @@
 import type { MetadataRoute } from "next";
 
-import { SITE_URL } from "@/config/site-url";
+import { services } from "@/data/services";
+import { robotsRules } from "@/lib/seo/robots-rules";
+import { absoluteUrl, ALLOW_AI_TRAINING_CRAWLERS } from "@/lib/seo/site-config";
+import { tafseerSitemapPath } from "@/lib/seo/sitemap-entries";
 
-/** robots.txt: everything public may be indexed; private endpoints may not. */
-export default function robots(): MetadataRoute.Robots {
+/** robots.txt: public pages for search and AI answers; private endpoints for no one. */
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const tafseerLanguages = await services.tafseer.availableLanguages();
+
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/monitoring"] }],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    rules: robotsRules(ALLOW_AI_TRAINING_CRAWLERS),
+    sitemap: [absoluteUrl("/sitemap.xml"), ...tafseerLanguages.map((code) => absoluteUrl(tafseerSitemapPath(code)))],
   };
 }

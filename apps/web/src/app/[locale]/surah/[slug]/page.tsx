@@ -3,7 +3,14 @@ import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
 import { ReaderScreen } from "@/components/reader/reader-screen";
+import { JsonLd } from "@/components/seo/json-ld";
+import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
+import { getServerUiText } from "@/i18n/ui-text/server";
+import { withLocale } from "@/lib/locale-path";
+import { breadcrumbs, graph } from "@/lib/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { absoluteUrl } from "@/lib/seo/site-config";
 
 /**
  * Surah pages are the busiest pages, so they are built to be cached:
@@ -26,37 +33,59 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/surah/[slug]">): Promise<Metadata> {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
-  const surah = await services.surahs.findBySlug(slug, locale);
-  return { title: surah?.nameTransliterated };
+  const [surah, text] = await Promise.all([services.surahs.findBySlug(slug, locale), getServerUiText()]);
+  if (!surah) return {};
+
+  return buildPageMetadata({
+    locale,
+    path: routes.surah(surah.slug),
+    title: text.seo.surahTitle(surah.nameTransliterated, surah.nameTranslated),
+    description: text.seo.surahDescription(
+      surah.nameTransliterated,
+      surah.nameTranslated,
+      surah.ayahCount,
+      text.surahs.filters[surah.revelationPlace],
+    ),
+  });
 }
 
 export default async function SurahReaderPage({ params }: PageProps<"/[locale]/surah/[slug]">) {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
 
-  const [surah, surahList, tafseer, tafseerLanguages] = await Promise.all([
+  const [surah, surahList, tafseer, tafseerLanguages, text] = await Promise.all([
     services.scripture.getSurah(slug, locale),
     services.surahs.list(locale),
     services.tafseer.forSurah(slug, locale),
     services.tafseer.availableLanguages(),
+    getServerUiText(),
   ]);
 
   if (!surah) notFound();
 
   const position = surahList.findIndex((item) => item.number === surah.number);
 
+  const trail = breadcrumbs([
+    { name: text.nav.home, url: absoluteUrl(withLocale(locale, routes.home)) },
+    { name: text.surahs.title, url: absoluteUrl(withLocale(locale, routes.surahList)) },
+    { name: surah.nameTransliterated, url: absoluteUrl(withLocale(locale, routes.surah(surah.slug))) },
+  ]);
+
   return (
-    <ReaderScreen
-      surah={surah}
-      tafseer={tafseer}
-      otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
-      previousSlug={surahList[position - 1]?.slug ?? null}
-      nextSlug={surahList[position + 1]?.slug ?? null}
-      // Only the fields the sidebar shows: keeps every page's payload small.
-      surahList={surahList.map(({ number, slug: surahSlug, nameTransliterated }) => ({
-        number,
-        slug: surahSlug,
-        nameTransliterated,
-      }))}
-    />
+    <>
+      <JsonLd data={graph(trail)} />
+      <ReaderScreen
+        surah={surah}
+        tafseer={tafseer}
+        otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
+        previousSlug={surahList[position - 1]?.slug ?? null}
+        nextSlug={surahList[position + 1]?.slug ?? null}
+        // Only the fields the sidebar shows: keeps every page's payload small.
+        surahList={surahList.map(({ number, slug: surahSlug, nameTransliterated }) => ({
+          number,
+          slug: surahSlug,
+          nameTransliterated,
+        }))}
+      />
+    </>
   );
 }

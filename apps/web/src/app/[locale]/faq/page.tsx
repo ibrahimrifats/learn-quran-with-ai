@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
+import { locale as getLocale } from "next/root-params";
 
 import { ContentPage } from "@/components/content/content-page";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ISSUES_URL } from "@/config/project";
+import { routes } from "@/config/site-navigation";
 import { getServerUiText } from "@/i18n/ui-text/server";
+import { faqPage, graph } from "@/lib/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const text = await getServerUiText();
-  return { title: text.faq.title, description: text.faq.subtitle };
-}
-
-/** JSON for <script>: "<" is escaped so the text can never close the script tag. */
-function toJsonLd(value: unknown) {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
+  const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
+  return buildPageMetadata({
+    locale,
+    path: routes.faq,
+    title: text.faq.title,
+    description: text.faq.subtitle,
+  });
 }
 
 export default async function FaqPage() {
   const text = await getServerUiText();
   const { items } = text.faq;
 
-  // FAQPage structured data: lets search engines show these answers directly.
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
+  // FAQPage structured data: the same questions and answers shown below.
+  const structuredData = graph(faqPage(items));
 
   return (
     <ContentPage title={text.faq.title} subtitle={text.faq.subtitle}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} />
+      <JsonLd data={structuredData} />
 
       {/* Native <details>: open/close works with no JavaScript and is keyboard accessible. */}
       <div className="divide-y divide-line border-y border-line">

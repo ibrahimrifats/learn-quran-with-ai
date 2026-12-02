@@ -3,11 +3,18 @@ import { locale as getLocale } from "next/root-params";
 
 import { ContentPage } from "@/components/content/content-page";
 import { ISSUES_URL, PRIVACY_POLICY_UPDATED } from "@/config/project";
+import { routes } from "@/config/site-navigation";
 import { getServerUiText } from "@/i18n/ui-text/server";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const text = await getServerUiText();
-  return { title: text.privacy.title, description: text.privacy.intro };
+  const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
+  return buildPageMetadata({
+    locale,
+    path: routes.privacy,
+    title: text.privacy.title,
+    description: text.privacy.intro,
+  });
 }
 
 export default async function PrivacyPage() {

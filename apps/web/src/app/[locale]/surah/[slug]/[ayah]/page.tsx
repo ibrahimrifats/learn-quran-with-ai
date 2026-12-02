@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
+import { JsonLd } from "@/components/seo/json-ld";
 import { AyahTafseerScreen } from "@/components/tafseer/ayah-tafseer-screen";
 import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { withLocale } from "@/lib/locale-path";
-
-const META_DESCRIPTION_LENGTH = 160;
+import { breadcrumbs, graph } from "@/lib/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { absoluteUrl } from "@/lib/seo/site-config";
 
 async function loadAyah(slug: string, ayahParam: string, locale: string) {
   const ayahNumber = Number(ayahParam);
@@ -26,8 +28,19 @@ async function loadAyah(slug: string, ayahParam: string, locale: string) {
   return { surah, ayah, tafseer, otherTafseerLanguages: tafseerLanguages.filter((code) => code !== locale) };
 }
 
-function truncate(value: string, length: number) {
-  return value.length <= length ? value : `${value.slice(0, length - 1).trimEnd()}…`;
+/**
+ * Languages whose own tafseer (not the English fallback) covers this ayah.
+ * Only those versions are indexed: an ayah page without tafseer is one line
+ * of the surah page, and 350,000 such thin pages would hurt the whole site.
+ */
+async function localesWithTafseer(slug: string, ayahNumber: number) {
+  const languages = await services.tafseer.availableLanguages();
+  const found = await Promise.all(
+    languages.map(async (code) =>
+      (await services.tafseer.forAyah(slug, ayahNumber, code))?.languageCode === code ? code : null,
+    ),
+  );
+  return found.filter((code): code is string => code !== null);
 }
 
 export async function generateMetadata({
@@ -40,12 +53,16 @@ export async function generateMetadata({
   const { surah, ayah, tafseer } = data;
   const reference = `${surah.number}:${ayah.number}`;
   const description = [ayah.translation, tafseer?.paragraphs[0]].filter(Boolean).join(" ");
+  const indexedLocales = await localesWithTafseer(surah.slug, ayah.number);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: routes.ayah(surah.slug, ayah.number),
     title: (await getServerUiText()).tafseer.pageTitle(surah.nameTransliterated, reference),
-    description: truncate(description, META_DESCRIPTION_LENGTH),
-    alternates: { canonical: withLocale(locale, routes.ayah(surah.slug, ayah.number)) },
-  };
+    description,
+    locales: indexedLocales,
+    index: indexedLocales.includes(locale),
+  });
 }
 
 export default async function AyahTafseerPage({ params }: PageProps<"/[locale]/surah/[slug]/[ayah]">) {
@@ -54,12 +71,26 @@ export default async function AyahTafseerPage({ params }: PageProps<"/[locale]/s
 
   if (!data) notFound();
 
+  const text = await getServerUiText();
+  const { surah, ayah } = data;
+  const trail = breadcrumbs([
+    { name: text.nav.home, url: absoluteUrl(withLocale(locale, routes.home)) },
+    { name: surah.nameTransliterated, url: absoluteUrl(withLocale(locale, routes.surah(surah.slug))) },
+    {
+      name: text.tafseer.ayahHeading(surah.nameTransliterated, `${surah.number}:${ayah.number}`),
+      url: absoluteUrl(withLocale(locale, routes.ayah(surah.slug, ayah.number))),
+    },
+  ]);
+
   return (
-    <AyahTafseerScreen
-      surah={data.surah}
-      ayah={data.ayah}
-      tafseer={data.tafseer}
-      otherTafseerLanguages={data.otherTafseerLanguages}
-    />
+    <>
+      <JsonLd data={graph(trail)} />
+      <AyahTafseerScreen
+        surah={surah}
+        ayah={ayah}
+        tafseer={data.tafseer}
+        otherTafseerLanguages={data.otherTafseerLanguages}
+      />
+    </>
   );
 }
