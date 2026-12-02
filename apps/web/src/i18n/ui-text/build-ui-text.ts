@@ -104,6 +104,10 @@ export function buildUiText(messages: Messages, locale: string) {
       pageTitle: (surah: string, ref: string) => format(m.tafseer.pageTitle, { surah, ref }),
       backToSurah: (surah: string) => format(m.tafseer.backToSurah, { surah }),
       ayahHeading: (surah: string, ref: string) => format(m.tafseer.ayahHeading, { surah, ref }),
+      comingSoonInTitle: (language: string) => format(m.tafseer.comingSoonInTitle, { language }),
+      availableIn: (languages: string) => format(m.tafseer.availableIn, { languages }),
+      readIn: (language: string) => format(m.tafseer.readIn, { language }),
+      translateHint: (language: string) => format(m.tafseer.translateHint, { language }),
     },
   };
 }

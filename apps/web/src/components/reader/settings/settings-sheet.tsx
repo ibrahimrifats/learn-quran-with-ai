@@ -159,6 +159,16 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
               ))}
             </NativeSelect>
 
+            {/* Attribution: the translations are QuranEnc's work (INVARIANTS.md #1). */}
+            <a
+              href="https://quranenc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-xs text-muted hover:text-text hover:underline"
+            >
+              {t.translationSource}
+            </a>
+
             <div className="mt-2">
               <ComingSoonRow label={t.tafsirs} hint={t.comingSoon} />
               <ComingSoonRow label={t.wordByWordLanguage} hint={t.comingSoon} />

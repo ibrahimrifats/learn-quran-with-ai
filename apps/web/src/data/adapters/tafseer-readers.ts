@@ -4,6 +4,7 @@ import type { Tafseer } from "@/types/quran";
 /** Raw entries for one surah and language; each may cover several ayat. */
 export interface TafseerEntry {
   sourceName: string;
+  sourceDescription: string | null;
   languageCode: string;
   ayahFrom: number;
   ayahTo: number;
@@ -11,6 +12,7 @@ export interface TafseerEntry {
 }
 
 export type LoadSurahTafseer = (surahNumber: number, languageCode: string) => Promise<TafseerEntry[]>;
+export type LoadTafseerLanguages = () => Promise<string[]>;
 
 const FALLBACK_LANGUAGE = "en";
 
@@ -25,7 +27,12 @@ export class SourcedTafseerReader implements TafseerReader {
   constructor(
     private readonly surahs: SurahCatalog,
     private readonly load: LoadSurahTafseer,
+    private readonly loadLanguages: LoadTafseerLanguages,
   ) {}
+
+  availableLanguages(): Promise<string[]> {
+    return this.loadLanguages();
+  }
 
   private async entriesFor(slug: string, languageCode: string): Promise<TafseerEntry[]> {
     const surah = await this.surahs.findBySlug(slug, languageCode);
@@ -45,6 +52,7 @@ export class SourcedTafseerReader implements TafseerReader {
         ayahNumber: entry.ayahFrom + offset,
         languageCode: entry.languageCode,
         sourceName: entry.sourceName,
+        sourceDescription: entry.sourceDescription,
         paragraphs: entry.paragraphs,
       })),
     );
@@ -66,5 +74,9 @@ export class NoTafseerReader implements TafseerReader {
 
   async forAyah(): Promise<Tafseer | null> {
     return null;
+  }
+
+  async availableLanguages(): Promise<string[]> {
+    return [];
   }
 }

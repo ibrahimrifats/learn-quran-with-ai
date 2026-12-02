@@ -11,7 +11,7 @@ export interface TranslationOption {
   languageName: string;
 }
 
-function languageNameFor(code: string, uiLocale: string, languages: Language[]) {
+export function languageNameFor(code: string, uiLocale: string, languages: Language[]) {
   try {
     const name = new Intl.DisplayNames([uiLocale, "en"], { type: "language" }).of(code);
     // Intl returns the code itself for languages it doesn't know (e.g. "mdh").

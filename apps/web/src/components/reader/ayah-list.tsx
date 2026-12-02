@@ -1,5 +1,4 @@
 import { layoutClasses } from "@/config/layout-classes";
-import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 import type { SurahDetail } from "@/types/quran";
 
@@ -16,7 +15,6 @@ interface AyahListProps {
 }
 
 export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
-  const text = useUiText();
   const isFlow = session.view === "flow";
 
   return (
@@ -52,7 +50,6 @@ export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }
         ))}
       </div>
 
-      <p className="mt-4 text-center text-sm text-muted">{text.reader.translationCredit(surah.translationSource)}</p>
     </section>
   );
 }

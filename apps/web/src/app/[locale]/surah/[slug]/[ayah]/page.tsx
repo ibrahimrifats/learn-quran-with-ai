@@ -18,9 +18,12 @@ async function loadAyah(slug: string, ayahParam: string, locale: string) {
   const ayah = surah?.ayat.find((item) => item.number === ayahNumber);
   if (!surah || !ayah) return null;
 
-  const tafseer = await services.tafseer.forAyah(slug, ayahNumber, locale);
+  const [tafseer, tafseerLanguages] = await Promise.all([
+    services.tafseer.forAyah(slug, ayahNumber, locale),
+    services.tafseer.availableLanguages(),
+  ]);
 
-  return { surah, ayah, tafseer };
+  return { surah, ayah, tafseer, otherTafseerLanguages: tafseerLanguages.filter((code) => code !== locale) };
 }
 
 function truncate(value: string, length: number) {
@@ -51,5 +54,12 @@ export default async function AyahTafseerPage({ params }: PageProps<"/[locale]/s
 
   if (!data) notFound();
 
-  return <AyahTafseerScreen surah={data.surah} ayah={data.ayah} tafseer={data.tafseer} />;
+  return (
+    <AyahTafseerScreen
+      surah={data.surah}
+      ayah={data.ayah}
+      tafseer={data.tafseer}
+      otherTafseerLanguages={data.otherTafseerLanguages}
+    />
+  );
 }

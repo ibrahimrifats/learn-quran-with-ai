@@ -263,6 +263,12 @@
     "source": "Source: {name}",
     "comingSoonTitle": "Tafseer coming soon",
     "comingSoonBody": "We're adding tafseer for this ayah. Check back soon, insha'Allah.",
+    "comingSoonInTitle": "Tafseer in {language} coming soon",
+    "availableIn": "For now, tafseer is available in {languages}. You can read it and use your browser's translator to read it in your language.",
+    "readIn": "Read in {language}",
+    "translateHint": "Tip: use your browser's Translate option to read this in {language}.",
+    "loading": "Loading tafseer…",
+    "loadFailed": "Couldn't load the tafseer. Check your connection and try again.",
     "pageTitle": "{surah} {ref} · Tafseer",
     "backToSurah": "Back to {surah}",
     "previousAyah": "Previous ayah",
@@ -283,8 +289,8 @@
     "signOut": "Log out"
   },
   "profile": {
-    "title": "Help us serve you better",
-    "body": "Both are optional. Your country helps us improve Noor for people where you live.",
+    "title": "Support Noor in 10 seconds",
+    "body": "Noor is free, and we want to make it better for you. Telling us your country and gender helps us choose the translations, reciters and features people like you need. Both are optional, asked only once, and we never sell your data.",
     "gender": "Gender",
     "genderUnset": "Prefer not to say",
     "genders": {
@@ -329,7 +335,8 @@
     },
     "arabicFontSize": "Arabic font size: {size}px",
     "translationFontSize": "Translation font size: {size}px",
-    "reset": "Reset to defaults"
+    "reset": "Reset to defaults",
+    "translationSource": "Translations from QuranEnc.com"
   },
   "sidebar": {
     "label": "All surahs"

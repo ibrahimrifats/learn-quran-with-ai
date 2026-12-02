@@ -18,6 +18,7 @@ interface AyahTafseerScreenProps {
   surah: SurahDetail;
   ayah: Ayah;
   tafseer: Tafseer | null;
+  otherTafseerLanguages: string[];
 }
 
 function AyahStepLink({
@@ -57,7 +58,7 @@ function AyahStepLink({
   );
 }
 
-export async function AyahTafseerScreen({ surah, ayah, tafseer }: AyahTafseerScreenProps) {
+export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLanguages }: AyahTafseerScreenProps) {
   const text = await getServerUiText();
   const reference = `${surah.number}:${ayah.number}`;
   const isFirst = ayah.number === 1;
@@ -96,7 +97,12 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer }: AyahTafseerScr
             {text.tafseer.title}
           </h2>
 
-          <TafseerContent tafseer={tafseer} />
+          <TafseerContent
+            tafseer={tafseer}
+            surahSlug={surah.slug}
+            ayahNumber={ayah.number}
+            otherLanguages={otherTafseerLanguages}
+          />
         </section>
 
         <nav className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">

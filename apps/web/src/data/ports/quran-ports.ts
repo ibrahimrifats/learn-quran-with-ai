@@ -43,6 +43,8 @@ export interface TafseerReader {
   forSurah(slug: string, languageCode: string): Promise<Tafseer[]>;
   /** Null when there is no tafseer for this ayah yet. */
   forAyah(slug: string, ayahNumber: number, languageCode: string): Promise<Tafseer | null>;
+  /** Language codes that have any tafseer, e.g. ["bn"]. Empty when there is none. */
+  availableLanguages(): Promise<string[]>;
 }
 
 /**

@@ -8,6 +8,7 @@ import { getPublicSupabase } from "@/lib/supabase/server";
 /** One stored entry, covering ayah_from..ayah_to of a surah. */
 export interface TafseerRecord {
   sourceName: string;
+  sourceDescription: string | null;
   languageCode: string;
   ayahFrom: number;
   ayahTo: number;
@@ -18,7 +19,29 @@ interface EntryRow {
   ayah_from: number;
   ayah_to: number;
   paragraphs: string[];
-  tafseer_sources: { name: string; language_code: string; priority: number };
+  tafseer_sources: { name: string; description: string | null; language_code: string; priority: number };
+}
+
+/**
+ * Languages that have at least one tafseer source, sorted. Read on every
+ * page that may show "coming soon", so it is cached like the entries.
+ */
+export async function loadTafseerLanguages(): Promise<string[]> {
+  "use cache";
+
+  if (!isSupabaseConfigured) {
+    cacheLife("days");
+    return [];
+  }
+
+  const { data, error } = await getPublicSupabase().from("tafseer_sources").select("language_code");
+  if (error) {
+    cacheLife("minutes");
+    return [];
+  }
+
+  cacheLife("days");
+  return [...new Set((data ?? []).map((row: { language_code: string }) => row.language_code))].sort();
 }
 
 /**
@@ -32,18 +55,27 @@ interface EntryRow {
  */
 export async function loadSurahTafseer(surahNumber: number, languageCode: string): Promise<TafseerRecord[]> {
   "use cache";
-  cacheLife("days");
 
-  if (!isSupabaseConfigured) return [];
+  if (!isSupabaseConfigured) {
+    cacheLife("days");
+    return [];
+  }
 
   const { data, error } = await getPublicSupabase()
     .from("tafseer_entries")
-    .select("ayah_from, ayah_to, paragraphs, tafseer_sources!inner(name, language_code, priority)")
+    .select("ayah_from, ayah_to, paragraphs, tafseer_sources!inner(name, description, language_code, priority)")
     .eq("surah", surahNumber)
     .eq("tafseer_sources.language_code", languageCode)
     .order("ayah_from");
 
-  if (error || !data?.length) return [];
+  // A failed query is retried within minutes; "no tafseer yet" is a real answer.
+  if (error) {
+    cacheLife("minutes");
+    return [];
+  }
+
+  cacheLife("days");
+  if (!data?.length) return [];
 
   const rows = data as unknown as EntryRow[];
   // Several sources in one language: keep only the top-priority one, so an
@@ -54,6 +86,7 @@ export async function loadSurahTafseer(surahNumber: number, languageCode: string
     .filter((row) => row.tafseer_sources.priority === bestPriority)
     .map((row) => ({
       sourceName: row.tafseer_sources.name,
+      sourceDescription: row.tafseer_sources.description,
       languageCode: row.tafseer_sources.language_code,
       ayahFrom: row.ayah_from,
       ayahTo: row.ayah_to,

@@ -29,6 +29,9 @@ edited.
 2. `20261202000000_profile_details.sql`: optional gender and country, first
    login, last seen (written at most every 5 minutes), and syncing name and
    email from Google on each sign-in.
+3. `20261203000000_tafseer.sql`: tafseer sources and entries, public read.
+4. `20261204000000_tafseer_description.sql`: an optional description per
+   tafseer source, shown under its text.
 
 ### What is stored about a user
 
@@ -58,6 +61,20 @@ https://<project>.supabase.co/storage/v1/object/public/quran
 
 Run `pnpm data:sync --db-only` when only the tables changed, for example
 after editing a translation in `src/i18n/messages`.
+
+### Tafseer
+
+Tafseer lives only in the database (`tafseer_sources`, `tafseer_entries`).
+To load one from a SQLite export (table `tafsir`, one HTML row per ayah):
+
+```bash
+pnpm data:tafseer <file.db> --id bn_abu_bakr_zakaria --lang bn \
+  --name "Tafsir Abu Bakar Zakaria (Al-Qur'an al-Karim: Bangla Translation with Brief Tafsir)" \
+  --description "A Bengali Quran translation and commentary by …" [--dry-run]
+```
+
+Rerunning it is safe: it upserts the same rows. Loaded so far:
+`bn_abu_bakr_zakaria` (Bangla, all 6,236 ayat).
 
 ## 4. Turn on Google login
 

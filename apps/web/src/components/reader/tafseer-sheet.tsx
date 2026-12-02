@@ -15,10 +15,11 @@ interface TafseerSheetProps {
   surah: SurahDetail;
   ayah: Ayah | null;
   tafseer: Tafseer | null;
+  otherTafseerLanguages: string[];
   onClose: () => void;
 }
 
-export function TafseerSheet({ surah, ayah, tafseer, onClose }: TafseerSheetProps) {
+export function TafseerSheet({ surah, ayah, tafseer, otherTafseerLanguages, onClose }: TafseerSheetProps) {
   const text = useUiText();
   const reference = ayah ? `${surah.number}:${ayah.number}` : "";
 
@@ -37,7 +38,12 @@ export function TafseerSheet({ surah, ayah, tafseer, onClose }: TafseerSheetProp
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
               <AyahTextBlock ayah={ayah} reference={reference} className="mb-6 border-b border-line pb-6" />
 
-              <TafseerContent tafseer={tafseer} />
+              <TafseerContent
+                tafseer={tafseer}
+                surahSlug={surah.slug}
+                ayahNumber={ayah.number}
+                otherLanguages={otherTafseerLanguages}
+              />
             </div>
 
             <div className="border-t border-line px-5 py-4">

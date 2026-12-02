@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getSurahIndex } from "@/lib/quran-data/surah-index";
-import { loadSurahTafseer } from "@/lib/quran-data/tafseer-source";
+import { loadSurahTafseer, loadTafseerLanguages } from "@/lib/quran-data/tafseer-source";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   formatTranslationName,
@@ -53,7 +53,7 @@ function createServices(): Services {
     surahs,
     scripture: new QuranScriptureReader(surahs, translations),
     // Tafseer from the database; none until rows are added ("coming soon").
-    tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer) : new NoTafseerReader(),
+    tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer, loadTafseerLanguages) : new NoTafseerReader(),
     translations,
   };
 }

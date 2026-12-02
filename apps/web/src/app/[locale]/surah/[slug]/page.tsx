@@ -33,10 +33,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/surah/[s
 export default async function SurahReaderPage({ params }: PageProps<"/[locale]/surah/[slug]">) {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
 
-  const [surah, surahList, tafseer] = await Promise.all([
+  const [surah, surahList, tafseer, tafseerLanguages] = await Promise.all([
     services.scripture.getSurah(slug, locale),
     services.surahs.list(locale),
     services.tafseer.forSurah(slug, locale),
+    services.tafseer.availableLanguages(),
   ]);
 
   if (!surah) notFound();
@@ -47,6 +48,7 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
     <ReaderScreen
       surah={surah}
       tafseer={tafseer}
+      otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
       previousSlug={surahList[position - 1]?.slug ?? null}
       nextSlug={surahList[position + 1]?.slug ?? null}
       // Only the fields the sidebar shows: keeps every page's payload small.

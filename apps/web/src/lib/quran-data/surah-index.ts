@@ -21,8 +21,9 @@ interface SurahRow {
 /**
  * The 114 surahs, from the Supabase `surahs` table when it is configured.
  *
- * Cached with cacheLife("max"): the list never changes, so the database is
- * asked once and every page after that is served from Next's cache.
+ * A good result is cached with cacheLife("max"): the list never changes, so
+ * the database is asked once. A fallback is cached for minutes only, so the
+ * real data returns soon after an outage.
  *
  * Falls back to the built-in list when Supabase is not set up (contributors
  * running the site locally) or fails, so a database outage never takes the
@@ -30,9 +31,11 @@ interface SurahRow {
  */
 export async function getSurahIndex(): Promise<SurahSummary[]> {
   "use cache";
-  cacheLife("max");
 
-  if (!isSupabaseConfigured) return MOCK_SURAH_LIST;
+  if (!isSupabaseConfigured) {
+    cacheLife("max");
+    return MOCK_SURAH_LIST;
+  }
 
   const { data, error } = await getPublicSupabase()
     .from("surahs")
@@ -40,9 +43,14 @@ export async function getSurahIndex(): Promise<SurahSummary[]> {
     .order("number");
 
   if (error || !data || data.length !== MOCK_SURAH_LIST.length) {
+    // Cache the fallback only briefly: a short outage must not pin the
+    // built-in list for 30 days (one cacheLife call per branch, per Next docs).
+    cacheLife("minutes");
     console.warn(`Surah index: using built-in list (${error?.message ?? "table empty or incomplete"})`);
     return MOCK_SURAH_LIST;
   }
+
+  cacheLife("max");
 
   return (data as SurahRow[]).map((row) => ({
     number: row.number,

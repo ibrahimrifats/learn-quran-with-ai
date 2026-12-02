@@ -30,6 +30,8 @@ import { TafseerSheet } from "./tafseer-sheet";
 interface ReaderScreenProps {
   surah: SurahDetail;
   tafseer: Tafseer[];
+  /** Languages with tafseer other than the visitor's, offered when theirs has none. */
+  otherTafseerLanguages: string[];
   previousSlug: string | null;
   nextSlug: string | null;
   surahList: SidebarSurah[];
@@ -44,7 +46,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderLayout({ surah, tafseer, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
+function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
   const text = useUiText();
   const isOffline = useOffline();
   const { settings, update } = useReaderSettings();
@@ -179,6 +181,7 @@ function ReaderLayout({ surah, tafseer, previousSlug, nextSlug, surahList, engin
         surah={displaySurah}
         ayah={selectedAyah}
         tafseer={selectedAyah ? (tafseerByAyah.get(selectedAyah.number) ?? null) : null}
+        otherTafseerLanguages={otherTafseerLanguages}
         onClose={() => setTafseerAyahIndex(null)}
       />
     </div>

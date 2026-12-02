@@ -21,6 +21,8 @@ export interface Tafseer {
   ayahNumber: number;
   languageCode: string;
   sourceName: string;
+  /** Who wrote it and what kind of tafseer it is; null when the source has none. */
+  sourceDescription: string | null;
   paragraphs: string[];
 }
 

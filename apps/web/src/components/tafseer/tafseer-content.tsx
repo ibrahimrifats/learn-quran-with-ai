@@ -3,11 +3,17 @@
 import { BookOpen } from "lucide-react";
 
 import { useUiText } from "@/i18n/ui-text/client";
-import { cn } from "@/lib/utils";
 import type { Tafseer } from "@/types/quran";
+
+import { OtherLanguageTafseer } from "./other-language-tafseer";
+import { TafseerArticle } from "./tafseer-article";
 
 interface TafseerContentProps {
   tafseer: Tafseer | null;
+  surahSlug: string;
+  ayahNumber: number;
+  /** Languages with tafseer other than the visitor's; offered when `tafseer` is null. */
+  otherLanguages: string[];
   className?: string;
 }
 
@@ -27,20 +33,21 @@ function TafseerComingSoon() {
   );
 }
 
-export function TafseerContent({ tafseer, className }: TafseerContentProps) {
-  const text = useUiText();
+export function TafseerContent({ tafseer, surahSlug, ayahNumber, otherLanguages, className }: TafseerContentProps) {
+  if (tafseer) return <TafseerArticle tafseer={tafseer} className={className} />;
 
-  if (!tafseer) return <TafseerComingSoon />;
+  if (otherLanguages.length > 0) {
+    // The key gives each ayah a fresh component, so a tafseer loaded for one
+    // ayah never shows under the next one in the reader's sheet.
+    return (
+      <OtherLanguageTafseer
+        key={`${surahSlug}:${ayahNumber}`}
+        surahSlug={surahSlug}
+        ayahNumber={ayahNumber}
+        languages={otherLanguages}
+      />
+    );
+  }
 
-  return (
-    <article lang={tafseer.languageCode} className={cn("flex flex-col gap-4", className)}>
-      {tafseer.paragraphs.map((paragraph, index) => (
-        <p key={index} className="text-base leading-[1.75] text-text">
-          {paragraph}
-        </p>
-      ))}
-
-      <p className="text-sm text-muted">{text.tafseer.source(tafseer.sourceName)}</p>
-    </article>
-  );
+  return <TafseerComingSoon />;
 }
