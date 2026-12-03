@@ -1,15 +1,15 @@
 ## 1. Setup
 
-- [ ] 1.1 Create the GitHub issue and link it in `proposal.md`.
-- [ ] 1.2 Get the maintainer's licence decision for quran.com timings and audio (proposal, decision 1).
+- [ ] 1.1 Create the GitHub issue and link it in `proposal.md`. Pending: `gh` is not installed on the dev machine.
+- [x] 1.2 Get the maintainer's licence decision for quran.com timings and audio (proposal, decision 1). The maintainer approved the snapshot on 2026-12-03 and left the final call to the implementer; the source is attributed in `manifest.json` and the privacy page.
 
 ## 2. Record and replay the learner's voice (A1)
 
-- [ ] 2.1 Add optional `startMs`/`endMs` to `WordResult`. Fill them in `tajweedformer-engine.ts` (via the judge's matched tokens) and in `mock-pronunciation-engine.ts`. Unit tests in `recitation-judge.test.ts`. `make check` passes.
-- [ ] 2.2 Add `src/lib/reader/take-clips.ts`, a pure function: results + recorder offset → per-ayah `{ fromSeconds, toSeconds }` with 0.4 s padding and an arrival-time fallback. Add `take-clips.test.ts`. `make check` passes.
-- [ ] 2.3 Add `components/reader/hooks/use-take-recorder.ts` (`MediaRecorder`, Blob URL lifecycle, soft failure) and wire it into `useReaderSession` (start, stop, reset, mode change). `make check` passes.
-- [ ] 2.4 Replace `use-simulated-playback.ts` with `use-recording-playback.ts` (real `<audio>`, same shape). The session report plays the full take and per-ayah clips. Check manually on Chrome, Firefox, Safari macOS and iOS. `make check` passes.
-- [ ] 2.5 Add a privacy page and FAQ sentence ("kept in this tab, deleted when you leave"), with `en.json` first. `make check` passes.
+- [x] 2.1 Add optional `heardFromMs`/`heardToMs` (performance.now() clock; the engine shifts the model's take clock) to `WordResult`. Fill them in `tajweedformer-engine.ts` (via the judge's matched tokens) and in `mock-pronunciation-engine.ts`. Unit tests in `recitation-judge.test.ts`. `make check` passes.
+- [x] 2.2 Add `src/lib/reader/take-clips.ts`, a pure function: results + recorder offset → per-ayah `{ fromSeconds, toSeconds }` with 0.4 s padding and an arrival-time fallback. Add `take-clips.test.ts`. `make check` passes.
+- [x] 2.3 Add `components/reader/hooks/use-take-recorder.ts` (`MediaRecorder`, Blob URL lifecycle, soft failure) and wire it into `useReaderSession` (start, stop, reset, mode change). `make check` passes.
+- [x] 2.4 Replace `use-simulated-playback.ts` with `use-recording-playback.ts` (real `<audio>`, same shape). The session report plays the full take and per-ayah clips. `make check` passes. Manual browser check (Chrome, Firefox, Safari macOS and iOS) is still to do.
+- [x] 2.5 Add a privacy page and FAQ sentence ("kept in this tab, deleted when you leave"), with `en.json` first. `make check` passes.
 
 ## 3. Word sync for reference audio (B2)
 

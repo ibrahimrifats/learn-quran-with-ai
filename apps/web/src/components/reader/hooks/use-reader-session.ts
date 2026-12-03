@@ -9,6 +9,14 @@ import { readStartAyahInView } from "@/lib/reader/visible-ayah";
 import { computeSessionStats, globalWordIndex, indexResultsByWord, wordsBeforeAyah } from "@/lib/reader/session-stats";
 import type { EngineErrorReason, EngineState, PronunciationEngine, WordResult } from "@/types/pronunciation";
 
+/** Engines without timings: use the arrival time, so the recording can still be cut per ayah. */
+function withHeardTime(result: WordResult): WordResult {
+  if (result.heardToMs !== undefined) return result;
+
+  const now = performance.now();
+  return { ...result, heardFromMs: now - result.durationSeconds * 1000, heardToMs: now };
+}
+
 interface UseReaderSessionOptions {
   surahNumber: number;
   ayahNumbers: number[];
@@ -123,7 +131,7 @@ export function useReaderSession({
         onWord: (result) => {
           if (!isCurrentTake()) return;
           wordsInTake += 1;
-          setResults((previous) => [...previous, result]);
+          setResults((previous) => [...previous, withHeardTime(result)]);
         },
         onEnd: () => {
           if (!isCurrentTake()) return;
@@ -211,6 +219,7 @@ export function useReaderSession({
     isListening,
     engineState,
     stats,
+    results,
     statusByWord,
     currentWord,
     isPeekingAll,

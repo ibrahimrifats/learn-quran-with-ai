@@ -159,6 +159,8 @@ export class RecitationJudge {
       wordIndex: word.wordIndex,
       status: this.statusFor(unitCount, deleted, errors),
       durationSeconds: this.durationFor(firstMs, lastMs),
+      // On the take's clock; the engine moves them onto performance.now().
+      ...(firstMs !== null && lastMs !== null && { heardFromMs: firstMs, heardToMs: lastMs }),
     };
   }
 

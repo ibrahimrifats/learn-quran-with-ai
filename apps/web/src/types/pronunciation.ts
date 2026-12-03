@@ -10,6 +10,13 @@ export interface WordPosition {
 export interface WordResult extends WordPosition {
   status: WordStatus;
   durationSeconds: number;
+  /**
+   * When the word was heard, in performance.now() milliseconds, so it can be
+   * found again in the learner's recording. Optional: an engine without
+   * timings leaves them out and the reader stamps the arrival time instead.
+   */
+  heardFromMs?: number;
+  heardToMs?: number;
 }
 
 export type EngineErrorReason =

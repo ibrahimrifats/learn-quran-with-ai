@@ -231,6 +231,7 @@
     "audioTitle": "Hear your voice",
     "audioReady": "Your recording is ready. Play the whole reading or any single line.",
     "audioEmpty": "Read a few words and your recording appears here.",
+    "audioUnavailable": "This browser can't record your voice, so there is nothing to replay. The recitation check still works.",
     "audioViewLabel": "Audio view",
     "audioTabs": {
       "full": "Complete audio",
@@ -399,7 +400,7 @@
       },
       {
         "q": "Does my voice leave my device?",
-        "a": "No. Your recitation is analysed on your device and is not sent to Noor's servers. Quran Lab may ask you separately whether you want to share recordings to improve its model. That is your choice, and you can turn it off at any time."
+        "a": "No. Your recitation is analysed on your device and is not sent to Noor's servers. The recording you can replay in the session report stays in your browser tab and is deleted when you leave the page. Quran Lab may ask you separately whether you want to share recordings to improve its model. That is your choice, and you can turn it off at any time."
       },
       {
         "q": "Do I need an account?",
@@ -448,6 +449,7 @@
         "heading": "Microphone and recitation",
         "paragraphs": [
           "When you practise, your voice is analysed on your device by Quran Lab's recitation model. Your recitation is not sent to Noor's servers.",
+          "So you can hear yourself in the session report, Noor also records your voice while you practise. The recording stays in this browser tab only. It is never uploaded, and it is deleted when you press Start over, change mode or leave the page.",
           "The model is downloaded once from Quran Lab. Quran Lab may ask you separately whether to share recordings to improve its model. Sharing is optional, and you can turn it off or delete what you shared in Quran Lab's settings."
         ]
       },

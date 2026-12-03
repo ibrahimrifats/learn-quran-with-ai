@@ -8,7 +8,8 @@ import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
 import { ONLINE_ONLY_MODES, isReaderMode } from "@/lib/reader/reader-types";
-import { splitAyahWords, type SessionStats } from "@/lib/reader/session-stats";
+import { splitAyahWords } from "@/lib/reader/session-stats";
+import { ayahClips, fullTakeSegments, type PlaybackSegment } from "@/lib/reader/take-clips";
 import { cn } from "@/lib/utils";
 import type { PronunciationEngine } from "@/types/pronunciation";
 import type { SurahDetail, Tafseer } from "@/types/quran";
@@ -16,7 +17,8 @@ import type { SurahDetail, Tafseer } from "@/types/quran";
 import { AyahAudioProvider } from "./audio/ayah-audio-context";
 import { AyahList } from "./ayah-list";
 import { useReaderSession } from "./hooks/use-reader-session";
-import { useSimulatedPlayback, type PlaybackTarget } from "./hooks/use-simulated-playback";
+import { useRecordingPlayback, type PlaybackTarget } from "./hooks/use-recording-playback";
+import { useTakeRecorder } from "./hooks/use-take-recorder";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
 import { MicDock } from "./mic-dock";
 import { ReaderControls } from "./reader-controls";
@@ -66,16 +68,23 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
   const ayatWords = useMemo(() => splitAyahWords(surah.ayat), [surah.ayat]);
   const ayahNumbers = useMemo(() => surah.ayat.map((ayah) => ayah.number), [surah.ayat]);
 
-  const statsRef = useRef<SessionStats | null>(null);
+  const recorder = useTakeRecorder();
 
-  const getPlaybackDuration = useCallback((target: PlaybackTarget) => {
-    const stats = statsRef.current;
-    if (!stats) return 0;
+  // Read through a ref so the player's callback stays stable while clips change.
+  const segmentsRef = useRef<{ full: PlaybackSegment[]; clips: Map<number, PlaybackSegment> }>({
+    full: [],
+    clips: new Map(),
+  });
 
-    return target === "full" ? stats.elapsedSeconds : (stats.perAyah[target]?.durationSeconds ?? 0);
+  const getPlaybackSegments = useCallback((target: PlaybackTarget) => {
+    const { full, clips } = segmentsRef.current;
+    if (target === "full") return full;
+
+    const clip = clips.get(target);
+    return clip ? [clip] : [];
   }, []);
 
-  const playback = useSimulatedPlayback(getPlaybackDuration);
+  const playback = useRecordingPlayback(getPlaybackSegments);
 
   const session = useReaderSession({
     surahNumber: surah.number,
@@ -86,9 +95,31 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
     onListeningStart: playback.stop,
   });
 
+  const fullSegments = useMemo(() => fullTakeSegments(recorder.recordings), [recorder.recordings]);
+  const clips = useMemo(() => ayahClips(session.results, recorder.recordings), [session.results, recorder.recordings]);
+
   useEffect(() => {
-    statsRef.current = session.stats;
-  }, [session.stats]);
+    segmentsRef.current = { full: fullSegments, clips };
+  }, [fullSegments, clips]);
+
+  // The recorder follows the take. Stop runs before clear, so Start over
+  // throws the stopping recording away instead of keeping it.
+  const { start: startRecording, stop: stopRecording, clear: clearRecordings } = recorder;
+  const hasNoResults = session.results.length === 0;
+
+  useEffect(() => {
+    if (session.isListening) void startRecording();
+    else stopRecording();
+  }, [session.isListening, startRecording, stopRecording]);
+
+  useEffect(() => {
+    if (hasNoResults) {
+      playback.stop();
+      clearRecordings();
+    }
+    // playback.stop is stable; listing `playback` would rerun this every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasNoResults, clearRecordings]);
 
   const isModeBlockedOffline = isOffline && ONLINE_ONLY_MODES.includes(session.mode);
   const { setMode } = session;
@@ -160,6 +191,7 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
               stats={session.stats}
               isChecking={isChecking}
               playback={playback}
+              recording={{ fullSegments, clips, isUnavailable: recorder.isUnavailable }}
               className={cn(layoutClasses.reader.reportColumn, isReading && "reader-panel-hideable")}
             />
 
