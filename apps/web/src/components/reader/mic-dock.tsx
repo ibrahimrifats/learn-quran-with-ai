@@ -69,15 +69,18 @@ export function MicDock({ session, className }: MicDockProps) {
         )}
         data-listening={isListening}
       >
-        {isPreparing ? (
-          <LoaderCircle
-            aria-hidden="true"
-            className="size-[26px] text-white animate-spin motion-reduce:animate-none desktop:size-[30px]"
-            strokeWidth={2}
-          />
-        ) : (
-          <Mic aria-hidden="true" className="size-[26px] text-white desktop:size-[30px]" strokeWidth={2} />
-        )}
+        {/* White disc with a dark icon, centred on the grainy orb. */}
+        <span className="grid size-7 place-items-center rounded-full bg-white text-[#111] desktop:size-8">
+          {isPreparing ? (
+            <LoaderCircle
+              aria-hidden="true"
+              className="size-4 animate-spin motion-reduce:animate-none desktop:size-[18px]"
+              strokeWidth={2.5}
+            />
+          ) : (
+            <Mic aria-hidden="true" fill="currentColor" className="size-4 desktop:size-[18px]" strokeWidth={2} />
+          )}
+        </span>
       </button>
 
       <div className="min-w-0 [grid-area:txt]">
