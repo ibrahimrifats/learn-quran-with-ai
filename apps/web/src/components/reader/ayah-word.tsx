@@ -13,9 +13,11 @@ interface AyahWordProps {
   showStatus: boolean;
   isHidden: boolean;
   isCurrent: boolean;
+  /** The reference audio is reciting this word right now. */
+  isReciting: boolean;
 }
 
-export function AyahWord({ word, status, showStatus, isHidden, isCurrent }: AyahWordProps) {
+export function AyahWord({ word, status, showStatus, isHidden, isCurrent, isReciting }: AyahWordProps) {
   return (
     <span
       className={cn(
@@ -23,6 +25,7 @@ export function AyahWord({ word, status, showStatus, isHidden, isCurrent }: Ayah
         showStatus && status && STATUS_CLASSES[status],
         isHidden && "rounded-none border-b-2 border-line-2 text-transparent",
         isCurrent && "bg-tint shadow-[0_2px_0_var(--accent)]",
+        isReciting && "bg-tint text-accent shadow-[0_2px_0_var(--accent)] transition-colors duration-150 motion-reduce:transition-none",
       )}
     >
       {word}

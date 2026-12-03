@@ -12,6 +12,7 @@
     "data:translations": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-translations.ts",
     "data:surah-names": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-surah-names.ts",
     "data:tafseer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/import-tafseer.ts",
+    "data:timings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-recitation-timings.ts",
     "data:sync":"node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/sync-supabase.ts"
   },
   "dependencies": {
