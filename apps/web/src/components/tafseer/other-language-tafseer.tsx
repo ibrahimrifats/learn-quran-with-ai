@@ -1,16 +1,16 @@
 "use client";
 
-import { BookOpen, Languages, LoaderCircle } from "lucide-react";
+import { Languages } from "lucide-react";
 import { useState } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
-import { Button } from "@/components/ui/button";
 import { SUPPORTED_LANGUAGES } from "@/config/languages";
 import { useUiText } from "@/i18n/ui-text/client";
 import { languageNameFor } from "@/lib/reader/translation-options";
 import type { Tafseer } from "@/types/quran";
 
 import { TafseerArticle } from "./tafseer-article";
+import { TafseerComingSoonCard } from "./tafseer-coming-soon-card";
 
 interface OtherLanguageTafseerProps {
   surahSlug: string;
@@ -64,36 +64,13 @@ export function OtherLanguageTafseer({ surahSlug, ayahNumber, languages }: Other
   }
 
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-2 bg-surface-2 px-6 py-10 text-center">
-      <span className="grid size-12 place-items-center rounded-[14px] bg-tint text-accent">
-        <BookOpen aria-hidden="true" className="size-6" strokeWidth={2} />
-      </span>
-
-      <h3 className="font-heading text-lg font-semibold">{text.tafseer.comingSoonInTitle(ownLanguage)}</h3>
-
-      <p className="max-w-sm text-sm leading-relaxed text-muted">{text.tafseer.availableIn(availableList)}</p>
-
-      <div className="mt-1 flex flex-wrap justify-center gap-2">
-        {languages.map((language) => {
-          const isLoading = state.status === "loading" && state.language === language;
-          return (
-            <Button key={language} variant="gradient" disabled={state.status === "loading"} onClick={() => load(language)}>
-              {isLoading ? (
-                <LoaderCircle aria-hidden="true" className="size-[18px] animate-spin motion-reduce:animate-none" />
-              ) : (
-                <BookOpen aria-hidden="true" className="size-[18px]" strokeWidth={2} />
-              )}
-              {isLoading ? text.tafseer.loading : text.tafseer.readIn(nameOf(language))}
-            </Button>
-          );
-        })}
-      </div>
-
-      {state.status === "failed" && (
-        <p role="alert" className="text-sm text-bad">
-          {text.tafseer.loadFailed}
-        </p>
-      )}
-    </div>
+    <TafseerComingSoonCard
+      ownLanguage={ownLanguage}
+      availableList={availableList}
+      choices={languages.map((code) => ({ code, name: nameOf(code) }))}
+      loadingCode={state.status === "loading" ? state.language : null}
+      hasFailed={state.status === "failed"}
+      onLoad={load}
+    />
   );
 }

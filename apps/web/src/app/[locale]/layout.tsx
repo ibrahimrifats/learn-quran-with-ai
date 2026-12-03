@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
+import { FeedbackHost } from "@/components/feedback/feedback-host";
 import { LocaleProvider } from "@/components/navigation/locale-link";
 import { LastSeenTracker } from "@/components/profile/last-seen-tracker";
 import { ProfileDetailsPrompt } from "@/components/profile/profile-details-prompt";
@@ -80,6 +81,7 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
             {/* Signed-in extras: render nothing for visitors, never shift the layout. */}
             <LastSeenTracker />
             <ProfileDetailsPrompt />
+            <FeedbackHost />
           </UiTextProvider>
         </LocaleProvider>
         <ServiceWorkerRegister />

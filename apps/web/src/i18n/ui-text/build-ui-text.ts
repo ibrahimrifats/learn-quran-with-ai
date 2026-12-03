@@ -110,6 +110,12 @@ export function buildUiText(messages: Messages, locale: string) {
       translateHint: (language: string) => format(m.tafseer.translateHint, { language }),
     },
 
+    feedback: {
+      ...m.feedback,
+      starLabel: (count: number) => format(m.feedback.starLabel, { count }),
+      characters: (count: number, max: number) => format(m.feedback.characters, { count, max }),
+    },
+
     seo: {
       ...m.seo,
       surahTitle: (name: string, meaning: string) => format(m.seo.surahTitle, { name, meaning }),

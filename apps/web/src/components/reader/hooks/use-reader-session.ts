@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { recordRecitationCheck } from "@/lib/feedback/engagement";
 import { toPronunciationEngineError } from "@/lib/pronunciation/engine-error";
 import type { PermissionDialog, ReaderMode, ReaderView } from "@/lib/reader/reader-types";
-import { computeSessionStats, globalWordIndex, indexResultsByWord } from "@/lib/reader/session-stats";
+import { readStartAyahInView } from "@/lib/reader/visible-ayah";
+import { computeSessionStats, globalWordIndex, indexResultsByWord, wordsBeforeAyah } from "@/lib/reader/session-stats";
 import type { EngineErrorReason, EngineState, PronunciationEngine, WordResult } from "@/types/pronunciation";
 
 interface UseReaderSessionOptions {
@@ -28,6 +30,8 @@ export function useReaderSession({
   const [view, setView] = useState<ReaderView>("list");
   const [isListening, setIsListening] = useState(false);
   const [results, setResults] = useState<WordResult[]>([]);
+  /** Global position of the take's first word: 0 from the top, larger when started mid-surah. */
+  const [startOffset, setStartOffset] = useState(0);
   const [isPeekingAll, setIsPeekingAll] = useState(false);
   const [peekedAyat, setPeekedAyat] = useState<ReadonlySet<number>>(new Set());
   const [permissionDialog, setPermissionDialog] = useState<PermissionDialog>(null);
@@ -41,10 +45,10 @@ export function useReaderSession({
   const takeRef = useRef(0);
   const preparingRef = useRef<Promise<boolean> | null>(null);
 
-  const stats = useMemo(() => computeSessionStats(ayatWords, results), [ayatWords, results]);
+  const stats = useMemo(() => computeSessionStats(ayatWords, results, startOffset), [ayatWords, results, startOffset]);
   const statusByWord = useMemo(() => indexResultsByWord(results), [results]);
 
-  const currentWord = isListening ? globalWordIndex(ayatWords, results.length) : null;
+  const currentWord = isListening ? globalWordIndex(ayatWords, startOffset + results.length) : null;
 
   useEffect(() => () => engine.cancel(), [engine]);
 
@@ -90,25 +94,42 @@ export function useReaderSession({
     const isReady = await prepareEngine();
     if (!isReady || take !== takeRef.current) return;
 
-    const startFromBeginning = stats.isFinished;
-    const startPosition = startFromBeginning ? 0 : results.length;
+    // Where to begin. A take that stopped part-way continues if its next word
+    // is still on screen; otherwise the check starts at the ayah in view, so a
+    // reader who scrolled to ayah 70 is not judged against ayah 1.
+    const hasUnfinishedTake = results.length > 0 && !stats.isFinished;
+    const resumePosition = startOffset + results.length;
+    const resumeAyah = hasUnfinishedTake ? (globalWordIndex(ayatWords, resumePosition)?.ayahIndex ?? null) : null;
+    const ayahInView = readStartAyahInView(resumeAyah);
+
+    const isContinuing = hasUnfinishedTake && (ayahInView === null || ayahInView === resumeAyah);
+    const startPosition = isContinuing ? resumePosition : wordsBeforeAyah(ayatWords, ayahInView ?? 0);
     const startAt = globalWordIndex(ayatWords, startPosition) ?? { ayahIndex: 0, wordIndex: 0 };
 
-    if (startFromBeginning) setResults([]);
+    if (!isContinuing) {
+      setStartOffset(startPosition);
+      if (results.length > 0) setResults([]);
+    }
 
     onListeningStart?.();
     setIsListening(true);
 
     const isCurrentTake = () => take === takeRef.current;
+    let wordsInTake = 0;
 
     engine.start(
       { surahNumber, ayahNumbers, ayatWords, startAt },
       {
         onWord: (result) => {
-          if (isCurrentTake()) setResults((previous) => [...previous, result]);
+          if (!isCurrentTake()) return;
+          wordsInTake += 1;
+          setResults((previous) => [...previous, result]);
         },
         onEnd: () => {
-          if (isCurrentTake()) setIsListening(false);
+          if (!isCurrentTake()) return;
+          setIsListening(false);
+          // Counts toward the (local-only) feedback prompt: a real check, not an empty take.
+          if (wordsInTake > 0) recordRecitationCheck();
         },
         onError: (reason) => {
           if (isCurrentTake()) handleEngineError(reason);
@@ -123,6 +144,7 @@ export function useReaderSession({
     onListeningStart,
     prepareEngine,
     results.length,
+    startOffset,
     stats.isFinished,
     surahNumber,
   ]);
@@ -159,6 +181,7 @@ export function useReaderSession({
 
     setIsListening(false);
     setResults([]);
+    setStartOffset(0);
     setIsPeekingAll(false);
     setPeekedAyat(new Set());
   }, [engine]);

@@ -69,7 +69,10 @@ export function AyahItem({
   };
 
   return (
-    <div className={cn(isFlow ? "inline" : "block border-b border-line py-5 last:border-b-0 tablet:py-6")}>
+    <div
+      data-ayah-index={ayahIndex}
+      className={cn(isFlow ? "inline" : "block border-b border-line py-5 last:border-b-0 tablet:py-6")}
+    >
       {!isFlow && (
         <div className="mb-1 flex items-center gap-1">
           <span className="inline-flex h-7 items-center rounded-full bg-surface-2 px-2.5 text-sm font-medium text-muted tabular-nums">

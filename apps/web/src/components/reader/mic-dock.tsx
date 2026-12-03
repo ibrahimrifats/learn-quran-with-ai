@@ -51,7 +51,7 @@ export function MicDock({ session, className }: MicDockProps) {
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
-        "relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-2.5 rounded-[20px] border border-line bg-surface px-4 py-3 shadow-elevation",
+        "relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-2.5 rounded-[20px] border border-line bg-surface px-4 py-3",
         "[grid-template-areas:'mic_txt_act'_'bar_bar_bar'] desktop:gap-x-4 desktop:gap-y-3.5 desktop:rounded-3xl desktop:px-5 desktop:py-4",
         className,
       )}
