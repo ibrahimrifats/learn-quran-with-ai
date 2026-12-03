@@ -1,4 +1,4 @@
-import { Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
+import { Eye, LoaderCircle, Mic, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
@@ -64,21 +64,19 @@ export function MicDock({ session, className }: MicDockProps) {
         disabled={isPreparing}
         onClick={session.toggleMicrophone}
         className={cn(
-          "grid place-items-center rounded-full bg-brand-gradient shadow-glow [grid-area:mic] hover:brightness-107 disabled:cursor-wait disabled:hover:brightness-100",
+          "mic-orb grid place-items-center rounded-full [grid-area:mic] hover:brightness-105 disabled:cursor-wait disabled:hover:brightness-100",
           layoutClasses.reader.micButton,
-          isListening && "animate-mic-pulse motion-reduce:animate-none",
         )}
+        data-listening={isListening}
       >
         {isPreparing ? (
           <LoaderCircle
             aria-hidden="true"
-            className="size-[26px] animate-spin motion-reduce:animate-none desktop:size-[30px]"
+            className="size-[26px] text-white animate-spin motion-reduce:animate-none desktop:size-[30px]"
             strokeWidth={2}
           />
-        ) : isListening ? (
-          <Square aria-hidden="true" className="size-7" fill="currentColor" strokeWidth={0} />
         ) : (
-          <Mic aria-hidden="true" className="size-[26px] desktop:size-[30px]" strokeWidth={2} />
+          <Mic aria-hidden="true" className="size-[26px] text-white desktop:size-[30px]" strokeWidth={2} />
         )}
       </button>
 
