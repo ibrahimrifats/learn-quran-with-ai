@@ -35,8 +35,9 @@ separately from the crawlers that collect AI training data. Research:
   `corePaths` (`src/lib/seo/sitemap-entries.ts`) if it should be indexed.
 - **Tafseer imports:** when tafseer is imported for a new language, its
   ayah pages become indexable and get a sitemap automatically.
-- **Production:** `NEXT_PUBLIC_SITE_URL` must be set in production.
-  Otherwise every canonical points at localhost.
+- **Production:** builds default to `https://learnquranwithai.org`
+  (`src/config/site-url.ts`). `NEXT_PUBLIC_SITE_URL` overrides it, for
+  example on a preview host.
 - **AI training:** to opt out, flip `ALLOW_AI_TRAINING_CRAWLERS` to
   `false`. Search visibility is unaffected.
 - **Not access control:** `robots.txt` is a request, not access control.
