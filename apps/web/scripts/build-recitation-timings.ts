@@ -102,6 +102,25 @@ export function toWordTimings(verse: VerseTiming, tokens: string[]): WordTiming[
   });
 }
 
+/**
+ * One ayah per line: readable in an editor and in git diffs, and only ~1 byte
+ * per ayah larger than minified JSON (gzip removes most of that anyway).
+ */
+export function formatTimingsFile(file: SurahTimingsFile) {
+  const ayat = Object.entries(file.ayat).map(([ayah, words]) => `    "${ayah}": ${JSON.stringify(words)}`);
+
+  return [
+    "{",
+    `  "reciter": ${JSON.stringify(file.reciter)},`,
+    `  "source": ${JSON.stringify(file.source)},`,
+    `  "ayat": {`,
+    ayat.join(",\n"),
+    "  }",
+    "}",
+    "",
+  ].join("\n");
+}
+
 async function main() {
   const outDir = path.resolve("public/quran/timings");
   await rm(outDir, { recursive: true, force: true });
@@ -129,7 +148,7 @@ async function main() {
       }
     }
 
-    await writeFile(path.join(outDir, `${surah}.json`), JSON.stringify(file));
+    await writeFile(path.join(outDir, `${surah}.json`), formatTimingsFile(file));
   }
 
   console.log(`Wrote ${SURAH_COUNT} files: ${kept} ayat timed, ${dropped} skipped.`);
