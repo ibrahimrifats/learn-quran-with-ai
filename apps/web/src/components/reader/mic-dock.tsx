@@ -1,4 +1,4 @@
-import { Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
+import { Eye, LoaderCircle, Mic, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
@@ -51,7 +51,7 @@ export function MicDock({ session, className }: MicDockProps) {
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
-        "relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-2.5 rounded-[20px] border border-line bg-surface px-4 py-3 shadow-elevation",
+        "relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-2.5 rounded-[20px] border border-line bg-surface px-4 py-3",
         "[grid-template-areas:'mic_txt_act'_'bar_bar_bar'] desktop:gap-x-4 desktop:gap-y-3.5 desktop:rounded-3xl desktop:px-5 desktop:py-4",
         className,
       )}
@@ -64,22 +64,23 @@ export function MicDock({ session, className }: MicDockProps) {
         disabled={isPreparing}
         onClick={session.toggleMicrophone}
         className={cn(
-          "grid place-items-center rounded-full bg-brand-gradient shadow-glow [grid-area:mic] hover:brightness-107 disabled:cursor-wait disabled:hover:brightness-100",
+          "mic-orb grid place-items-center rounded-full [grid-area:mic] hover:brightness-105 disabled:cursor-wait disabled:hover:brightness-100",
           layoutClasses.reader.micButton,
-          isListening && "animate-mic-pulse motion-reduce:animate-none",
         )}
+        data-listening={isListening}
       >
-        {isPreparing ? (
-          <LoaderCircle
-            aria-hidden="true"
-            className="size-[26px] animate-spin motion-reduce:animate-none desktop:size-[30px]"
-            strokeWidth={2}
-          />
-        ) : isListening ? (
-          <Square aria-hidden="true" className="size-7" fill="currentColor" strokeWidth={0} />
-        ) : (
-          <Mic aria-hidden="true" className="size-[26px] desktop:size-[30px]" strokeWidth={2} />
-        )}
+        {/* White disc with a dark icon, centred on the grainy orb. */}
+        <span className="grid size-7 place-items-center rounded-full bg-white text-[#111] desktop:size-8">
+          {isPreparing ? (
+            <LoaderCircle
+              aria-hidden="true"
+              className="size-4 animate-spin motion-reduce:animate-none desktop:size-[18px]"
+              strokeWidth={2.5}
+            />
+          ) : (
+            <Mic aria-hidden="true" fill="currentColor" className="size-4 desktop:size-[18px]" strokeWidth={2} />
+          )}
+        </span>
       </button>
 
       <div className="min-w-0 [grid-area:txt]">

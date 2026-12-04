@@ -231,6 +231,7 @@
     "audioTitle": "Hear your voice",
     "audioReady": "Your recording is ready. Play the whole reading or any single line.",
     "audioEmpty": "Read a few words and your recording appears here.",
+    "audioUnavailable": "This browser can't record your voice, so there is nothing to replay. The recitation check still works.",
     "audioViewLabel": "Audio view",
     "audioTabs": {
       "full": "Complete audio",
@@ -263,8 +264,9 @@
     "source": "Source: {name}",
     "comingSoonTitle": "Tafseer coming soon",
     "comingSoonBody": "We're adding tafseer for this ayah. Check back soon, insha'Allah.",
-    "comingSoonInTitle": "Tafseer in {language} coming soon",
-    "availableIn": "For now, tafseer is available in {languages}. You can read it and use your browser's translator to read it in your language.",
+    "comingSoonInTitle": "Tafseer in {language} is on its way",
+    "comingSoonBadge": "Coming soon",
+    "availableIn": "For now, tafseer is available in {languages}. Read it there and use your browser's translator to follow along in your language.",
     "readIn": "Read in {language}",
     "translateHint": "Tip: use your browser's Translate option to read this in {language}.",
     "loading": "Loading tafseer…",
@@ -286,6 +288,7 @@
     "privacy": "We only keep your name, email and photo from Google, to save your progress.",
     "accountLabel": "Account menu, {name}",
     "signedInAs": "Signed in as {email}",
+    "dashboard": "Dashboard",
     "signOut": "Log out"
   },
   "profile": {
@@ -303,6 +306,33 @@
     "save": "Save",
     "dismiss": "Not now",
     "dialogLabel": "Optional profile details"
+  },
+  "feedback": {
+    "open": "Give feedback",
+    "settingsHint": "Tell us what works and what doesn't.",
+    "dialogLabel": "Send feedback",
+    "close": "Close",
+    "title": "How is Noor working for you?",
+    "intro": "Your feedback helps us improve. It takes less than a minute.",
+    "ratingLabel": "Your rating",
+    "starLabel": "{count} of 5 stars",
+    "messageLabel": "Your feedback (optional if you rated)",
+    "messagePlaceholder": "What should we improve? What do you like?",
+    "characters": "{count}/{max}",
+    "emailLabel": "Your email",
+    "emailHint": "So we can reply. We never share it.",
+    "send": "Send feedback",
+    "sending": "Sending…",
+    "thanksTitle": "Jazakallahu khairan",
+    "thanksBody": "Thank you. Your feedback was received.",
+    "errors": {
+      "contentRequired": "Please give a star rating or write a message.",
+      "emailRequired": "Please enter your email so we can reply.",
+      "emailInvalid": "That email doesn't look right.",
+      "messageTooLong": "Please keep your message under 1000 characters.",
+      "tooFast": "You just sent feedback. Please wait a minute and try again.",
+      "failed": "Couldn't send. Check your connection and try again."
+    }
   },
   "ayahMenu": {
     "copyText": "Copy text",
@@ -370,7 +400,7 @@
       },
       {
         "q": "Does my voice leave my device?",
-        "a": "No. Your recitation is analysed on your device and is not sent to Noor's servers. Quran Lab may ask you separately whether you want to share recordings to improve its model. That is your choice, and you can turn it off at any time."
+        "a": "No. Your recitation is analysed on your device and is not sent to Noor's servers. The recording you can replay in the session report stays in your browser tab and is deleted when you leave the page. Quran Lab may ask you separately whether you want to share recordings to improve its model. That is your choice, and you can turn it off at any time."
       },
       {
         "q": "Do I need an account?",
@@ -406,13 +436,20 @@
         "heading": "If you sign in with Google",
         "paragraphs": [
           "We receive your name, email address and profile photo from Google. You can also tell us your gender and country; both are optional and asked once.",
-          "We record when you first signed in and when you last used Noor, to understand how the service is used."
+          "We record when you first signed in, when you last used Noor, and which days you were active (one entry per day, without any page or activity detail), to count daily and monthly users."
+        ]
+      },
+      {
+        "heading": "Feedback",
+        "paragraphs": [
+          "If you send feedback, we store your rating, your message, the language and page you were on and the time. If you are not signed in, we also store the email you typed, only so we can reply. Only the Noor team can read it. How often you used the app and how many recitation checks you finished are counted in your browser only and never sent to us."
         ]
       },
       {
         "heading": "Microphone and recitation",
         "paragraphs": [
           "When you practise, your voice is analysed on your device by Quran Lab's recitation model. Your recitation is not sent to Noor's servers.",
+          "So you can hear yourself in the session report, Noor also records your voice while you practise. The recording stays in this browser tab only. It is never uploaded, and it is deleted when you press Start over, change mode or leave the page.",
           "The model is downloaded once from Quran Lab. Quran Lab may ask you separately whether to share recordings to improve its model. Sharing is optional, and you can turn it off or delete what you shared in Quran Lab's settings."
         ]
       },

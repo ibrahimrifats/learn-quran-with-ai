@@ -1,19 +1,35 @@
-// import { NextResponse, type NextRequest } from "next/server";
-
-// export function proxy(request: NextRequest) {
-//   return NextResponse.next();
-// }
-
-
 import { NextResponse, type NextRequest } from "next/server";
+
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
+import { SITE_URL } from "@/config/site-url";
+import { checkApiRequest } from "@/lib/security/api-guard";
 
 const LOCALES = SUPPORTED_LOCALE_CODES;
 
 const DEFAULT_LOCALE = "en";
 
+/** Only our own pages may call /api. Everything else gets a bare 403. */
+function guardApi(request: NextRequest) {
+  const result = checkApiRequest({
+    method: request.method,
+    pathname: request.nextUrl.pathname,
+    host: request.nextUrl.host,
+    origin: request.headers.get("origin"),
+    secFetchSite: request.headers.get("sec-fetch-site"),
+    siteOrigin: SITE_URL,
+  });
+
+  if (result.allowed) return NextResponse.next();
+
+  // No reason in the body: it would only help someone probing the guard.
+  return new NextResponse(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/api" || pathname.startsWith("/api/")) return guardApi(request);
+
   const firstSegment = pathname.split("/")[1];
 
   if (firstSegment === DEFAULT_LOCALE) {
@@ -30,6 +46,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // monitoring: the Sentry tunnel (next.config.ts) must not get a locale prefix.
-  matcher: ["/((?!_next|api|monitoring|brand|icons|.*\\..*).*)"],
+  // Pages get locale routing; /api gets the same-origin guard. The Sentry tunnel
+  // (/monitoring), static files and assets are left alone.
+  matcher: ["/api/:path*", "/((?!_next|api|monitoring|brand|icons|.*\\..*).*)"],
 };

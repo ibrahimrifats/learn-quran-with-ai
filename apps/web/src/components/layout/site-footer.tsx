@@ -1,3 +1,4 @@
+import { OpenFeedbackButton } from "@/components/feedback/open-feedback-button";
 import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocaleLink } from "@/components/navigation/locale-link";
@@ -25,7 +26,7 @@ export async function SiteFooter() {
             <LanguageSwitcher />
           </div>
 
-          {getFooterGroups(text).map((group) => (
+          {getFooterGroups(text).map((group, groupIndex, groups) => (
             <nav key={group.title} aria-label={group.title}>
               <h3 className="mb-3 text-sm font-semibold tracking-[0.08em] text-muted uppercase">
                 {group.title}
@@ -40,6 +41,10 @@ export async function SiteFooter() {
                   {link.label}
                 </LocaleLink>
               ))}
+
+              {groupIndex === groups.length - 1 && (
+                <OpenFeedbackButton className="text-[15px] text-text hover:text-accent" />
+              )}
             </nav>
           ))}
         </div>

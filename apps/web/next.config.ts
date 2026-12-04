@@ -16,6 +16,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Static headers (not set in proxy.ts) so pages stay cacheable.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Nobody else may frame Noor (clickjacking).
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          // The mic is the product; camera, location and the rest are never used.
+          { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=(), payment=(self)" },
+        ],
+      },
+      {
         // Quran JSON (translations, Arabic, names) is read-only between
         // deploys: browsers keep it a day and CDNs serve it a week while
         // refreshing in the background, so repeat reads never hit the server.

@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
+import { OpenFeedbackButton } from "@/components/feedback/open-feedback-button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useUiText } from "@/i18n/ui-text/client";
@@ -211,6 +212,11 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
             >
               {t.reset}
             </button>
+          </Section>
+
+          <Section title={text.feedback.open}>
+            <OpenFeedbackButton showIcon className="text-sm font-medium text-text hover:text-accent" />
+            <p className="mt-1 text-sm text-muted">{text.feedback.settingsHint}</p>
           </Section>
         </div>
       </SheetContent>

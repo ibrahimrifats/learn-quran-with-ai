@@ -63,12 +63,15 @@ export function createMockPronunciationEngine(): PronunciationEngine {
         }
 
         const word = words[wordIndex];
+        const now = performance.now();
 
         onWord({
           ayahIndex,
           wordIndex,
           status: demoStatus(ayahIndex, wordIndex),
           durationSeconds: demoDuration(word),
+          heardFromMs: now - WORD_INTERVAL_MS,
+          heardToMs: now,
         });
 
         wordIndex += 1;

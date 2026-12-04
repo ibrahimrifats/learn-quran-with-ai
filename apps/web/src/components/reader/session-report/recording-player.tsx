@@ -6,7 +6,9 @@ import { formatDuration } from "@/lib/format";
 import type { AyahProgress } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
 
-import type { PlaybackTarget } from "../hooks/use-simulated-playback";
+import type { PlaybackSegment } from "@/lib/reader/take-clips";
+
+import type { PlaybackTarget } from "../hooks/use-recording-playback";
 
 const WAVEFORM_BAR_HEIGHTS = Array.from({ length: 40 }, (_, index) =>
   Math.round(8 + 28 * Math.abs(Math.sin(index * 0.9) * Math.cos(index * 0.37 + 1))),
@@ -34,7 +36,7 @@ export function FullRecordingPlayer({
   onToggle,
 }: FullRecordingPlayerProps) {
   const text = useUiText();
-  const playedFraction = isPlaying && durationSeconds > 0 ? positionSeconds / durationSeconds : 0;
+  const playedFraction = isPlaying && durationSeconds > 0 ? Math.min(1, positionSeconds / durationSeconds) : 0;
 
   return (
     <div className="mt-3 rounded-2xl border border-line p-3">
@@ -106,6 +108,8 @@ const TONE_CLASSES: Record<LineStatus["tone"], string> = {
 interface LineByLinePlayerProps {
   surahNumber: number;
   perAyah: AyahProgress[];
+  /** Where each ayah is in the recording; an ayah without one cannot be played. */
+  clips: Map<number, PlaybackSegment>;
   isChecking: boolean;
   playingTarget: PlaybackTarget | null;
   positionSeconds: number;
@@ -115,6 +119,7 @@ interface LineByLinePlayerProps {
 export function LineByLinePlayer({
   surahNumber,
   perAyah,
+  clips,
   isChecking,
   playingTarget,
   positionSeconds,
@@ -128,10 +133,12 @@ export function LineByLinePlayer({
         const reference = `${surahNumber}:${ayahIndex + 1}`;
         const isPlaying = playingTarget === ayahIndex;
         const status = getLineStatus(progress, isChecking, text.report.lineStatus);
+        const clip = clips.get(ayahIndex);
+        const clipSeconds = clip ? clip.toSeconds - clip.fromSeconds : progress.durationSeconds;
 
         const duration = isPlaying
-          ? `${formatDuration(positionSeconds)} / ${formatDuration(progress.durationSeconds)}`
-          : formatDuration(progress.durationSeconds);
+          ? `${formatDuration(positionSeconds)} / ${formatDuration(clipSeconds)}`
+          : formatDuration(clipSeconds);
 
         return (
           <div
@@ -143,7 +150,7 @@ export function LineByLinePlayer({
           >
             <button
               type="button"
-              disabled={progress.recordedWords === 0}
+              disabled={!clip}
               aria-label={text.report.hearAyah(reference)}
               onClick={() => onToggle(ayahIndex)}
               className={cn(playButton, "size-11")}

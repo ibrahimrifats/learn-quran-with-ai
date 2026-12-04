@@ -13,6 +13,7 @@ import type { WordStatus } from "@/types/pronunciation";
 import type { Ayah } from "@/types/quran";
 
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
+import { useRecitingWordIndex } from "./audio/ayah-audio-context";
 import { AyahPlayButton } from "./audio/ayah-play-button";
 import { AyahWord } from "./ayah-word";
 
@@ -51,6 +52,7 @@ export function AyahItem({
 }: AyahItemProps) {
   const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
+  const recitingWordIndex = useRecitingWordIndex(reference);
   const isFlow = view === "flow";
   // "Hide Arabic" (a CSS setting) applies to reading only: AI practice and
   // memorizing need the Arabic on screen to follow the reciter's words.
@@ -69,7 +71,10 @@ export function AyahItem({
   };
 
   return (
-    <div className={cn(isFlow ? "inline" : "block border-b border-line py-5 last:border-b-0 tablet:py-6")}>
+    <div
+      data-ayah-index={ayahIndex}
+      className={cn(isFlow ? "inline" : "block border-b border-line py-5 last:border-b-0 tablet:py-6")}
+    >
       {!isFlow && (
         <div className="mb-1 flex items-center gap-1">
           <span className="inline-flex h-7 items-center rounded-full bg-surface-2 px-2.5 text-sm font-medium text-muted tabular-nums">
@@ -142,6 +147,7 @@ export function AyahItem({
                 showStatus={mode !== "read"}
                 isHidden={isHidden}
                 isCurrent={currentWordIndex === wordIndex}
+                isReciting={recitingWordIndex === wordIndex}
               />
             );
           })}

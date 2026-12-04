@@ -41,7 +41,17 @@ export function indexResultsByWord(results: WordResult[]) {
   );
 }
 
-export function computeSessionStats(ayatWords: string[][], results: WordResult[]): SessionStats {
+/**
+ * `skippedLeadingWords` is how many words come before where the take began
+ * (starting at ayah 70 skips the words of ayat 1 to 69). They are not
+ * counted as missed: progress and "finished" measure only what the reader
+ * set out to recite.
+ */
+export function computeSessionStats(
+  ayatWords: string[][],
+  results: WordResult[],
+  skippedLeadingWords = 0,
+): SessionStats {
   const perAyah: AyahProgress[] = ayatWords.map((words) => ({
     recordedWords: 0,
     totalWords: words.length,
@@ -72,7 +82,7 @@ export function computeSessionStats(ayatWords: string[][], results: WordResult[]
     totals.elapsedSeconds += result.durationSeconds;
   }
 
-  const totalWords = perAyah.reduce((sum, ayah) => sum + ayah.totalWords, 0);
+  const totalWords = Math.max(0, perAyah.reduce((sum, ayah) => sum + ayah.totalWords, 0) - skippedLeadingWords);
   const processedWords = Math.min(results.length, totalWords);
   const judgedWords = totals.correct + totals.wrong;
 
@@ -88,6 +98,13 @@ export function computeSessionStats(ayatWords: string[][], results: WordResult[]
     progressPercent: totalWords ? Math.round((processedWords / totalWords) * 100) : 0,
     isFinished: totalWords > 0 && processedWords >= totalWords,
   };
+}
+
+/** How many words come before ayah `ayahIndex` (its global word position). */
+export function wordsBeforeAyah(ayatWords: string[][], ayahIndex: number) {
+  let total = 0;
+  for (let index = 0; index < ayahIndex && index < ayatWords.length; index += 1) total += ayatWords[index].length;
+  return total;
 }
 
 export function globalWordIndex(ayatWords: string[][], position: number) {

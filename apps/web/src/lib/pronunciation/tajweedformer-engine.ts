@@ -61,6 +61,8 @@ function startRecitationTake(
   // is awaiting, which TypeScript's narrowing cannot see.
   const stateIs = (expected: TakeState) => state === expected;
   let session: TajweedSession | null = null;
+  /** performance.now() when listening began: the zero of the model's token times. */
+  let clockZero = 0;
   let finishing: ReturnType<TajweedSession["finish"]> | null = null;
 
   const judged: WordResult[] = [];
@@ -73,7 +75,7 @@ function startRecitationTake(
     if (state === "cancelled") return;
 
     judged.push(...results);
-    results.forEach(handlers.onWord);
+    results.forEach((result) => handlers.onWord(onPageClock(result, clockZero)));
   };
 
   const run = async () => {
@@ -84,6 +86,7 @@ function startRecitationTake(
     if (stateIs("stopping")) return handlers.onEnd();
 
     session = await model.listen();
+    clockZero = performance.now();
 
     if (stateIs("cancelled")) {
       await session.cancel().catch(() => {});
@@ -145,6 +148,13 @@ function startRecitationTake(
       session?.cancel().catch(() => {});
     },
   };
+}
+
+/** Token times count from the start of listening; the reader's recorder uses performance.now(). */
+function onPageClock(result: WordResult, clockZero: number): WordResult {
+  if (result.heardFromMs === undefined || result.heardToMs === undefined) return result;
+
+  return { ...result, heardFromMs: clockZero + result.heardFromMs, heardToMs: clockZero + result.heardToMs };
 }
 
 async function loadExpectedRecitation(model: TajweedModel, options: PronunciationSessionOptions) {

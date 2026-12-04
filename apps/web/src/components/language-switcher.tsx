@@ -88,8 +88,8 @@ export function LanguageSwitcher({ variant = "pill", compact = false, className 
         )}
       </PopoverTrigger>
 
-      <PopoverContent className={cn("p-2", layoutClasses.popover.language)}>
-        <label className="mb-2 flex items-center gap-2 rounded-xl border border-line-2 px-3 focus-within:border-accent">
+      <PopoverContent className={cn("rounded-3xl p-2", layoutClasses.popover.language)}>
+        <label className="mb-2 flex items-center gap-2 rounded-2xl bg-surface-2 px-3.5 ring-1 ring-transparent transition-shadow focus-within:ring-accent">
           <Search aria-hidden="true" className="size-4 text-muted" />
           <input
             type="search"
@@ -102,7 +102,7 @@ export function LanguageSwitcher({ variant = "pill", compact = false, className 
           />
         </label>
 
-        <ul className="max-h-[min(360px,60vh)] overflow-y-auto overscroll-contain">
+        <ul className="max-h-[min(380px,60vh)] space-y-0.5 overflow-y-auto overscroll-contain">
           {visibleLanguages.map((language) => {
             const isSelected = language.code === currentLanguage.code;
 
@@ -112,9 +112,15 @@ export function LanguageSwitcher({ variant = "pill", compact = false, className 
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleSelect(language.code)}
-                  className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start hover:bg-surface-2"
+                  className={cn(
+                    "flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-start transition-colors hover:bg-surface-2 focus-visible:bg-surface-2",
+                    isSelected && "bg-surface-2",
+                  )}
                 >
-                  <span aria-hidden="true" className="text-lg leading-none">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-xl leading-none ring-1 ring-line"
+                  >
                     {language.flag}
                   </span>
 
@@ -125,7 +131,7 @@ export function LanguageSwitcher({ variant = "pill", compact = false, className 
                     <span className="block truncate text-sm text-muted">{language.nameEnglish}</span>
                   </span>
 
-                  {isSelected && <Check aria-hidden="true" className="size-4 text-accent" />}
+                  {isSelected && <Check aria-hidden="true" className="size-[18px] text-text" strokeWidth={2.25} />}
                 </button>
               </li>
             );

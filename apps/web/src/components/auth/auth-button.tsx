@@ -1,7 +1,8 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
-import { LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 
@@ -16,6 +17,7 @@ import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
 
 import { useAuthUser } from "./use-auth-user";
+import { useIsAdmin } from "./use-is-admin";
 
 function displayName(user: User) {
   const meta = user.user_metadata as { full_name?: string; name?: string };
@@ -38,6 +40,7 @@ export function AuthButton({ className }: { className?: string }) {
   const router = useRouter();
   const locale = useCurrentLocale();
   const user = useAuthUser();
+  const isAdmin = useIsAdmin(user);
 
   // Remember the current page, so login returns here (read at click time:
   // reading the URL during render would stop the header from prerendering).
@@ -87,6 +90,17 @@ export function AuthButton({ className }: { className?: string }) {
           <p className="truncate text-[15px] font-semibold">{name}</p>
           {user.email && <p className="truncate text-sm text-muted">{text.auth.signedInAs(user.email)}</p>}
         </div>
+
+        {isAdmin && (
+          // English-only operator page outside the locale routes, so a plain link.
+          <Link
+            href="/admin-dashboard"
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[15px] text-text no-underline hover:bg-surface-2"
+          >
+            <LayoutDashboard aria-hidden="true" className="size-4" />
+            {text.auth.dashboard}
+          </Link>
+        )}
 
         <button
           type="button"

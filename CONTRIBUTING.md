@@ -1,5 +1,8 @@
 # Contributing to Noor
 
+> **Use the `ai-generated-code` branch.** We no longer maintain `main`.
+> Clone, branch from and open pull requests against `ai-generated-code`.
+
 Thank you for helping. Noor is free for everyone, and contributions keep it
 that way. You can work by hand or with any AI coding tool: the repository
 carries its own instructions, so your agent needs no briefing.
@@ -7,7 +10,7 @@ carries its own instructions, so your agent needs no briefing.
 ## Start in two minutes
 
 ```bash
-git clone https://github.com/ibrahimrifats/learn-quran-with-ai.git
+git clone -b ai-generated-code https://github.com/ibrahimrifats/learn-quran-with-ai.git
 cd learn-quran-with-ai
 make setup      # install dependencies
 make dev        # http://localhost:3000

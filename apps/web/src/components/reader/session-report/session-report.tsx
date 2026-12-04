@@ -7,7 +7,9 @@ import { useUiText } from "@/i18n/ui-text/client";
 import type { SessionStats } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
 
-import type { PlaybackTarget } from "../hooks/use-simulated-playback";
+import { segmentsSeconds, type PlaybackSegment } from "@/lib/reader/take-clips";
+
+import type { PlaybackTarget } from "../hooks/use-recording-playback";
 import { PronunciationScore } from "./pronunciation-score";
 import { FullRecordingPlayer, LineByLinePlayer } from "./recording-player";
 import { SessionStatTiles } from "./session-stat-tiles";
@@ -24,14 +26,24 @@ interface SessionReportProps {
     toggle: (target: PlaybackTarget) => void;
     stop: () => void;
   };
+  recording: {
+    fullSegments: PlaybackSegment[];
+    clips: Map<number, PlaybackSegment>;
+    isUnavailable: boolean;
+  };
   className?: string;
 }
 
-export function SessionReport({ surahNumber, stats, isChecking, playback, className }: SessionReportProps) {
+export function SessionReport({ surahNumber, stats, isChecking, playback, recording, className }: SessionReportProps) {
   const text = useUiText();
   const [audioTab, setAudioTab] = useState<AudioTab>("full");
 
-  const hasRecording = stats.elapsedSeconds > 0;
+  const hasRecording = recording.fullSegments.length > 0;
+  const audioMessage = hasRecording
+    ? text.report.audioReady
+    : recording.isUnavailable
+      ? text.report.audioUnavailable
+      : text.report.audioEmpty;
 
   const handleAudioTabChange = (tab: AudioTab) => {
     playback.stop();
@@ -67,7 +79,7 @@ export function SessionReport({ surahNumber, stats, isChecking, playback, classN
       <div>
         <h3 className="mb-1 font-heading text-[15px] font-semibold">{text.report.audioTitle}</h3>
         <p className="mb-3 text-sm leading-normal text-muted">
-          {hasRecording ? text.report.audioReady : text.report.audioEmpty}
+          {audioMessage}
         </p>
 
         <SegmentedControl
@@ -80,7 +92,7 @@ export function SessionReport({ surahNumber, stats, isChecking, playback, classN
 
         {audioTab === "full" ? (
           <FullRecordingPlayer
-            durationSeconds={stats.elapsedSeconds}
+            durationSeconds={segmentsSeconds(recording.fullSegments)}
             positionSeconds={playback.positionSeconds}
             isPlaying={playback.target === "full"}
             onToggle={() => playback.toggle("full")}
@@ -89,6 +101,7 @@ export function SessionReport({ surahNumber, stats, isChecking, playback, classN
           <LineByLinePlayer
             surahNumber={surahNumber}
             perAyah={stats.perAyah}
+            clips={recording.clips}
             isChecking={isChecking}
             playingTarget={playback.target}
             positionSeconds={playback.positionSeconds}

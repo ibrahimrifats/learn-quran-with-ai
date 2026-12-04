@@ -35,6 +35,11 @@ export const layoutClasses = {
     column: "max-w-[720px]",
   },
 
+  // Centred on phones, bottom-right (bottom-left in RTL) from tablet up.
+  feedbackPopup: {
+    card: "inset-x-4 mx-auto max-w-[400px] tablet:inset-x-auto tablet:end-6 tablet:mx-0 tablet:w-[380px]",
+  },
+
   profilePrompt: {
     card: "tablet:w-[360px]",
   },
