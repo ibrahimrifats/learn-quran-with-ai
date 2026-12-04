@@ -4,7 +4,7 @@
 
 ## 2. Admin dashboard
 
-- [x] 2.1 `ADMIN_EMAIL` in `.env.example` (name only) and `.env.local`; `src/lib/admin/require-admin.ts` + tests (empty env, other email, unverified email, case).
+- [x] 2.1 Admin = Supabase `app_metadata.role = "admin"` (no env); `src/lib/admin/require-admin.ts` + tests (no role, other role, look-alike values, role in user_metadata, signed out).
 - [x] 2.2 `AdminStatsReader` port + Supabase adapter (secret key, `server-only`) + `services.ts` line + adapter tests.
 - [x] 2.3 `src/app/admin-dashboard/page.tsx`: stat cards, gender, countries, DAU/MAU, users table, keyset pagination (50). `noindex`. `make check` passes.
 

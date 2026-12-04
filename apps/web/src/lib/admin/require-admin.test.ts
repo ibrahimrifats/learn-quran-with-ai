@@ -6,27 +6,31 @@ vi.mock("@/lib/supabase/server", () => ({ createSessionSupabase: async () => ({}
 
 import { isAdminUser } from "./require-admin";
 
-const confirmed = "2026-01-01T00:00:00Z";
-
 describe("isAdminUser", () => {
-  it("accepts the configured email, ignoring case and spaces", () => {
-    expect(isAdminUser({ email: "Admin@Example.com", email_confirmed_at: confirmed }, " admin@example.com ")).toBe(true);
+  it("accepts a user whose app_metadata role is admin", () => {
+    expect(isAdminUser({ app_metadata: { provider: "google", role: "admin" } })).toBe(true);
   });
 
-  it("rejects another email", () => {
-    expect(isAdminUser({ email: "x@example.com", email_confirmed_at: confirmed }, "admin@example.com")).toBe(false);
+  it("rejects other roles and look-alike values", () => {
+    expect(isAdminUser({ app_metadata: { role: "editor" } })).toBe(false);
+    expect(isAdminUser({ app_metadata: { role: "Admin" } })).toBe(false);
+    expect(isAdminUser({ app_metadata: { role: ["admin"] } })).toBe(false);
+    expect(isAdminUser({ app_metadata: { role: true } })).toBe(false);
   });
 
-  it("rejects an unconfirmed email", () => {
-    expect(isAdminUser({ email: "admin@example.com", email_confirmed_at: null }, "admin@example.com")).toBe(false);
+  it("rejects users with no role or no app_metadata", () => {
+    expect(isAdminUser({ app_metadata: { provider: "google" } })).toBe(false);
+    expect(isAdminUser({ app_metadata: {} })).toBe(false);
+    expect(isAdminUser({ app_metadata: null })).toBe(false);
+    expect(isAdminUser({})).toBe(false);
   });
 
-  it("rejects everyone when ADMIN_EMAIL is empty or missing", () => {
-    expect(isAdminUser({ email: "", email_confirmed_at: confirmed }, "")).toBe(false);
-    expect(isAdminUser({ email: "a@b.co", email_confirmed_at: confirmed }, undefined)).toBe(false);
+  it("ignores a role the user wrote into their own user_metadata", () => {
+    // user_metadata is editable by the user (auth.updateUser), so it never counts.
+    expect(isAdminUser({ user_metadata: { role: "admin" } } as never)).toBe(false);
   });
 
   it("rejects a signed-out visitor", () => {
-    expect(isAdminUser(null, "admin@example.com")).toBe(false);
+    expect(isAdminUser(null)).toBe(false);
   });
 });

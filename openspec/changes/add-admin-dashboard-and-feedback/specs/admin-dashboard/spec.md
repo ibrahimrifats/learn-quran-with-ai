@@ -1,14 +1,18 @@
 ## ADDED Requirements
 
 ### Requirement: Admin-only access
-`/admin-dashboard` SHALL render only for a signed-in user whose verified email equals the server-side `ADMIN_EMAIL`. All other visitors, signed in or not, SHALL receive a 404. If `ADMIN_EMAIL` is unset, nobody is admin.
+`/admin-dashboard` SHALL render only for a signed-in user whose Supabase `app_metadata.role` is `"admin"` (settable only with the secret key or SQL, never by the user). All other visitors, signed in or not, SHALL receive a 404. If no user has the role, nobody is admin.
 
 #### Scenario: Other user
-- **WHEN** a signed-in user with a different email opens `/admin-dashboard`
+- **WHEN** a signed-in user without the admin role opens `/admin-dashboard`
 - **THEN** the response is 404 and no stats query runs
 
+#### Scenario: Role claimed by the user
+- **WHEN** a user writes `role: "admin"` into their own `user_metadata`
+- **THEN** the response is still 404
+
 #### Scenario: Admin
-- **WHEN** the user with the configured email opens it
+- **WHEN** the user with the admin role opens it
 - **THEN** the dashboard renders with `noindex`
 
 ### Requirement: Paginated users, 50 per page

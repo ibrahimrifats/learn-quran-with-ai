@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { safeReturnPath } from "@/lib/security/safe-return-path";
 import { createSessionSupabase } from "@/lib/supabase/server";
 
 /**
@@ -11,20 +12,12 @@ import { createSessionSupabase } from "@/lib/supabase/server";
  * Lives under /api so proxy.ts does not prefix it with a locale.
  */
 
-/**
- * Only same-site paths are allowed as the return address. Without this
- * check, a link like ?next=https://evil.example would turn the login into a
- * redirect to any site (an "open redirect", used in phishing).
- */
-function safeReturnPath(next: string | null) {
-  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
-  return next;
-}
-
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
-  const next = safeReturnPath(searchParams.get("next"));
+  // Same-site paths only: otherwise ?next= would make login an open redirect
+  // to any site (used in phishing). See safe-return-path.ts for the tricks.
+  const next = safeReturnPath(searchParams.get("next")) ?? "/";
 
   if (code) {
     const supabase = await createSessionSupabase();

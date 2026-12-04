@@ -92,6 +92,44 @@ Rerunning it is safe: it upserts the same rows. Loaded so far:
 Users sign in with one click and no password. Their name, email and photo
 are saved in `public.profiles`.
 
+4. In **Authentication → Sign In / Providers → Email**, turn **off** the
+   Email provider. Noor signs in only with Google, which is a separate
+   provider and keeps working. Leaving Email on lets anyone create
+   password accounts through the public API.
+
+## 5. Make yourself admin
+
+`/admin-dashboard` opens only for a user whose `app_metadata` has
+`"role": "admin"`. Users can edit their own `user_metadata` but never
+`app_metadata`, so nobody can give themselves the role. No env variable is
+involved.
+
+1. Sign in to the site once with Google, so your user exists.
+2. In **SQL Editor**, run (with your own email):
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'
+   where email = 'you@example.com'
+     and raw_app_meta_data ->> 'provider' = 'google';
+
+   -- Check: exactly one row, with role = admin.
+   select id, email, raw_app_meta_data ->> 'role' as role
+   from auth.users
+   where raw_app_meta_data ->> 'role' = 'admin';
+   ```
+
+3. Reload the site: the account menu shows **Dashboard**. The server checks
+   the role with Supabase on every request, so no sign-out is needed.
+
+To take the role away:
+
+```sql
+update auth.users
+set raw_app_meta_data = raw_app_meta_data - 'role'
+where email = 'you@example.com';
+```
+
 ## How the site uses Supabase
 
 | Data | Source | Why |

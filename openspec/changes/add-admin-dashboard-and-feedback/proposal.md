@@ -19,8 +19,8 @@ GitHub issue: _to be created on approval_ (link here).
 
 **Goal (measurable):**
 
-- `/admin-dashboard` returns 404 to everyone except the one email in
-  `ADMIN_EMAIL`, and renders one page of 50 users in < 300 ms p95 at
+- `/admin-dashboard` returns 404 to everyone except users with the
+  Supabase `app_metadata.role = "admin"`, and renders one page of 50 users in < 300 ms p95 at
   100,000 users (indexed keyset query, no `count(*)` scan per page).
 - The feedback popup never shows before 2 completed checks **and** 5 distinct
   visit days inside a 30-day window, shows at most once per browser session,
@@ -38,8 +38,8 @@ admin roles beyond one email, a server-side recitation model.
 
 - **Admin dashboard** `/admin-dashboard` (outside `[locale]`, English only,
   `noindex`, not in sitemap). Server component reads the signed-in session,
-  compares the verified email with `ADMIN_EMAIL` (server-only env, not
-  `NEXT_PUBLIC_`). Anyone else gets `notFound()`, so the page's existence is
+  checks `app_metadata.role === "admin"` (set with SQL; users cannot edit
+  app_metadata). Anyone else gets `notFound()`, so the page's existence is
   not revealed. Data is read with the secret key, only after that check.
   Shows: total sign-ins, gender split (male / female / other / not provided),
   top countries (+ not provided), DAU (today, 7-day sparkline), MAU
@@ -59,7 +59,7 @@ admin roles beyond one email, a server-side recitation model.
   uses it as the default start when the reader has not picked a word.
 - **Privacy policy** updated in the same change (INVARIANT 4): activity days,
   feedback and optional email, admin access.
-- New env: `ADMIN_EMAIL` in `.env.example` (name only) and `.env.local`.
+- No new env: the admin is a role in Supabase (`supabase/README.md`, "Make yourself admin").
 
 ## Options considered
 

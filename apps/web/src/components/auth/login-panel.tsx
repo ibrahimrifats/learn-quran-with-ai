@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
+import { safeReturnPath } from "@/lib/security/safe-return-path";
 
 import { GoogleSignInButton } from "./google-sign-in-button";
 
@@ -18,9 +19,8 @@ export function LoginPanel() {
   const locale = useCurrentLocale();
   const searchParams = useSearchParams();
 
-  const next = searchParams.get("next");
   // Same-site paths only; the callback route checks this again on the server.
-  const returnTo = next?.startsWith("/") && !next.startsWith("//") ? next : withLocale(locale, "/");
+  const returnTo = safeReturnPath(searchParams.get("next")) ?? withLocale(locale, "/");
 
   return (
     <div className="flex flex-col gap-4">

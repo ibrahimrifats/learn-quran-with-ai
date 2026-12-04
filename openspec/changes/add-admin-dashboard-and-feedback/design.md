@@ -9,8 +9,10 @@ server via `createSessionSupabase()`. `profiles` has gender, country,
 ### 1. Admin gate (server, fail-closed)
 `src/lib/admin/require-admin.ts`: get the user with `supabase.auth.getUser()`
 (validates the JWT with Supabase, never `getSession()`), require
-`user.email_confirmed_at` and `user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()`.
-Empty/missing `ADMIN_EMAIL` means nobody is admin. Fail → `notFound()`.
+`user.app_metadata.role === "admin"`. app_metadata is writable only with the
+secret key or SQL (granted as in `supabase/README.md`), so the role cannot be
+claimed by signing up with the admin's email, as an email comparison could
+if the Email provider were on. Fail → `notFound()`.
 Page uses `export const dynamic`-style dynamic rendering (it reads cookies);
 `robots: noindex`, excluded from sitemap. Not under `[locale]` so the
 static surah routes are untouched.
@@ -101,7 +103,8 @@ The 160 ms figure is the model's chunk cadence; nothing here runs inside
 that loop.
 
 ## Risks
-- `ADMIN_EMAIL` leakage: server-only, never logged, never in client bundle
+- (Superseded: the admin is now a Supabase role, not an `ADMIN_EMAIL` env.)
+  Former note on `ADMIN_EMAIL` leakage: server-only, never logged, never in client bundle
   (guard test greps the client build for the value is not possible; instead a
   unit test asserts the module imports `server-only`).
 - Secret key misuse: only imported by `admin` adapter.

@@ -8,10 +8,10 @@ import { useEffect, useState } from "react";
 const answers = new Map<string, boolean>();
 
 /**
- * Whether the signed-in user is the admin. The admin email lives only on the
- * server (ADMIN_EMAIL), so the browser asks /api/admin/me instead of
- * comparing emails itself. A wrong or forged answer here could at most show
- * a menu link: the dashboard page checks again on the server.
+ * Whether the signed-in user is the admin. The browser asks /api/admin/me,
+ * where the server validates the session with Supabase, instead of trusting
+ * the role in its own copy of the session. A wrong or forged answer here
+ * could at most show a menu link: the dashboard page checks again on the server.
  */
 export function useIsAdmin(user: User | null): boolean {
   const [fetched, setFetched] = useState<{ userId: string; isAdmin: boolean } | null>(null);
