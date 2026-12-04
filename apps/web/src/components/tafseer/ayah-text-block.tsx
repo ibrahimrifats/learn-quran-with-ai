@@ -16,7 +16,7 @@ export function AyahTextBlock({ ayah, reference, size = "default", className }: 
         lang="ar"
         dir="rtl"
         className={cn(
-          "pb-2 text-right font-quran leading-[2.1]",
+          "pb-2 text-right font-quran leading-[2.6]",
           size === "large" ? "text-[30px] tablet:text-[40px]" : "text-[26px] tablet:text-[30px]",
         )}
       >

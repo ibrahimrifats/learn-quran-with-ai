@@ -7,7 +7,7 @@ import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { useBookmarks } from "@/hooks/use-on-device-reading";
+import { toggleSavedAyah, useIsAyahSaved } from "@/hooks/use-on-device-reading";
 import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
@@ -39,8 +39,7 @@ const itemClass =
 export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surahSlug, onOpenTafseer }: AyahActionsMenuProps) {
   const text = useUiText();
   const locale = useCurrentLocale();
-  const bookmarks = useBookmarks();
-  const isSaved = bookmarks.isSaved(surahNumber, ayah.number);
+  const isSaved = useIsAyahSaved(surahNumber, ayah.number);
   const [isOpen, setIsOpen] = useState(false);
   // Share links are built once, at click time (they need window.location).
   const [shareLinks, setShareLinks] = useState<ShareLink[] | null>(null);
@@ -129,7 +128,7 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
               type="button"
               role="menuitemcheckbox"
               aria-checked={isSaved}
-              onClick={() => bookmarks.toggle(surahNumber, ayah.number)}
+              onClick={() => toggleSavedAyah(surahNumber, ayah.number)}
               className={itemClass}
             >
               <Bookmark aria-hidden="true" className={cn("size-4", isSaved && "fill-current text-accent")} />

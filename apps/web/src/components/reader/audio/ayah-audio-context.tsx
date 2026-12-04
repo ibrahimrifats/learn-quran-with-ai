@@ -1,30 +1,24 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
-import { ayahAudioUrl } from "@/config/recitation";
+import { ayahAudioSources } from "@/config/recitation";
 import { clientServices } from "@/data/client-services";
 import type { SurahTimings } from "@/data/ports/recitation-ports";
 import { wordIndexAt } from "@/lib/reader/word-at-time";
 
+import { createPlaybackStore, type AyahAudioStatus, type PlaybackStore } from "./playback-store";
 import { createRecitingWordStore, type RecitingWordStore } from "./reciting-word-store";
+import { createSourceFailover, type SourceFailover } from "./source-failover";
 
-export type AyahAudioStatus = "idle" | "loading" | "playing" | "error";
+export type { AyahAudioStatus };
+
+/** A primary that hasn't started playing by then is treated as down. */
+const SOURCE_START_TIMEOUT_MS = 8000;
 
 interface AyahAudioContextValue {
-  /** "2:255" of the ayah that is loading, playing or failed; null when idle. */
-  activeKey: string | null;
-  status: AyahAudioStatus;
   toggle: (surah: number, ayah: number) => void;
+  playback: PlaybackStore;
   recitingWord: RecitingWordStore;
 }
 
@@ -35,20 +29,26 @@ const AyahAudioContext = createContext<AyahAudioContextValue | null>(null);
  * previous one, so two recitations never overlap, and only one file is
  * downloading at a time.
  *
- * While it plays, an animation-frame loop maps the playback time to a word
- * (word timings, loaded on the first play of a surah) and publishes it to a
- * small store. Each ayah subscribes to its own word, so only the ayah being
- * recited re-renders, and only when the word changes (about 2–3 times a
- * second), not on every frame.
+ * The context value never changes. What changes (which ayah plays, and the
+ * word being recited) lives in two small external stores, and each ayah
+ * subscribes to its own slice: playing, stopping and every word change
+ * re-render only the ayat involved, never the whole surah.
+ *
+ * Downloaded audio is served from the device by the service worker, with
+ * the same URL, so this file needs no offline logic.
  */
 export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [activeKey, setActiveKey] = useState<string | null>(null);
-  const [status, setStatus] = useState<AyahAudioStatus>("idle");
-
+  const failoverRef = useRef<SourceFailover | null>(null);
+  const [playback] = useState(createPlaybackStore);
   const [recitingWord] = useState(createRecitingWordStore);
   const playingRef = useRef<{ key: string; ayah: number; timings: SurahTimings | null } | null>(null);
   const frameRef = useRef<number | null>(null);
+
+  const setStatus = useCallback(
+    (status: AyahAudioStatus) => playback.set({ activeKey: playback.get().activeKey, status }),
+    [playback],
+  );
 
   const stopFollowing = useCallback(() => {
     if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
@@ -90,16 +90,21 @@ export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
     audio.addEventListener("pause", stopFollowing);
     audio.addEventListener("ended", () => {
       stopFollowing();
-      setStatus("idle");
-      setActiveKey(null);
+      playback.set({ activeKey: null, status: "idle" });
     });
-    audio.addEventListener("error", () => {
-      stopFollowing();
-      setStatus("error");
+    // Errors go through the failover: the reader sees "error" only after
+    // EveryAyah and our backup copy have both failed.
+    failoverRef.current = createSourceFailover(audio, {
+      startTimeoutMs: SOURCE_START_TIMEOUT_MS,
+      onExhausted: () => {
+        stopFollowing();
+        setStatus("error");
+      },
+      onBlocked: () => setStatus("error"),
     });
     audioRef.current = audio;
     return audio;
-  }, [followWords, stopFollowing]);
+  }, [followWords, playback, setStatus, stopFollowing]);
 
   // Stop playback when the reader leaves the page.
   useEffect(
@@ -114,12 +119,13 @@ export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
     (surah: number, ayah: number) => {
       const audio = getAudio();
       const key = `${surah}:${ayah}`;
+      const { activeKey, status } = playback.get();
 
       if (key === activeKey && (status === "playing" || status === "loading")) {
+        failoverRef.current?.stop();
         audio.pause();
         playingRef.current = null;
-        setStatus("idle");
-        setActiveKey(null);
+        playback.set({ activeKey: null, status: "idle" });
         return;
       }
 
@@ -131,16 +137,13 @@ export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
         playing.timings = timings;
       });
 
-      audio.src = ayahAudioUrl(surah, ayah);
-      setActiveKey(key);
-      setStatus("loading");
-      // play() rejects if the browser blocks it or the file fails; show that.
-      audio.play().catch(() => setStatus("error"));
+      playback.set({ activeKey: key, status: "loading" });
+      failoverRef.current?.play(ayahAudioSources(surah, ayah));
     },
-    [activeKey, getAudio, status],
+    [getAudio, playback],
   );
 
-  const value = useMemo(() => ({ activeKey, status, toggle, recitingWord }), [activeKey, status, toggle, recitingWord]);
+  const value = useMemo(() => ({ toggle, playback, recitingWord }), [toggle, playback, recitingWord]);
 
   return <AyahAudioContext.Provider value={value}>{children}</AyahAudioContext.Provider>;
 }
@@ -149,6 +152,17 @@ export function useAyahAudio() {
   const context = useContext(AyahAudioContext);
   if (!context) throw new Error("useAyahAudio must be used inside <AyahAudioProvider>");
   return context;
+}
+
+/** This ayah's playback status ("2:255"). Re-renders only when it changes. */
+export function useAyahPlaybackStatus(reference: string): AyahAudioStatus {
+  const { playback } = useAyahAudio();
+
+  return useSyncExternalStore(
+    playback.subscribe,
+    () => playback.statusFor(reference),
+    () => "idle",
+  );
 }
 
 /** The index of the word being recited in this ayah ("2:255"), or null. Re-renders only when it changes. */

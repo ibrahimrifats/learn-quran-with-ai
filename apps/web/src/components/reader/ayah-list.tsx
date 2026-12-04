@@ -24,7 +24,7 @@ export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }
       <div
         dir={isFlow ? "rtl" : undefined}
         className={cn(
-          isFlow && "py-4 text-justify leading-[2.3]",
+          isFlow && "py-4 text-justify",
           isFlow && "reader-arabic font-quran",
           isFlow && layoutClasses.reader.flowArabic,
         )}
@@ -40,7 +40,7 @@ export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }
             surahName={surah.nameTransliterated}
             mode={session.mode}
             view={session.view}
-            statusByWord={session.statusByWord}
+            statusLine={session.statusLines.get(ayahIndex)}
             currentWordIndex={session.currentWord?.ayahIndex === ayahIndex ? session.currentWord.wordIndex : null}
             isRevealed={session.isPeekingAll || session.peekedAyat.has(ayahIndex)}
             isPeeked={session.peekedAyat.has(ayahIndex)}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { QURAN_DATA_PUBLIC_URL } from "@/config/quran-data";
 import { formatTranslationName, stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
@@ -39,16 +39,22 @@ export function useTranslatedSurah(surah: SurahDetail, preferredId: string | nul
     return () => controller.abort();
   }, [wantsOther, preferredId, surah.number, key]);
 
-  if (!wantsOther || loaded?.key !== key || !preferredId) return surah;
+  const file = wantsOther && loaded?.key === key ? loaded.file : null;
 
-  const textByAyah = new Map(loaded.file.ayat.map((ayah) => [ayah.ayah, ayah.text]));
-  return {
-    ...surah,
-    translationId: preferredId,
-    translationSource: `${formatTranslationName(preferredId)} · QuranEnc.com`,
-    ayat: surah.ayat.map((ayah) => ({
-      ...ayah,
-      translation: stripFootnoteMarkers(textByAyah.get(ayah.number) ?? ayah.translation),
-    })),
-  };
+  // Memoised: a new surah object on every render would give every ayah row a
+  // new `ayah` prop and defeat its memo.
+  return useMemo(() => {
+    if (!file || !preferredId) return surah;
+
+    const textByAyah = new Map(file.ayat.map((ayah) => [ayah.ayah, ayah.text]));
+    return {
+      ...surah,
+      translationId: preferredId,
+      translationSource: `${formatTranslationName(preferredId)} · QuranEnc.com`,
+      ayat: surah.ayat.map((ayah) => ({
+        ...ayah,
+        translation: stripFootnoteMarkers(textByAyah.get(ayah.number) ?? ayah.translation),
+      })),
+    };
+  }, [file, preferredId, surah]);
 }

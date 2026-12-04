@@ -106,6 +106,21 @@ export function buildUiText(messages: Messages, locale: string) {
       translationFontSize: (size: number) => format(m.settings.translationFontSize, { size }),
     },
 
+    downloads: {
+      ...m.downloads,
+      quran: (language: string) => format(m.downloads.quran, { language }),
+      quranProgress: (done: number, total: number) => format(m.downloads.quranProgress, { done, total }),
+      audioBody: (size: string) => format(m.downloads.audioBody, { size }),
+      audioDownloadedCount: (count: number) => format(m.downloads.audioDownloadedCount, { count }),
+      about: (size: string) => format(m.downloads.about, { size }),
+      downloading: (percent: number) => format(m.downloads.downloading, { percent }),
+      partly: (percent: number) => format(m.downloads.partly, { percent }),
+      storageUsed: (used: string, quota: string) => format(m.downloads.storageUsed, { used, quota }),
+      deleteTafseerBody: (size: string) => format(m.downloads.deleteTafseerBody, { size }),
+      deleteAudioBody: (size: string) => format(m.downloads.deleteAudioBody, { size }),
+      downloadAllBody: (size: string) => format(m.downloads.downloadAllBody, { size }),
+    },
+
     privacy: {
       ...m.privacy,
       updated: (date: string) => format(m.privacy.updated, { date }),

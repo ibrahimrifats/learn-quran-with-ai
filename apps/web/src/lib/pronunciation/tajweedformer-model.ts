@@ -33,6 +33,10 @@ function getClient() {
     return TajweedClient.create({
       key: pronunciationConfig.quranLabKey,
       appVersion: pronunciationConfig.appVersion,
+      // The multi-threaded engine where the page is cross-origin isolated (the
+      // COOP/COEP headers in next.config.ts) and the phone has 4+ cores: most
+      // cheap Androids have 8 slow ones. Elsewhere (Safari) it stays on one.
+      threads: "auto",
     });
   })().catch((error: unknown) => {
     clientPromise = null;
@@ -72,6 +76,39 @@ function warnInDevelopment(error: unknown) {
 
   const { code, message, fix } = (error ?? {}) as { code?: string; message?: string; fix?: string };
   console.warn(`[pronunciation] Quran Lab SDK error: ${code ?? "unknown"}: ${message ?? ""}`, fix ?? "", error);
+}
+
+/** Bytes the model takes on this device (0 when not downloaded), or null without a Quran Lab key. */
+export async function tajweedModelBytes(): Promise<number | null> {
+  if (!pronunciationConfig.quranLabKey) return null;
+
+  const { models } = await (await getClient()).storage();
+  return models.reduce((total, model) => total + model.bytes, 0);
+}
+
+/** Frees the model's space. The next "Read with AI" downloads it again. */
+export async function removeTajweedModel() {
+  await (await getClient()).removeModels();
+  modelPromise = null;
+}
+
+/**
+ * Opens the model when the browser is idle, but only if it is already on the
+ * device: decrypting and warming it (about 0.7 s on an entry-level Android,
+ * per Quran Lab) then happens before the tap, not after. Never downloads, and
+ * a failure is left for the tap to report.
+ */
+export function prewarmTajweedModel() {
+  if (!pronunciationConfig.quranLabKey || modelPromise) return;
+
+  const open = () => {
+    tajweedModelBytes()
+      .then((bytes) => (bytes ? loadTajweedModel() : undefined))
+      .catch(() => {});
+  };
+
+  if (typeof requestIdleCallback === "function") requestIdleCallback(open, { timeout: 5000 });
+  else setTimeout(open, 1500);
 }
 
 export async function loadTajweedModel(onProgress?: ProgressListener) {

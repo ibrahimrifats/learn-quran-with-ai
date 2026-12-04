@@ -17,6 +17,8 @@ export const layoutClasses = {
     content: "pt-10 pb-16 tablet:pt-16",
     title: "max-w-[820px] text-[clamp(38px,6vw,68px)]",
     subtitle: "max-w-[560px]",
+    // The hero buttons are hidden on phones and shown from tablet up.
+    actions: "mt-7 hidden flex-wrap justify-center gap-3 tablet:flex",
   },
 
   // App screens (design): 16px phone margins; a centred 720px column from tablet up.
@@ -26,6 +28,7 @@ export const layoutClasses = {
 
   popover: {
     installDialog: "w-[min(440px,calc(100vw-32px))]",
+    confirmDialog: "w-[min(400px,calc(100vw-32px))]",
     language: "w-[min(320px,calc(100vw-32px))]",
     account: "w-[min(280px,calc(100vw-32px))]",
   },
@@ -79,9 +82,12 @@ export const layoutClasses = {
     reportColumn: "@max-[860px]:hidden @min-[860px]:col-start-2 @min-[860px]:row-start-1",
     // The Quran text sits on the page itself: no card, so no inner side padding.
     page: "pt-2 pb-3 tablet:pb-5",
-    ayahArabic: "text-[30px] tablet:text-4xl desktop:text-[42px]",
-    flowArabic: "text-[30px] tablet:text-[34px] desktop:text-[40px]",
-    translation: "text-[15px] tablet:text-base",
+    // Line height is generous because harakat and waqf marks rise above and
+    // below the letters: at 2.1 wrapped lines of one ayah touched each other.
+    ayahArabic: "text-[30px] leading-[2.6] tablet:text-4xl desktop:text-[42px]",
+    flowArabic: "text-[30px] leading-[2.7] tablet:text-[34px] desktop:text-[40px]",
+    // A clear gap below the Arabic: its tall line box still lets descending harakat crowd the translation.
+    translation: "mt-5 text-[15px] tablet:mt-6 tablet:text-base",
     bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
     // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
     ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",

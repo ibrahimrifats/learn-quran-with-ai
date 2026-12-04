@@ -6,7 +6,12 @@ import { recordRecitationCheck } from "@/lib/feedback/engagement";
 import { toPronunciationEngineError } from "@/lib/pronunciation/engine-error";
 import type { PermissionDialog, ReaderMode, ReaderView } from "@/lib/reader/reader-types";
 import { readStartAyahInView } from "@/lib/reader/visible-ayah";
-import { computeSessionStats, globalWordIndex, indexResultsByWord, wordsBeforeAyah } from "@/lib/reader/session-stats";
+import {
+  computeSessionStats,
+  globalWordIndex,
+  statusLinesByAyah,
+  wordsBeforeAyah,
+} from "@/lib/reader/session-stats";
 import type { EngineErrorReason, EngineState, PronunciationEngine, WordResult } from "@/types/pronunciation";
 
 /** Engines without timings: use the arrival time, so the recording can still be cut per ayah. */
@@ -37,6 +42,8 @@ export function useReaderSession({
   const [mode, setModeState] = useState<ReaderMode>(initialMode);
   const [view, setView] = useState<ReaderView>("list");
   const [isListening, setIsListening] = useState(false);
+  /** The check is well behind the reader (a slow phone); the dock says so instead of looking frozen. */
+  const [isCatchingUp, setIsCatchingUp] = useState(false);
   const [results, setResults] = useState<WordResult[]>([]);
   /** Global position of the take's first word: 0 from the top, larger when started mid-surah. */
   const [startOffset, setStartOffset] = useState(0);
@@ -54,14 +61,20 @@ export function useReaderSession({
   const preparingRef = useRef<Promise<boolean> | null>(null);
 
   const stats = useMemo(() => computeSessionStats(ayatWords, results, startOffset), [ayatWords, results, startOffset]);
-  const statusByWord = useMemo(() => indexResultsByWord(results), [results]);
+  const statusLines = useMemo(() => statusLinesByAyah(results), [results]);
 
   const currentWord = isListening ? globalWordIndex(ayatWords, startOffset + results.length) : null;
 
   useEffect(() => () => engine.cancel(), [engine]);
 
+  // Practice and memorize use the model, so open it while the reader looks at the page.
+  useEffect(() => {
+    if (mode !== "read") engine.prewarm?.();
+  }, [engine, mode]);
+
   const handleEngineError = useCallback((reason: EngineErrorReason) => {
     setIsListening(false);
+    setIsCatchingUp(false);
 
     if (reason === "microphone_denied") {
       setPermissionDialog("denied");
@@ -133,9 +146,13 @@ export function useReaderSession({
           wordsInTake += 1;
           setResults((previous) => [...previous, withHeardTime(result)]);
         },
+        onCatchUp: (isBehind) => {
+          if (isCurrentTake()) setIsCatchingUp(isBehind);
+        },
         onEnd: () => {
           if (!isCurrentTake()) return;
           setIsListening(false);
+          setIsCatchingUp(false);
           // Counts toward the (local-only) feedback prompt: a real check, not an empty take.
           if (wordsInTake > 0) recordRecitationCheck();
         },
@@ -188,6 +205,7 @@ export function useReaderSession({
     engine.cancel();
 
     setIsListening(false);
+    setIsCatchingUp(false);
     setResults([]);
     setStartOffset(0);
     setIsPeekingAll(false);
@@ -213,14 +231,18 @@ export function useReaderSession({
     });
   }, []);
 
+  const dismissPermissionDialog = useCallback(() => setPermissionDialog(null), []);
+  const togglePeekAll = useCallback(() => setIsPeekingAll((value) => !value), []);
+
   return {
     mode,
     view,
     isListening,
+    isCatchingUp,
     engineState,
     stats,
     results,
-    statusByWord,
+    statusLines,
     currentWord,
     isPeekingAll,
     peekedAyat,
@@ -229,10 +251,10 @@ export function useReaderSession({
     setView,
     toggleMicrophone,
     allowMicrophone,
-    dismissPermissionDialog: () => setPermissionDialog(null),
+    dismissPermissionDialog,
     reset,
     togglePeek,
-    togglePeekAll: () => setIsPeekingAll((value) => !value),
+    togglePeekAll,
   };
 }
 

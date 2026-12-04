@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { assembleExpectedRecitation, mapModelWordToDisplayWord } from "./expected-recitation";
 import { RecitationJudge, type HeardToken, type JudgeSettings } from "./recitation-judge";
-import { alignToExpected } from "./sequence-alignment";
+import { alignToExpected, createAlignmentScratch } from "./sequence-alignment";
 
 const WORD_BAR = 99;
 
@@ -67,6 +67,15 @@ describe("alignToExpected", () => {
     const alignment = alignToExpected([1, 3], [1, 2, 3]);
 
     expect(alignment.endUnit).toBe(1);
+  });
+
+  it("gives the same answer with reused tables, after a larger and a smaller alignment", () => {
+    const scratch = createAlignmentScratch();
+    const big = alignToExpected([5, 6, 7, 8, 9, 1, 2, 3], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], scratch);
+    const small = alignToExpected([1, 3, 4], [1, 2, 3, 4], scratch);
+
+    expect(big).toEqual(alignToExpected([5, 6, 7, 8, 9, 1, 2, 3], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+    expect(small).toEqual(alignToExpected([1, 3, 4], [1, 2, 3, 4]));
   });
 });
 
@@ -166,6 +175,29 @@ describe("RecitationJudge", () => {
 
     expect(reported).toEqual(["0:0", "0:1", "1:0", "1:1"]);
     expect(judge.isComplete).toBe(true);
+  });
+
+  it("judges the same when used-up sounds are forgotten (offset)", () => {
+    const ids = [10, 11, 12, 20, 77, 78, 23, 30, 31, 40, 41, 42];
+    const keepEverything = new RecitationJudge(expectedFromStart(), SETTINGS);
+    const forgetUsedUp = new RecitationJudge(expectedFromStart(), SETTINGS);
+    const all = heard(ids);
+    const statuses: [string[], string[]] = [[], []];
+
+    for (let length = 1; length <= ids.length; length += 1) {
+      const isFinal = length === ids.length;
+      const offset = forgetUsedUp.consumedTokenCount;
+
+      keepEverything
+        .update({ tokens: all.slice(0, length), settledCount: length, isFinal })
+        .forEach((result) => statuses[0].push(result.status));
+      forgetUsedUp
+        .update({ tokens: all.slice(offset, length), offset, settledCount: length, isFinal })
+        .forEach((result) => statuses[1].push(result.status));
+    }
+
+    expect(statuses[1]).toEqual(statuses[0]);
+    expect(statuses[0]).toEqual(["correct", "wrong", "correct", "correct"]);
   });
 
   it("ignores noise that matches nothing", () => {

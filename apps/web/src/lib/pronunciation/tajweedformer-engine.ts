@@ -1,4 +1,10 @@
-import type { TajweedDecoded, TajweedModel, TajweedSession } from "@quran-lab/tajweedformer";
+import type {
+  TajweedChunk,
+  TajweedDecoded,
+  TajweedHeads,
+  TajweedModel,
+  TajweedSession,
+} from "@quran-lab/tajweedformer";
 
 import { pronunciationConfig } from "@/config/pronunciation";
 import type {
@@ -8,13 +14,19 @@ import type {
   WordResult,
 } from "@/types/pronunciation";
 
+import { chooseContext, readDeviceProfile } from "./device-profile";
 import { PronunciationEngineError, isCancellation, toPronunciationEngineError } from "./engine-error";
 import { assembleExpectedRecitation } from "./expected-recitation";
 import { queryMicrophonePermission, requestMicrophonePermission } from "./microphone-permission";
 import { RecitationJudge, type HeardUpdate } from "./recitation-judge";
-import { loadTajweedModel } from "./tajweedformer-model";
+import { StreamingCtcDecoder } from "./streaming-ctc-decoder";
+import { TakeMetrics } from "./take-metrics";
+import { loadTajweedModel, prewarmTajweedModel } from "./tajweedformer-model";
 
 type TakeState = "running" | "stopping" | "cancelled";
+
+/** The sounds (CTC) and how sure the model is of them: all the judge reads. */
+const JUDGED_HEADS = ["log_probs", "conf"] as const;
 
 interface RecitationTake {
   stop: () => void;
@@ -36,6 +48,8 @@ export function createTajweedFormerEngine(): PronunciationEngine {
     prepare: async (onProgress) => {
       await loadTajweedModel(onProgress);
     },
+
+    prewarm: prewarmTajweedModel,
 
     start: (options, handlers) => {
       activeTake?.cancel();
@@ -78,6 +92,10 @@ function startRecitationTake(
     results.forEach((result) => handlers.onWord(onPageClock(result, clockZero)));
   };
 
+  const setCatchUp = (isBehind: boolean | null) => {
+    if (isBehind !== null && state !== "cancelled") handlers.onCatchUp?.(isBehind);
+  };
+
   const run = async () => {
     const model = await loadTajweedModel();
     const judge = new RecitationJudge(await loadExpectedRecitation(model, options), pronunciationConfig.judge);
@@ -85,7 +103,14 @@ function startRecitationTake(
     if (stateIs("cancelled")) return;
     if (stateIs("stopping")) return handlers.onEnd();
 
-    session = await model.listen();
+    const context = chooseContext(readDeviceProfile(), model, navigator.onLine);
+    const metrics = new TakeMetrics(context, model.chunkMs(context));
+    const decoder = new StreamingCtcDecoder(model.tokens.blank, ignoredTokenIds(model));
+    /** Set if a chunk was ever missed: the decoder can't fill a gap, so the take falls back to the SDK's full decode. */
+    let missedChunk = false;
+
+    // Only the heads the judge reads: the engine computes nothing else.
+    session = await model.listen({ heads: [...JUDGED_HEADS], context });
     clockZero = performance.now();
 
     if (stateIs("cancelled")) {
@@ -95,13 +120,18 @@ function startRecitationTake(
 
     if (stateIs("stopping")) requestFinish();
 
-    let sawFinalChunk = false;
-
     for await (const chunk of session.chunks) {
       if (stateIs("cancelled")) break;
 
-      sawFinalChunk = chunk.decoded.isFinal;
-      report(judge.update(toHeardUpdate(chunk.decoded, model)));
+      missedChunk ||= chunk.firstFrame !== decoder.frameCount;
+      const heard = missedChunk ? toHeardUpdate(chunk.decoded, model) : decodeChunk(decoder, chunk);
+
+      report(judge.update(heard));
+      decoder.dropBefore(judge.consumedTokenCount);
+
+      if (chunk.endMs > chunk.startMs) {
+        setCatchUp(metrics.record(performance.now() - (clockZero + chunk.endMs), stateIs("running")));
+      }
 
       if (judge.isComplete && stateIs("running")) {
         state = "stopping";
@@ -111,20 +141,45 @@ function startRecitationTake(
 
     if (stateIs("cancelled")) return;
 
-    if (!sawFinalChunk) await judgeRemainingAudio(judge, model);
+    await judgeRemainingAudio(judge, model, decoder, missedChunk);
+    if (metrics.isBehind) setCatchUp(false);
+    metrics.save();
 
     reportRecitedAyat(session, options, judged);
     handlers.onEnd();
   };
 
-  // A take that ended on its own (time limit, tab hidden) is already closed;
-  // its last chunks were judged in the loop, so a failure here loses nothing.
-  const judgeRemainingAudio = async (judge: RecitationJudge, model: TajweedModel) => {
+  /**
+   * The take is over: every sound can now be judged. The decoder already has
+   * every frame unless a chunk was missed; then the take's full heads (from
+   * finish(), O(T) once) are decoded instead. A take that ended on its own is
+   * already closed, so finish() just returns its heads; if it fails, what the
+   * decoder holds is still judged.
+   */
+  const judgeRemainingAudio = async (
+    judge: RecitationJudge,
+    model: TajweedModel,
+    decoder: StreamingCtcDecoder,
+    missedChunk: boolean,
+  ) => {
+    let heads: TajweedHeads | null = null;
     try {
       requestFinish();
-      const heads = await finishing;
-      if (heads) report(judge.update({ ...toHeardUpdate(heads.decoded(), model), isFinal: true }));
+      heads = (await finishing) ?? null;
     } catch {}
+
+    const allFrames = heads?.get("log_probs")?.frames ?? decoder.frameCount;
+
+    if (heads && (missedChunk || allFrames !== decoder.frameCount)) {
+      report(judge.update({ ...toHeardUpdate(heads.decoded(), model), isFinal: true }));
+      return;
+    }
+
+    // Without the take's heads a decoder with a gap can't be trusted: what was judged stands.
+    if (missedChunk) return;
+
+    decoder.finish();
+    report(judge.update({ ...decoder.snapshot(), isFinal: true }));
   };
 
   run().catch((error: unknown) => {
@@ -171,6 +226,14 @@ async function loadExpectedRecitation(model: TajweedModel, options: Pronunciatio
 
 function ignoredTokenIds(model: TajweedModel) {
   return new Set([model.tokens.blank, model.tokens.wordBar]);
+}
+
+/** O(new frames): only this chunk's heads, never the whole take's decoded layer. */
+function decodeChunk(decoder: StreamingCtcDecoder, chunk: TajweedChunk): HeardUpdate {
+  const logProbs = chunk.heads.get("log_probs");
+  if (logProbs) decoder.push(logProbs.values, chunk.heads.get("conf")?.values ?? null, logProbs.frames);
+
+  return { ...decoder.snapshot(), isFinal: false };
 }
 
 function toHeardUpdate(decoded: TajweedDecoded, model: TajweedModel): HeardUpdate {

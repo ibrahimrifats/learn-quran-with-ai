@@ -6,15 +6,14 @@ import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
-import { useAyahAudio } from "./ayah-audio-context";
+import { useAyahAudio, useAyahPlaybackStatus } from "./ayah-audio-context";
 
 /** "▶ Play" pill under the translation: hear this ayah recited. Press again to stop. */
 export function AyahPlayButton({ surah, ayah, reference }: { surah: number; ayah: number; reference: string }) {
   const text = useUiText();
-  const { activeKey, status, toggle } = useAyahAudio();
-
-  const isActive = activeKey === reference;
-  const state = isActive ? status : "idle";
+  const { toggle } = useAyahAudio();
+  const state = useAyahPlaybackStatus(reference);
+  const isActive = state !== "idle";
   const isBusy = state === "playing" || state === "loading";
 
   const Icon =

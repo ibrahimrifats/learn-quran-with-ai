@@ -13,13 +13,27 @@ import { lastReadStore } from "@/lib/reader/last-read";
 export function useBookmarks() {
   const data = useSyncExternalStore(bookmarkStore.subscribe, bookmarkStore.read, () => bookmarkStore.empty);
 
-  const toggle = useCallback((surah: number, ayah: number) => {
-    bookmarkStore.write(toggleBookmark(bookmarkStore.read(), surah, ayah, Date.now()));
-  }, []);
+  const toggle = useCallback((surah: number, ayah: number) => toggleSavedAyah(surah, ayah), []);
 
   const isSaved = useCallback((surah: number, ayah: number) => isBookmarked(data, surah, ayah), [data]);
 
   return { items: data.items, isSaved, toggle };
+}
+
+export function toggleSavedAyah(surah: number, ayah: number) {
+  bookmarkStore.write(toggleBookmark(bookmarkStore.read(), surah, ayah, Date.now()));
+}
+
+/**
+ * Whether one ayah is saved. The snapshot is a boolean, so toggling one
+ * bookmark re-renders that ayah only, not all 286 of Al-Baqarah.
+ */
+export function useIsAyahSaved(surah: number, ayah: number) {
+  return useSyncExternalStore(
+    bookmarkStore.subscribe,
+    () => isBookmarked(bookmarkStore.read(), surah, ayah),
+    () => false,
+  );
 }
 
 export function useLastRead() {

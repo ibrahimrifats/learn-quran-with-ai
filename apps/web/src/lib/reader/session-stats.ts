@@ -35,10 +35,33 @@ export function wordKey(ayahIndex: number, wordIndex: number) {
   return `${ayahIndex}:${wordIndex}`;
 }
 
-export function indexResultsByWord(results: WordResult[]) {
-  return new Map<string, WordStatus>(
-    results.map((result) => [wordKey(result.ayahIndex, result.wordIndex), result.status]),
-  );
+const STATUS_CODES: Record<WordStatus, string> = { correct: "c", wrong: "w", skipped: "s" };
+const NOT_HEARD = "-";
+
+/**
+ * Each ayah's word statuses as one short string, one character per word
+ * ("cws-": correct, wrong, skipped, not heard yet). A string compares by
+ * value, so a memoised ayah whose words did not change gets an equal prop
+ * and skips rendering: while the reader recites, only the ayah being
+ * recited updates. O(results).
+ */
+export function statusLinesByAyah(results: WordResult[]): Map<number, string> {
+  const codes = new Map<number, string[]>();
+
+  for (const result of results) {
+    let line = codes.get(result.ayahIndex);
+    if (!line) codes.set(result.ayahIndex, (line = []));
+    line[result.wordIndex] = STATUS_CODES[result.status];
+  }
+
+  return new Map([...codes].map(([ayahIndex, line]) => [ayahIndex, Array.from(line, (code) => code ?? NOT_HEARD).join("")]));
+}
+
+const STATUS_BY_CODE: Record<string, WordStatus | undefined> = { c: "correct", w: "wrong", s: "skipped" };
+
+/** The status of one word from its ayah's status line; undefined when not heard yet. */
+export function statusAt(line: string | undefined, wordIndex: number): WordStatus | undefined {
+  return line ? STATUS_BY_CODE[line[wordIndex]] : undefined;
 }
 
 /**

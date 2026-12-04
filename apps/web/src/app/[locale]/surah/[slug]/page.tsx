@@ -53,10 +53,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/surah/[s
 export default async function SurahReaderPage({ params }: PageProps<"/[locale]/surah/[slug]">) {
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
 
-  const [surah, surahList, tafseer, tafseerLanguages, text] = await Promise.all([
+  // Tafseer is not loaded here: the reader fetches it when the tafseer sheet
+  // first opens, which keeps long surahs' pages small.
+  const [surah, surahList, tafseerLanguages, text] = await Promise.all([
     services.scripture.getSurah(slug, locale),
     services.surahs.list(locale),
-    services.tafseer.forSurah(slug, locale),
     services.tafseer.availableLanguages(),
     getServerUiText(),
   ]);
@@ -76,7 +77,6 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
       <JsonLd data={graph(trail)} />
       <ReaderScreen
         surah={surah}
-        tafseer={tafseer}
         otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
         previousSlug={surahList[position - 1]?.slug ?? null}
         nextSlug={surahList[position + 1]?.slug ?? null}

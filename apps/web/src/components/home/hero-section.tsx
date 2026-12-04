@@ -58,7 +58,7 @@ export async function HeroSection({ children }: { children?: React.ReactNode }) 
           {text.hero.subtitle}
         </p>
 
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <div className={layoutClasses.hero.actions}>
           <Button asChild variant="gradient" size="large">
             <LocaleLink href={routes.practice}>
               <Sparkle aria-hidden="true" className="size-5" fill="currentColor" strokeWidth={0} />

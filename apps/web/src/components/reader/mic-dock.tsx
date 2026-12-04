@@ -31,7 +31,7 @@ function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number 
     return [text.mic.errors[engineState.reason], text.mic.retry];
   }
 
-  if (isListening) return [text.mic.listening, text.mic.listeningSub];
+  if (isListening) return [session.isCatchingUp ? text.mic.catchingUp : text.mic.listening, text.mic.listeningSub];
 
   if (stats.isFinished) {
     const detail = mode === "read" ? text.mic.finishedRead : text.mic.finishedAccuracy(stats.accuracyPercent);
@@ -80,6 +80,10 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
 
       <div className="min-w-0 flex-1">
         <b className={cn("block truncate text-[15px] font-semibold", isError && "text-bad")}>{title}</b>
+        {/* Said once by screen readers when a slow phone falls behind; the title shows it in place. */}
+        <span className="sr-only" aria-live="polite">
+          {isListening && session.isCatchingUp ? text.mic.catchingUp : ""}
+        </span>
         {isListening && liveStream ? (
           <MicLevelMeter stream={liveStream} className="mt-0.5 h-5 overflow-hidden" />
         ) : (

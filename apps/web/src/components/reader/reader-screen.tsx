@@ -1,7 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { layoutClasses } from "@/config/layout-classes";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
 import { isReaderMode } from "@/lib/reader/reader-types";
@@ -9,7 +11,7 @@ import { splitAyahWords } from "@/lib/reader/session-stats";
 import { ayahClips, fullTakeSegments, type PlaybackSegment } from "@/lib/reader/take-clips";
 import { cn } from "@/lib/utils";
 import type { PronunciationEngine } from "@/types/pronunciation";
-import type { SurahDetail, Tafseer } from "@/types/quran";
+import type { SurahDetail } from "@/types/quran";
 
 import { AyahAudioProvider } from "./audio/ayah-audio-context";
 import { AyahList } from "./ayah-list";
@@ -17,20 +19,31 @@ import { useReaderSession } from "./hooks/use-reader-session";
 import { useRecordingPlayback, type PlaybackTarget } from "./hooks/use-recording-playback";
 import { useTakeRecorder } from "./hooks/use-take-recorder";
 import { useLastReadTracker } from "./hooks/use-last-read-tracker";
+import { useSurahTafseer } from "./hooks/use-surah-tafseer";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
-import { MicDock } from "./mic-dock";
 import { ReaderControls } from "./reader-controls";
 import { ReaderTopBar } from "./reader-top-bar";
 import { SessionReport } from "./session-report/session-report";
 import { useReaderSettings } from "./settings/reader-settings-context";
-import { SettingsSheet } from "./settings/settings-sheet";
-import { StatsSheet } from "./session-report/stats-sheet";
 import { SurahSidebar, type SidebarSurah } from "./surah-sidebar";
-import { TafseerSheet } from "./tafseer-sheet";
+
+// Hidden until the reader opens them (or picks a practice mode), so their
+// code is downloaded then, not with the page: less JavaScript to parse
+// before the ayat become interactive.
+const SettingsSheet = dynamic(() => import("./settings/settings-sheet").then((module) => module.SettingsSheet), { ssr: false });
+const StatsSheet = dynamic(() => import("./session-report/stats-sheet").then((module) => module.StatsSheet), { ssr: false });
+const TafseerSheet = dynamic(() => import("./tafseer-sheet").then((module) => module.TafseerSheet), { ssr: false });
+const MicDock = dynamic(() => import("./mic-dock").then((module) => module.MicDock), { ssr: false });
+
+/** True from the first time `value` is true: a sheet stays mounted after closing, so it can animate out. */
+function useHasBeenTrue(value: boolean) {
+  const [latched, setLatched] = useState(value);
+  if (value && !latched) setLatched(true);
+  return latched || value;
+}
 
 interface ReaderScreenProps {
   surah: SurahDetail;
-  tafseer: Tafseer[];
   /** Languages with tafseer other than the visitor's, offered when theirs has none. */
   otherTafseerLanguages: string[];
   previousSlug: string | null;
@@ -47,7 +60,7 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
+function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
   const { settings, update } = useReaderSettings();
   // The chosen translation, if it differs from the cached default (loaded from the CDN).
   const displaySurah = useTranslatedSurah(surah, settings.translationId);
@@ -56,7 +69,13 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
 
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);
 
-  const tafseerByAyah = useMemo(() => new Map(tafseer.map((entry) => [entry.ayahNumber, entry])), [tafseer]);
+  const locale = useCurrentLocale();
+  const isTafseerOpen = tafseerAyahIndex !== null;
+  const surahTafseer = useSurahTafseer(locale, surah.slug, isTafseerOpen);
+
+  const hasOpenedSettings = useHasBeenTrue(isSettingsOpen);
+  const hasOpenedStats = useHasBeenTrue(isStatsOpen);
+  const hasOpenedTafseer = useHasBeenTrue(isTafseerOpen);
 
   const selectedAyah = tafseerAyahIndex === null ? null : (displaySurah.ayat[tafseerAyahIndex] ?? null);
 
@@ -217,25 +236,31 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
         </div>
       </div>
 
-      <SettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
+      {hasOpenedSettings && <SettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />}
 
-      <StatsSheet
-        open={isStatsOpen}
-        // Closing the sheet also stops a recording that is playing.
-        onOpenChange={(open) => {
-          setIsStatsOpen(open);
-          if (!open) playback.stop();
-        }}
-        {...reportProps}
-      />
+      {hasOpenedStats && (
+        <StatsSheet
+          open={isStatsOpen}
+          // Closing the sheet also stops a recording that is playing.
+          onOpenChange={(open) => {
+            setIsStatsOpen(open);
+            if (!open) playback.stop();
+          }}
+          {...reportProps}
+        />
+      )}
 
-      <TafseerSheet
-        surah={displaySurah}
-        ayah={selectedAyah}
-        tafseer={selectedAyah ? (tafseerByAyah.get(selectedAyah.number) ?? null) : null}
-        otherTafseerLanguages={otherTafseerLanguages}
-        onClose={() => setTafseerAyahIndex(null)}
-      />
+      {hasOpenedTafseer && (
+        <TafseerSheet
+          surah={displaySurah}
+          ayah={selectedAyah}
+          tafseer={selectedAyah ? (surahTafseer.byAyah?.get(selectedAyah.number) ?? null) : null}
+          status={surahTafseer.status}
+          onRetry={surahTafseer.retry}
+          otherTafseerLanguages={otherTafseerLanguages}
+          onClose={() => setTafseerAyahIndex(null)}
+        />
+      )}
     </div>
   );
 }

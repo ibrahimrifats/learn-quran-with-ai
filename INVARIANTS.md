@@ -34,7 +34,8 @@ If a task seems to require breaking one, stop and ask the maintainer.
 7. **Only the visitor's language is sent.** One `messages/{code}.json` per
    page. Never bundle all languages into client code.
 8. **Reading works offline** after the first visit (service worker). A
-   version bump clears caches but never the AI model.
+   version bump clears page and code caches, but never the AI model or the
+   reader's own downloads (`noor-data-*`: translations, tafseer, audio).
 
 ## Code
 9. **Data goes through ports.** Pages and components never import Supabase,

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahTextBlock } from "@/components/tafseer/ayah-text-block";
@@ -11,15 +12,43 @@ import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import type { Ayah, SurahDetail, Tafseer } from "@/types/quran";
 
+import type { SurahTafseerStatus } from "./hooks/use-surah-tafseer";
+
 interface TafseerSheetProps {
   surah: SurahDetail;
   ayah: Ayah | null;
   tafseer: Tafseer | null;
+  /** The surah's tafseer loads when the sheet first opens. */
+  status: SurahTafseerStatus;
+  onRetry: () => void;
   otherTafseerLanguages: string[];
   onClose: () => void;
 }
 
-export function TafseerSheet({ surah, ayah, tafseer, otherTafseerLanguages, onClose }: TafseerSheetProps) {
+function TafseerBody({ status, onRetry, children }: { status: SurahTafseerStatus; onRetry: () => void; children: ReactNode }) {
+  const text = useUiText();
+
+  if (status === "ready") return children;
+
+  if (status === "failed") {
+    return (
+      <div role="alert" className="flex flex-col items-start gap-3 text-sm text-muted">
+        <p>{text.tafseer.loadFailed}</p>
+        <Button variant="ghost" onClick={onRetry}>
+          {text.tafseer.retry}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <p role="status" className="animate-pulse text-sm text-muted">
+      {text.tafseer.loading}
+    </p>
+  );
+}
+
+export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafseerLanguages, onClose }: TafseerSheetProps) {
   const text = useUiText();
   const reference = ayah ? `${surah.number}:${ayah.number}` : "";
 
@@ -38,12 +67,14 @@ export function TafseerSheet({ surah, ayah, tafseer, otherTafseerLanguages, onCl
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
               <AyahTextBlock ayah={ayah} reference={reference} className="mb-6 border-b border-line pb-6" />
 
-              <TafseerContent
-                tafseer={tafseer}
-                surahSlug={surah.slug}
-                ayahNumber={ayah.number}
-                otherLanguages={otherTafseerLanguages}
-              />
+              <TafseerBody status={status} onRetry={onRetry}>
+                <TafseerContent
+                  tafseer={tafseer}
+                  surahSlug={surah.slug}
+                  ayahNumber={ayah.number}
+                  otherLanguages={otherTafseerLanguages}
+                />
+              </TafseerBody>
             </div>
 
             <div className="border-t border-line px-5 py-4">

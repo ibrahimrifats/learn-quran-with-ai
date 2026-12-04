@@ -143,6 +143,40 @@ Browser cache  →  CDN (Cloudflare / Supabase Storage)  →  Next.js cache  →
 | **Login state is read in the browser.** | Signed-in users don't make pages dynamic. |
 | **User writes are throttled:** last seen at most every 5 minutes, enforced both in the browser and in the database. | Database writes grow with active users, not with page views. |
 | **The AI runs on the device** (TajweedFormer in the browser). | Recitation checking costs no server CPU, however many people practise. |
+| **The check's per-chunk work is O(new audio), not O(take).** `StreamingCtcDecoder` decodes only each chunk's heads (never `chunk.decoded`, which re-decodes the whole take), the take asks for only `log_probs` and `conf`, and the judge reuses its DP tables. | A 10-minute take costs the main thread as little per chunk as the first second, so slow phones keep up instead of falling further behind. |
+| **Pages are cross-origin isolated** (COOP `same-origin` + COEP `credentialless`, `CROSS_ORIGIN_ISOLATION=off` drops them) and the SDK runs with `threads: 'auto'`. | The model uses several cores on Chrome/Firefox phones with 4+ cores; Safari ignores `credentialless` and stays on one thread. |
+| **Each phone learns its own speed** (`device-profile.ts`: EWMA of p95 lag ÷ chunk length, in localStorage only). A slow phone gets the 480 ms context `c24_l72`. | Fewer engine calls and verdict updates per second where the CPU is short, with no server and no data leaving the device. |
+| **Tafseer loads when the sheet opens** (`/api/tafseer/{lang}/{slug}`, ranges, not one copy per ayah). | Surah pages carry no tafseer, so long surahs stay small; the route is CDN-cached like a static file. |
+| **The reader renders all ayat but paints only what's on screen** (`content-visibility: auto`), and each ayah row is memoised with primitive props. | Al-Baqarah's 286 rows cost layout only near the viewport; a recognised word, a bookmark or a play press re-renders one or two rows, not 286. |
+
+## Offline
+
+Reading works without internet, in two layers that live in Cache Storage
+(names in `src/lib/offline/cache-names.ts`, mirrored in `public/sw.js`):
+
+| Cache | Holds | Lifetime |
+| --- | --- | --- |
+| `noor-{version}-pages` | Home, surah list and all 114 surah pages in the reader's language | Replaced on each release, because the HTML points at that build's JS chunks |
+| `noor-data-v1` | The chosen translation, downloaded tafseer and recitation audio (with word timings) | Survives releases: the data does not depend on the code. Bump the suffix only if its format changes |
+
+- **The Quran downloads by itself.** `OfflinePackStarter` (in the locale
+  layout) runs when the page is idle, skips Data Saver and 2G, and fetches
+  two files at a time, so it never competes with what the reader is doing.
+- **Tafseer and audio are the reader's choice.** Settings → Offline & storage
+  shows each size first (`/api/offline/{locale}` for tafseer,
+  `public/quran/audio-sizes.json`, built by `pnpm data:audio-sizes`, for audio:
+  about 1.6 GB for the whole Quran, so audio is chosen per surah).
+- **Downloads are idempotent and resumable** (`runPack`): a URL already
+  cached is skipped, a failure doesn't stop the rest, and an interrupted job
+  continues on the next run. Running it twice is always safe.
+- **The service worker only reads; the page writes.** It answers downloaded
+  data from `noor-data-v1` (audio with proper `206` byte ranges, which Safari
+  needs) and otherwise lets requests go to the network untouched, so nothing
+  is cached that the reader didn't ask for.
+- **Navigation is network-first with a 3 s limit**, then the page on the
+  device: fresh when the network is good, instant when it's slow or gone.
+- The AI model is stored by Quran Lab's SDK on its own origin; Settings
+  shows its size and can delete it (`removeModels()`).
 
 ### What to add as traffic grows
 

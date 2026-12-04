@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Settings2 } from "lucide-react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,7 @@ function SurahStepLink({ slug, label, children }: { slug: string | null; label: 
 
 /**
  * Reader header (design): back on phones, the surah name with its Arabic
- * name and details, previous/next surah, and Aa for text settings. On wide
+ * name and details, previous/next surah, and a settings button for text settings. On wide
  * screens the side navigation replaces Back, and two toggles show or hide
  * the surah list and the practice panel. Language and theme live in the
  * side navigation and the Settings tab.
@@ -118,8 +118,8 @@ export function ReaderTopBar({
         </Button>
       )}
 
-      <Button variant="icon" size="icon" aria-label={text.reader.settings} onClick={onOpenSettings} className="text-sm">
-        Aa
+      <Button variant="icon" size="icon" aria-label={text.reader.settings} onClick={onOpenSettings}>
+        <Settings2 aria-hidden="true" className="size-[18px]" strokeWidth={2} />
       </Button>
     </header>
   );

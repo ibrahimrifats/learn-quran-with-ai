@@ -75,7 +75,46 @@
     "app": "App",
     "install": "Install Noor",
     "more": "More",
-    "storageNote": "Bookmarks and your reading position are stored on this device only."
+    "storageNote": "Bookmarks, your reading position and downloads are stored on this device only."
+  },
+  "downloads": {
+    "title": "Offline & storage",
+    "quran": "Quran in {language}",
+    "quranBody": "Downloads by itself in the background, so you can read without internet.",
+    "quranProgress": "{done} of {total} surahs",
+    "quranReady": "Ready offline",
+    "unsupported": "This browser can't keep the Quran for offline use.",
+    "tafseer": "Tafseer",
+    "tafseerNone": "No tafseer in your language yet.",
+    "audio": "Recitation audio",
+    "audioBody": "Mishary Alafasy · about {size} for the whole Quran",
+    "audioDownloadedCount": "{count} surahs downloaded",
+    "chooseSurahs": "Choose surahs",
+    "audioSheetBody": "Download only what you listen to. Downloaded ayat play without internet.",
+    "model": "AI recitation model",
+    "modelBody": "Used by Read with AI and Memorize.",
+    "modelNotDownloaded": "Downloads the first time you use Read with AI.",
+    "about": "≈ {size}",
+    "download": "Download",
+    "downloadAll": "Download all",
+    "delete": "Delete",
+    "deleteAll": "Delete all",
+    "cancel": "Cancel",
+    "stop": "Stop",
+    "close": "Close",
+    "downloading": "Downloading… {percent}%",
+    "downloaded": "Downloaded",
+    "partly": "{percent}% downloaded",
+    "failed": "Some files didn't download. Try again on a better connection.",
+    "storageUsed": "Using {used} of {quota} available on this device.",
+    "deleteTafseerTitle": "Delete downloaded tafseer?",
+    "deleteTafseerBody": "Tafseer won't open without internet anymore. You can download it again any time (≈ {size}).",
+    "deleteAudioTitle": "Delete downloaded audio?",
+    "deleteAudioBody": "Recitation will stream from the internet again and won't play offline. This frees about {size}.",
+    "deleteModelTitle": "Delete the AI model?",
+    "deleteModelBody": "Read with AI and Memorize stop working until the model downloads again (about 55 MB). Until then, practice needs internet.",
+    "downloadAllTitle": "Download all recitation audio?",
+    "downloadAllBody": "That's about {size}. Use Wi-Fi and make sure your device has space. You can keep reading while it downloads."
   },
   "install": {
     "title": "Install Noor",
@@ -248,6 +287,7 @@
     },
     "listening": "Listening…",
     "listeningSub": "Read aloud at your pace",
+    "catchingUp": "Catching up…",
     "finished": "Finished",
     "finishedRead": "You reached the end",
     "finishedAccuracy": "Accuracy {accuracy}%. Tap to try again",
@@ -354,6 +394,7 @@
     "translateHint": "Tip: use your browser's Translate option to read this in {language}.",
     "loading": "Loading tafseer…",
     "loadFailed": "Couldn't load the tafseer. Check your connection and try again.",
+    "retry": "Try again",
     "pageTitle": "{surah} {ref} · Tafseer",
     "backToSurah": "Back to {surah}",
     "previousAyah": "Previous ayah",
@@ -516,7 +557,7 @@
         "heading": "Without an account",
         "paragraphs": [
           "We don't collect personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
-          "The ayat you bookmark and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them."
+          "The ayat you bookmark and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
         ]
       },
       {

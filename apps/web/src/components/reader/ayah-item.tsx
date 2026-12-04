@@ -1,16 +1,15 @@
 import { BookOpen, Bookmark, Eye } from "lucide-react";
-import type { MouseEvent } from "react";
+import { memo, type MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
-import { useBookmarks } from "@/hooks/use-on-device-reading";
+import { useIsAyahSaved } from "@/hooks/use-on-device-reading";
 import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
-import { wordKey } from "@/lib/reader/session-stats";
+import { statusAt } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
-import type { WordStatus } from "@/types/pronunciation";
 import type { Ayah } from "@/types/quran";
 
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
@@ -28,7 +27,8 @@ interface AyahItemProps {
   surahName: string;
   mode: ReaderMode;
   view: ReaderView;
-  statusByWord: Map<string, WordStatus>;
+  /** This ayah's word statuses in the current take (see statusLinesByAyah); undefined before any is heard. */
+  statusLine: string | undefined;
   currentWordIndex: number | null;
   isRevealed: boolean;
   isPeeked: boolean;
@@ -36,7 +36,12 @@ interface AyahItemProps {
   onOpenTafseer: (ayahIndex: number) => void;
 }
 
-export function AyahItem({
+/**
+ * One ayah. Memoised, and every prop is either a primitive or kept stable by
+ * the reader, so in a 286-ayah surah a recognised word, a bookmark or a play
+ * press re-renders only the ayat it touches.
+ */
+export const AyahItem = memo(function AyahItem({
   ayah,
   ayahIndex,
   words,
@@ -45,7 +50,7 @@ export function AyahItem({
   surahName,
   mode,
   view,
-  statusByWord,
+  statusLine,
   currentWordIndex,
   isRevealed,
   isPeeked,
@@ -55,7 +60,7 @@ export function AyahItem({
   const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
   const recitingWordIndex = useRecitingWordIndex(reference);
-  const isSaved = useBookmarks().isSaved(surahNumber, ayah.number);
+  const isSaved = useIsAyahSaved(surahNumber, ayah.number);
   const isFlow = view === "flow";
   // "Hide Arabic" (a CSS setting) applies to reading only: AI practice and
   // memorizing need the Arabic on screen to follow the reciter's words.
@@ -78,7 +83,7 @@ export function AyahItem({
       id={`ayah-${ayah.number}`}
       data-ayah-index={ayahIndex}
       data-ayah-number={ayah.number}
-      className={cn(isFlow ? "inline" : "block scroll-mt-4 border-b border-line py-5 last:border-b-0 tablet:py-6")}
+      className={cn(isFlow ? "inline" : "ayah-row block scroll-mt-4 border-b border-line py-5 last:border-b-0 tablet:py-6")}
     >
       {!isFlow && (
         // Its own row with a fixed gap: waqf marks and harakat rise above the
@@ -104,13 +109,13 @@ export function AyahItem({
             isFlow
               ? "inline rounded-lg hover:glass-hover"
               : cn(
-                  "-mx-3 rounded-2xl px-3 pb-2 text-right leading-[2.1] hover:glass-hover",
+                  "-mx-3 rounded-2xl px-3 pb-2 text-right hover:glass-hover",
                   layoutClasses.reader.ayahArabic,
                 ),
           )}
         >
           {words.map((word, wordIndex) => {
-            const status = statusByWord.get(wordKey(ayahIndex, wordIndex));
+            const status = statusAt(statusLine, wordIndex);
             const isDone = status !== undefined;
             const isHidden = mode === "memorize" && !isRevealed && (!isDone || status === "skipped");
 
@@ -134,7 +139,7 @@ export function AyahItem({
       {!isFlow && (
         <p
           dir="auto"
-          className={cn("reader-translation mt-3 text-start leading-relaxed text-muted", layoutClasses.reader.translation)}
+          className={cn("reader-translation text-start leading-relaxed text-muted", layoutClasses.reader.translation)}
         >
           {ayah.translation}
         </p>
@@ -185,4 +190,4 @@ export function AyahItem({
       )}
     </div>
   );
-}
+});

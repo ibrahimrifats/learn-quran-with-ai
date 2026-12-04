@@ -4,6 +4,7 @@ import { locale as getLocale } from "next/root-params";
 
 import { FeedbackHost } from "@/components/feedback/feedback-host";
 import { LocaleProvider } from "@/components/navigation/locale-link";
+import { OfflinePackStarter } from "@/components/offline/offline-pack-starter";
 import { LastSeenTracker } from "@/components/profile/last-seen-tracker";
 import { ProfileDetailsPrompt } from "@/components/profile/profile-details-prompt";
 import { LanguageProvider } from "@/components/providers/language-provider";
@@ -82,6 +83,8 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
             <LastSeenTracker />
             <ProfileDetailsPrompt />
             <FeedbackHost />
+            {/* Caches the whole Quran in this language for offline reading, when the page is idle. */}
+            <OfflinePackStarter />
           </UiTextProvider>
         </LocaleProvider>
         <ServiceWorkerRegister />

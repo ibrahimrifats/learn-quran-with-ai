@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight, Download, Globe, MessageSquare, Moon, Type } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 
 import { AuthButton } from "@/components/auth/auth-button";
@@ -16,6 +17,11 @@ import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback/engagement";
 import { applyTheme, type Theme } from "@/lib/theme";
 
 const iconClass = "size-5";
+
+// Browser-only (Cache Storage, the AI SDK) and below the fold: its code loads after the page.
+const OfflineSettings = dynamic(() => import("./offline/offline-settings").then((module) => module.OfflineSettings), {
+  ssr: false,
+});
 
 /**
  * The Settings tab's interactive groups. Every control reuses the one the
@@ -64,6 +70,8 @@ export function SettingsList() {
           onClick={() => setIsTextSheetOpen(true)}
         />
       </ListGroup>
+
+      <OfflineSettings />
 
       <ListGroup title={t.account}>
         <ListItemRow>

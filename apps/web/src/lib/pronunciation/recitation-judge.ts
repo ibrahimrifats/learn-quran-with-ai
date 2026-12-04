@@ -1,7 +1,7 @@
 import type { WordResult, WordStatus } from "@/types/pronunciation";
 
 import type { ExpectedRecitation, ExpectedWord } from "./expected-recitation";
-import { alignToExpected, type SequenceAlignment } from "./sequence-alignment";
+import { alignToExpected, createAlignmentScratch, type SequenceAlignment } from "./sequence-alignment";
 
 /** A sound the model heard, already stripped of blanks and word bars. */
 export interface HeardToken {
@@ -19,10 +19,16 @@ export interface JudgeSettings {
 }
 
 export interface HeardUpdate {
-  /** Every heard sound of the take so far, in order. */
+  /** The heard sounds of the take so far, in order, from sound number `offset` on. */
   tokens: HeardToken[];
 
-  /** How many leading tokens the model will no longer change. */
+  /**
+   * Sounds before this were already used up and forgotten by the decoder, so
+   * memory stays bounded. Never more than `consumedTokenCount`. Default 0.
+   */
+  offset?: number;
+
+  /** How many leading tokens of the take (counted from its start) the model will no longer change. */
   settledCount: number;
 
   isFinal: boolean;
@@ -42,6 +48,8 @@ export class RecitationJudge {
   private wordCursor = 0;
   private consumedTokens = 0;
   private previousWordEndMs: number | null = null;
+  /** The alignment's tables, reused across updates instead of about 1.2 MB of new garbage per chunk. */
+  private readonly scratch = createAlignmentScratch();
 
   constructor(
     private readonly expected: ExpectedRecitation,
@@ -56,12 +64,17 @@ export class RecitationJudge {
     return this.wordCursor;
   }
 
-  update({ tokens, settledCount, isFinal }: HeardUpdate): WordResult[] {
+  /** Sounds of the take already used by judged words (or dropped as noise): the decoder may forget them. */
+  get consumedTokenCount() {
+    return this.consumedTokens;
+  }
+
+  update({ tokens, offset = 0, settledCount, isFinal }: HeardUpdate): WordResult[] {
     if (this.isComplete) return [];
 
-    this.dropExcessPendingTokens(tokens.length);
+    this.dropExcessPendingTokens(offset + tokens.length);
 
-    const pending = tokens.slice(this.consumedTokens);
+    const pending = tokens.slice(Math.max(0, this.consumedTokens - offset));
     const settled = isFinal ? pending.length : Math.max(0, settledCount - this.consumedTokens);
 
     const windowEnd = Math.min(this.expected.units.length, this.unitCursor + this.settings.windowUnits);
@@ -70,6 +83,7 @@ export class RecitationJudge {
     const alignment = alignToExpected(
       pending.map((token) => token.id),
       window,
+      this.scratch,
     );
 
     const results: WordResult[] = [];

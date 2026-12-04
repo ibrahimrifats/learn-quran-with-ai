@@ -351,6 +351,19 @@
 }
 
 /*
+ * Long surahs (Al-Baqarah: 286 ayat) are rendered in full so find-in-page,
+ * anchors and the last-read tracker keep working, but the browser skips
+ * layout and paint for rows far off screen. "auto" remembers each row's
+ * real height once it has been seen, so the scrollbar stays steady.
+ */
+.ayah-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+  /* It also clips paint to the row; the Arabic hover tint bleeds 12px (-mx-3). */
+  overflow-clip-margin: 16px;
+}
+
+/*
  * Phone tab bar height, so content and the reader's mic dock sit above it.
  * In Read with AI and Memorize the floating mic bar takes the tab bar's
  * place (data-reader-practising is set by the reader).

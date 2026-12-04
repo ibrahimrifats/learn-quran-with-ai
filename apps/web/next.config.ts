@@ -1,6 +1,23 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+/**
+ * Cross-origin isolation gives the page SharedArrayBuffer, which the
+ * recitation model's multi-threaded engine needs (`threads: 'auto'`). It is on
+ * every page, not just the reader, because client-side navigation keeps the
+ * headers of the first page loaded. `credentialless` (not `require-corp`) keeps
+ * no-cors loads such as EveryAyah audio working, sent without cookies; Safari
+ * ignores it and simply stays on one thread. CROSS_ORIGIN_ISOLATION=off at
+ * build time removes both headers.
+ */
+const isolation = process.env.CROSS_ORIGIN_ISOLATION !== "off";
+const isolationHeaders = isolation
+  ? [
+      { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+      { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
+    ]
+  : [{ key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }];
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -21,7 +38,7 @@ const nextConfig: NextConfig = {
           // Nobody else may frame Noor (clickjacking).
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          ...isolationHeaders,
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
           // The mic is the product; camera, location and the rest are never used.
           { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=(), payment=(self)" },

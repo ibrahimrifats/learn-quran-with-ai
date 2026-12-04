@@ -38,6 +38,8 @@ export interface PronunciationSessionHandlers {
   onWord: (result: WordResult) => void;
   onEnd: () => void;
   onError: (reason: EngineErrorReason) => void;
+  /** The check fell well behind the reader (a slow phone), or caught up again. Optional. */
+  onCatchUp?: (isBehind: boolean) => void;
 }
 
 export interface PronunciationSessionOptions {
@@ -59,6 +61,12 @@ export interface PronunciationEngine {
 
   /** Downloads and opens the model. Rejects with a PronunciationEngineError. */
   prepare: (onProgress?: (fraction: number) => void) => Promise<void>;
+
+  /**
+   * Opens the model at an idle moment if it is already on the device, so the
+   * first tap does not wait for it. Never downloads, never fails. Optional.
+   */
+  prewarm?: () => void;
 
   start: (options: PronunciationSessionOptions, handlers: PronunciationSessionHandlers) => void;
 

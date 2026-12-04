@@ -20,20 +20,44 @@ const DIAGONAL = 0;
 const INSERT = 1;
 const DELETE = 2;
 
+/** The DP tables, kept by a caller that aligns again and again (the judge, every chunk). */
+export interface AlignmentScratch {
+  cost: Int32Array;
+  step: Uint8Array;
+}
+
+export function createAlignmentScratch(): AlignmentScratch {
+  return { cost: new Int32Array(0), step: new Uint8Array(0) };
+}
+
+/** Grows the tables only when a larger alignment needs it (doubling, so growth is amortised O(1)). */
+function tablesFor(cells: number, scratch?: AlignmentScratch): AlignmentScratch {
+  if (!scratch) return { cost: new Int32Array(cells), step: new Uint8Array(cells) };
+
+  if (scratch.cost.length < cells) {
+    const size = Math.max(cells, scratch.cost.length * 2);
+    scratch.cost = new Int32Array(size);
+    scratch.step = new Uint8Array(size);
+  }
+
+  return scratch;
+}
+
 /**
  * Semi-global edit-distance alignment (Needleman-Wunsch with unit costs).
  * Every heard sound must be placed, but only a prefix of the expected
  * sequence has to be covered: the learner is still reading the rest.
  *
  * Time and memory are O(heard × expected); callers keep both short with a
- * sliding window.
+ * sliding window. Pass `scratch` to reuse the tables between calls; every
+ * cell that is read is written first, so the result is the same.
  */
-export function alignToExpected(heard: number[], expected: number[]): SequenceAlignment {
+export function alignToExpected(heard: number[], expected: number[], scratch?: AlignmentScratch): SequenceAlignment {
   const rows = heard.length + 1;
   const columns = expected.length + 1;
 
-  const cost = new Int32Array(rows * columns);
-  const step = new Uint8Array(rows * columns);
+  const { cost, step } = tablesFor(rows * columns, scratch);
+  cost[0] = 0;
 
   for (let j = 1; j < columns; j += 1) {
     cost[j] = j;
