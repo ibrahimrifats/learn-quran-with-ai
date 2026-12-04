@@ -6,7 +6,14 @@ import { OpenFeedbackButton } from "@/components/feedback/open-feedback-button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useUiText } from "@/i18n/ui-text/client";
-import { ARABIC_FONTS, DEFAULT_READER_SETTINGS, FONT_SIZE_LIMITS, type ArabicFont } from "@/lib/reader/reader-settings";
+import { useScreenSize } from "@/hooks/use-screen-size";
+import {
+  ARABIC_FONTS,
+  DEFAULT_FONT_SIZES,
+  DEFAULT_READER_SETTINGS,
+  FONT_SIZE_LIMITS,
+  type ArabicFont,
+} from "@/lib/reader/reader-settings";
 import type { TranslationOption } from "@/lib/reader/translation-options";
 
 import { useReaderSettings } from "./reader-settings-context";
@@ -114,8 +121,10 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
   const translationOptions = useTranslationOptions(open);
   const t = text.settings;
 
-  const arabicSize = settings.arabicFontSize ?? FONT_SIZE_LIMITS.arabic.default;
-  const translationSize = settings.translationFontSize ?? FONT_SIZE_LIMITS.translation.default;
+  // Not chosen yet: show the size this screen really uses, not one fixed number.
+  const screenDefaults = DEFAULT_FONT_SIZES[useScreenSize()];
+  const arabicSize = settings.arabicFontSize ?? screenDefaults.arabic;
+  const translationSize = settings.translationFontSize ?? screenDefaults.translation;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

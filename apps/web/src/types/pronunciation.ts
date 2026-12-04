@@ -68,6 +68,9 @@ export interface PronunciationEngine {
    */
   prewarm?: () => void;
 
+  /** True when prepare() would finish at once (the model is already open). Optional. */
+  isReady?: () => boolean;
+
   start: (options: PronunciationSessionOptions, handlers: PronunciationSessionHandlers) => void;
 
   /** Ends the take gracefully: words still being judged are reported, then onEnd. */

@@ -2,11 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
 import { SITE_URL } from "@/config/site-url";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, withLocale } from "@/lib/locale-path";
 import { checkApiRequest } from "@/lib/security/api-guard";
 
 const LOCALES = SUPPORTED_LOCALE_CODES;
-
-const DEFAULT_LOCALE = "en";
 
 /** Only our own pages may call /api. Everything else gets a bare 403. */
 function guardApi(request: NextRequest) {
@@ -39,6 +38,23 @@ export function proxy(request: NextRequest) {
   }
 
   if (LOCALES.includes(firstSegment)) return NextResponse.next();
+
+  // A reader who picked a language (the switcher sets the cookie) opens the
+  // installed app at "/" and must land in that language, not English. Only
+  // unprefixed URLs are redirected, so a link to another language still works.
+  // Only real page loads: the offline downloader and RSC requests fetch exact
+  // URLs and must get exactly those pages back.
+  const preferred = request.cookies.get(LOCALE_COOKIE)?.value;
+  const isPageLoad = request.headers.get("sec-fetch-mode") === "navigate";
+  if (isPageLoad && preferred && preferred !== DEFAULT_LOCALE && LOCALES.includes(preferred)) {
+    const url = request.nextUrl.clone();
+    url.pathname = withLocale(preferred, pathname);
+    // 307 and no-store: the target depends on this reader's cookie, so no
+    // browser or CDN may remember it for anyone else.
+    const response = NextResponse.redirect(url, 307);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
 
   const url = request.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;

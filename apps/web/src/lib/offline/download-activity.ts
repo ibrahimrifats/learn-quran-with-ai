@@ -8,6 +8,8 @@ export type DownloadActivity = Partial<Record<DownloadKind, PackProgress>>;
 const listeners = new Set<() => void>();
 let activity: DownloadActivity = {};
 const controllers = new Map<DownloadKind, AbortController>();
+/** Settles when the running job of each kind has fully ended. */
+const finished = new Map<DownloadKind, Promise<unknown>>();
 
 function publish(next: DownloadActivity) {
   activity = next;
@@ -41,6 +43,10 @@ export const downloadActivity = {
     controllers.set(kind, controller);
     publish({ ...activity, [kind]: { done: 0, failed: 0, total: 0 } });
 
+    // Resolved only after the cleanup below, so replace() never sees a half-ended job.
+    let markFinished = () => {};
+    finished.set(kind, new Promise<void>((resolve) => (markFinished = resolve)));
+
     try {
       return await job({
         signal: controller.signal,
@@ -48,10 +54,23 @@ export const downloadActivity = {
       });
     } finally {
       controllers.delete(kind);
+      finished.delete(kind);
       const rest = { ...activity };
       delete rest[kind];
       publish(rest);
+      markFinished();
     }
+  },
+
+  /**
+   * Like run, but a job of this kind that is already running is stopped
+   * first and awaited, so the new one always starts. For the Quran pack: a
+   * new language makes the previous language's pack pointless.
+   */
+  async replace<T>(kind: DownloadKind, job: (options: { signal: AbortSignal; onProgress: (progress: PackProgress) => void }) => Promise<T>) {
+    controllers.get(kind)?.abort();
+    await finished.get(kind);
+    return downloadActivity.run(kind, job);
   },
 
   stop(kind: DownloadKind) {

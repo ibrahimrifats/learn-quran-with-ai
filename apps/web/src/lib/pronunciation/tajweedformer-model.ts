@@ -14,6 +14,8 @@ type ProgressListener = (fraction: number) => void;
  */
 let clientPromise: Promise<TajweedClient> | null = null;
 let modelPromise: Promise<TajweedModel> | null = null;
+/** Set once the model is open, so a tap can skip the "preparing" state entirely. */
+let isModelOpen = false;
 
 const progressListeners = new Set<ProgressListener>();
 
@@ -46,17 +48,40 @@ function getClient() {
   return clientPromise;
 }
 
+async function isModelStored(client: TajweedClient) {
+  try {
+    const { models } = await client.storage();
+    return models.some((model) => model.bytes > 0);
+  } catch {
+    return false;
+  }
+}
+
 async function openModel() {
   const client = await getClient();
 
-  try {
-    await client.prefetch({ onProgress: ({ bytesDone, bytesTotal }) => notifyProgress(bytesDone, bytesTotal) });
-  } catch {
-    // The download can fail offline even though a copy is already on the
-    // device; model() opens that copy, or reports the real problem.
+  // Already on the device: open it straight away. An app release never
+  // touches it (it lives on Quran Lab's origin), and the SDK fetches a new
+  // model version by itself in the background while online, so waiting on
+  // prefetch() here would only add a network round trip to every first tap.
+  if (!(await isModelStored(client))) {
+    // Progress 0 tells the UI this is the one-time download, not a quick open.
+    notifyProgress(0, 1);
+    try {
+      await client.prefetch({ onProgress: ({ bytesDone, bytesTotal }) => notifyProgress(bytesDone, bytesTotal) });
+    } catch {
+      // model() below downloads again or reports the real problem.
+    }
   }
 
-  return client.model();
+  const model = await client.model();
+  isModelOpen = true;
+  return model;
+}
+
+/** True when the model is open in this page: starting a take costs nothing. */
+export function isTajweedModelOpen() {
+  return isModelOpen;
 }
 
 /**
@@ -90,6 +115,7 @@ export async function tajweedModelBytes(): Promise<number | null> {
 export async function removeTajweedModel() {
   await (await getClient()).removeModels();
   modelPromise = null;
+  isModelOpen = false;
 }
 
 /**

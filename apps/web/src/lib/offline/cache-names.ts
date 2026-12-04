@@ -11,6 +11,10 @@
  */
 export const DATA_CACHE = "noor-data-v1";
 
+/** Small settings the worker must read itself (it cannot see cookies). */
+export const PREFS_CACHE = "noor-prefs-v1";
+export const LOCALE_PREF_PATH = "/__noor/locale";
+
 export function pageCacheName(appVersion: string) {
   return `noor-${appVersion}-pages`;
 }

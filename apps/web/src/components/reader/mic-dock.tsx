@@ -24,6 +24,9 @@ function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number 
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
+    // No download reported: the model is on the device and just opening
+    // (under a second), so no "setup" wording, only a short "Almost ready".
+    if (engineState.progress === null) return [text.mic.preparingOpening, text.mic.titles[mode][1]];
     return [text.mic.preparing, text.mic.preparingDetail(setupPercent)];
   }
 

@@ -78,13 +78,15 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
       <body className="flex min-h-full flex-col safe-area-y">
         <LocaleProvider locale={locale}>
           <UiTextProvider locale={locale} messages={messages}>
-            <LanguageProvider languages={languages}>{children}</LanguageProvider>
+            <LanguageProvider languages={languages}>
+              {children}
+              {/* Caches the whole Quran in this language for offline reading; asks first after a language switch. */}
+              <OfflinePackStarter />
+            </LanguageProvider>
             {/* Signed-in extras: render nothing for visitors, never shift the layout. */}
             <LastSeenTracker />
             <ProfileDetailsPrompt />
             <FeedbackHost />
-            {/* Caches the whole Quran in this language for offline reading, when the page is idle. */}
-            <OfflinePackStarter />
           </UiTextProvider>
         </LocaleProvider>
         <ServiceWorkerRegister />

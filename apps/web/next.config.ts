@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Keep pages the reader already opened in the in-memory client cache, so
+    // going back to a surah (or to the list) is instant instead of a new
+    // server round trip. Surah pages are the same for everyone and change at
+    // most daily, so minutes-old copies are safe; router.refresh() still
+    // fetches fresh data where a screen needs it.
+    staleTimes: { dynamic: 300, static: 1800 },
+  },
   // 153 MB of Quran JSON would blow the serverless size limit if traced into
   // server bundles. It is served from public/ (CDN) or NEXT_PUBLIC_QURAN_DATA_BASE_URL.
   outputFileTracingExcludes: {

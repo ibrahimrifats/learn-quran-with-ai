@@ -9,6 +9,7 @@
  *    frame, on Quran Lab's origin, which this worker cannot touch.
  *  - DATA_CACHE: what the reader downloaded (translations, tafseer, audio).
  *    It does not depend on the code, so an update never re-downloads it.
+ *  - PREFS_CACHE: the reader's chosen language, so the app opens in it.
  *
  * Cache names must match src/lib/offline/cache-names.ts.
  */
@@ -18,9 +19,18 @@ const DEFAULT_LOCALE_HOME = "/";
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const DATA_CACHE = "noor-data-v1";
+// The reader's chosen language, written by the page (locale-preference.ts).
+const PREFS_CACHE = "noor-prefs-v1";
+const LOCALE_PREF_PATH = "/__noor/locale";
 
-/** On a slow network, a page already on the device is shown after this long. */
-const NAVIGATION_TIMEOUT_MS = 3000;
+const DEFAULT_LOCALE = "en";
+// Must equal SUPPORTED_LOCALE_CODES (src/config/languages.ts); a unit test
+// checks it. Needed because "juz" and "bn" look alike: both are short words.
+const LOCALES = new Set([
+  "aa", "am", "ar", "as", "az", "bm", "bn", "bs", "ceb", "ckb", "de", "en", "es", "fa", "ff", "fr", "ha", "hi", "hr",
+  "id", "ja", "km", "kn", "ky", "ln", "lt", "mdh", "mk", "ml", "mos", "nl", "om", "pa", "ps", "pt", "rn", "rw", "si",
+  "so", "sq", "sr", "sv", "sw", "ta", "te", "tg", "th", "tl", "tr", "tw", "ug", "ur", "uz", "vi", "yo", "zh",
+]);
 
 const PRECACHE_URLS = [
   DEFAULT_LOCALE_HOME,
@@ -51,7 +61,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([PAGE_CACHE, ASSET_CACHE, DATA_CACHE]);
+  const keep = new Set([PAGE_CACHE, ASSET_CACHE, DATA_CACHE, PREFS_CACHE]);
 
   event.waitUntil(
     caches
@@ -77,10 +87,6 @@ function isShareablePage(response) {
   return !/\b(?:private|no-store)\b/i.test(cacheControl);
 }
 
-function timeout(ms) {
-  return new Promise((resolve) => setTimeout(() => resolve(null), ms));
-}
-
 async function cachedPage(cache, request) {
   // ignoreSearch: "?mode=ai" is read in the browser, so it is the same HTML.
   return (
@@ -89,7 +95,75 @@ async function cachedPage(cache, request) {
   );
 }
 
-async function networkFirst(request) {
+function localeOf(pathname) {
+  const first = pathname.split("/")[1] ?? "";
+  return LOCALES.has(first) ? first : null;
+}
+
+async function preferredLocale() {
+  try {
+    const stored = await (await caches.open(PREFS_CACHE)).match(LOCALE_PREF_PATH);
+    const locale = stored ? (await stored.text()).trim() : "";
+    return LOCALES.has(locale) && locale !== DEFAULT_LOCALE ? locale : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The same rule as proxy.ts, here so it also holds offline and before the
+ * cached English page could be shown: an unprefixed URL ("/", the app
+ * shortcuts) opens in the reader's chosen language.
+ */
+async function localeRedirect(url) {
+  if (localeOf(url.pathname) || /\.[a-z0-9]+$/i.test(url.pathname)) return null;
+
+  const locale = await preferredLocale();
+  if (!locale) return null;
+
+  const path = url.pathname === "/" ? "" : url.pathname;
+  return Response.redirect(`${url.origin}/${locale}${path}${url.search}`, 302);
+}
+
+/** A plain page with no app code, so it can never disagree with its URL. */
+function offlinePage() {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Noor</title></head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f5f5f7;font-family:system-ui,sans-serif;text-align:center">
+<main style="padding:24px;max-width:420px"><h1 style="font-size:22px;margin:0 0 8px">You're offline</h1>
+<p style="opacity:.7;line-height:1.5;margin:0 0 20px">This page isn't on your device yet. Connect to the internet, or download the Quran in Settings › Offline.</p>
+<a href="" style="display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid #333;color:inherit;text-decoration:none">Try again</a></main></body></html>`;
+  return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+/**
+ * Offline and this page was never downloaded. Go to the home page of the
+ * same language when it is on the device, else show the offline page.
+ *
+ * Never answer with another page's HTML at this URL (the old fallback served
+ * the English home at /bn/...): Next.js then hydrates a page that does not
+ * match its address, which showed the "Something went wrong" screen.
+ */
+async function offlineFallback(cache, url) {
+  const locale = localeOf(url.pathname);
+  const home = locale ? `/${locale}` : DEFAULT_LOCALE_HOME;
+
+  if (url.pathname !== home && (await cache.match(home, { ignoreVary: true }))) {
+    return Response.redirect(`${url.origin}${home}`, 302);
+  }
+  return offlinePage();
+}
+
+/**
+ * Stale-while-revalidate, like an installed app: a page on the device opens
+ * at once, with no wait for the network, and the network refreshes the copy
+ * in the background for next time. The page cache belongs to this app
+ * version, so the HTML always matches the JS chunks of this build.
+ */
+async function navigation(event, url) {
+  const redirect = await localeRedirect(url);
+  if (redirect) return redirect;
+
+  const { request } = event;
   const cache = await caches.open(PAGE_CACHE);
 
   const network = fetch(request).then((response) => {
@@ -97,20 +171,16 @@ async function networkFirst(request) {
     return response;
   });
 
-  try {
-    // Fresh HTML when the network answers in time; otherwise the copy on the
-    // device, while the network keeps going and refreshes the cache.
-    const first = await Promise.race([network, timeout(NAVIGATION_TIMEOUT_MS)]);
-    if (first) return first;
+  const cached = await cachedPage(cache, request);
+  if (cached) {
+    event.waitUntil(network.catch(() => {}));
+    return cached;
+  }
 
-    const cached = await cachedPage(cache, request);
-    if (cached) {
-      network.catch(() => {});
-      return cached;
-    }
+  try {
     return await network;
   } catch {
-    return (await cachedPage(cache, request)) ?? (await cache.match(DEFAULT_LOCALE_HOME)) ?? Response.error();
+    return offlineFallback(cache, url);
   }
 }
 
@@ -211,7 +281,7 @@ self.addEventListener("fetch", (event) => {
   if (ADMIN_PATH_PATTERN.test(url.pathname)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request));
+    event.respondWith(navigation(event, url));
     return;
   }
 

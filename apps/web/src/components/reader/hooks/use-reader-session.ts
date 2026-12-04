@@ -67,10 +67,12 @@ export function useReaderSession({
 
   useEffect(() => () => engine.cancel(), [engine]);
 
-  // Practice and memorize use the model, so open it while the reader looks at the page.
+  // Open the model while the reader looks at the page, in every mode: a
+  // reader in "Follow along" often switches to Read with AI next. prewarm()
+  // only opens a model that is already on the device; it never downloads.
   useEffect(() => {
-    if (mode !== "read") engine.prewarm?.();
-  }, [engine, mode]);
+    engine.prewarm?.();
+  }, [engine]);
 
   const handleEngineError = useCallback((reason: EngineErrorReason) => {
     setIsListening(false);
@@ -85,6 +87,12 @@ export function useReaderSession({
   }, []);
 
   const prepareEngine = useCallback(() => {
+    // Model already open (an earlier page or the prewarm): no "preparing" flash.
+    if (engine.isReady?.()) {
+      setEngineState((current) => (current.status === "ready" ? current : { status: "ready" }));
+      return Promise.resolve(true);
+    }
+
     preparingRef.current ??= engine
       .prepare((progress) => setEngineState({ status: "loading", progress }))
       .then(() => {

@@ -119,6 +119,7 @@ export function buildUiText(messages: Messages, locale: string) {
       deleteTafseerBody: (size: string) => format(m.downloads.deleteTafseerBody, { size }),
       deleteAudioBody: (size: string) => format(m.downloads.deleteAudioBody, { size }),
       downloadAllBody: (size: string) => format(m.downloads.downloadAllBody, { size }),
+      languagePromptTitle: (language: string) => format(m.downloads.languagePromptTitle, { language }),
     },
 
     privacy: {

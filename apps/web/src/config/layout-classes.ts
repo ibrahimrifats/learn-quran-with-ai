@@ -84,10 +84,12 @@ export const layoutClasses = {
     page: "pt-2 pb-3 tablet:pb-5",
     // Line height is generous because harakat and waqf marks rise above and
     // below the letters: at 2.1 wrapped lines of one ayah touched each other.
-    ayahArabic: "text-[30px] leading-[2.6] tablet:text-4xl desktop:text-[42px]",
-    flowArabic: "text-[30px] leading-[2.7] tablet:text-[34px] desktop:text-[40px]",
+    // Default sizes per screen: phone 24/14, tablet 28/15, desktop 32/16
+    // (Arabic/translation). Keep in step with DEFAULT_FONT_SIZES in reader-settings.ts.
+    ayahArabic: "text-[24px] leading-[2.6] tablet:text-[28px] desktop:text-[32px]",
+    flowArabic: "text-[24px] leading-[2.7] tablet:text-[28px] desktop:text-[32px]",
     // A clear gap below the Arabic: its tall line box still lets descending harakat crowd the translation.
-    translation: "mt-5 text-[15px] tablet:mt-6 tablet:text-base",
+    translation: "mt-5 text-[14px] tablet:mt-6 tablet:text-[15px] desktop:text-base",
     bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
     // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
     ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",

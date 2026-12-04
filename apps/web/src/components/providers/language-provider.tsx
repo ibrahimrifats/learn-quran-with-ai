@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { LOCALE_COOKIE, replaceLocaleInPath } from "@/lib/locale-path";
+import { rememberLocaleForWorker } from "@/lib/offline/locale-preference";
 import type { Language } from "@/types/language";
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
@@ -35,11 +36,21 @@ export function LanguageProvider({ languages, children }: LanguageProviderProps)
 
       const { pathname, search, hash } = window.location;
       const knownLocales = languages.map((language) => language.code);
+      const target = `${replaceLocaleInPath(pathname, code, knownLocales)}${search}${hash}`;
 
-      router.push(`${replaceLocaleInPath(pathname, code, knownLocales)}${search}${hash}`);
+      // The worker must know the new language before the page changes, or it
+      // could send "/" back to the previous one (see sw.js, localeRedirect).
+      void rememberLocaleForWorker(code).finally(() => router.push(target));
     },
     [languages, router],
   );
+
+  // Readers who chose a language before the worker learned it from Cache
+  // Storage: copy the cookie over once per load (a few bytes, no network).
+  useEffect(() => {
+    const saved = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
+    if (saved) void rememberLocaleForWorker(decodeURIComponent(saved));
+  }, []);
 
   const value = useMemo<LanguageContextValue>(() => {
     const currentLanguage =

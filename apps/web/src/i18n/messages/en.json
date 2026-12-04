@@ -114,7 +114,10 @@
     "deleteModelTitle": "Delete the AI model?",
     "deleteModelBody": "Read with AI and Memorize stop working until the model downloads again (about 55 MB). Until then, practice needs internet.",
     "downloadAllTitle": "Download all recitation audio?",
-    "downloadAllBody": "That's about {size}. Use Wi-Fi and make sure your device has space. You can keep reading while it downloads."
+    "downloadAllBody": "That's about {size}. Use Wi-Fi and make sure your device has space. You can keep reading while it downloads.",
+    "languagePromptTitle": "Download the Quran in {language}?",
+    "languagePromptBody": "All 114 surahs with this translation, kept on your device. Pages open instantly and work without internet. If you skip it, pages load from the internet.",
+    "notNow": "Not now"
   },
   "install": {
     "title": "Install Noor",

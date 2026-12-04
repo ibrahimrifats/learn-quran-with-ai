@@ -19,9 +19,22 @@ export const ARABIC_FONTS = ["amiri-quran", "amiri"] as const;
 export type ArabicFont = (typeof ARABIC_FONTS)[number];
 
 export const FONT_SIZE_LIMITS = {
-  arabic: { min: 20, max: 56, default: 34 },
-  translation: { min: 13, max: 26, default: 16 },
+  arabic: { min: 20, max: 56 },
+  translation: { min: 13, max: 26 },
 } as const;
+
+export type ScreenSize = "phone" | "tablet" | "desktop";
+
+/**
+ * The size each screen gets while the reader has not picked one (null in
+ * the cookie). The CSS classes in layoutClasses.reader set the same values;
+ * this copy is only what the settings slider shows.
+ */
+export const DEFAULT_FONT_SIZES: Record<ScreenSize, { arabic: number; translation: number }> = {
+  phone: { arabic: 24, translation: 14 },
+  tablet: { arabic: 28, translation: 15 },
+  desktop: { arabic: 32, translation: 16 },
+};
 
 const settingsSchema = z.object({
   /** Side panels; hiding both gives a clean, distraction-free page. */

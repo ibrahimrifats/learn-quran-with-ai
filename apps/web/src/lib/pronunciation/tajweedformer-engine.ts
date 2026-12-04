@@ -21,7 +21,7 @@ import { queryMicrophonePermission, requestMicrophonePermission } from "./microp
 import { RecitationJudge, type HeardUpdate } from "./recitation-judge";
 import { StreamingCtcDecoder } from "./streaming-ctc-decoder";
 import { TakeMetrics } from "./take-metrics";
-import { loadTajweedModel, prewarmTajweedModel } from "./tajweedformer-model";
+import { isTajweedModelOpen, loadTajweedModel, prewarmTajweedModel } from "./tajweedformer-model";
 
 type TakeState = "running" | "stopping" | "cancelled";
 
@@ -50,6 +50,7 @@ export function createTajweedFormerEngine(): PronunciationEngine {
     },
 
     prewarm: prewarmTajweedModel,
+    isReady: isTajweedModelOpen,
 
     start: (options, handlers) => {
       activeTake?.cancel();
