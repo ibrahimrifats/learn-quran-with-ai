@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { locale as getLocale } from "next/root-params";
 
-import { HeroSection } from "@/components/home/hero-section";
-import { SURAH_LIST_ANCHOR_ID } from "@/components/home/hero-search-form";
 import { SurahBrowser } from "@/components/home/surah-browser/surah-browser";
-import { SurahSearchProvider } from "@/components/home/surah-search-context";
-import { OfflineBanner } from "@/components/layout/offline-banner";
-import { SiteFooter } from "@/components/layout/site-footer";
+import { HeroSection, SURAH_LIST_ANCHOR_ID } from "@/components/home/hero-section";
+import { AppShell } from "@/components/layout/app-shell";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
@@ -40,22 +37,16 @@ export default async function HomePage() {
   );
 
   return (
-    <SurahSearchProvider>
+    <AppShell current="home" flush>
       <JsonLd data={structuredData} />
-      <OfflineBanner message={text.offline.home} />
 
-      <SiteHeader />
+      <HeroSection>
+        <SiteHeader />
+      </HeroSection>
 
-      <HeroSection />
-
-      <main
-        id={SURAH_LIST_ANCHOR_ID}
-        className={cn(layoutClasses.pageContainer, "scroll-mt-4 pt-6 pb-[72px]")}
-      >
+      <main id={SURAH_LIST_ANCHOR_ID} className={cn(layoutClasses.appPage, "flex scroll-mt-4 flex-col gap-4 pt-2 pb-10")}>
         <SurahBrowser surahs={surahs} />
       </main>
-
-      <SiteFooter />
-    </SurahSearchProvider>
+    </AppShell>
   );
 }

@@ -20,13 +20,17 @@ function subscribe(onChange: () => void) {
  * and the icon is chosen with CSS (`dark:`), so server HTML and the first
  * browser render always match (no hydration mismatch).
  */
-export function ThemeToggle({ className }: { className?: string }) {
-  const text = useUiText();
-  const isDark = useSyncExternalStore(
+export function useIsDarkTheme() {
+  return useSyncExternalStore(
     subscribe,
     () => currentTheme() === "dark",
     () => false,
   );
+}
+
+export function ThemeToggle({ className }: { className?: string }) {
+  const text = useUiText();
+  const isDark = useIsDarkTheme();
 
   return (
     <Button

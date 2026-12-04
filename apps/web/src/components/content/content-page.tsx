@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 import { layoutClasses } from "@/config/layout-classes";
+import { routes } from "@/config/site-navigation";
+import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 interface ContentPageProps {
@@ -12,24 +14,20 @@ interface ContentPageProps {
 }
 
 /**
- * Shared frame for text pages (FAQ, privacy policy, later about/terms):
- * header, a readable column (~70 characters per line), footer.
+ * Shared frame for text pages (FAQ, privacy policy, later about/terms).
+ * They are reached from Settings › More, so that tab is marked current.
  */
-export function ContentPage({ title, subtitle, children }: ContentPageProps) {
+export async function ContentPage({ title, subtitle, children }: ContentPageProps) {
+  const text = await getServerUiText();
+
   return (
-    <>
-      <SiteHeader />
-
-      <main className={cn(layoutClasses.pageContainer, "flex-1 pt-8 pb-20 tablet:pt-12")}>
-        <article className={cn("mx-auto", layoutClasses.content.column)}>
-          <h1 className="font-heading text-[32px] leading-tight font-bold tracking-[-0.02em] tablet:text-[40px]">{title}</h1>
-          {subtitle && <p className="mt-3 text-base leading-relaxed text-muted">{subtitle}</p>}
-
-          <div className="mt-10">{children}</div>
+    <AppShell current="settings">
+      <main className={cn(layoutClasses.appPage, "flex-1 pb-16")}>
+        <article>
+          <PageHeader title={title} subtitle={subtitle} back={{ href: routes.settings, label: text.tabs.settings }} />
+          <div className="mt-8">{children}</div>
         </article>
       </main>
-
-      <SiteFooter />
-    </>
+    </AppShell>
   );
 }

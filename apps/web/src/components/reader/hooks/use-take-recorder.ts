@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { TakeRecording } from "@/lib/reader/take-clips";
+import { RECORDING_SAMPLE_RATE, encodeWav } from "@/lib/reader/wav-encoder";
 
 interface ActiveRecording {
   /** Recordings started before the last clear() are thrown away when they stop. */
@@ -19,6 +20,36 @@ const VOICE_CONSTRAINTS: MediaTrackConstraints = { echoCancellation: false, nois
 
 const stopTracks = (stream: MediaStream | null) => stream?.getTracks().forEach((track) => track.stop());
 
+/** Some browsers refuse the voice constraints on a second stream; plain audio still records. */
+async function openMicrophone() {
+  try {
+    return await navigator.mediaDevices.getUserMedia({ audio: VOICE_CONSTRAINTS });
+  } catch {
+    return navigator.mediaDevices.getUserMedia({ audio: true });
+  }
+}
+
+/**
+ * The recording as WAV, so every browser can seek in it (see encodeWav), with
+ * its real length. Falls back to the original file if it cannot be decoded.
+ */
+async function toSeekableRecording(blob: Blob, fallbackSeconds: number) {
+  if (typeof OfflineAudioContext === "undefined") return { blob, durationSeconds: fallbackSeconds };
+
+  try {
+    const context = new OfflineAudioContext(1, 1, RECORDING_SAMPLE_RATE);
+    const audio = await context.decodeAudioData(await blob.arrayBuffer());
+    const channels = Array.from({ length: audio.numberOfChannels }, (_, index) => audio.getChannelData(index));
+
+    return {
+      blob: new Blob([encodeWav(channels, audio.sampleRate)], { type: "audio/wav" }),
+      durationSeconds: audio.duration,
+    };
+  } catch {
+    return { blob, durationSeconds: fallbackSeconds };
+  }
+}
+
 /**
  * Records the learner's voice while they practise, beside the AI model's own
  * microphone stream (which stays inside the model's frame).
@@ -32,6 +63,8 @@ const stopTracks = (stream: MediaStream | null) => stream?.getTracks().forEach((
 export function useTakeRecorder() {
   const [recordings, setRecordings] = useState<TakeRecording[]>([]);
   const [isUnavailable, setIsUnavailable] = useState(false);
+  // The live microphone stream while recording, for the level meter.
+  const [liveStream, setLiveStream] = useState<MediaStream | null>(null);
 
   const activeRef = useRef<ActiveRecording | null>(null);
   const generationRef = useRef(0);
@@ -56,7 +89,7 @@ export function useTakeRecorder() {
     activeRef.current = active;
 
     try {
-      active.stream = await navigator.mediaDevices.getUserMedia({ audio: VOICE_CONSTRAINTS });
+      active.stream = await openMicrophone();
     } catch {
       if (activeRef.current === active) activeRef.current = null;
       setIsUnavailable(true);
@@ -77,19 +110,26 @@ export function useTakeRecorder() {
       if (event.data.size > 0) chunks.push(event.data);
     };
 
-    recorder.onstop = () => {
+    recorder.onstop = async () => {
       stopTracks(active.stream);
       if (active.generation !== generationRef.current || chunks.length === 0) return;
 
-      const url = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
-      urlsRef.current.push(url);
+      const measuredSeconds = Math.max(0, (active.stoppedAt - active.startedAt) / 1000);
+      const { blob, durationSeconds } = await toSeekableRecording(
+        new Blob(chunks, { type: recorder.mimeType }),
+        measuredSeconds,
+      );
+      // Start over may have run while the file was converting.
+      if (active.generation !== generationRef.current) return;
 
-      const durationSeconds = Math.max(0, (active.stoppedAt - active.startedAt) / 1000);
+      const url = URL.createObjectURL(blob);
+      urlsRef.current.push(url);
       setRecordings((previous) => [...previous, { url, startedAt: active.startedAt, durationSeconds }]);
     };
 
     recorder.start(1000);
     active.startedAt = performance.now();
+    setLiveStream(active.stream);
     setIsUnavailable(false);
   }, []);
 
@@ -99,6 +139,7 @@ export function useTakeRecorder() {
 
     activeRef.current = null;
     active.stoppedAt = performance.now();
+    setLiveStream(null);
 
     if (active.recorder && active.recorder.state !== "inactive") active.recorder.stop();
     else active.isCancelled = true;
@@ -125,5 +166,5 @@ export function useTakeRecorder() {
     [],
   );
 
-  return { recordings, isUnavailable, start, stop, clear };
+  return { recordings, isUnavailable, liveStream, start, stop, clear };
 }

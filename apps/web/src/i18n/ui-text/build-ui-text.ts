@@ -28,6 +28,24 @@ export function buildUiText(messages: Messages, locale: string) {
       change: (name: string) => format(m.language.change, { name }),
     },
 
+    home: {
+      ...m.home,
+      position: (surah: string, ayah: number) => format(m.home.position, { surah, ayah }),
+      allSurahsSummary: (total: number, meccan: number, medinan: number) =>
+        format(m.home.allSurahsSummary, { total, meccan, medinan }),
+    },
+
+    practice: {
+      ...m.practice,
+      quickStart: (surah: string) => format(m.practice.quickStart, { surah }),
+    },
+
+    saved: {
+      ...m.saved,
+      remove: (ref: string) => format(m.saved.remove, { ref }),
+      count: (count: number) => format(m.saved.count, { count }),
+    },
+
     surahs: {
       ...m.surahs,
       startReadingLabel: (name: string) => format(m.surahs.startReadingLabel, { name }),
@@ -55,6 +73,8 @@ export function buildUiText(messages: Messages, locale: string) {
       playAyah: (ref: string) => format(m.reader.playAyah, { ref }),
       stopAyah: (ref: string) => format(m.reader.stopAyah, { ref }),
       ayahOptions: (ref: string) => format(m.reader.ayahOptions, { ref }),
+      grammarLabel: (ref: string) => format(m.reader.grammarLabel, { ref }),
+      tadabburLabel: (ref: string) => format(m.reader.tadabburLabel, { ref }),
       translationCredit: (source: string) => format(m.reader.translationCredit, { source }),
     },
 

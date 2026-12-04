@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -14,7 +15,8 @@ import { SUPPORTED_LOCALE_CODES } from "../../config/languages";
  * objects without "other".
  */
 
-const MESSAGES_DIR = path.dirname(new URL(import.meta.url).pathname);
+// fileURLToPath, not URL.pathname: on Windows the pathname is "/E:/…", which breaks the path.
+const MESSAGES_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PLURAL_CATEGORIES = new Set(["zero", "one", "two", "few", "many", "other"]);
 
 type Json = string | Json[] | { [key: string]: Json };

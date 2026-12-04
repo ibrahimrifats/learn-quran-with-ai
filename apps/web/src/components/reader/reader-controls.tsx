@@ -2,20 +2,13 @@ import { Check, Minus, X } from "lucide-react";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useUiText } from "@/i18n/ui-text/client";
-import {
-  ONLINE_ONLY_MODES,
-  READER_MODES,
-  READER_VIEWS,
-  type ReaderMode,
-  type ReaderView,
-} from "@/lib/reader/reader-types";
+import { READER_MODES, READER_VIEWS, type ReaderMode, type ReaderView } from "@/lib/reader/reader-types";
 import type { SessionStats } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
 
 interface ReaderControlsProps {
   mode: ReaderMode;
   view: ReaderView;
-  isOffline: boolean;
   stats: SessionStats;
   onModeChange: (mode: ReaderMode) => void;
   onViewChange: (view: ReaderView) => void;
@@ -23,7 +16,7 @@ interface ReaderControlsProps {
 
 const legendPill = "glass inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold tabular-nums";
 
-export function ReaderControls({ mode, view, isOffline, stats, onModeChange, onViewChange }: ReaderControlsProps) {
+export function ReaderControls({ mode, view, stats, onModeChange, onViewChange }: ReaderControlsProps) {
   const text = useUiText();
   const isChecking = mode !== "read";
 
@@ -31,7 +24,6 @@ export function ReaderControls({ mode, view, isOffline, stats, onModeChange, onV
     value,
     label: text.reader.modes[value],
     highlight: value === "ai",
-    disabled: isOffline && ONLINE_ONLY_MODES.includes(value),
   }));
 
   const viewOptions = READER_VIEWS.map((value) => ({
@@ -41,13 +33,15 @@ export function ReaderControls({ mode, view, isOffline, stats, onModeChange, onV
 
   return (
     <>
-      <div className="flex flex-col items-stretch justify-between gap-x-4 gap-y-2.5 pt-1 pb-5 tablet:flex-row tablet:flex-wrap tablet:items-center">
+      {/* Design: the reading mode is a full-width segmented control under the title. */}
+      <div className="flex items-center gap-2 pb-4">
         <SegmentedControl
           label={text.reader.modeLabel}
           options={modeOptions}
           value={mode}
           onChange={onModeChange}
-          className="max-tablet:flex max-tablet:*:flex-1 max-tablet:*:px-1.5"
+          stretch
+          className="min-w-0 flex-1 *:px-1.5"
         />
 
         <SegmentedControl
@@ -55,9 +49,19 @@ export function ReaderControls({ mode, view, isOffline, stats, onModeChange, onV
           options={viewOptions}
           value={view}
           onChange={onViewChange}
-          className="max-tablet:flex max-tablet:*:flex-1 max-tablet:*:px-1.5"
+          className="shrink-0 max-tablet:hidden"
         />
       </div>
+
+      {/* Phones: List / Flow on its own row, so the three modes keep their width. */}
+      <SegmentedControl
+        label={text.reader.viewLabel}
+        options={viewOptions}
+        value={view}
+        onChange={onViewChange}
+        stretch
+        className="mb-4 tablet:hidden"
+      />
 
       {/* Word counts only while the AI checks words; Read mode shows nothing here. */}
       {isChecking && (

@@ -19,13 +19,89 @@
     "installLabel": "Install app",
     "mainLabel": "Main"
   },
+  "home": {
+    "title": "Quran",
+    "continueReading": "Continue reading",
+    "startHere": "Start reading",
+    "position": "{surah} · Ayah {ayah}",
+    "resume": "Resume",
+    "allSurahsSummary": "{total} surahs · {meccan} Meccan · {medinan} Medinan"
+  },
+  "tabs": {
+    "home": "Home",
+    "learn": "Learn",
+    "practice": "Practice",
+    "saved": "Saved",
+    "settings": "Settings"
+  },
+  "learn": {
+    "subtitle": "Short lessons to read the Quran with confidence.",
+    "comingSoon": "Coming soon",
+    "lessonsTitle": "Lessons",
+    "lessons": {
+      "letters": { "title": "Arabic letters", "body": "Shapes and sounds of the 28 letters" },
+      "tajweed": { "title": "Tajweed basics", "body": "Rules for clear, correct recitation" },
+      "vocabulary": { "title": "Quran vocabulary", "body": "The most frequent words, one by one" },
+      "grammar": { "title": "Grammar", "body": "How the words of an ayah fit together" }
+    },
+    "practiceHint": "Until then, practise any surah with the AI."
+  },
+  "practice": {
+    "subtitle": "Recite and let the AI follow along, on your device.",
+    "quickStart": "Start with {surah}",
+    "modesTitle": "Ways to practise",
+    "readWithAiBody": "Recite aloud; each word turns green or red.",
+    "memorizeTitle": "Memorize",
+    "memorizeBody": "The words stay hidden until you recite them.",
+    "chooseSurah": "Choose a surah",
+    "privacyNote": "Your recitation is analysed on this device and not sent to Noor's servers."
+  },
+  "saved": {
+    "subtitle": "Ayat you saved on this device.",
+    "emptyTitle": "Nothing saved yet",
+    "emptyBody": "Tap the bookmark on any ayah to save it.",
+    "remove": "Remove {ref}",
+    "count": "{count} saved"
+  },
+  "settingsPage": {
+    "general": "General",
+    "language": "Language",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "readingText": "Reading text",
+    "readingTextBody": "Translation, fonts and sizes",
+    "account": "Account",
+    "app": "App",
+    "install": "Install Noor",
+    "more": "More",
+    "storageNote": "Bookmarks and your reading position are stored on this device only."
+  },
   "install": {
     "title": "Install Noor",
-    "body": "Add Noor to your device to open it like an app and keep reading when you have no signal.",
+    "body": "Add Noor to your device for a faster, more immersive reading experience.",
     "action": "Install app",
     "iosTitle": "On iPhone or iPad:",
     "iosSteps": "tap Share, then Add to Home Screen.",
-    "dismiss": "Not now"
+    "dismiss": "Not now",
+    "close": "Close",
+    "features": {
+      "instant": "Open instantly",
+      "offline": "Works offline",
+      "native": "Like a native app"
+    },
+    "stepsTitle": "Add Noor to your Home Screen",
+    "iosStepsList": [
+      "Tap the Share button in your browser's toolbar.",
+      "Scroll down and tap Add to Home Screen.",
+      "Tap Add. Noor now opens from your Home Screen."
+    ],
+    "otherStepsList": [
+      "Open your browser menu (⋮ or ⋯).",
+      "Tap Install app or Add to Home screen.",
+      "Confirm. Noor now opens like your other apps."
+    ],
+    "back": "Back"
   },
   "language": {
     "label": "Language",
@@ -145,10 +221,17 @@
     "showPanel": "Show practice panel",
     "playAyah": "Play ayah {ref}",
     "stopAyah": "Stop ayah {ref}",
+    "grammar": "Grammar",
+    "grammarLabel": "Grammar of ayah {ref}",
+    "grammarSoon": "Word-by-word grammar is coming soon. It will use a verified source, never AI-written notes.",
+    "tadabbur": "Tadabbur",
+    "tadabburLabel": "Tadabbur (reflection) on ayah {ref}",
+    "tadabburSoon": "Tadabbur, reflection on this ayah, is coming soon. It will come from reviewed scholarly sources, never AI-written text.",
     "audioError": "Couldn't play this recitation. Check your connection."
   },
   "mic": {
     "dockLabel": "Voice practice",
+    "stats": "Your statistics",
     "titles": {
       "read": [
         "Follow along",
@@ -335,6 +418,9 @@
     }
   },
   "ayahMenu": {
+    "bookmark": "Bookmark ayah",
+    "removeBookmark": "Remove bookmark",
+    "saved": "Saved",
     "copyText": "Copy text",
     "copyLink": "Copy link",
     "tafseer": "Tafseer",
@@ -429,7 +515,8 @@
       {
         "heading": "Without an account",
         "paragraphs": [
-          "We don't collect personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them."
+          "We don't collect personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
+          "The ayat you bookmark and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them."
         ]
       },
       {

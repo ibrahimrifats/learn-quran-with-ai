@@ -7,7 +7,7 @@ export default function AyahTafseerLoading() {
   return (
     <div
       aria-busy="true"
-      className={cn(layoutClasses.pageContainer, layoutClasses.tafseerPage.column, "pt-20 pb-16")}
+      className={cn(layoutClasses.appPage, "pt-20 pb-16")}
     >
       <div className={cn(block, "h-5 w-40")} />
       <div className={cn(block, "mt-4 h-10 w-72")} />

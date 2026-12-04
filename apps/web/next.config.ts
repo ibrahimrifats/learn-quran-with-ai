@@ -10,9 +10,6 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": ["public/quran/**/*"],
   },
-  experimental: {
-    useOffline: true,
-  },
   async headers() {
     return [
       {

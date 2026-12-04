@@ -1,17 +1,21 @@
-import { Eye, LoaderCircle, Mic, RotateCcw } from "lucide-react";
+import { ChartNoAxesColumn, Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { layoutClasses } from "@/config/layout-classes";
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
 import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import type { ReaderSession } from "./hooks/use-reader-session";
 import { useSetupProgress } from "./hooks/use-setup-progress";
+import { MicLevelMeter } from "./mic-level-meter";
 import { MicPermissionPanel } from "./mic-permission-panel";
 
 interface MicDockProps {
   session: ReaderSession;
+  /** The recorder's live microphone stream, for the level meter (null when not recording). */
+  liveStream: MediaStream | null;
+  /** Opens the session report sheet (phones and narrow windows, where it isn't beside the ayat). */
+  onOpenStats: () => void;
   className?: string;
 }
 
@@ -37,7 +41,13 @@ function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number 
   return text.mic.titles[mode];
 }
 
-export function MicDock({ session, className }: MicDockProps) {
+/**
+ * Floating voice bar (design): statistics, what is happening, Start over
+ * and the mic button. While the learner recites, live level bars replace the subtitle so
+ * they can see the microphone hears them. A thin line along the bottom shows
+ * the model download, then the progress through the surah.
+ */
+export function MicDock({ session, liveStream, onOpenStats, className }: MicDockProps) {
   const text = useUiText();
   const { isListening, stats, permissionDialog, engineState } = session;
 
@@ -46,16 +56,59 @@ export function MicDock({ session, className }: MicDockProps) {
   const setupPercent = useSetupProgress(isPreparing ? engineState.progress : null, isPreparing);
   const [title, subtitle] = getDockCopy(session, text, setupPercent);
   const barPercent = setupPercent ?? stats.progressPercent;
+  const isError = engineState.status === "error" && !isListening;
 
   return (
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
-        "relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-2.5 rounded-[20px] border border-line bg-surface px-4 py-3",
-        "[grid-template-areas:'mic_txt_act'_'bar_bar_bar'] desktop:gap-x-4 desktop:gap-y-3.5 desktop:rounded-3xl desktop:px-5 desktop:py-4",
+        "relative flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl",
         className,
       )}
     >
+      {/* Narrow layouts only: on wide ones the report is beside the ayat. */}
+      <Button
+        variant="fill"
+        size="icon"
+        aria-label={text.mic.stats}
+        aria-haspopup="dialog"
+        onClick={onOpenStats}
+        className="shrink-0 @min-[860px]:hidden"
+      >
+        <ChartNoAxesColumn aria-hidden="true" className="size-5" strokeWidth={2} />
+      </Button>
+
+      <div className="min-w-0 flex-1">
+        <b className={cn("block truncate text-[15px] font-semibold", isError && "text-bad")}>{title}</b>
+        {isListening && liveStream ? (
+          <MicLevelMeter stream={liveStream} className="mt-0.5 h-5 overflow-hidden" />
+        ) : (
+          <span className="block truncate text-[13px] text-muted">{subtitle}</span>
+        )}
+      </div>
+
+      {session.mode === "memorize" && (
+        <Button
+          variant="fill"
+          size="iconSmall"
+          title={session.isPeekingAll ? text.mic.hideAll : text.mic.peekAll}
+          aria-label={session.isPeekingAll ? text.mic.hideAll : text.mic.peekAll}
+          onClick={session.togglePeekAll}
+        >
+          <Eye aria-hidden="true" className="size-4" strokeWidth={2} />
+        </Button>
+      )}
+
+      <Button
+        variant="fill"
+        size="iconSmall"
+        title={text.mic.startOver}
+        aria-label={text.mic.startOver}
+        onClick={session.reset}
+      >
+        <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
+      </Button>
+
       <button
         type="button"
         aria-pressed={isListening}
@@ -64,57 +117,25 @@ export function MicDock({ session, className }: MicDockProps) {
         disabled={isPreparing}
         onClick={session.toggleMicrophone}
         className={cn(
-          "mic-orb grid place-items-center rounded-full [grid-area:mic] hover:brightness-105 disabled:cursor-wait disabled:hover:brightness-100",
-          layoutClasses.reader.micButton,
+          "relative grid size-12 shrink-0 place-items-center rounded-full text-white transition-colors disabled:cursor-wait",
+          isListening ? "bg-bad" : "bg-text text-bg hover:opacity-90",
         )}
-        data-listening={isListening}
       >
-        {/* White disc with a dark icon, centred on the grainy orb. */}
-        <span className="grid size-7 place-items-center rounded-full bg-white text-[#111] desktop:size-8">
-          {isPreparing ? (
-            <LoaderCircle
-              aria-hidden="true"
-              className="size-4 animate-spin motion-reduce:animate-none desktop:size-[18px]"
-              strokeWidth={2.5}
-            />
-          ) : (
-            <Mic aria-hidden="true" fill="currentColor" className="size-4 desktop:size-[18px]" strokeWidth={2} />
-          )}
-        </span>
-      </button>
-
-      <div className="min-w-0 [grid-area:txt]">
-        <b
-          className={cn("block text-base font-semibold", engineState.status === "error" && !isListening && "text-bad")}
-        >
-          {title}
-        </b>
-        <span className="mt-0.5 block text-sm leading-snug text-muted max-tablet:hidden">{subtitle}</span>
-      </div>
-
-      <div className="flex gap-2 [grid-area:act]">
-        {session.mode === "memorize" && (
-          <Button
-            variant="glass"
-            size="icon"
-            title={session.isPeekingAll ? text.mic.hideAll : text.mic.peekAll}
-            aria-label={session.isPeekingAll ? text.mic.hideAll : text.mic.peekAll}
-            onClick={session.togglePeekAll}
-          >
-            <Eye aria-hidden="true" className="size-4" strokeWidth={2} />
-          </Button>
+        {/* A soft ring pulses while recording. */}
+        {isListening && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 animate-ping rounded-full bg-bad/40 motion-reduce:animate-none"
+          />
         )}
-
-        <Button
-          variant="glass"
-          size="icon"
-          title={text.mic.startOver}
-          aria-label={text.mic.startOver}
-          onClick={session.reset}
-        >
-          <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
-        </Button>
-      </div>
+        {isPreparing ? (
+          <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" strokeWidth={2.5} />
+        ) : isListening ? (
+          <Square aria-hidden="true" fill="currentColor" className="relative size-4" strokeWidth={0} />
+        ) : (
+          <Mic aria-hidden="true" className="size-5" strokeWidth={2.25} />
+        )}
+      </button>
 
       <div
         role="progressbar"
@@ -122,12 +143,9 @@ export function MicDock({ session, className }: MicDockProps) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={barPercent}
-        className="h-1.5 overflow-hidden rounded-full bg-surface-2 [grid-area:bar]"
+        className="absolute inset-x-6 bottom-1 h-[3px] overflow-hidden rounded-full bg-surface-2"
       >
-        <i
-          className="block h-full rounded-full bg-brand-gradient-x transition-[width] duration-300"
-          style={{ width: `${barPercent}%` }}
-        />
+        <i className="block h-full bg-accent transition-[width] duration-300" style={{ width: `${barPercent}%` }} />
       </div>
 
       {permissionDialog && (

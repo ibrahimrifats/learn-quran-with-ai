@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
+import { AppShell } from "@/components/layout/app-shell";
 import { ReaderScreen } from "@/components/reader/reader-screen";
 import { JsonLd } from "@/components/seo/json-ld";
 import { routes } from "@/config/site-navigation";
@@ -71,7 +72,7 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
   ]);
 
   return (
-    <>
+    <AppShell current="home" variant="reader">
       <JsonLd data={graph(trail)} />
       <ReaderScreen
         surah={surah}
@@ -79,13 +80,9 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
         otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
         previousSlug={surahList[position - 1]?.slug ?? null}
         nextSlug={surahList[position + 1]?.slug ?? null}
-        // Only the fields the sidebar shows: keeps every page's payload small.
-        surahList={surahList.map(({ number, slug: surahSlug, nameTransliterated }) => ({
-          number,
-          slug: surahSlug,
-          nameTransliterated,
-        }))}
+        // The sidebar shows name, Arabic name, ayah count and place, and searches by meaning.
+        surahList={surahList}
       />
-    </>
+    </AppShell>
   );
 }

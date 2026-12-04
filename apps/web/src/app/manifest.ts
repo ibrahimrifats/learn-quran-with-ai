@@ -5,7 +5,7 @@ import { services } from "@/data/services";
 import en from "@/i18n/messages/en.json";
 import { buildUiText } from "@/i18n/ui-text/build-ui-text";
 
-const BRAND_BACKGROUND = "#0c1014";
+const BRAND_BACKGROUND = "#000000";
 
 const SHORTCUT_ICONS = [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }];
 

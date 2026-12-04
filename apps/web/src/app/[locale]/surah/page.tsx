@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { locale as getLocale } from "next/root-params";
 
-import { HeroSearchForm } from "@/components/home/hero-search-form";
 import { SurahBrowser } from "@/components/home/surah-browser/surah-browser";
-import { SurahSearchProvider } from "@/components/home/surah-search-context";
-import { OfflineBanner } from "@/components/layout/offline-banner";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppShell } from "@/components/layout/app-shell";
+import { PageHeader } from "@/components/layout/page-header";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { countByRevelation } from "@/lib/surah-filters";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,22 +25,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SurahListPage() {
   const text = await getServerUiText();
   const surahs = await services.surahs.list(await getLocale());
+  const counts = countByRevelation(surahs);
 
   return (
-    <SurahSearchProvider>
-      <OfflineBanner message={text.offline.home} />
+    <AppShell current="home">
+      <main className={cn(layoutClasses.appPage, "flex flex-col gap-4 pb-10")}>
+        <PageHeader
+          title={text.footer.allSurahs}
+          subtitle={text.home.allSurahsSummary(counts.all, counts.meccan, counts.medinan)}
+          back={{ href: routes.home, label: text.tabs.home }}
+        />
 
-      <SiteHeader />
-
-      <main className={cn(layoutClasses.pageContainer, "pb-[72px]")}>
-        <div className="mb-10">
-          <HeroSearchForm />
-        </div>
-
-        <SurahBrowser surahs={surahs} />
+        <SurahBrowser surahs={surahs} variant="all" />
       </main>
-
-      <SiteFooter />
-    </SurahSearchProvider>
+    </AppShell>
   );
 }

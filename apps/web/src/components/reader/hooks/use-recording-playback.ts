@@ -6,10 +6,29 @@ import type { PlaybackSegment } from "@/lib/reader/take-clips";
 
 export type PlaybackTarget = "full" | number;
 
+/** A seek that never reports back (rare, on some desktop builds) must not hang playback. */
+const SEEK_TIMEOUT_MS = 1500;
+
+/** Resolves once the element has finished moving to `seconds`. */
+function seekTo(audio: HTMLAudioElement, seconds: number) {
+  return new Promise<void>((resolve) => {
+    const done = () => {
+      window.clearTimeout(timer);
+      audio.removeEventListener("seeked", done);
+      resolve();
+    };
+    const timer = window.setTimeout(done, SEEK_TIMEOUT_MS);
+
+    audio.addEventListener("seeked", done);
+    audio.currentTime = seconds;
+  });
+}
+
 /**
- * MediaRecorder's WebM files have no duration in their header, so Chrome
- * reports Infinity and refuses to seek. Asking for a far-off time makes it
- * scan the file once and learn the real duration; seeking works after that.
+ * Recordings are WAV (see use-take-recorder), so the duration is known. If
+ * conversion failed, the file is the browser's WebM, whose header has no
+ * duration: Chrome reports Infinity and cannot seek. A far-off seek makes it
+ * scan the file once and learn the length.
  */
 function whenSeekable(audio: HTMLAudioElement) {
   return new Promise<void>((resolve) => {
@@ -61,9 +80,7 @@ export function useRecordingPlayback(getSegments: (target: PlaybackTarget) => Pl
   );
 
   const playSegments = useCallback(
-    async (segments: PlaybackSegment[], run: number) => {
-      audioRef.current ??= new Audio();
-      const audio = audioRef.current;
+    async (audio: HTMLAudioElement, segments: PlaybackSegment[], run: number) => {
       let playedBefore = 0;
 
       for (const segment of segments) {
@@ -77,7 +94,12 @@ export function useRecordingPlayback(getSegments: (target: PlaybackTarget) => Pl
         await whenSeekable(audio);
         if (run !== runRef.current) return;
 
-        audio.currentTime = segment.fromSeconds;
+        // Paused for the seek: a stale "ended" or "timeupdate" from the old
+        // position must not end the new clip before it starts.
+        audio.pause();
+        await seekTo(audio, segment.fromSeconds);
+        if (run !== runRef.current) return;
+        audio.muted = false;
 
         const finished = new Promise<void>((resolve) => {
           const onTime = () => {
@@ -127,10 +149,19 @@ export function useRecordingPlayback(getSegments: (target: PlaybackTarget) => Pl
       }
 
       const run = ++runRef.current;
-      audioRef.current?.pause();
+      audioRef.current ??= new Audio();
+      const audio = audioRef.current;
+
+      // Safari (macOS and iOS) only lets audio start inside the click itself,
+      // and playSegments awaits loading first. A muted play() here unlocks
+      // the element; playSegments unmutes it once it is at the clip's start.
+      if (audio.src !== segments[0].url) audio.src = segments[0].url;
+      audio.muted = true;
+      void audio.play().catch(() => {});
+
       setTarget(nextTarget);
       setPositionSeconds(0);
-      void playSegments(segments, run);
+      void playSegments(audio, segments, run);
     },
     [getSegments, playSegments, stop, target],
   );

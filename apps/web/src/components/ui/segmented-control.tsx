@@ -28,8 +28,9 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={label}
+      // iOS segmented control (design: 11px track, 9px thumb, card on fill).
       className={cn(
-        "glass gap-0.5 rounded-full p-1",
+        "gap-0.5 rounded-[11px] bg-surface-2 p-0.5",
         stretch ? "flex w-full" : "inline-flex",
         className,
       )}
@@ -45,10 +46,10 @@ export function SegmentedControl<T extends string>({
             disabled={option.disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap text-muted transition-[background-color,color,box-shadow] duration-200 hover:text-text disabled:cursor-not-allowed disabled:opacity-40",
+              "inline-flex h-9 items-center justify-center gap-1.5 rounded-[9px] px-3.5 text-sm font-semibold whitespace-nowrap text-muted transition-[background-color,color,box-shadow] duration-200 hover:text-text disabled:cursor-not-allowed disabled:opacity-40",
               stretch && "flex-1 px-2",
-              isActive && "glass-active text-text shadow-tab",
-              isActive && option.highlight && "bg-brand-gradient font-semibold brand-sheen",
+              isActive && "bg-surface text-text shadow-tab",
+              isActive && option.highlight && "text-accent hover:text-accent",
             )}
           >
             {option.label}

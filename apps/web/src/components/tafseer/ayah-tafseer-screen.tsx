@@ -1,8 +1,6 @@
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { OfflineBanner } from "@/components/layout/offline-banner";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppShell } from "@/components/layout/app-shell";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
@@ -35,9 +33,9 @@ function AyahStepLink({
   const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
   const content = (
     <>
-      {direction === "previous" && <Icon aria-hidden="true" className="size-[18px]" />}
+      {direction === "previous" && <Icon aria-hidden="true" className="size-[18px] rtl:-scale-x-100" />}
       {label}
-      {direction === "next" && <Icon aria-hidden="true" className="size-[18px]" />}
+      {direction === "next" && <Icon aria-hidden="true" className="size-[18px] rtl:-scale-x-100" />}
     </>
   );
 
@@ -65,17 +63,13 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLang
   const isLast = ayah.number === surah.ayahCount;
 
   return (
-    <>
-      <OfflineBanner message={text.offline.home} />
-
-      <SiteHeader />
-
-      <main className={cn(layoutClasses.pageContainer, layoutClasses.tafseerPage.column, "pt-4 pb-[72px]")}>
+    <AppShell current="home">
+      <main className={cn(layoutClasses.appPage, "pb-16")}>
         <LocaleLink
           href={routes.surah(surah.slug)}
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-muted no-underline hover:text-text"
+          className="-ms-1.5 inline-flex min-h-11 items-center gap-0.5 text-[17px] text-accent no-underline"
         >
-          <ChevronLeft aria-hidden="true" className="size-[18px]" />
+          <ChevronLeft aria-hidden="true" className="size-6 rtl:-scale-x-100" />
           {text.tafseer.backToSurah(surah.nameTransliterated)}
         </LocaleLink>
 
@@ -88,7 +82,7 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLang
           </p>
         </header>
 
-        <section className="rounded-3xl border border-line bg-surface p-5 tablet:p-8">
+        <section className="rounded-[18px] bg-surface p-5 tablet:p-8">
           <AyahTextBlock ayah={ayah} reference={reference} size="large" />
         </section>
 
@@ -128,8 +122,6 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLang
           />
         </nav>
       </main>
-
-      <SiteFooter />
-    </>
+    </AppShell>
   );
 }

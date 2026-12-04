@@ -1,10 +1,11 @@
-import { BookOpen, Eye } from "lucide-react";
+import { BookOpen, Bookmark, Eye } from "lucide-react";
 import type { MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
+import { useBookmarks } from "@/hooks/use-on-device-reading";
 import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
 import { wordKey } from "@/lib/reader/session-stats";
@@ -15,6 +16,7 @@ import type { Ayah } from "@/types/quran";
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
 import { useRecitingWordIndex } from "./audio/ayah-audio-context";
 import { AyahPlayButton } from "./audio/ayah-play-button";
+import { AyahGrammarButton, AyahTadabburButton } from "./ayah-grammar-button";
 import { AyahWord } from "./ayah-word";
 
 interface AyahItemProps {
@@ -53,6 +55,7 @@ export function AyahItem({
   const text = useUiText();
   const reference = `${surahNumber}:${ayah.number}`;
   const recitingWordIndex = useRecitingWordIndex(reference);
+  const isSaved = useBookmarks().isSaved(surahNumber, ayah.number);
   const isFlow = view === "flow";
   // "Hide Arabic" (a CSS setting) applies to reading only: AI practice and
   // memorizing need the Arabic on screen to follow the reciter's words.
@@ -72,49 +75,21 @@ export function AyahItem({
 
   return (
     <div
+      id={`ayah-${ayah.number}`}
       data-ayah-index={ayahIndex}
-      className={cn(isFlow ? "inline" : "block border-b border-line py-5 last:border-b-0 tablet:py-6")}
+      data-ayah-number={ayah.number}
+      className={cn(isFlow ? "inline" : "block scroll-mt-4 border-b border-line py-5 last:border-b-0 tablet:py-6")}
     >
       {!isFlow && (
-        <div className="mb-1 flex items-center gap-1">
-          <span className="inline-flex h-7 items-center rounded-full bg-surface-2 px-2.5 text-sm font-medium text-muted tabular-nums">
+        // Its own row with a fixed gap: waqf marks and harakat rise above the
+        // Arabic line box, so an inline pill would collide with them.
+        <div className="mb-4 flex">
+          <span className="inline-flex h-7 items-center gap-1 rounded-full bg-surface-2 px-2.5 text-sm font-medium text-muted tabular-nums">
             {reference}
+            {isSaved && (
+              <Bookmark role="img" aria-label={text.ayahMenu.saved} className="size-3.5 fill-current text-accent" />
+            )}
           </span>
-
-          <span className="flex-1" />
-
-          {mode === "memorize" && (
-            <button
-              type="button"
-              aria-label={text.reader.peekLabel(reference)}
-              onClick={() => onTogglePeek(ayahIndex)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium no-underline transition-colors duration-200 hover:glass-hover text-accent"
-            >
-              <Eye aria-hidden="true" className="size-4" strokeWidth={2} />
-              {isPeeked ? text.reader.hide : text.reader.peek}
-            </button>
-          )}
-
-          <AyahPlayButton surah={surahNumber} ayah={ayah.number} reference={reference} />
-
-          <LocaleLink
-            href={routes.ayah(surahSlug, ayah.number)}
-            prefetch={false}
-            aria-label={text.tafseer.open(reference)}
-            onClick={handleTafseerLinkClick}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium no-underline transition-colors duration-200 hover:glass-hover text-muted hover:text-text"
-          >
-            <BookOpen aria-hidden="true" className="size-4" strokeWidth={2} />
-            <span className="max-tablet:hidden">{text.tafseer.title}</span>
-          </LocaleLink>
-
-          <AyahActionsMenu
-            ayah={ayah}
-            reference={reference}
-            surahName={surahName}
-            surahSlug={surahSlug}
-            onOpenTafseer={openTafseer}
-          />
         </div>
       )}
 
@@ -159,13 +134,54 @@ export function AyahItem({
       {!isFlow && (
         <p
           dir="auto"
-          className={cn(
-            "reader-translation mt-3 text-start leading-relaxed text-muted",
-            layoutClasses.reader.translation,
-          )}
+          className={cn("reader-translation mt-3 text-start leading-relaxed text-muted", layoutClasses.reader.translation)}
         >
           {ayah.translation}
         </p>
+      )}
+
+      {/* Actions sit right after the translation, as in the design. */}
+      {!isFlow && (
+        <div className="-ms-2.5 mt-2 flex flex-wrap items-center gap-1">
+          <AyahPlayButton surah={surahNumber} ayah={ayah.number} reference={reference} />
+
+          <LocaleLink
+            href={routes.ayah(surahSlug, ayah.number)}
+            prefetch={false}
+            aria-label={text.tafseer.open(reference)}
+            onClick={handleTafseerLinkClick}
+            className={layoutClasses.reader.ayahAction}
+          >
+            <BookOpen aria-hidden="true" className="size-4" strokeWidth={2} />
+            <span aria-hidden="true">{text.tafseer.title}</span>
+          </LocaleLink>
+
+          <AyahGrammarButton reference={reference} />
+
+          <AyahTadabburButton reference={reference} />
+
+          {mode === "memorize" && (
+            <button
+              type="button"
+              aria-label={text.reader.peekLabel(reference)}
+              aria-pressed={isPeeked}
+              onClick={() => onTogglePeek(ayahIndex)}
+              className={cn(layoutClasses.reader.ayahAction, "text-accent")}
+            >
+              <Eye aria-hidden="true" className="size-4" strokeWidth={2} />
+              <span aria-hidden="true">{isPeeked ? text.reader.hide : text.reader.peek}</span>
+            </button>
+          )}
+
+          <AyahActionsMenu
+            ayah={ayah}
+            surahNumber={surahNumber}
+            reference={reference}
+            surahName={surahName}
+            surahSlug={surahSlug}
+            onOpenTafseer={openTafseer}
+          />
+        </div>
       )}
     </div>
   );

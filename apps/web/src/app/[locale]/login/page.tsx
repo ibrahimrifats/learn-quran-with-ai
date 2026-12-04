@@ -3,8 +3,7 @@ import { Suspense } from "react";
 
 import { LoginPanel } from "@/components/auth/login-panel";
 import { NoorLogo } from "@/components/brand/noor-logo";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppShell } from "@/components/layout/app-shell";
 import { layoutClasses } from "@/config/layout-classes";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
@@ -19,11 +18,9 @@ export default async function LoginPage() {
   const text = await getServerUiText();
 
   return (
-    <>
-      <SiteHeader />
-
-      <main className={cn(layoutClasses.pageContainer, "flex flex-1 justify-center pt-10 pb-20 tablet:pt-16")}>
-        <section className={cn("glass rounded-[28px] p-6 tablet:p-8", layoutClasses.auth.card)}>
+    <AppShell current="settings">
+      <main className={cn(layoutClasses.appPage, "flex flex-1 justify-center pt-4 pb-16 tablet:pt-10")}>
+        <section className={cn("rounded-[28px] bg-surface p-6 tablet:p-8", layoutClasses.auth.card)}>
           <NoorLogo />
 
           <h1 className="mt-6 font-heading text-[26px] leading-tight font-bold tracking-[-0.02em]">
@@ -40,8 +37,6 @@ export default async function LoginPage() {
           <p className="mt-6 text-sm leading-relaxed text-muted">{text.auth.privacy}</p>
         </section>
       </main>
-
-      <SiteFooter />
-    </>
+    </AppShell>
   );
 }

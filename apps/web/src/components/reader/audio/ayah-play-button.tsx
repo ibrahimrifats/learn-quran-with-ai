@@ -2,15 +2,13 @@
 
 import { LoaderCircle, Pause, Play, TriangleAlert } from "lucide-react";
 
+import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import { useAyahAudio } from "./ayah-audio-context";
 
-const buttonClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors duration-200 hover:glass-hover";
-
-/** ▶ next to Tafseer: hear this ayah recited. Press again to stop. */
+/** "▶ Play" pill under the translation: hear this ayah recited. Press again to stop. */
 export function AyahPlayButton({ surah, ayah, reference }: { surah: number; ayah: number; reference: string }) {
   const text = useUiText();
   const { activeKey, status, toggle } = useAyahAudio();
@@ -30,9 +28,10 @@ export function AyahPlayButton({ surah, ayah, reference }: { surah: number; ayah
       aria-label={isBusy ? text.reader.stopAyah(reference) : text.reader.playAyah(reference)}
       title={state === "error" ? text.reader.audioError : undefined}
       className={cn(
-        buttonClass,
-        isActive ? "text-accent" : "text-muted hover:text-text",
-        state === "error" && "text-bad",
+        layoutClasses.reader.ayahAction,
+        "px-2.5",
+        isActive && "text-accent hover:text-accent",
+        state === "error" && "text-bad hover:text-bad",
       )}
     >
       <Icon

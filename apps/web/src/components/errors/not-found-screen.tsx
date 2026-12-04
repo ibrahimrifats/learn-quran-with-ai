@@ -1,7 +1,6 @@
 import { BookOpen, Home } from "lucide-react";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { AppShell } from "@/components/layout/app-shell";
 import { LoopingVideo } from "@/components/media/looping-video";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
@@ -25,17 +24,15 @@ export async function NotFoundScreen({ title, body, showBrowseSurahs = false }: 
   const text = await getServerUiText();
 
   return (
-    <>
-      <SiteHeader />
-
+    <AppShell current={null}>
       <main
         className={cn(
-          layoutClasses.pageContainer,
+          layoutClasses.appPage,
           layoutClasses.notFound.column,
           "flex flex-1 flex-col items-center pt-6 pb-20 text-center tablet:pt-10",
         )}
       >
-        <div className="glass w-full overflow-hidden rounded-[28px] bg-black p-0">
+        <div className="w-full overflow-hidden rounded-[28px] bg-black p-0">
           <LoopingVideo
             src={NOT_FOUND_VIDEO_SRC}
             poster={NOT_FOUND_POSTER_SRC}
@@ -71,8 +68,6 @@ export async function NotFoundScreen({ title, body, showBrowseSurahs = false }: 
           )}
         </div>
       </main>
-
-      <SiteFooter />
-    </>
+    </AppShell>
   );
 }

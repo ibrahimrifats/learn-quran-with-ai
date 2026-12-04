@@ -1,13 +1,10 @@
 "use client";
 
-import { useOffline } from "next/offline";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { OfflineBanner } from "@/components/layout/offline-banner";
 import { layoutClasses } from "@/config/layout-classes";
-import { useUiText } from "@/i18n/ui-text/client";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
-import { ONLINE_ONLY_MODES, isReaderMode } from "@/lib/reader/reader-types";
+import { isReaderMode } from "@/lib/reader/reader-types";
 import { splitAyahWords } from "@/lib/reader/session-stats";
 import { ayahClips, fullTakeSegments, type PlaybackSegment } from "@/lib/reader/take-clips";
 import { cn } from "@/lib/utils";
@@ -19,6 +16,7 @@ import { AyahList } from "./ayah-list";
 import { useReaderSession } from "./hooks/use-reader-session";
 import { useRecordingPlayback, type PlaybackTarget } from "./hooks/use-recording-playback";
 import { useTakeRecorder } from "./hooks/use-take-recorder";
+import { useLastReadTracker } from "./hooks/use-last-read-tracker";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
 import { MicDock } from "./mic-dock";
 import { ReaderControls } from "./reader-controls";
@@ -26,6 +24,7 @@ import { ReaderTopBar } from "./reader-top-bar";
 import { SessionReport } from "./session-report/session-report";
 import { useReaderSettings } from "./settings/reader-settings-context";
 import { SettingsSheet } from "./settings/settings-sheet";
+import { StatsSheet } from "./session-report/stats-sheet";
 import { SurahSidebar, type SidebarSurah } from "./surah-sidebar";
 import { TafseerSheet } from "./tafseer-sheet";
 
@@ -49,12 +48,11 @@ export function ReaderScreen(props: ReaderScreenProps) {
 }
 
 function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
-  const text = useUiText();
-  const isOffline = useOffline();
   const { settings, update } = useReaderSettings();
   // The chosen translation, if it differs from the cached default (loaded from the CDN).
   const displaySurah = useTranslatedSurah(surah, settings.translationId);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isStatsOpen, setIsStatsOpen] = useState(false);
 
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);
 
@@ -121,12 +119,16 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasNoResults, clearRecordings]);
 
-  const isModeBlockedOffline = isOffline && ONLINE_ONLY_MODES.includes(session.mode);
   const { setMode } = session;
 
+  useLastReadTracker(surah.number);
+
+  // Phones: in Read with AI and Memorize the mic bar takes the tab bar's place (globals.css).
+  const isPractising = session.mode !== "read";
   useEffect(() => {
-    if (isModeBlockedOffline) setMode("read");
-  }, [isModeBlockedOffline, setMode]);
+    document.documentElement.toggleAttribute("data-reader-practising", isPractising);
+    return () => document.documentElement.removeAttribute("data-reader-practising");
+  }, [isPractising]);
 
   // ?mode=ai links ("Read with AI") are read here, not on the server, so the
   // page HTML stays the same for every URL variant and stays cacheable.
@@ -143,14 +145,22 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
   const isReading = session.mode === "read";
   const isPanelVisible = settings.showSessionPanel || !isReading;
 
+  // The same report beside the ayat (wide) and in the statistics sheet (narrow).
+  const reportProps = {
+    surahNumber: surah.number,
+    stats: session.stats,
+    isChecking,
+    playback,
+    recording: { fullSegments, clips, isUnavailable: recorder.isUnavailable },
+  };
+
   return (
     <div className="flex flex-1 flex-col">
-      <OfflineBanner message={text.offline.reader} />
-
       <div className={cn("reader-shell", layoutClasses.reader.shell)}>
         <SurahSidebar surahs={surahList} currentNumber={surah.number} />
 
-        <div className={cn(layoutClasses.pageContainer, "@container min-w-0")}>
+        <div className="@container min-w-0">
+         <div className={layoutClasses.reader.column}>
           <ReaderTopBar
             surah={displaySurah}
             previousSlug={previousSlug}
@@ -165,7 +175,6 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
           <ReaderControls
             mode={session.mode}
             view={session.view}
-            isOffline={isOffline}
             stats={session.stats}
             onModeChange={session.setMode}
             onViewChange={session.setView}
@@ -187,27 +196,38 @@ function ReaderLayout({ surah, tafseer, otherTafseerLanguages, previousSlug, nex
             />
 
             <SessionReport
-              surahNumber={surah.number}
-              stats={session.stats}
-              isChecking={isChecking}
-              playback={playback}
-              recording={{ fullSegments, clips, isUnavailable: recorder.isUnavailable }}
+              {...reportProps}
               className={cn(layoutClasses.reader.reportColumn, isReading && "reader-panel-hideable")}
             />
+          </div>
 
+          {/* Floating voice bar, only where the mic is used (Read with AI, Memorize).
+              Sticky at the end of the column, so it floats over the ayat and
+              rests above the phone tab bar (--tab-bar-h is 0 on wider screens
+              and during a take). */}
+          {!isReading && (
             <MicDock
               session={session}
-              className={cn(
-                "sticky bottom-[calc(12px+env(safe-area-inset-bottom))] z-20",
-                layoutClasses.reader.micColumn,
-                isReading && "reader-panel-hideable",
-              )}
+              liveStream={recorder.liveStream}
+              onOpenStats={() => setIsStatsOpen(true)}
+              className="sticky bottom-[calc(12px+max(var(--tab-bar-h),env(safe-area-inset-bottom)))] z-20 mx-auto mb-4 w-full max-w-[560px]"
             />
-          </div>
+          )}
+         </div>
         </div>
       </div>
 
       <SettingsSheet open={isSettingsOpen} onOpenChange={setIsSettingsOpen} />
+
+      <StatsSheet
+        open={isStatsOpen}
+        // Closing the sheet also stops a recording that is playing.
+        onOpenChange={(open) => {
+          setIsStatsOpen(open);
+          if (!open) playback.stop();
+        }}
+        {...reportProps}
+      />
 
       <TafseerSheet
         surah={displaySurah}

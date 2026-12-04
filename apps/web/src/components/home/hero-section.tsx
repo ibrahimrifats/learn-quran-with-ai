@@ -4,24 +4,26 @@ import { LoopingVideo } from "@/components/media/looping-video";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
+import { routes } from "@/config/site-navigation";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
-
-import { HeroSearchForm, SURAH_LIST_ANCHOR_ID } from "./hero-search-form";
 
 const HERO_VIDEO_SRC = "/quran-hero-720p.webm";
 const HERO_POSTER_SRC = "/quran-hero-poster.jpg";
 
-export async function HeroSection() {
+/** The id of the surah list below the hero, for "Browse surahs". */
+export const SURAH_LIST_ANCHOR_ID = "surahs";
+
+/**
+ * Home hero: the looping Quran video behind the headline. Always dark (its
+ * own data-theme), whatever the visitor's theme, so the white text reads on
+ * the video. It fades into the page background at the bottom.
+ */
+export async function HeroSection({ children }: { children?: React.ReactNode }) {
   const text = await getServerUiText();
-  const surahListHref = `#${SURAH_LIST_ANCHOR_ID}`;
 
   return (
-    <header
-      id="top"
-      data-theme="dark"
-      className="relative overflow-hidden bg-black text-text"
-    >
+    <header data-theme="dark" className="relative overflow-hidden bg-black text-text">
       <LoopingVideo
         src={HERO_VIDEO_SRC}
         poster={HERO_POSTER_SRC}
@@ -32,22 +34,18 @@ export async function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-black/50 tablet:bg-[radial-gradient(ellipse_44%_58%_at_50%_48%,rgb(0_0_0/0.85)_25%,transparent_100%)]"
       />
-
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-bg"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-black"
       />
 
-      <div
-        className={cn(
-          layoutClasses.pageContainer,
-          layoutClasses.hero.content,
-          "relative text-center",
-        )}
-      >
+      {/* The navbar sits on the video. */}
+      <div className="relative">{children}</div>
+
+      <div className={cn(layoutClasses.pageContainer, layoutClasses.hero.content, "relative text-center")}>
         <h1
           className={cn(
-            "mx-auto font-heading leading-[1.04] font-bold tracking-[-0.035em] text-balance",
+            "mx-auto leading-[1.04] font-bold tracking-[-0.035em] text-balance",
             layoutClasses.hero.title,
           )}
         >
@@ -56,30 +54,21 @@ export async function HeroSection() {
           {text.hero.titleLine2}
         </h1>
 
-        <p
-          className={cn(
-            "mx-auto mt-5 text-lg leading-[1.55] text-pretty text-muted",
-            layoutClasses.hero.subtitle,
-          )}
-        >
+        <p className={cn("mx-auto mt-5 text-lg leading-[1.55] text-pretty text-muted", layoutClasses.hero.subtitle)}>
           {text.hero.subtitle}
         </p>
 
-        <HeroSearchForm />
-
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button asChild variant="gradient" size="large">
-            <LocaleLink href={surahListHref}>
+            <LocaleLink href={routes.practice}>
               <Sparkle aria-hidden="true" className="size-5" fill="currentColor" strokeWidth={0} />
               {text.hero.practiceAction}
-              <span className="rounded-full bg-black/18 px-2 py-[3px] text-sm font-bold">
-                {text.hero.freeBadge}
-              </span>
+              <span className="rounded-full bg-black/18 px-2 py-[3px] text-xs font-bold">{text.hero.freeBadge}</span>
             </LocaleLink>
           </Button>
 
           <Button asChild variant="ghost" size="large">
-            <LocaleLink href={surahListHref}>{text.hero.browseAction}</LocaleLink>
+            <a href={`#${SURAH_LIST_ANCHOR_ID}`}>{text.hero.browseAction}</a>
           </Button>
         </div>
 

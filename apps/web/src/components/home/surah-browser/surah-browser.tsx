@@ -1,10 +1,10 @@
 "use client";
 
-import { useOffline } from "next/offline";
+import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import {
   buildSearchIndex,
@@ -12,26 +12,24 @@ import {
   filterSurahs,
   type RevelationFilter,
 } from "@/lib/surah-filters";
-import { cn } from "@/lib/utils";
 import type { SurahSummary } from "@/types/quran";
 
-import { useSurahSearch } from "../surah-search-context";
-import { SurahRow, surahRowGrid } from "./surah-row";
-
-const INITIAL_VISIBLE_COUNT = 15;
-const LOAD_MORE_STEP = 25;
+import { ContinueReadingCard } from "../continue-reading-card";
+import { SurahRow } from "./surah-row";
 
 interface SurahBrowserProps {
   surahs: SurahSummary[];
+  /** Home adds the Continue reading card. Both list all 114: plain rows render cheaply, so no paging. */
+  variant?: "home" | "all";
 }
 
-export function SurahBrowser({ surahs }: SurahBrowserProps) {
+/** Search, Continue reading, the Meccan/Medinan filter and the surah list (design order). */
+export function SurahBrowser({ surahs, variant = "home" }: SurahBrowserProps) {
   const text = useUiText();
-  const isOffline = useOffline();
-  const { query } = useSurahSearch();
+  const isHome = variant === "home";
 
+  const [query, setQuery] = useState("");
   const [revelation, setRevelation] = useState<RevelationFilter>("all");
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const searchIndex = useMemo(() => buildSearchIndex(surahs), [surahs]);
   const counts = useMemo(() => countByRevelation(surahs), [surahs]);
@@ -42,89 +40,61 @@ export function SurahBrowser({ surahs }: SurahBrowserProps) {
   );
 
   const isSearching = query.trim().length > 0;
-  const visibleSurahs = isSearching ? filtered : filtered.slice(0, visibleCount);
-  const remainingCount = filtered.length - visibleSurahs.length;
-
-  const summary = isSearching
-    ? text.surahs.found(filtered.length)
-    : text.surahs.showing(visibleSurahs.length, filtered.length);
-
-  const handleRevelationChange = (value: RevelationFilter) => {
-    setRevelation(value);
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
 
   const filterOptions = (["all", "meccan", "medinan"] as const).map((value) => ({
     value,
     label: (
       <>
-        {text.surahs.filters[value]}
-        <span className="text-sm text-muted">{counts[value]}</span>
+        {text.surahs.filters[value]} <span className="tabular-nums">{counts[value]}</span>
       </>
     ),
   }));
 
   return (
-    <>
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="font-heading text-[30px] font-bold tracking-[-0.02em]">
-            {text.surahs.title}
-          </h2>
-          <p aria-live="polite" className="mt-1.5 text-[15px] text-muted">
-            {summary}
-          </p>
-        </div>
-
-        <SegmentedControl
-          label={text.surahs.filterLabel}
-          options={filterOptions}
-          value={revelation}
-          onChange={handleRevelationChange}
-          className="max-tablet:flex max-tablet:w-full max-tablet:*:flex-1"
+    <div className="flex flex-col gap-4">
+      <label className="flex h-11 items-center gap-2 rounded-xl bg-surface px-3 text-muted focus-within:ring-2 focus-within:ring-accent">
+        <Search aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.8} />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          aria-label={text.hero.searchLabel}
+          placeholder={text.hero.searchPlaceholder}
+          autoComplete="off"
+          className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-text outline-none placeholder:text-muted"
         />
-      </div>
+      </label>
 
-      <div className="overflow-hidden rounded-3xl border border-line bg-surface">
-        <div
-          aria-hidden="true"
-          className={cn(
-            surahRowGrid,
-            "hidden min-h-12 border-b border-line bg-surface-2 text-sm font-semibold tracking-[0.08em] text-muted uppercase desktop:grid",
-          )}
-        >
-          <span>{text.surahs.columns.number}</span>
-          <span>{text.surahs.columns.surah}</span>
-          <span />
-          <span>{text.surahs.columns.ayat}</span>
-          <span>{text.surahs.columns.revealed}</span>
-          <span>{text.surahs.columns.juz}</span>
-          <span />
+      {isHome && <ContinueReadingCard surahs={surahs} />}
+
+      <SegmentedControl
+        label={text.surahs.filterLabel}
+        options={filterOptions}
+        value={revelation}
+        onChange={setRevelation}
+        stretch
+      />
+
+      {isHome && <h2 className="mt-1.5 text-xl font-bold max-tablet:sr-only">{text.surahs.title}</h2>}
+
+      {/* Announces result counts to screen readers while typing. */}
+      <p aria-live="polite" className="sr-only">
+        {isSearching ? text.surahs.found(filtered.length) : text.surahs.showing(filtered.length, filtered.length)}
+      </p>
+
+      {filtered.length > 0 ? (
+        <div className={layoutClasses.surahList.container}>
+          {filtered.map((surah) => (
+            <SurahRow key={surah.number} surah={surah} />
+          ))}
         </div>
-
-        {visibleSurahs.map((surah) => (
-          <SurahRow key={surah.number} surah={surah} isAiAvailable={!isOffline} />
-        ))}
-
-        {filtered.length === 0 && (
-          <div className="px-6 py-16 text-center">
-            <div className="font-heading text-xl font-semibold">{text.surahs.emptyTitle}</div>
-            <p className="mt-2 text-[15px] text-muted">{text.surahs.emptyBody}</p>
-          </div>
-        )}
-      </div>
-
-      {remainingCount > 0 && (
-        <div className="mt-6 flex justify-center">
-          <Button
-            variant="ghost"
-            className="min-h-12 px-6"
-            onClick={() => setVisibleCount((count) => count + LOAD_MORE_STEP)}
-          >
-            {text.surahs.showMore(Math.min(LOAD_MORE_STEP, remainingCount))}
-          </Button>
+      ) : (
+        <div className="rounded-2xl bg-surface px-6 py-14 text-center">
+          <div className="text-xl font-semibold">{text.surahs.emptyTitle}</div>
+          <p className="mt-2 text-[15px] text-muted">{text.surahs.emptyBody}</p>
         </div>
       )}
-    </>
+
+    </div>
   );
 }

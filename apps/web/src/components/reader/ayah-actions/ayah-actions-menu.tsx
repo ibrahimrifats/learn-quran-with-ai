@@ -1,12 +1,13 @@
 "use client";
 
-import { Check, ChevronDown, EllipsisVertical, Mail, Share2, TriangleAlert } from "lucide-react";
+import { Bookmark, Check, ChevronDown, EllipsisVertical, Mail, Share2, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
-import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
+import { useBookmarks } from "@/hooks/use-on-device-reading";
 import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ interface ShareLink {
 
 interface AyahActionsMenuProps {
   ayah: Ayah;
+  surahNumber: number;
   reference: string;
   surahName: string;
   surahSlug: string;
@@ -34,9 +36,11 @@ const itemClass =
   "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[15px] text-text no-underline hover:bg-surface-2";
 
 /** The ayah "⋯" menu: renders every action in AYAH_ACTIONS, plus Share. */
-export function AyahActionsMenu({ ayah, reference, surahName, surahSlug, onOpenTafseer }: AyahActionsMenuProps) {
+export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surahSlug, onOpenTafseer }: AyahActionsMenuProps) {
   const text = useUiText();
   const locale = useCurrentLocale();
+  const bookmarks = useBookmarks();
+  const isSaved = bookmarks.isSaved(surahNumber, ayah.number);
   const [isOpen, setIsOpen] = useState(false);
   // Share links are built once, at click time (they need window.location).
   const [shareLinks, setShareLinks] = useState<ShareLink[] | null>(null);
@@ -109,13 +113,30 @@ export function AyahActionsMenu({ ayah, reference, surahName, surahSlug, onOpenT
   return (
     <Popover open={isOpen} onOpenChange={(open) => (open ? setIsOpen(true) : close())}>
       <PopoverTrigger asChild>
-        <Button variant="quiet" size="iconSmall" aria-label={text.reader.ayahOptions(reference)}>
+        <button
+          type="button"
+          aria-label={text.reader.ayahOptions(reference)}
+          className={cn(layoutClasses.reader.ayahAction, "px-2")}
+        >
           <EllipsisVertical aria-hidden="true" className="size-4" />
-        </Button>
+        </button>
       </PopoverTrigger>
 
       <PopoverContent align="end" className="w-[min(260px,calc(100vw-32px))] p-2">
         <ul role="menu" aria-label={text.reader.ayahOptions(reference)}>
+          <li role="none">
+            <button
+              type="button"
+              role="menuitemcheckbox"
+              aria-checked={isSaved}
+              onClick={() => bookmarks.toggle(surahNumber, ayah.number)}
+              className={itemClass}
+            >
+              <Bookmark aria-hidden="true" className={cn("size-4", isSaved && "fill-current text-accent")} />
+              {isSaved ? text.ayahMenu.removeBookmark : text.ayahMenu.bookmark}
+            </button>
+          </li>
+
           {AYAH_ACTIONS.map((action) => {
             const state = feedback?.id === action.id ? feedback.result : null;
             const Icon = state === "copied" ? Check : state === "failed" ? TriangleAlert : action.icon;

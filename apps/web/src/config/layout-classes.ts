@@ -12,16 +12,20 @@
 export const layoutClasses = {
   pageContainer: "mx-auto w-full max-w-[1160px] px-4 tablet:px-6",
 
+  // Home hero over the looping video.
   hero: {
-    content: "pt-14 pb-16 tablet:pt-[72px]",
+    content: "pt-10 pb-16 tablet:pt-16",
     title: "max-w-[820px] text-[clamp(38px,6vw,68px)]",
     subtitle: "max-w-[560px]",
-    searchBar: "w-full max-w-[720px]",
   },
 
+  // App screens (design): 16px phone margins; a centred 720px column from tablet up.
+  appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
+  // iOS large title: 34px on phones, 40px on iPad and up.
+  largeTitle: "text-[34px] leading-tight font-bold tracking-[-0.02em] tablet:text-[40px]",
+
   popover: {
-    install: "w-[min(340px,calc(100vw-32px))]",
-    mobileMenu: "w-[min(280px,calc(100vw-32px))]",
+    installDialog: "w-[min(440px,calc(100vw-32px))]",
     language: "w-[min(320px,calc(100vw-32px))]",
     account: "w-[min(280px,calc(100vw-32px))]",
   },
@@ -44,11 +48,10 @@ export const layoutClasses = {
     card: "tablet:w-[360px]",
   },
 
-  surahTable: {
-    columns:
-      "desktop:grid-cols-[56px_minmax(0,1fr)_120px_72px_96px_56px_304px]",
-    rowMinHeight: "desktop:min-h-[88px]",
-    arabicName: "text-2xl tablet:text-[28px]",
+  // Phones: one grouped list. Tablet+: a 2-column grid of cards (iPad design).
+  surahList: {
+    container: "overflow-hidden rounded-2xl bg-surface tablet:grid tablet:grid-cols-2 tablet:gap-3 tablet:overflow-visible tablet:rounded-none tablet:bg-transparent",
+    row: "min-h-16 border-t border-line first:border-t-0 tablet:min-h-[68px] tablet:rounded-[18px] tablet:border-t-0 tablet:bg-surface",
   },
 
   footer: {
@@ -59,27 +62,28 @@ export const layoutClasses = {
     column: "max-w-[720px]",
   },
 
-  tafseerPage: {
-    column: "max-w-[820px]",
-  },
-
   reader: {
-    // Tablet+: surah list beside the reader. The list is sticky and scrolls on its own.
-    shell: "tablet:grid tablet:grid-cols-[220px_minmax(0,1fr)] desktop:grid-cols-[240px_minmax(0,1fr)]",
+    // Tablet+: surah list beside the reader (iPad design: 268px, 300px when wide).
+    // The list is sticky and scrolls on its own.
+    shell: "tablet:grid tablet:grid-cols-[268px_minmax(0,1fr)] desktop:grid-cols-[300px_minmax(0,1fr)]",
     sidebar: "sticky top-0 h-dvh border-e border-line max-tablet:hidden",
+    // The reading column is centred and at most 720px (design), with the
+    // session panel beside it on wide screens.
+    column: "mx-auto w-full max-w-[720px] px-4 @min-[860px]:max-w-[1100px] tablet:px-6",
     // Container queries (@container on the parent): the ayat + session panel
     // go side by side when the reading area itself is wide enough, not the
     // screen. With the sidebar taking 240px, a viewport check would cram them.
     layout: "grid-cols-1 @min-[860px]:grid-cols-[minmax(0,1fr)_340px] @min-[860px]:grid-rows-[auto_1fr]",
     ayahColumn: "@min-[860px]:col-start-1 @min-[860px]:row-span-2 @min-[860px]:row-start-1",
-    reportColumn: "@min-[860px]:col-start-2 @min-[860px]:row-start-2",
-    micColumn: "@min-[860px]:relative @min-[860px]:col-start-2 @min-[860px]:row-start-1",
+    // Narrow: the report opens from the mic bar's statistics button instead.
+    reportColumn: "@max-[860px]:hidden @min-[860px]:col-start-2 @min-[860px]:row-start-1",
     // The Quran text sits on the page itself: no card, so no inner side padding.
     page: "pt-2 pb-3 tablet:pb-5",
     ayahArabic: "text-[30px] tablet:text-4xl desktop:text-[42px]",
     flowArabic: "text-[30px] tablet:text-[34px] desktop:text-[40px]",
     translation: "text-[15px] tablet:text-base",
     bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
-    micButton: "size-14 desktop:size-16",
+    // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
+    ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",
   },
 } as const;

@@ -15,7 +15,11 @@ export const routes = {
   blog: "/blog",
   login: "/login",
   surahList: "/surah",
-  surahListAnchor: "/#surahs",
+  learn: "/learn",
+  practice: "/practice",
+  saved: "/saved",
+  settings: "/settings",
+  languages: "/settings/language",
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",
@@ -23,15 +27,22 @@ export const routes = {
   terms: "/terms",
   surah: (slug: string) => `/surah/${slug}`,
   surahWithAi: (slug: string) => `/surah/${slug}?mode=ai`,
+  surahMemorize: (slug: string) => `/surah/${slug}?mode=memorize`,
   ayah: (slug: string, ayahNumber: number) => `/surah/${slug}/${ayahNumber}`,
 } as const;
 
-// Functions, not constants: the labels depend on the visitor's language.
-export const getHeaderLinks = (text: UiText): NavigationLink[] => [
-  { label: text.nav.home, href: routes.home },
-  { label: text.nav.blog, href: routes.blog },
-];
+/** The app's main sections: the phone tab bar and the tablet/desktop sidebar (design). */
+export const APP_TABS = ["home", "learn", "saved", "settings"] as const;
+export type AppTab = (typeof APP_TABS)[number];
 
+export const TAB_HREFS: Record<AppTab, string> = {
+  home: routes.home,
+  learn: routes.learn,
+  saved: routes.saved,
+  settings: routes.settings,
+};
+
+// Functions, not constants: the labels depend on the visitor's language.
 export const getFooterGroups = (text: UiText): NavigationGroup[] => [
   {
     title: text.footer.explore,
@@ -44,9 +55,9 @@ export const getFooterGroups = (text: UiText): NavigationGroup[] => [
   {
     title: text.footer.practice,
     links: [
-      { label: text.hero.practiceAction, href: routes.surahListAnchor },
-      { label: text.surahs.readWithAi, href: routes.surahListAnchor },
-      { label: text.surahs.startReading, href: routes.surahListAnchor },
+      { label: text.hero.practiceAction, href: routes.practice },
+      { label: text.surahs.readWithAi, href: routes.practice },
+      { label: text.surahs.startReading, href: routes.surahList },
     ],
   },
   {

@@ -19,7 +19,7 @@ export function MicPermissionPanel({ dialog, onAllow, onDismiss }: MicPermission
     <div
       role="dialog"
       aria-label={isDenied ? text.mic.deniedDialogLabel : text.mic.askDialogLabel}
-      className="absolute inset-x-0 bottom-[calc(100%+12px)] z-10 rounded-[20px] border border-line-2 bg-surface p-5 shadow-elevation desktop:top-[calc(100%+12px)] desktop:bottom-auto"
+      className="absolute inset-x-0 bottom-[calc(100%+12px)] z-10 rounded-[20px] border border-line-2 bg-surface p-5 shadow-elevation"
     >
       <div
         className={cn("grid size-12 place-items-center rounded-[14px] bg-tint", isDenied ? "text-bad" : "text-accent")}

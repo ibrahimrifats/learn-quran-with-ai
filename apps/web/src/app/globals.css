@@ -2,74 +2,80 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/*
+ * Apple-style palette from the maintainer's design
+ * (public/Noor Apple-style UI redesign*.html). Design key in brackets.
+ * Contrast of every text pair is ≥ 4.5:1 (openspec redesign-apple-style-ui, design.md §2).
+ */
 :root,
 [data-theme="light"] {
-  /* Day mode (default): clean white page, black text. */
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f4f5f6;
-  --line: rgb(12 16 20 / 0.09);
-  --line-2: rgb(12 16 20 / 0.17);
-  --text: #111111;
-  --muted: #565d64;
-  --accent: #0b7a55;
-  --tint: rgb(11 122 85 / 0.09);
+  --bg: #f2f2f7; /* bg */
+  --surface: #ffffff; /* card */
+  --surface-2: #e5e5ea; /* fill */
+  --line: #d8d8dc; /* line */
+  --line-2: rgb(0 0 0 / 0.16);
+  --text: #1d1d1f; /* text */
+  --muted: #5c5c61; /* sub */
+  --accent: #00704e; /* tint */
+  --on-accent: #ffffff; /* on */
+  --tint: #e0f2eb; /* soft */
   --gold: #7a5c0b;
-  --gradient-from: #047857;
-  --gradient-to: #0e7490;
-  --on-gradient: #ffffff;
-  --glow: rgb(16 185 129 / 0.16);
-  --ring-pulse: rgb(4 120 87 / 0.3);
-  --orb-base: #2f5a45;
-  --orb-a: #5f9a78;
-  --orb-b: #1f3a2e;
-  --orb-c: #93b3a1;
-  --orb-d: #12231b;
-  --ok: #15803d;
-  --bad: #b91c1c;
-  --warn: #92400e;
-  --elevation: 0 24px 60px rgb(12 16 20 / 0.1);
-  --tab-shadow: 0 1px 0 var(--line-2), 0 4px 14px rgb(12 16 20 / 0.07);
-  --glass-fill: rgb(244 245 246 / 0.7);
-  --glass-fill-hover: rgb(236 238 240 / 0.95);
-  --glass-fill-active: rgb(255 255 255 / 1);
-  --glass-edge: rgb(12 16 20 / 0.09);
-  --glass-sheen: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(12 16 20 / 0.05);
+  --gradient-from: var(--accent);
+  --gradient-to: var(--accent);
+  --on-gradient: var(--on-accent);
+  --glow: rgb(0 112 78 / 0.16);
+  --ring-pulse: rgb(0 112 78 / 0.3);
+  --orb-base: #00704e;
+  --orb-a: #2f9a74;
+  --orb-b: #005a3e;
+  --orb-c: #6cc3a3;
+  --orb-d: #003f2b;
+  --ok: #00704e;
+  --bad: #b3261e; /* bad */
+  --warn: #8a5200; /* warn */
+  --elevation: 0 20px 50px rgb(0 0 0 / 0.12);
+  --tab-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  --glass-fill: var(--surface);
+  --glass-fill-hover: var(--surface-2);
+  --glass-fill-active: var(--surface);
+  --glass-edge: transparent;
+  --glass-sheen: none;
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0c1014;
-  --surface: #12181d;
-  --surface-2: #192026;
-  --line: rgb(255 255 255 / 0.08);
-  --line-2: rgb(255 255 255 / 0.16);
-  --text: #f4f6f7;
-  --muted: #9aa6ae;
-  --accent: #34d399;
-  --tint: rgb(52 211 153 / 0.12);
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --line: #38383a;
+  --line-2: rgb(255 255 255 / 0.18);
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --accent: #4cd7a6;
+  --on-accent: #00261a;
+  --tint: #12312a;
   --gold: #e7cb86;
-  --gradient-from: #34d399;
-  --gradient-to: #38bdf8;
-  --on-gradient: #04130d;
-  --glow: rgb(52 211 153 / 0.17);
-  --ring-pulse: rgb(52 211 153 / 0.38);
-  --orb-base: #264b39;
-  --orb-a: #4f8a68;
-  --orb-b: #183025;
-  --orb-c: #7f9f8d;
-  --orb-d: #0d1a14;
-  --ok: #4ade80;
-  --bad: #f87171;
-  --warn: #fbbf24;
-  --elevation: 0 24px 60px rgb(0 0 0 / 0.45);
-  --tab-shadow: 0 1px 0 var(--line-2), 0 4px 14px rgb(0 0 0 / 0.18);
-  --glass-fill: rgb(255 255 255 / 0.05);
-  --glass-fill-hover: rgb(255 255 255 / 0.09);
-  --glass-fill-active: rgb(255 255 255 / 0.12);
-  --glass-edge: rgb(255 255 255 / 0.1);
-  --glass-sheen: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --gradient-from: var(--accent);
+  --gradient-to: var(--accent);
+  --on-gradient: var(--on-accent);
+  --glow: rgb(76 215 166 / 0.18);
+  --ring-pulse: rgb(76 215 166 / 0.38);
+  --orb-base: #1f6b51;
+  --orb-a: #3aa982;
+  --orb-b: #154b39;
+  --orb-c: #7fe0bd;
+  --orb-d: #0b2a20;
+  --ok: #4cd7a6;
+  --bad: #ff7a72;
+  --warn: #ffb340;
+  --elevation: 0 20px 50px rgb(0 0 0 / 0.6);
+  --tab-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+  --glass-fill: var(--surface);
+  --glass-fill-hover: var(--surface-2);
+  --glass-fill-active: var(--surface-2);
+  --glass-edge: transparent;
+  --glass-sheen: none;
 
   color-scheme: dark;
 }
@@ -91,6 +97,7 @@
   --color-tint: var(--tint);
   --color-gold: var(--gold);
   --color-on-gradient: var(--on-gradient);
+  --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
   --color-bad: var(--bad);
   --color-warn: var(--warn);
@@ -99,8 +106,9 @@
   --shadow-tab: var(--tab-shadow);
   --shadow-glow: 0 12px 32px var(--glow);
 
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  /* System font first (SF on Apple devices), as in the design; Inter elsewhere. */
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
   --font-arabic: var(--font-amiri), "Noto Naskh Arabic", "Traditional Arabic", serif;
   --font-quran: var(--font-amiri-quran), var(--font-amiri), "Traditional Arabic", serif;
 
@@ -208,12 +216,11 @@
   }
 }
 
+/* Flat iOS fill (was frosted glass); kept as a name so every user restyles at once. */
 @utility glass {
   background-color: var(--glass-fill);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-sheen);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
 }
 
 @utility glass-hover {
@@ -225,9 +232,7 @@
 }
 
 @utility brand-sheen {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 6px 18px var(--glow);
+  box-shadow: none;
 }
 
 @utility bg-brand-gradient-x {
@@ -343,6 +348,29 @@
 
 [data-reader-translation-size] .reader-translation {
   font-size: var(--reader-translation-size);
+}
+
+/*
+ * Phone tab bar height, so content and the reader's mic dock sit above it.
+ * In Read with AI and Memorize the floating mic bar takes the tab bar's
+ * place (data-reader-practising is set by the reader).
+ */
+:root {
+  --tab-bar-h: 0px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --tab-bar-h: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  [data-reader-practising] {
+    --tab-bar-h: 0px;
+  }
+
+  [data-reader-practising] .app-tab-bar {
+    display: none;
+  }
 }
 
 /* Side panels are only hideable from tablet width; on phones the panel is the mic bar. */
