@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { CLARITY_MASK } from "@/config/analytics";
 import { services } from "@/data/services";
 import { requireAdmin } from "@/lib/admin/require-admin";
 
@@ -79,7 +80,8 @@ async function AdminDashboard({ searchParams }: { searchParams: SearchParams }) 
   ];
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 p-5 sm:p-8">
+    // Masked in Clarity recordings: this page lists users' names and emails.
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 p-5 sm:p-8" {...CLARITY_MASK}>
       <header>
         <h1 className="font-heading text-2xl font-semibold">Admin dashboard</h1>
         <p className="mt-1 text-sm text-muted">Signed-in users only. Guests are not tracked. Days are UTC.</p>

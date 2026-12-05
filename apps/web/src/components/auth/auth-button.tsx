@@ -9,6 +9,7 @@ import type { MouseEvent } from "react";
 import { LocaleLink, useCurrentLocale } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CLARITY_MASK } from "@/config/analytics";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
@@ -72,7 +73,13 @@ export function AuthButton({ className }: { className?: string }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="icon" size="icon" aria-label={text.auth.accountLabel(name)} className={cn("overflow-hidden", className)}>
+        <Button
+          variant="icon"
+          size="icon"
+          aria-label={text.auth.accountLabel(name)}
+          className={cn("overflow-hidden", className)}
+          {...CLARITY_MASK}
+        >
           {avatar ? (
             // Google avatar: a tiny external image, so next/image adds nothing here.
             // eslint-disable-next-line @next/next/no-img-element
@@ -86,7 +93,7 @@ export function AuthButton({ className }: { className?: string }) {
       </PopoverTrigger>
 
       <PopoverContent className={cn("p-2", layoutClasses.popover.account)}>
-        <div className="px-3 py-2">
+        <div className="px-3 py-2" {...CLARITY_MASK}>
           <p className="truncate text-[15px] font-semibold">{name}</p>
           {user.email && <p className="truncate text-sm text-muted">{text.auth.signedInAs(user.email)}</p>}
         </div>

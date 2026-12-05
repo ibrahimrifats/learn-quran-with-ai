@@ -559,7 +559,7 @@
       {
         "heading": "Without an account",
         "paragraphs": [
-          "We don't collect personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
+          "We don't ask for personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
           "The ayat you bookmark and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
         ]
       },
@@ -591,15 +591,22 @@
         ]
       },
       {
+        "heading": "How the site is used",
+        "paragraphs": [
+          "To see which pages are hard to use, we use Microsoft Clarity. It records how visitors move through the site: clicks, scrolling, the pages visited, and the device, browser and approximate country. It sets cookies to recognise repeat visits. Text you type, and your name, email and photo when signed in, are hidden from these recordings. Clarity never records your microphone or your recitation.",
+          "Microsoft processes this data for us under its privacy statement (privacy.microsoft.com). We use it only to improve Noor, never for advertising. You can stop it by blocking cookies or scripts from clarity.ms in your browser."
+        ]
+      },
+      {
         "heading": "Services we use",
         "paragraphs": [
-          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
+          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Microsoft Clarity shows us how the site is used. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
         ]
       },
       {
         "heading": "How we use your information",
         "paragraphs": [
-          "Only to run Noor: to sign you in, save your progress, fix errors, and improve the service for the countries people use it in. We don't use advertising or tracking tools, and we don't sell or share your data for marketing."
+          "Only to run Noor: to sign you in, save your progress, fix errors, and improve the service for the countries people use it in. We don't use advertising tools, and we don't sell or share your data for marketing."
         ]
       },
       {

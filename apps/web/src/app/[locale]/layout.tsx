@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
+import { ClarityScript } from "@/components/analytics/clarity-script";
 import { FeedbackHost } from "@/components/feedback/feedback-host";
 import { LocaleProvider } from "@/components/navigation/locale-link";
 import { OfflinePackStarter } from "@/components/offline/offline-pack-starter";
@@ -94,6 +95,7 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
           </UiTextProvider>
         </LocaleProvider>
         <ServiceWorkerRegister />
+        <ClarityScript />
       </body>
     </html>
   );
