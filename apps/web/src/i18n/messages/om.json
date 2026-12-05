@@ -95,12 +95,6 @@
       "ai": "Sagalee ol kaasii dubbisi. AI jecha hunda sirrii, dogoggora ykn kan irra darbame jedhee mallatteessa.",
       "memorize": "Aayaawwan dhokataniiru. Jechi hundi yeroo ati qara'attu mul'ata. Yoo gufatte Ilaali fayyadami."
     },
-    "legendLabel": "Haala jechaa",
-    "legend": {
-      "correct": "Sirrii {count}",
-      "wrong": "Dogoggora {count}",
-      "skipped": "Irra darbame {count}"
-    },
     "peek": "Ilaali",
     "hide": "Dhoksi",
     "peekLabel": "Aayaa {ref} ilaali",

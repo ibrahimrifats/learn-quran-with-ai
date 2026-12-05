@@ -95,12 +95,6 @@
       "ai": "Basaha og kusog. Ang AI magmarka sa matag pulong kon husto, sayop o nalaktawan.",
       "memorize": "Natago ang mga ayat. Ang matag pulong mogawas samtang imong ginabasa. Gamita ang Lili kon ma-stuck ka."
     },
-    "legendLabel": "Kahimtang sa pulong",
-    "legend": {
-      "correct": "Husto {count}",
-      "wrong": "Sayop {count}",
-      "skipped": "Nalaktawan {count}"
-    },
     "peek": "Lili",
     "hide": "Itago",
     "peekLabel": "Lili-a ang ayah {ref}",

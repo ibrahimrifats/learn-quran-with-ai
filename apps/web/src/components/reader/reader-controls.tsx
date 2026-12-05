@@ -1,24 +1,18 @@
-import { Check, Minus, X } from "lucide-react";
-
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useUiText } from "@/i18n/ui-text/client";
 import { READER_MODES, READER_VIEWS, type ReaderMode, type ReaderView } from "@/lib/reader/reader-types";
-import type { SessionStats } from "@/lib/reader/session-stats";
-import { cn } from "@/lib/utils";
 
 interface ReaderControlsProps {
   mode: ReaderMode;
   view: ReaderView;
-  stats: SessionStats;
   onModeChange: (mode: ReaderMode) => void;
+  /** About to pick a mode (hover, focus, press), before the click lands. */
+  onModeIntent?: (mode: ReaderMode) => void;
   onViewChange: (view: ReaderView) => void;
 }
 
-const legendPill = "glass inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold tabular-nums";
-
-export function ReaderControls({ mode, view, stats, onModeChange, onViewChange }: ReaderControlsProps) {
+export function ReaderControls({ mode, view, onModeChange, onModeIntent, onViewChange }: ReaderControlsProps) {
   const text = useUiText();
-  const isChecking = mode !== "read";
 
   const modeOptions = READER_MODES.map((value) => ({
     value,
@@ -40,6 +34,7 @@ export function ReaderControls({ mode, view, stats, onModeChange, onViewChange }
           options={modeOptions}
           value={mode}
           onChange={onModeChange}
+          onOptionIntent={onModeIntent}
           stretch
           className="min-w-0 flex-1 *:px-1.5"
         />
@@ -63,25 +58,6 @@ export function ReaderControls({ mode, view, stats, onModeChange, onViewChange }
         className="mb-4 tablet:hidden"
       />
 
-      {/* Word counts only while the AI checks words; Read mode shows nothing here. */}
-      {isChecking && (
-        <div aria-label={text.reader.legendLabel} className="mb-5 flex flex-wrap gap-2">
-          <span className={cn(legendPill, "text-ok")}>
-            <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
-            {text.reader.legend.correct(stats.correct)}
-          </span>
-
-          <span className={cn(legendPill, "text-bad")}>
-            <X aria-hidden="true" className="size-3.5" strokeWidth={3} />
-            {text.reader.legend.wrong(stats.wrong)}
-          </span>
-
-          <span className={cn(legendPill, "text-warn")}>
-            <Minus aria-hidden="true" className="size-3.5" strokeWidth={3} />
-            {text.reader.legend.skipped(stats.skipped)}
-          </span>
-        </div>
-      )}
     </>
   );
 }

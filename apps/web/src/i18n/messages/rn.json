@@ -95,12 +95,6 @@
       "ai": "Soma n'ijwi ryumvikana. AI ishira ikimenyetso kuri buri jambo: ni vyo, si vyo, canke ryasimbuwe.",
       "memorize": "Imirongo iranyegejwe. Buri jambo riboneka uko urivuze. Koresha Rabako nimba wibagiye."
     },
-    "legendLabel": "Ingene ijambo rimeze",
-    "legend": {
-      "correct": "Ni vyo {count}",
-      "wrong": "Si vyo {count}",
-      "skipped": "Vyasimbuwe {count}"
-    },
     "peek": "Rabako",
     "hide": "Nyegeza",
     "peekLabel": "Rabako umurongo {ref}",

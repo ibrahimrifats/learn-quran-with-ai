@@ -95,12 +95,6 @@
       "ai": "Kà á sókè. AI yóò sàmì sí ọ̀rọ̀ kọ̀ọ̀kan pé ó tọ́, kò tọ́ tàbí a fò ó.",
       "memorize": "A fi àwọn aaya pamọ́. Ọ̀rọ̀ kọ̀ọ̀kan yóò hàn bí o ṣe ń ké e. Lo Yọjú wò tí o bá dúró."
     },
-    "legendLabel": "Ipò ọ̀rọ̀",
-    "legend": {
-      "correct": "Ó tọ́ {count}",
-      "wrong": "Kò tọ́ {count}",
-      "skipped": "A fò ó {count}"
-    },
     "peek": "Yọjú wò",
     "hide": "Fi pamọ́",
     "peekLabel": "Yọjú wo aaya {ref}",

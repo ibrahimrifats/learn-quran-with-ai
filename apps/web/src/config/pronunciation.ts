@@ -9,7 +9,8 @@ export const pronunciationConfig = {
   /** "mock" runs the scripted demo engine, for UI work without a key or a mic. */
   engine: process.env.NEXT_PUBLIC_PRONUNCIATION_ENGINE === "mock" ? "mock" : "tajweedformer",
 
-  appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? "0.1.0",
+  /** package.json "version", set by next.config.ts. "0" only outside a Next build (tests). */
+  appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? "0",
 
   judge: {
     /** How many expected sound units ahead of the reader to search. */

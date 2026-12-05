@@ -95,12 +95,6 @@
       "ai": "Lies laut vor. Die KI markiert jedes Wort als richtig, falsch oder übersprungen.",
       "memorize": "Die Verse sind verborgen. Jedes Wort erscheint, sobald du es rezitierst. Nutze Spicken, wenn du nicht weiterkommst."
     },
-    "legendLabel": "Wortstatus",
-    "legend": {
-      "correct": "Richtig {count}",
-      "wrong": "Falsch {count}",
-      "skipped": "Übersprungen {count}"
-    },
     "peek": "Spicken",
     "hide": "Ausblenden",
     "peekLabel": "Vers {ref} kurz anzeigen",

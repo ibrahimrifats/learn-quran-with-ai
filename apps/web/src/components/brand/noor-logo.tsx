@@ -19,6 +19,9 @@ interface NoorLogoImageProps {
 /**
  * The PNGs are already resized for their display size, so the image
  * optimizer is skipped (it also needs `sharp`, which this project doesn't build).
+ * Eager but low priority, which also stops React from adding a preload
+ * for it: that preload competed with the page's real LCP (the hero poster,
+ * the Quran font) for a 32 px icon.
  */
 export function NoorLogoImage({ size, className }: NoorLogoImageProps) {
   const source = size <= 64 ? LOGO_SOURCES.small : LOGO_SOURCES.large;
@@ -30,7 +33,8 @@ export function NoorLogoImage({ size, className }: NoorLogoImageProps) {
       width={size}
       height={size}
       unoptimized
-      priority={size <= 64}
+      loading="eager"
+      fetchPriority="low"
       className={cn("shrink-0 rounded-[22%]", className)}
     />
   );

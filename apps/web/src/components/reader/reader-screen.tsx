@@ -225,8 +225,8 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
           <ReaderControls
             mode={session.mode}
             view={session.view}
-            stats={session.stats}
             onModeChange={changeMode}
+            onModeIntent={session.prewarmEngine}
             onViewChange={session.setView}
           />
 

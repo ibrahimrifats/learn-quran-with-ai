@@ -3,9 +3,11 @@ import { QURAN_DATA_PUBLIC_URL } from "@/config/quran-data";
 
 import { CacheApiOfflineStore } from "./adapters/cache-api-offline-store";
 import { HttpSurahTafseerSource } from "./adapters/http-surah-tafseer";
+import { StaticAyahPreviewReader } from "./adapters/static-ayah-preview";
 import { StaticRecitationTimingReader } from "./adapters/static-recitation-timings";
 import type { OfflineStore, SurahTafseerSource } from "./ports/offline-ports";
 import type { RecitationTimingReader } from "./ports/recitation-ports";
+import type { AyahPreviewReader } from "./ports/search-ports";
 
 /**
  * Browser-side composition root: the client twin of services.ts (which is
@@ -17,10 +19,12 @@ export interface ClientServices {
   recitationTimings: RecitationTimingReader;
   surahTafseer: SurahTafseerSource;
   offline: OfflineStore;
+  ayahPreview: AyahPreviewReader;
 }
 
 export const clientServices: ClientServices = {
   recitationTimings: new StaticRecitationTimingReader(QURAN_DATA_PUBLIC_URL),
   surahTafseer: new HttpSurahTafseerSource(),
   offline: new CacheApiOfflineStore(BUILD_ID, QURAN_DATA_PUBLIC_URL),
+  ayahPreview: new StaticAyahPreviewReader(QURAN_DATA_PUBLIC_URL),
 };

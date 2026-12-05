@@ -21,6 +21,35 @@ export const layoutClasses = {
     actions: "mt-7 hidden flex-wrap justify-center gap-3 tablet:flex",
   },
 
+  // Home page. The installed app on phones and tablets opens straight to the
+  // surah list: no hero, and the navbar shown on its own instead.
+  home: {
+    heroWrap: "standalone:max-desktop:hidden",
+    appHeader: "hidden standalone:max-desktop:block",
+  },
+
+  // Continue reading (design): one DOM, three layouts by grid areas.
+  //   phone:   icon · title · Arabic / progress / two full-width buttons
+  //   tablet:  icon · title · Arabic / progress · buttons
+  //   desktop: one 112px row: icon · title · progress · Arabic · buttons
+  continueReading: {
+    card: "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-[18px] rounded-[26px] p-[18px] [grid-template-areas:'icon_text_arabic'_'progress_progress_progress'_'actions_actions_actions'] tablet:gap-x-3.5 tablet:gap-y-3.5 tablet:rounded-[28px] tablet:px-6 tablet:py-[22px] tablet:[grid-template-areas:'icon_text_arabic'_'progress_progress_actions'] desktop:min-h-28 desktop:grid-cols-[auto_minmax(0,300px)_minmax(0,1fr)_auto_auto] desktop:gap-x-5 desktop:py-4 desktop:[grid-template-areas:'icon_text_progress_arabic_actions']",
+    icon: "size-11 rounded-[13px] tablet:size-[52px] tablet:rounded-2xl desktop:size-14 desktop:rounded-[17px]",
+    iconGlyph: "size-[22px] tablet:size-[26px] desktop:size-7",
+    title: "text-[21px] tablet:text-2xl",
+    arabic: "text-[34px] tablet:text-[40px] desktop:px-2 desktop:text-[42px]",
+    actions: "flex gap-2.5 [&>*]:flex-1 tablet:[&>*]:flex-none",
+  },
+
+  // Search (design): phones open a full-screen sheet with Cancel; tablet and
+  // desktop open a pastel dropdown under the box. Desktop puts "Go to ayah"
+  // in a second column.
+  search: {
+    sheetOpen: "max-tablet:fixed max-tablet:inset-0 max-tablet:z-50 max-tablet:overflow-y-auto max-tablet:overscroll-contain max-tablet:bg-bg max-tablet:px-4 max-tablet:pt-[max(18px,env(safe-area-inset-top))] max-tablet:pb-10",
+    panel: "max-tablet:mt-3.5 tablet:pastel-surface tablet:absolute tablet:inset-x-0 tablet:top-full tablet:z-40 tablet:mt-2.5 tablet:max-h-[min(70vh,640px)] tablet:overflow-y-auto tablet:overscroll-contain tablet:rounded-3xl tablet:p-2.5 tablet:shadow-(--elevation)",
+    columns: "desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-2.5",
+  },
+
   // App screens (design): 16px phone margins; a centred 720px column from tablet up.
   appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
   // Surah list pages: wider on desktop so the 3 desktop columns have room.
@@ -29,7 +58,7 @@ export const layoutClasses = {
   largeTitle: "text-[34px] leading-tight font-bold tracking-[-0.02em] tablet:text-[40px]",
 
   popover: {
-    installDialog: "w-[min(440px,calc(100vw-32px))]",
+    installDialog: "w-[min(420px,calc(100vw-32px))]",
     confirmDialog: "w-[min(400px,calc(100vw-32px))]",
     language: "w-[min(320px,calc(100vw-32px))]",
     account: "w-[min(280px,calc(100vw-32px))]",

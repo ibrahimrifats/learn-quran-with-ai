@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { clientServices } from "@/data/client-services";
 import type { OfflineIndex, OfflineStatus, OfflineSurah } from "@/data/ports/offline-ports";
 import { downloadActivity, type DownloadKind } from "@/lib/offline/download-activity";
+import { scheduleIdleTask } from "@/lib/offline/idle-task";
 import { removeTajweedModel, tajweedModelBytes } from "@/lib/pronunciation/tajweedformer-model";
 
 export interface OfflineOverview {
@@ -58,18 +59,23 @@ export function useOfflineOverview(locale: string) {
     [locale],
   );
 
-  // Recount on mount and whenever a download starts or ends.
+  // Recount on mount and whenever a download starts or ends, at idle: the
+  // count walks every cached request (Cache Storage keys()), and a tap that
+  // starts a download must paint before that work runs.
   const runningKinds = Object.keys(activity).sort().join();
   useEffect(() => {
     if (!isSupported) return;
     let isActive = true;
 
-    loadOverview(locale)
-      .then((next) => isActive && setOverview(next))
-      .catch(() => isActive && setHasFailed(true));
+    const cancel = scheduleIdleTask(() => {
+      loadOverview(locale)
+        .then((next) => isActive && setOverview(next))
+        .catch(() => isActive && setHasFailed(true));
+    }, 1000);
 
     return () => {
       isActive = false;
+      cancel();
     };
   }, [isSupported, locale, runningKinds]);
 

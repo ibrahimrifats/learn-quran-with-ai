@@ -105,12 +105,6 @@
       "ai": "Skaitykite garsiai. AI kiekvieną žodį pažymi kaip teisingą, klaidingą ar praleistą.",
       "memorize": "Ajatai paslėpti. Kiekvienas žodis atsiranda, kai jį ištariate. Jei užstrigote, spauskite „Žvilgtelėti“."
     },
-    "legendLabel": "Žodžio būsena",
-    "legend": {
-      "correct": "Teisingi {count}",
-      "wrong": "Klaidingi {count}",
-      "skipped": "Praleisti {count}"
-    },
     "peek": "Žvilgtelėti",
     "hide": "Slėpti",
     "peekLabel": "Žvilgtelėti į ajatą {ref}",

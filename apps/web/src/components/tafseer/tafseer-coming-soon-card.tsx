@@ -1,6 +1,7 @@
 import { ArrowRight, LoaderCircle, Moon, Sparkle } from "lucide-react";
 
 import { useUiText } from "@/i18n/ui-text/client";
+import { NIGHT_SCENE_SRC } from "@/lib/brand/brand-assets";
 import { cn } from "@/lib/utils";
 
 interface LanguageChoice {
@@ -17,9 +18,6 @@ interface TafseerComingSoonCardProps {
   hasFailed: boolean;
   onLoad: (code: string) => void;
 }
-
-/** The painted night scene from the share images (public/brand, 928×520, 65 KB). */
-const SCENE_SRC = "/brand/night-scene-card.jpg";
 
 /**
  * "Your language isn't here yet, but another one is." The night-scene card
@@ -111,16 +109,17 @@ export function TafseerComingSoonCard({
 function NightScene() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      {/* eslint-disable-next-line @next/next/no-img-element -- one small static JPEG under a fade; next/image would add a wrapper and a resize round-trip for no gain. */}
-      <img src={SCENE_SRC} alt="" decoding="async" className="absolute inset-x-0 top-0 h-[260px] w-full object-cover" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- one small static WebP under a fade; next/image would add a wrapper and a resize round-trip for no gain. */}
+      <img
+        src={NIGHT_SCENE_SRC}
+        alt=""
+        width={928}
+        height={520}
+        fetchPriority="high"
+        className="absolute inset-x-0 top-0 h-[260px] w-full object-cover"
+      />
       <div className="absolute inset-x-0 top-0 h-[262px] bg-[linear-gradient(180deg,rgba(11,15,23,0)_38%,rgba(11,15,23,0.75)_75%,#0B0F17_100%)]" />
-      <svg className="absolute inset-0 size-full opacity-[0.26]">
-        <filter id="tafseer-card-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.3 0 0 0 -0.5" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#tafseer-card-grain)" />
-      </svg>
+      <div className="film-grain absolute inset-0 opacity-[0.26]" />
     </div>
   );
 }

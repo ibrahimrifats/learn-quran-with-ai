@@ -31,6 +31,7 @@ export function buildUiText(messages: Messages, locale: string) {
     home: {
       ...m.home,
       position: (surah: string, ayah: number) => format(m.home.position, { surah, ayah }),
+      progress: (ayah: number, total: number) => format(m.home.progress, { ayah, total }),
       allSurahsSummary: (total: number, meccan: number, medinan: number) =>
         format(m.home.allSurahsSummary, { total, meccan, medinan }),
     },
@@ -44,6 +45,20 @@ export function buildUiText(messages: Messages, locale: string) {
       ...m.saved,
       remove: (ref: string) => format(m.saved.remove, { ref }),
       count: (count: number) => format(m.saved.count, { count }),
+    },
+
+    search: {
+      ...m.search,
+      removeRecent: (query: string) => format(m.search.removeRecent, { query }),
+      sectionSurahs: (count: number) => format(m.search.sectionSurahs, { count }),
+      showAll: (count: number) => format(m.search.showAll, { count }),
+      juzTitle: (number: number) => format(m.search.juzTitle, { number }),
+      juzRange: (start: string, end: string) => format(m.search.juzRange, { start, end }),
+      firstAyahOf: (surah: string) => format(m.search.firstAyahOf, { surah }),
+      ayahHintTitle: (example: string) => format(m.search.ayahHintTitle, { example }),
+      noResultsTitle: (query: string) => format(m.search.noResultsTitle, { query }),
+      results: (count: number) => plural(m.search.results, count),
+      // tipBody stays a template: the examples are rendered in bold by the component.
     },
 
     surahs: {
@@ -64,11 +79,6 @@ export function buildUiText(messages: Messages, locale: string) {
       ...m.reader,
       subtitle: (meaning: string, ayat: number, place: string, juz: number) =>
         format(m.reader.subtitle, { meaning, ayat, place, juz }),
-      legend: {
-        correct: (count: number) => format(m.reader.legend.correct, { count }),
-        wrong: (count: number) => format(m.reader.legend.wrong, { count }),
-        skipped: (count: number) => format(m.reader.legend.skipped, { count }),
-      },
       peekLabel: (ref: string) => format(m.reader.peekLabel, { ref }),
       playAyah: (ref: string) => format(m.reader.playAyah, { ref }),
       stopAyah: (ref: string) => format(m.reader.stopAyah, { ref }),

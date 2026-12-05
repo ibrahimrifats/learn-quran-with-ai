@@ -24,8 +24,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SurahListPage() {
-  const text = await getServerUiText();
-  const surahs = await services.surahs.list(await getLocale());
+  const locale = await getLocale();
+  const [text, surahs, defaultTranslationId] = await Promise.all([
+    getServerUiText(),
+    services.surahs.list(locale),
+    services.translations.defaultTranslationId(locale),
+  ]);
   const counts = countByRevelation(surahs);
 
   return (
@@ -37,7 +41,7 @@ export default async function SurahListPage() {
           back={{ href: routes.home, label: text.tabs.home }}
         />
 
-        <SurahBrowser surahs={surahs} variant="all" />
+        <SurahBrowser surahs={surahs} defaultTranslationId={defaultTranslationId} variant="all" />
       </main>
     </AppShell>
   );

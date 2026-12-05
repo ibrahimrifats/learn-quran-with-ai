@@ -24,6 +24,7 @@
     "continueReading": "Continue reading",
     "startHere": "Start reading",
     "position": "{surah} · Ayah {ayah}",
+    "progress": "Ayah {ayah} of {total}",
     "resume": "Resume",
     "allSurahsSummary": "{total} surahs · {meccan} Meccan · {medinan} Medinan"
   },
@@ -161,6 +162,7 @@
     "practiceAction": "Practice with AI",
     "freeBadge": "FREE",
     "browseAction": "Browse surahs",
+    "translationsLabel": "translations",
     "stats": [
       {
         "value": "114",
@@ -175,6 +177,47 @@
         "label": "juz"
       }
     ]
+  },
+  "search": {
+    "cancel": "Cancel",
+    "clear": "Clear search",
+    "filterLabel": "Show results for",
+    "filters": {
+      "all": "All",
+      "surahs": "Surahs",
+      "ayah": "Ayah",
+      "juz": "Juz"
+    },
+    "recent": "Recent",
+    "clearRecent": "Clear",
+    "removeRecent": "Remove {query} from recent searches",
+    "trySearching": "Try searching",
+    "tipTitle": "Jump straight to an ayah",
+    "tipBody": "Type a surah and ayah number, like {first} or {second}.",
+    "sectionSurah": "Surah",
+    "sectionSurahs": "Surahs · {count}",
+    "sectionAyah": "Ayah",
+    "sectionJuz": "Juz",
+    "sectionGoTo": "Go to ayah",
+    "showAll": "Show all {count} surahs",
+    "juzTitle": "Juz {number}",
+    "juzRange": "{start} → {end}",
+    "firstAyahOf": "First ayah of {surah}",
+    "ayahHintTitle": "Type {example} for a specific ayah",
+    "ayahHintBody": "Surah number, colon, ayah number",
+    "readAyah": "Read ayah",
+    "tafseer": "Tafseer",
+    "previewError": "Couldn't load this ayah. Open it to read.",
+    "noResultsTitle": "No results for “{query}”",
+    "noResultsBody": "Check the spelling, or search by number: a surah (1–114), a juz, or an ayah like 2:255.",
+    "browseAll": "Browse all 114 surahs",
+    "keyMove": "to move",
+    "keyOpen": "to open",
+    "keyClose": "to close",
+    "results": {
+      "one": "{count} result",
+      "other": "{count} results"
+    }
   },
   "surahs": {
     "title": "Surahs",
@@ -245,12 +288,6 @@
       "read": "Read at your own pace. Turn on the mic and the page follows your voice.",
       "ai": "Read aloud. AI marks every word as correct, wrong or skipped.",
       "memorize": "Ayat are hidden. Each word appears as you recite it. Use Peek if you get stuck."
-    },
-    "legendLabel": "Word status",
-    "legend": {
-      "correct": "Correct {count}",
-      "wrong": "Wrong {count}",
-      "skipped": "Skipped {count}"
     },
     "peek": "Peek",
     "hide": "Hide",
@@ -566,7 +603,7 @@
         "heading": "Without an account",
         "paragraphs": [
           "We don't ask for personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
-          "The ayat you bookmark and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
+          "The ayat you bookmark, your recent searches and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
         ]
       },
       {

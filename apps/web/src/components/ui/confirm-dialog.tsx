@@ -37,7 +37,9 @@ export function ConfirmDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md" />
+        {/* No backdrop blur: re-blurring a long surah page under the dialog
+            made every frame slow on phones (the download prompt opens on load). */}
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
 
         <Dialog.Content
           className={cn(

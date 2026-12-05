@@ -3,6 +3,8 @@ import { execSync } from "node:child_process";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+import packageJson from "./package.json" with { type: "json" };
+
 /**
  * A new id on every deploy, so installed apps drop the old pages and the
  * service worker updates without anyone bumping a version by hand. The
@@ -40,7 +42,12 @@ const isolationHeaders = isolation
   : [{ key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }];
 
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_BUILD_ID: buildId },
+  env: {
+    NEXT_PUBLIC_BUILD_ID: buildId,
+    // The human release number Quran Lab sees per report. package.json is the
+    // one place to bump it, so the server's env file can never fall behind.
+    NEXT_PUBLIC_APP_VERSION: packageJson.version,
+  },
   // Version skew protection: a tab still running the previous deploy that
   // navigates gets a full reload instead of mixing old and new code.
   deploymentId: buildId,

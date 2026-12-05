@@ -95,12 +95,6 @@
       "ai": "Basaka sa matanug. Su AI na tandaan nin su uman kataga: tidtu, sala, atawka nalampasan.",
       "memorize": "Nakatagu su mga ayat. Su uman kataga na lumyu amayka ipedtalu nengka. Gamita su Ilay amayka makatanggil ka."
     },
-    "legendLabel": "Kanu kataga",
-    "legend": {
-      "correct": "Tidtu {count}",
-      "wrong": "Sala {count}",
-      "skipped": "Nalampasan {count}"
-    },
     "peek": "Ilay",
     "hide": "Tagui",
     "peekLabel": "Ilay ka sa ayat {ref}",

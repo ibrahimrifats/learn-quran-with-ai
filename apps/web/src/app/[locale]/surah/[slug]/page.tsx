@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
-import { withLocale } from "@/lib/locale-path";
+import { DEFAULT_LOCALE, withLocale } from "@/lib/locale-path";
 import { breadcrumbs, graph } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site-config";
@@ -21,15 +21,22 @@ import { absoluteUrl } from "@/lib/seo/site-config";
  *   it to millions without touching the server. Reader settings are applied
  *   in the browser (CSS before paint), a non-default translation is fetched
  *   from the CDN, and ?mode=ai is read after load.
- * - The most-read surahs are prerendered at build time. Every other surah is
- *   built on its first visit and cached from then on (ISR).
+ * - The most-read surahs are prerendered at build time, in every language.
+ *   In English (where "/" leads) all of juz 30 is too: short surahs that are
+ *   read and memorized most, and cheap to build. Every other page is built
+ *   on its first visit and cached from then on (ISR); that first visit
+ *   streams the loading skeleton, then swaps in the page.
  */
 const PRERENDERED_SURAH_SLUGS = ["al-fatihah", "al-baqarah", "ya-sin", "al-kahf", "ar-rahman", "al-mulk", "al-ikhlas"];
+const PRERENDERED_JUZ_IN_DEFAULT_LOCALE = 30;
 
-export async function generateStaticParams() {
-  const surahs = await services.surahs.list("en");
-  const known = new Set(surahs.map((surah) => surah.slug));
-  return PRERENDERED_SURAH_SLUGS.filter((slug) => known.has(slug)).map((slug) => ({ slug }));
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const surahs = await services.surahs.list(DEFAULT_LOCALE);
+  const slugs = new Set(PRERENDERED_SURAH_SLUGS);
+  if (params.locale === DEFAULT_LOCALE) {
+    for (const surah of surahs) if (surah.juz === PRERENDERED_JUZ_IN_DEFAULT_LOCALE) slugs.add(surah.slug);
+  }
+  return surahs.filter((surah) => slugs.has(surah.slug)).map((surah) => ({ slug: surah.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/surah/[slug]">): Promise<Metadata> {

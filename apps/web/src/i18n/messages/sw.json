@@ -95,12 +95,6 @@
       "ai": "Soma kwa sauti. AI inaweka alama kila neno kuwa sahihi, kosa au limerukwa.",
       "memorize": "Aya zimefichwa. Kila neno linaonekana unapolisoma. Tumia Chungulia ukikwama."
     },
-    "legendLabel": "Hali ya maneno",
-    "legend": {
-      "correct": "Sahihi {count}",
-      "wrong": "Makosa {count}",
-      "skipped": "Yaliyorukwa {count}"
-    },
     "peek": "Chungulia",
     "hide": "Ficha",
     "peekLabel": "Chungulia aya {ref}",

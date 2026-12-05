@@ -95,12 +95,6 @@
       "ai": "Ucadan oxu. Süni intellekt hər sözü düzgün, səhv və ya buraxılmış kimi qeyd edir.",
       "memorize": "Ayələr gizlədilib. Hər söz onu oxuduqca görünür. Çətinlik çəksən Bax düyməsindən istifadə et."
     },
-    "legendLabel": "Sözün vəziyyəti",
-    "legend": {
-      "correct": "Düzgün {count}",
-      "wrong": "Səhv {count}",
-      "skipped": "Buraxılmış {count}"
-    },
     "peek": "Bax",
     "hide": "Gizlət",
     "peekLabel": "{ref} ayəsinə bax",

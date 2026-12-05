@@ -95,12 +95,6 @@
       "ai": "Karanta da babbar murya. AI zai yi wa kowace kalma alama: daidai, kuskure ko an tsallake.",
       "memorize": "An ɓoye ayoyi. Kowace kalma tana bayyana idan ka karanta ta. Yi amfani da Leƙa idan ka makale."
     },
-    "legendLabel": "Matsayin kalma",
-    "legend": {
-      "correct": "Daidai {count}",
-      "wrong": "Kuskure {count}",
-      "skipped": "An tsallake {count}"
-    },
     "peek": "Leƙa",
     "hide": "Ɓoye",
     "peekLabel": "Leƙa aya ta {ref}",

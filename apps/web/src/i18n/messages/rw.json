@@ -95,12 +95,6 @@
       "ai": "Soma mu ijwi riranguruye. AI ishyira akamenyetso kuri buri jambo: ni ryo, ni ribi, cyangwa ryasimbutswe.",
       "memorize": "Imirongo irahishe. Buri jambo rigaragara uko urivuga. Koresha Rebaho niba wibagiwe."
     },
-    "legendLabel": "Uko ijambo rihagaze",
-    "legend": {
-      "correct": "Ni ryo {count}",
-      "wrong": "Ni bibi {count}",
-      "skipped": "Byasimbutswe {count}"
-    },
     "peek": "Rebaho",
     "hide": "Hisha",
     "peekLabel": "Rebaho umurongo {ref}",

@@ -95,12 +95,6 @@
       "ai": "Lee en voz alta. La IA marca cada palabra como correcta, incorrecta u omitida.",
       "memorize": "Las aleyas están ocultas. Cada palabra aparece al recitarla. Usa Ver si te atascas."
     },
-    "legendLabel": "Estado de las palabras",
-    "legend": {
-      "correct": "Correctas {count}",
-      "wrong": "Incorrectas {count}",
-      "skipped": "Omitidas {count}"
-    },
     "peek": "Ver",
     "hide": "Ocultar",
     "peekLabel": "Ver la aleya {ref}",

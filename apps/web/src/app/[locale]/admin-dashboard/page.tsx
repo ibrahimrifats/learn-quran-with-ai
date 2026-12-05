@@ -6,15 +6,17 @@ import { CLARITY_MASK } from "@/config/analytics";
 import { services } from "@/data/services";
 import { requireAdmin } from "@/lib/admin/require-admin";
 
+import { FeedbackList } from "./feedback-list";
 import { AdminUsersTable } from "./users-table";
 import { StatCard, BarList, DailyBars } from "./stats";
 
 const PAGE_SIZE = 50;
+const FEEDBACK_PAGE_SIZE = 20;
 
 // Operator tool: never indexed. English only; reached at /admin-dashboard.
 export const metadata: Metadata = { title: "Admin dashboard", robots: { index: false, follow: false } };
 
-type SearchParams = Promise<{ after?: string; before?: string }>;
+type SearchParams = Promise<{ after?: string; before?: string; feedback?: string }>;
 
 // Cache Components: anything that reads cookies or search params must sit
 // inside <Suspense>, so the build can prerender the (empty) shell around it.
@@ -43,14 +45,18 @@ async function AdminDashboard({ searchParams }: { searchParams: SearchParams }) 
     );
   }
 
-  const { after, before } = await searchParams;
+  const { after, before, feedback } = await searchParams;
   const request = before
     ? { cursor: before, direction: "before" as const }
     : { cursor: after ?? null, direction: "after" as const };
 
   let data;
   try {
-    data = await Promise.all([reader.audienceStats(), reader.users(request, PAGE_SIZE)]);
+    data = await Promise.all([
+      reader.audienceStats(),
+      reader.users(request, PAGE_SIZE),
+      reader.feedback(feedback ?? null, FEEDBACK_PAGE_SIZE),
+    ]);
   } catch (error) {
     // Most often the latest migration has not been run in Supabase yet.
     return (
@@ -64,7 +70,8 @@ async function AdminDashboard({ searchParams }: { searchParams: SearchParams }) 
       </main>
     );
   }
-  const [stats, page] = data;
+  const [stats, page, feedbackPage] = data;
+  const usersQuery = before ? `before=${encodeURIComponent(before)}` : after ? `after=${encodeURIComponent(after)}` : "";
 
   const now = new Date().getTime();
   const today = new Date(now).toISOString().slice(0, 10);
@@ -105,6 +112,13 @@ async function AdminDashboard({ searchParams }: { searchParams: SearchParams }) 
           <DailyBars days={stats.dailyActive} now={now} />
         </Panel>
       </section>
+
+      <FeedbackList
+        page={feedbackPage}
+        pageSize={FEEDBACK_PAGE_SIZE}
+        usersQuery={usersQuery}
+        isOlderPage={Boolean(feedback)}
+      />
 
       <AdminUsersTable page={page} pageSize={PAGE_SIZE} countryLabel={countryLabel} />
     </main>

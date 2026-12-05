@@ -95,12 +95,6 @@
       "ai": "大声朗读。AI 会将每个词标记为正确、错误或跳过。",
       "memorize": "经文已隐藏。你每诵读一个词，它就会出现。卡住时可以使用“偷看”。"
     },
-    "legendLabel": "词语状态",
-    "legend": {
-      "correct": "正确 {count}",
-      "wrong": "错误 {count}",
-      "skipped": "跳过 {count}"
-    },
     "peek": "偷看",
     "hide": "隐藏",
     "peekLabel": "偷看第 {ref} 节",

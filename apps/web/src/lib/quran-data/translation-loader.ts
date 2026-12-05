@@ -1,5 +1,6 @@
 import "server-only";
 
+import * as Sentry from "@sentry/nextjs";
 import { cacheLife } from "next/cache";
 
 import type { Ayah } from "@/types/quran";
@@ -67,19 +68,49 @@ export async function getArabicSurah(surah: number): Promise<ArabicSurahFile> {
 }
 
 /**
- * Returns null for an unknown translation id. The id is checked against the
- * manifest (an allowlist) before it touches a file path, so a URL value
+ * `unknown`: the manifest does not list this id. The id is checked against
+ * the manifest (an allowlist) before it touches a file path, so a URL value
  * like "../../secrets" can never escape the data folder (path traversal).
+ * `missing`: listed, but its file is not on this server (a deploy without
+ * the translation files): the caller falls back and reports it.
+ *
+ * A result, not a thrown error: a cached function that throws while a page
+ * is prerendered fails the whole build ("unexpected cache miss").
  */
-export async function getTranslationSurah(translationId: string, surah: number): Promise<TranslationSurahFile | null> {
+export type TranslationLookup =
+  | { status: "found"; file: TranslationSurahFile }
+  | { status: "unknown" }
+  | { status: "missing" };
+
+export async function getTranslationSurah(translationId: string, surah: number): Promise<TranslationLookup> {
   "use cache";
   cacheLife("max");
 
   assertSurahNumber(surah);
   const { translations } = await getTranslationManifest();
-  if (!translations.some((translation) => translation.id === translationId)) return null;
+  if (!translations.some((translation) => translation.id === translationId)) return { status: "unknown" };
 
-  return quranDataSource.readJson<TranslationSurahFile>(`translations/${translationId}/${surah}.json`);
+  const file = await quranDataSource.readJson<TranslationSurahFile>(`translations/${translationId}/${surah}.json`);
+  return file ? { status: "found", file } : { status: "missing" };
+}
+
+/** Translations already reported missing in this process: one warning each, not one per surah and language. */
+const reportedMissing = new Set<string>();
+
+/** The requested translation, or null (and a warning) when it can't be read. */
+async function readTranslationOrReport(translationId: string, surah: number) {
+  const lookup = await getTranslationSurah(translationId, surah);
+  if (lookup.status === "found") return lookup.file;
+
+  if (lookup.status === "missing" && !reportedMissing.has(translationId)) {
+    reportedMissing.add(translationId);
+    // Readers still get English, but the gap must not stay silent: this is
+    // how /bn showed English without anyone knowing.
+    const message = `Translation files missing on this server: ${translationId} (first seen at surah ${surah})`;
+    console.warn(message);
+    Sentry.captureMessage(message, { level: "warning", tags: { translationId } });
+  }
+  return null;
 }
 
 /**
@@ -108,16 +139,16 @@ export interface SurahAyatResult {
 
 /**
  * Arabic + translation merged into the `Ayah[]` shape the reader UI already
- * uses. A missing translation (unknown id, or a fresh clone without the
+ * uses. A missing translation (unknown id, or a server without the
  * generated files) falls back to English instead of failing.
  */
 export async function getSurahAyat(surah: number, translationId: string): Promise<SurahAyatResult> {
   const [arabic, requested] = await Promise.all([
     getArabicSurah(surah),
-    getTranslationSurah(translationId, surah),
+    readTranslationOrReport(translationId, surah),
   ]);
 
-  const translation = requested ?? (await getTranslationSurah(FALLBACK_TRANSLATION_ID, surah));
+  const translation = requested ?? (await readTranslationOrReport(FALLBACK_TRANSLATION_ID, surah));
 
   // Map lookup keeps the merge O(n) instead of O(n²) for long surahs (286 ayat).
   const translationByAyah = new Map(translation?.ayat.map((ayah) => [ayah.ayah, ayah.text]));

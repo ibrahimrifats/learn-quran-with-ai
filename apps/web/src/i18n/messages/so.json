@@ -95,12 +95,6 @@
       "ai": "Kor u akhri. AI wuxuu erey kasta u calaamadeeyaa sax, khalad ama laga booday.",
       "memorize": "Aayadaha waa la qariyay. Erey kasta wuu soo baxaa marka aad akhrido. Isticmaal Eeg haddii aad xayirantid."
     },
-    "legendLabel": "Xaaladda ereyga",
-    "legend": {
-      "correct": "Sax {count}",
-      "wrong": "Khalad {count}",
-      "skipped": "Laga booday {count}"
-    },
     "peek": "Eeg",
     "hide": "Qari",
     "peekLabel": "Eeg aayadda {ref}",

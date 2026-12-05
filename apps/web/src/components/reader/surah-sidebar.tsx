@@ -1,13 +1,15 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { LocaleLink } from "@/components/navigation/locale-link";
+import { LocaleLink, useCurrentLocale } from "@/components/navigation/locale-link";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
+import { withLocale } from "@/lib/locale-path";
 import { buildSearchIndex, filterSurahs, type RevelationFilter } from "@/lib/surah-filters";
 import { cn } from "@/lib/utils";
 import type { SurahSummary } from "@/types/quran";
@@ -47,6 +49,22 @@ export function SurahSidebar({ surahs, currentNumber, className }: SurahSidebarP
     if (!list || !current) return;
     list.scrollTop = current.offsetTop - list.clientHeight / 2 + current.clientHeight / 2;
   }, [currentNumber]);
+
+  // The 114 rows don't prefetch when they scroll into view (that would fetch
+  // every surah). They prefetch on intent instead: a pointer resting on a row
+  // or keyboard focus, usually 100–300 ms before the click lands.
+  const router = useRouter();
+  const locale = useCurrentLocale();
+  const prefetchedRef = useRef(new Set<string>());
+  const prefetchSurah = useCallback(
+    (slug: string) => {
+      const href = withLocale(locale, routes.surah(slug));
+      if (prefetchedRef.current.has(href)) return;
+      prefetchedRef.current.add(href);
+      router.prefetch(href);
+    },
+    [locale, router],
+  );
 
   const filterOptions = (["all", "meccan", "medinan"] as const).map((value) => ({
     value,
@@ -101,6 +119,8 @@ export function SurahSidebar({ surahs, currentNumber, className }: SurahSidebarP
                 ref={isCurrent ? currentRef : undefined}
                 href={routes.surah(surah.slug)}
                 prefetch={false}
+                onPointerEnter={isCurrent ? undefined : () => prefetchSurah(surah.slug)}
+                onFocus={isCurrent ? undefined : () => prefetchSurah(surah.slug)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 items-center gap-2.5 rounded-xl px-3 no-underline transition-colors",

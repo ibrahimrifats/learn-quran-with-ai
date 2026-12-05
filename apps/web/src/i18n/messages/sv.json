@@ -95,12 +95,6 @@
       "ai": "Läs högt. AI markerar varje ord som rätt, fel eller överhoppat.",
       "memorize": "Verserna är dolda. Varje ord visas när du reciterar det. Använd Kika om du kör fast."
     },
-    "legendLabel": "Ordstatus",
-    "legend": {
-      "correct": "Rätt {count}",
-      "wrong": "Fel {count}",
-      "skipped": "Överhoppade {count}"
-    },
     "peek": "Kika",
     "hide": "Dölj",
     "peekLabel": "Kika på vers {ref}",

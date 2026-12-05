@@ -95,12 +95,6 @@
       "ai": "Lees hardop. AI markeert elk woord als goed, fout of overgeslagen.",
       "memorize": "De verzen zijn verborgen. Elk woord verschijnt zodra je het reciteert. Gebruik Spieken als je vastloopt."
     },
-    "legendLabel": "Woordstatus",
-    "legend": {
-      "correct": "Goed {count}",
-      "wrong": "Fout {count}",
-      "skipped": "Overgeslagen {count}"
-    },
     "peek": "Spieken",
     "hide": "Verbergen",
     "peekLabel": "Spiek bij vers {ref}",

@@ -95,12 +95,6 @@
       "ai": "Kenkan dennen. AI bɛhyɛ asɛmfua biara agyiraeɛ sɛ ɛyɛ, ɛnyɛ anaa wogyaeɛ.",
       "memorize": "Wɔde ayat no asie. Asɛmfua biara bɛda adi bere a woka. Sɛ wo ho kyere wo a, fa Hwɛ."
     },
-    "legendLabel": "Asɛmfua tebea",
-    "legend": {
-      "correct": "Ɛyɛ {count}",
-      "wrong": "Ɛnyɛ {count}",
-      "skipped": "Wogyaeɛ {count}"
-    },
     "peek": "Hwɛ",
     "hide": "De sie",
     "peekLabel": "Hwɛ ayah {ref}",

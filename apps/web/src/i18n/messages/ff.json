@@ -95,12 +95,6 @@
       "ai": "Janngu e hito toowngo. AI ina maandina kala konngol: moƴƴi, juumi walla accaama.",
       "memorize": "Aayeeje ɗee suuɗaama. Kala konngol ina feeɲa so a janngii ngol. Huutoro Ndaaru so a haɗaama."
     },
-    "legendLabel": "Ngonka konngol",
-    "legend": {
-      "correct": "Moƴƴi {count}",
-      "wrong": "Juumi {count}",
-      "skipped": "Accaama {count}"
-    },
     "peek": "Ndaaru",
     "hide": "Suuɗ",
     "peekLabel": "Ndaaru aaye {ref}",

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/config/project";
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
 
 export interface NavigationLink {
@@ -21,7 +22,8 @@ export const routes = {
   settings: "/settings",
   languages: "/settings/language",
   about: "/about",
-  contact: "/contact",
+  // There is no contact page: "Contact" opens an email to CONTACT_EMAIL.
+  contact: `mailto:${CONTACT_EMAIL}`,
   privacy: "/privacy",
   faq: "/faq",
   terms: "/terms",

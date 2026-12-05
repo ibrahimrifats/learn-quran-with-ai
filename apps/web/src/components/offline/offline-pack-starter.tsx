@@ -10,7 +10,7 @@ import { BUILD_ID } from "@/config/build";
 import { clientServices } from "@/data/client-services";
 import { useUiText } from "@/i18n/ui-text/client";
 import { downloadActivity } from "@/lib/offline/download-activity";
-import { scheduleIdleTask } from "@/lib/offline/idle-task";
+import { scheduleIdleTask, waitForIdle } from "@/lib/offline/idle-task";
 import { acceptLocale, declineLocale, decidePack, parseConsent, type PackConsent } from "@/lib/offline/pack-consent";
 
 /** Remembers the last pack that finished, so a complete pack costs nothing on later visits. */
@@ -60,16 +60,22 @@ async function downloadPack(locale: string, translationId: string | null, packKe
   const index = await offline.index(locale);
   // replace, not run: a pack still going for the previous language (or
   // translation) is stopped, so this one is never skipped.
+  // One file at a time, each only once the browser is idle: the pack runs
+  // while the reader browses, and their clicks must never queue behind it.
   const result = await downloadActivity.replace("quran", (options) =>
-    offline.downloadQuran(locale, index, translationId, options),
+    offline.downloadQuran(locale, index, translationId, {
+      ...options,
+      concurrency: 1,
+      beforeEach: () => waitForIdle(IDLE_TIMEOUT_MS),
+    }),
   );
   if (result && !result.aborted && result.failed === 0) writeStorage(DONE_KEY, packKey);
 }
 
 /**
  * Makes the whole Quran readable offline in the reader's language: all 114
- * surah pages (Arabic and translation), two files at a time, which the
- * service worker then opens instantly with no network.
+ * surah pages (Arabic and translation), one file at a time when the browser
+ * is idle, which the service worker then opens instantly with no network.
  *
  * The first language (the install) downloads by itself once the page is
  * idle. Switching to another language asks first: "Download" fetches it now,
@@ -104,10 +110,9 @@ export function OfflinePackStarter() {
     if (decision === "skip") return;
 
     if (decision === "ask") {
-      // A prompt that opens as the page loads is set from this effect on purpose.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsAsking(true);
-      return;
+      // Once the page is idle, not as it loads: the dialog then never competes
+      // with the reader's first paint or first taps.
+      return scheduleIdleTask(() => setIsAsking(true), IDLE_TIMEOUT_MS);
     }
 
     writeConsent(acceptLocale(consent, locale));

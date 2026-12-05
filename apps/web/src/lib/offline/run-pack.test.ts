@@ -77,4 +77,23 @@ describe("runPack", () => {
     expect(result.aborted).toBe(true);
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
+
+  it("awaits beforeEach before every download, never for a cached URL", async () => {
+    const cache = fakeCache(["/a"]);
+    const order: string[] = [];
+    const fetcher = vi.fn(async (url: string | URL | Request) => {
+      order.push(`fetch ${String(url)}`);
+      return new Response("ok");
+    });
+
+    await runPack(["/a", "/b", "/c"], cache, {
+      fetcher,
+      concurrency: 1,
+      beforeEach: async () => {
+        order.push("idle");
+      },
+    });
+
+    expect(order).toEqual(["idle", "fetch /b", "idle", "fetch /c"]);
+  });
 });

@@ -95,12 +95,6 @@
       "ai": "Leia em voz alta. A IA marca cada palavra como certa, errada ou pulada.",
       "memorize": "Os versículos ficam ocultos. Cada palavra aparece quando você a recita. Use Espiar se travar."
     },
-    "legendLabel": "Status das palavras",
-    "legend": {
-      "correct": "Certas {count}",
-      "wrong": "Erradas {count}",
-      "skipped": "Puladas {count}"
-    },
     "peek": "Espiar",
     "hide": "Ocultar",
     "peekLabel": "Espiar o versículo {ref}",

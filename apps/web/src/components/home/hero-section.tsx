@@ -6,43 +6,71 @@ import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
+import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
-const HERO_VIDEO_SRC = "/quran-hero-720p.webm";
-// 1280 wide like the video, WebP: about 108 KB instead of the 514 KB JPG.
-const HERO_POSTER_SRC = "/quran-hero-poster.webp";
+// Both 1280×720 VP9 (~1.6–1.9 MB). Posters are WebP: 1280 wide, plus a
+// 640-wide copy for phones (8 / 23 KB instead of 44 / 108 KB), since the
+// poster is the home page's LCP and phones show it about 412 px wide.
+const HERO_VIDEO_SRC = { light: "/quran-hero-light-720p.webm", dark: "/quran-hero-720p.webm" };
+const LIGHT_POSTER = { phone: "/quran-hero-light-poster-640.webp", wide: "/quran-hero-light-poster.webp" };
+
+// The same breakpoint as Tailwind's `tablet:` (641px), so each preload fetches
+// exactly the file the CSS background below uses. "display-mode: browser":
+// the installed app hides the hero on phones (layoutClasses.home). No commas:
+// a preload goes out as an HTTP Link header, where a comma splits the header.
+const PHONE_MEDIA = "(display-mode: browser) and (max-width: 640.98px)";
+const WIDE_MEDIA = "(min-width: 641px)";
+
+// The poster is a CSS background, not the poster attribute: the browser skips
+// backgrounds of display:none elements, so only the current theme's poster
+// downloads. Positioned like the video's object-fit / object-position.
+const VIDEO_FRAME_CLASS =
+  "absolute inset-0 size-full bg-contain bg-top bg-no-repeat object-contain object-top tablet:bg-cover tablet:bg-position-[50%_40%] tablet:object-cover tablet:object-[50%_40%]";
 
 /** The id of the surah list below the hero, for "Browse surahs". */
 export const SURAH_LIST_ANCHOR_ID = "surahs";
 
 /**
- * Home hero: the looping Quran video behind the headline. Always dark (its
- * own data-theme), whatever the visitor's theme, so the white text reads on
- * the video. It fades into the page background at the bottom.
+ * Home hero: the looping Quran video behind the headline. Each theme has its
+ * own video (white background by day, black by night), and both are in the
+ * HTML because the theme is only known in the browser (see lib/theme.ts); CSS
+ * shows one. It fades into the page background at the bottom.
  */
 export async function HeroSection({ children }: { children?: React.ReactNode }) {
-  const text = await getServerUiText();
+  // The count comes from the translation manifest, so it stays true as translations are added.
+  const [text, translations] = await Promise.all([getServerUiText(), services.translations.list()]);
 
   // The poster is the home page's largest paint (LCP). Without this the
-  // browser finds it only once the <video> is parsed, behind fonts and scripts.
-  preload(HERO_POSTER_SRC, { as: "image", fetchPriority: "high", type: "image/webp" });
+  // browser finds it only once the CSS is applied. Only day mode's: it is the
+  // default theme, and a preload can't see <html data-theme>. Night readers
+  // (an opt-in) get theirs from the CSS a little later.
+  for (const [href, media] of [
+    [LIGHT_POSTER.phone, PHONE_MEDIA],
+    [LIGHT_POSTER.wide, WIDE_MEDIA],
+  ] as const) {
+    preload(href, { as: "image", fetchPriority: "high", type: "image/webp", media });
+  }
 
   return (
-    <header data-theme="dark" className="relative overflow-hidden bg-black text-text">
+    // Day: a soft tint band, and the white-background video is multiplied
+    // onto it, so white becomes the tint and nothing glares (isolate keeps the
+    // blend inside the header). Night: black, as before.
+    <header className="relative isolate overflow-hidden bg-(--hero-tint) text-text dark:bg-black">
       <LoopingVideo
-        src={HERO_VIDEO_SRC}
-        poster={HERO_POSTER_SRC}
-        className="absolute inset-0 block size-full bg-black object-contain object-top tablet:object-cover tablet:object-[50%_40%]"
+        src={HERO_VIDEO_SRC.light}
+        className={cn(VIDEO_FRAME_CLASS, "block bg-[url(/quran-hero-light-poster-640.webp)] mix-blend-multiply tablet:bg-[url(/quran-hero-light-poster.webp)] dark:hidden")}
+      />
+      <LoopingVideo
+        src={HERO_VIDEO_SRC.dark}
+        className={cn(VIDEO_FRAME_CLASS, "hidden bg-[url(/quran-hero-poster-640.webp)] tablet:bg-[url(/quran-hero-poster.webp)] dark:block")}
       />
 
+      <div aria-hidden="true" className="hero-veil pointer-events-none absolute inset-0" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-black/50 tablet:bg-[radial-gradient(ellipse_44%_58%_at_50%_48%,rgb(0_0_0/0.85)_25%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-black"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-b from-transparent to-bg"
       />
 
       {/* The navbar sits on the video. */}
@@ -84,6 +112,11 @@ export async function HeroSection({ children }: { children?: React.ReactNode }) 
               <strong className="font-semibold text-text">{stat.value}</strong> {stat.label}
             </span>
           ))}
+          {translations.length > 0 && (
+            <span>
+              <strong className="font-semibold text-text">{translations.length}</strong> {text.hero.translationsLabel}
+            </span>
+          )}
         </div>
       </div>
     </header>

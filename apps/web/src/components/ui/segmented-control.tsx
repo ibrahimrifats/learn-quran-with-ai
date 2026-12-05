@@ -13,6 +13,8 @@ interface SegmentedControlProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   stretch?: boolean;
+  /** An option is about to be chosen (hover, focus, press): a chance to start slow work early. */
+  onOptionIntent?: (value: T) => void;
   className?: string;
 }
 
@@ -22,6 +24,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   stretch = false,
+  onOptionIntent,
   className,
 }: SegmentedControlProps<T>) {
   return (
@@ -45,6 +48,9 @@ export function SegmentedControl<T extends string>({
             aria-pressed={isActive}
             disabled={option.disabled}
             onClick={() => onChange(option.value)}
+            onPointerEnter={onOptionIntent && (() => onOptionIntent(option.value))}
+            onPointerDown={onOptionIntent && (() => onOptionIntent(option.value))}
+            onFocus={onOptionIntent && (() => onOptionIntent(option.value))}
             className={cn(
               "inline-flex h-9 items-center justify-center gap-1.5 rounded-[9px] px-3.5 text-sm font-semibold whitespace-nowrap text-muted transition-[background-color,color,box-shadow] duration-200 hover:text-text disabled:cursor-not-allowed disabled:opacity-40",
               stretch && "flex-1 px-2",

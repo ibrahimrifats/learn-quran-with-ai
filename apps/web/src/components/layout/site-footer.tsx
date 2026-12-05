@@ -7,7 +7,11 @@ import { getFooterGroups } from "@/config/site-navigation";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
+import { CONTACT_EMAIL } from "@/config/project";
+
 import { CopyrightYear } from "./copyright-year";
+
+const FOOTER_LINK = "flex min-h-9 items-center text-[15px] text-text no-underline hover:text-accent";
 
 export async function SiteFooter() {
   const text = await getServerUiText();
@@ -32,15 +36,18 @@ export async function SiteFooter() {
                 {group.title}
               </h3>
 
-              {group.links.map((link) => (
-                <LocaleLink
-                  key={link.label}
-                  href={link.href}
-                  className="flex min-h-9 items-center text-[15px] text-text no-underline hover:text-accent"
-                >
-                  {link.label}
-                </LocaleLink>
-              ))}
+              {group.links.map((link) =>
+                // mailto: links (Contact) must not get the /{locale} prefix.
+                link.href.startsWith("mailto:") ? (
+                  <a key={link.label} href={link.href} className={FOOTER_LINK}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <LocaleLink key={link.label} href={link.href} className={FOOTER_LINK}>
+                    {link.label}
+                  </LocaleLink>
+                ),
+              )}
 
               {groupIndex === groups.length - 1 && (
                 <OpenFeedbackButton className="text-[15px] text-text hover:text-accent" />
@@ -51,6 +58,9 @@ export async function SiteFooter() {
 
         <div className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted">
           <CopyrightYear />
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-muted no-underline hover:text-accent">
+            {CONTACT_EMAIL}
+          </a>
           <span>{text.footer.madeFor}</span>
         </div>
       </div>

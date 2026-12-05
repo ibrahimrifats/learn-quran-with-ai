@@ -95,12 +95,6 @@
       "ai": "Tángá na mongongo makási. AI ekotya elembo na liloba moko na moko: malamu, mabe to elekisami.",
       "memorize": "Baaya ebombami. Liloba moko na moko ekobima ntango ozali kotánga yangó. Salelá Talá moke soki okangami."
     },
-    "legendLabel": "Ezalela ya liloba",
-    "legend": {
-      "correct": "Malamu {count}",
-      "wrong": "Mabe {count}",
-      "skipped": "Elekisami {count}"
-    },
     "peek": "Talá moke",
     "hide": "Bomba",
     "peekLabel": "Talá moke aya {ref}",

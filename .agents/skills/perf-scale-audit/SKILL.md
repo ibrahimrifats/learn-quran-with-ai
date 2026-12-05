@@ -23,6 +23,18 @@ Measure first, then fix, and report before and after numbers. Don't edit during 
 6. **Database.** No query on the reading path. Indexes for every filter. User writes are throttled, like last seen.
 7. **Offline.** The service worker caches pages. Every deploy gets a new `NEXT_PUBLIC_BUILD_ID`, which clears page caches but never the AI model.
 
+## Known causes (check these first)
+
+From the December 2026 audit (`docs/performance/2026-12-05-core-web-vitals.md`):
+
+- **Font swap.** A Latin webfont with `display: swap` re-paints headlines late, which hurts LCP and CLS. Use `display: "optional"`. If `/ar` is fast and `/` slow, suspect fonts.
+- **Preloads.** Preload only what paints first (the Quran font, the hero poster). Count the preloads in the built HTML.
+- **Heavy SDKs on every page.** Sentry and Supabase load through dynamic `import()` (`lib/monitoring/browser-sentry.ts`, `lib/supabase/browser.ts`). Keep it that way.
+- **Skeletons.** A `loading.tsx` must use the same shell and columns as its page, or the page jumps when it arrives.
+- **Taps.** Show a pending state on the same frame, before slow work such as navigation or cache writes.
+- **Production-only code** (`NODE_ENV === "production"`) never runs in tests or dev. Keep it in small tested helpers, and reproduce bugs on a production build (`pnpm build && pnpm start`) with Playwright.
+- **Browser functions** are always called on `window`, never stored alone (`lib/offline/idle-task.ts`).
+
 ## Tools
 
 - Install the recommended skills (`make agent-skills`): `web-quality-audit`, `core-web-vitals`, `seo`, `accessibility`, and `web-perf`.

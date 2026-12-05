@@ -16,14 +16,14 @@ async function loadAyah(slug: string, ayahParam: string, locale: string) {
   const ayahNumber = Number(ayahParam);
   if (!Number.isInteger(ayahNumber) || ayahNumber < 1) return null;
 
-  const surah = await services.scripture.getSurah(slug, locale);
-  const ayah = surah?.ayat.find((item) => item.number === ayahNumber);
-  if (!surah || !ayah) return null;
-
-  const [tafseer, tafseerLanguages] = await Promise.all([
+  // Independent cached reads: start them together instead of one after another.
+  const [surah, tafseer, tafseerLanguages] = await Promise.all([
+    services.scripture.getSurah(slug, locale),
     services.tafseer.forAyah(slug, ayahNumber, locale),
     services.tafseer.availableLanguages(),
   ]);
+  const ayah = surah?.ayat.find((item) => item.number === ayahNumber);
+  if (!surah || !ayah) return null;
 
   return { surah, ayah, tafseer, otherTafseerLanguages: tafseerLanguages.filter((code) => code !== locale) };
 }
@@ -47,18 +47,21 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/surah/[slug]/[ayah]">): Promise<Metadata> {
   const [{ slug, ayah: ayahParam }, locale] = await Promise.all([params, getLocale()]);
-  const data = await loadAyah(slug, ayahParam, locale);
+  const [data, indexedLocales, text] = await Promise.all([
+    loadAyah(slug, ayahParam, locale),
+    localesWithTafseer(slug, Number(ayahParam)),
+    getServerUiText(),
+  ]);
   if (!data) return {};
 
   const { surah, ayah, tafseer } = data;
   const reference = `${surah.number}:${ayah.number}`;
   const description = [ayah.translation, tafseer?.paragraphs[0]].filter(Boolean).join(" ");
-  const indexedLocales = await localesWithTafseer(surah.slug, ayah.number);
 
   return buildPageMetadata({
     locale,
     path: routes.ayah(surah.slug, ayah.number),
-    title: (await getServerUiText()).tafseer.pageTitle(surah.nameTransliterated, reference),
+    title: text.tafseer.pageTitle(surah.nameTransliterated, reference),
     description,
     locales: indexedLocales,
     index: indexedLocales.includes(locale),
@@ -67,11 +70,10 @@ export async function generateMetadata({
 
 export default async function AyahTafseerPage({ params }: PageProps<"/[locale]/surah/[slug]/[ayah]">) {
   const [{ slug, ayah: ayahParam }, locale] = await Promise.all([params, getLocale()]);
-  const data = await loadAyah(slug, ayahParam, locale);
+  const [data, text] = await Promise.all([loadAyah(slug, ayahParam, locale), getServerUiText()]);
 
   if (!data) notFound();
 
-  const text = await getServerUiText();
   const { surah, ayah } = data;
   const trail = breadcrumbs([
     { name: text.nav.home, url: absoluteUrl(withLocale(locale, routes.home)) },

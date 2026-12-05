@@ -1,7 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { AdminStatsReader } from "@/data/ports/admin-ports";
-import type { AdminUserPage, AdminUserRequest, AdminUserRow, AudienceStats } from "@/types/admin";
+import type {
+  AdminFeedbackPage,
+  AdminFeedbackRow,
+  AdminUserPage,
+  AdminUserRequest,
+  AdminUserRow,
+  AudienceStats,
+} from "@/types/admin";
 
 const MAX_PAGE_SIZE = 100;
 
@@ -14,6 +21,42 @@ interface ProfileRow {
   first_login_at: string;
   last_seen_at: string;
   created_at: string;
+}
+
+interface FeedbackDbRow {
+  id: string;
+  user_id: string | null;
+  email: string | null;
+  rating: number | null;
+  message: string | null;
+  locale: string | null;
+  page_path: string | null;
+  created_at: string;
+}
+
+type SenderProfile = Pick<ProfileRow, "id" | "full_name" | "email">;
+
+/**
+ * Feedback rows from signed-in users keep only their user id (the email
+ * lives once, in profiles, and stays current if it changes). This joins
+ * them for display; a guest's typed email is used as is.
+ */
+export function withSenders(rows: FeedbackDbRow[], profiles: SenderProfile[]): AdminFeedbackRow[] {
+  const byId = new Map(profiles.map((profile) => [profile.id, profile]));
+  return rows.map((row) => {
+    const profile = row.user_id ? byId.get(row.user_id) : undefined;
+    return {
+      id: row.id,
+      rating: row.rating,
+      message: row.message,
+      locale: row.locale,
+      pagePath: row.page_path,
+      createdAt: row.created_at,
+      userId: row.user_id,
+      email: row.email ?? profile?.email ?? null,
+      name: profile?.full_name ?? null,
+    };
+  });
 }
 
 /** Cursor = "<created_at>|<id>". Keyset pagination: cost stays flat on page 1000. */
@@ -56,6 +99,43 @@ export class SupabaseAdminReader implements AdminStatsReader {
       monthlyActive: Number(data.monthlyActive ?? 0),
       feedbackCount: Number(data.feedbackCount ?? 0),
     };
+  }
+
+  async feedback(cursorParam: string | null, pageSize: number): Promise<AdminFeedbackPage> {
+    const size = Math.min(Math.max(1, pageSize), MAX_PAGE_SIZE);
+    const cursor = decodeCursor(cursorParam);
+
+    let query = this.client
+      .from("feedback")
+      .select("id, user_id, email, rating, message, locale, page_path, created_at")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(size + 1);
+
+    if (cursor) {
+      query = query.or(
+        `created_at.lt.${cursor.createdAt},and(created_at.eq.${cursor.createdAt},id.lt.${cursor.id})`,
+      );
+    }
+
+    const { data, error } = await query;
+    if (error) throw new Error(`admin feedback failed: ${error.message}`);
+
+    const rows = (data ?? []) as FeedbackDbRow[];
+    const pageRows = rows.slice(0, size);
+
+    // One extra query for the whole page (not one per row): at most `size` ids.
+    const userIds = [...new Set(pageRows.flatMap((row) => (row.user_id ? [row.user_id] : [])))];
+    let profiles: SenderProfile[] = [];
+    if (userIds.length > 0) {
+      const result = await this.client.from("profiles").select("id, full_name, email").in("id", userIds);
+      if (result.error) throw new Error(`admin feedback senders failed: ${result.error.message}`);
+      profiles = (result.data ?? []) as SenderProfile[];
+    }
+
+    const items = withSenders(pageRows, profiles);
+    const last = items.at(-1);
+    return { items, nextCursor: rows.length > size && last ? encodeCursor(last) : null };
   }
 
   async users(request: AdminUserRequest, pageSize: number): Promise<AdminUserPage> {

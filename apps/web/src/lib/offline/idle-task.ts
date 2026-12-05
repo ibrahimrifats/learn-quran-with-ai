@@ -17,3 +17,14 @@ export function scheduleIdleTask(task: () => void, timeoutMs: number): () => voi
   const id = window.setTimeout(task, timeoutMs);
   return () => window.clearTimeout(id);
 }
+
+/**
+ * Resolves the next time the browser is idle (or after `timeoutMs`). A
+ * background download awaits this before each file, so a reader's click or
+ * scroll always gets the network and the main thread first.
+ */
+export function waitForIdle(timeoutMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    scheduleIdleTask(resolve, timeoutMs);
+  });
+}

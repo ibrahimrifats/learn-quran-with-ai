@@ -95,12 +95,6 @@
       "ai": "Baca dengan suara keras. AI menandai setiap kata sebagai benar, salah, atau terlewat.",
       "memorize": "Ayat disembunyikan. Setiap kata muncul saat kamu melafalkannya. Gunakan Intip jika kamu lupa."
     },
-    "legendLabel": "Status kata",
-    "legend": {
-      "correct": "Benar {count}",
-      "wrong": "Salah {count}",
-      "skipped": "Terlewat {count}"
-    },
     "peek": "Intip",
     "hide": "Sembunyikan",
     "peekLabel": "Intip ayat {ref}",

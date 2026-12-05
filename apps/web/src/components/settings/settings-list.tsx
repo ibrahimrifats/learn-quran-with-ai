@@ -15,11 +15,15 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback/engagement";
 import { applyTheme, type Theme } from "@/lib/theme";
 
+import { OfflineSettingsSkeleton } from "./offline/offline-settings-skeleton";
+
 const iconClass = "size-5";
 
-// Browser-only (Cache Storage, the AI SDK) and below the fold: its code loads after the page.
+// Browser-only (Cache Storage, the AI SDK) and below the fold: its code loads
+// after the page, with a same-size skeleton until then so nothing jumps.
 const OfflineSettings = dynamic(() => import("./offline/offline-settings").then((module) => module.OfflineSettings), {
   ssr: false,
+  loading: () => <OfflineSettingsSkeleton />,
 });
 
 // Opened from "Reading text" only: its code loads on the first open, not with the page.

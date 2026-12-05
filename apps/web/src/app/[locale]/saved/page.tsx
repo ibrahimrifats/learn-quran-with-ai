@@ -21,8 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SavedPage() {
-  const text = await getServerUiText();
-  const surahs = await services.surahs.list(await getLocale());
+  const [text, surahs] = await Promise.all([getServerUiText(), getLocale().then((locale) => services.surahs.list(locale))]);
   // Only the fields a row needs, so the client payload stays small (114 rows).
   const names = surahs.map(({ number, slug, nameTransliterated, nameArabic }) => ({
     number,

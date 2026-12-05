@@ -95,12 +95,6 @@
       "ai": "A kalan ni kan ye. AI bɛ kuma kelen kelen bɛɛ taamasiyɛn ko a ɲɛna, a ma ɲɛ walima a tɛmɛna.",
       "memorize": "Ayatiw dogolen don. Kuma kelen kelen bɛɛ bɛ bɔ i k'a fɔ tuma min na. Ni i jɔra, Lajɛ kɛ."
     },
-    "legendLabel": "Kuma cogoya",
-    "legend": {
-      "correct": "A ɲɛna {count}",
-      "wrong": "A ma ɲɛ {count}",
-      "skipped": "A tɛmɛna {count}"
-    },
     "peek": "Lajɛ",
     "hide": "A dogo",
     "peekLabel": "Ayati {ref} lajɛ",

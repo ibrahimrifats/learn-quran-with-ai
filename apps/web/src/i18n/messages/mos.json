@@ -95,12 +95,6 @@
       "ai": "Karm ne koɛɛg sẽn yaa kãnga. AI na bãnda gomd fãa: sɩda, tudgu, bɩ sẽn bas.",
       "memorize": "Aaya wã sɔɔgame. Gomd fãa yikda f sẽn yet-a wakato. Sã n yaa f yĩmame, tũnug ne Ges bilfu."
     },
-    "legendLabel": "Gomdã zĩiga",
-    "legend": {
-      "correct": "Sɩda {count}",
-      "wrong": "Tudgu {count}",
-      "skipped": "Sẽn bas {count}"
-    },
     "peek": "Ges bilfu",
     "hide": "Sɔɔg",
     "peekLabel": "Ges aaya {ref} bilfu",

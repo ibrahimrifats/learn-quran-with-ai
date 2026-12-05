@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
@@ -24,7 +23,6 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ languages, children }: LanguageProviderProps) {
-  const router = useRouter();
   const currentCode = useCurrentLocale();
 
   // The path is read at click time, not with usePathname(): reading URL data
@@ -38,11 +36,17 @@ export function LanguageProvider({ languages, children }: LanguageProviderProps)
       const knownLocales = languages.map((language) => language.code);
       const target = `${replaceLocaleInPath(pathname, code, knownLocales)}${search}${hash}`;
 
+      // A full page load, not router.push: the in-app router can reuse a page
+      // it cached in the old language (staleTimes), which left the text
+      // unchanged until a manual refresh. A load always brings the new
+      // <html lang/dir>, UI text and translation. Language changes are rare,
+      // so the extra second is worth the certainty.
       // The worker must know the new language before the page changes, or it
       // could send "/" back to the previous one (see sw.js, localeRedirect).
-      void rememberLocaleForWorker(code).finally(() => router.push(target));
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load is the point (see above)
+      void rememberLocaleForWorker(code).finally(() => window.location.assign(target));
     },
-    [languages, router],
+    [languages],
   );
 
   // Readers who chose a language before the worker learned it from Cache

@@ -95,12 +95,6 @@
       "ai": "Čitaj naglas. AI označava svaku riječ kao tačnu, pogrešnu ili preskočenu.",
       "memorize": "Ajeti su skriveni. Svaka riječ se pojavi kad je proučiš. Koristi Viri ako zapneš."
     },
-    "legendLabel": "Status riječi",
-    "legend": {
-      "correct": "Tačno {count}",
-      "wrong": "Pogrešno {count}",
-      "skipped": "Preskočeno {count}"
-    },
     "peek": "Viri",
     "hide": "Sakrij",
     "peekLabel": "Pogledaj ajet {ref}",

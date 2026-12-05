@@ -23,6 +23,27 @@ export interface AdminUserRow {
   createdAt: string;
 }
 
+export interface AdminFeedbackRow {
+  id: string;
+  rating: number | null;
+  message: string | null;
+  locale: string | null;
+  pagePath: string | null;
+  createdAt: string;
+  /** Null for guests. */
+  userId: string | null;
+  /** A guest's typed email, or a signed-in user's account email (from profiles). */
+  email: string | null;
+  /** Signed-in users only. */
+  name: string | null;
+}
+
+export interface AdminFeedbackPage {
+  items: AdminFeedbackRow[];
+  /** Cursor for older feedback; null when there is none. */
+  nextCursor: string | null;
+}
+
 export interface AdminUserRequest {
   /** Null for the first (newest) page. */
   cursor: string | null;

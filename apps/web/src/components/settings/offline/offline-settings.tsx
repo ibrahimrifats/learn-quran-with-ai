@@ -11,10 +11,12 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { formatBytes } from "@/lib/offline/format-bytes";
 
 import { AudioDownloadsSheet } from "./audio-downloads-sheet";
-import { percentOf, RowButton, StorageRow } from "./storage-row";
+import { percentOf, RowButton, STORAGE_LINE_CLASS, StorageRow } from "./storage-row";
 import { useOfflineOverview } from "./use-offline-overview";
 
 const iconClass = "size-5";
+/** Keeps an empty line one line tall. */
+const NBSP = String.fromCharCode(0xa0);
 
 type Confirm = "deleteTafseer" | "deleteModel" | null;
 
@@ -141,11 +143,10 @@ export function OfflineSettings() {
         )}
       </ListGroup>
 
-      {overview?.storage && (
-        <p className="-mt-4 px-4 text-[13px] text-muted">
-          {t.storageUsed(size(overview.storage.usage), size(overview.storage.quota))}
-        </p>
-      )}
+      {/* Always rendered, so the line's height is there before the count. */}
+      <p className={STORAGE_LINE_CLASS}>
+        {overview?.storage ? t.storageUsed(size(overview.storage.usage), size(overview.storage.quota)) : NBSP}
+      </p>
 
       {overview && (
         <AudioDownloadsSheet open={isAudioOpen} onOpenChange={setIsAudioOpen} overview={overview} state={state} />

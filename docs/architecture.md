@@ -161,7 +161,8 @@ Reading works without internet, in two layers that live in Cache Storage
 
 - **The Quran downloads by itself.** `OfflinePackStarter` (in the locale
   layout) runs when the page is idle, skips Data Saver and 2G, and fetches
-  two files at a time, so it never competes with what the reader is doing.
+  one file at a time, each only once the browser is idle again, so it never
+  competes with what the reader is doing (a click is never queued behind it).
 - **Tafseer and audio are the reader's choice.** Settings → Offline & storage
   shows each size first (`/api/offline/{locale}` for tafseer,
   `public/quran/audio-sizes.json`, built by `pnpm data:audio-sizes`, for audio:
@@ -173,8 +174,10 @@ Reading works without internet, in two layers that live in Cache Storage
   data from `noor-data-v1` (audio with proper `206` byte ranges, which Safari
   needs) and otherwise lets requests go to the network untouched, so nothing
   is cached that the reader didn't ask for.
-- **Navigation is network-first with a 3 s limit**, then the page on the
-  device: fresh when the network is good, instant when it's slow or gone.
+- **Navigation is stale-while-revalidate**: a page already on the device is
+  shown at once while the network refreshes it in the background for the
+  next visit; a page seen for the first time comes from the network, with
+  the offline page as the last resort.
 - The AI model is stored by Quran Lab's SDK on its own origin; Settings
   shows its size and can delete it (`removeModels()`).
 

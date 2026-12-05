@@ -20,6 +20,8 @@ interface RunPackOptions {
   signal?: AbortSignal;
   onProgress?: (progress: PackProgress) => void;
   fetcher?: typeof fetch;
+  /** Awaited before each download, e.g. to wait until the browser is idle. */
+  beforeEach?: () => Promise<void>;
 }
 
 /**
@@ -37,7 +39,7 @@ interface RunPackOptions {
  * because each response streams straight into the cache.
  */
 export async function runPack(urls: string[], cache: PackCache, options: RunPackOptions = {}): Promise<PackResult> {
-  const { concurrency = 2, signal, onProgress, fetcher = fetch } = options;
+  const { concurrency = 2, signal, onProgress, fetcher = fetch, beforeEach } = options;
   const total = urls.length;
   let nextIndex = 0;
   let done = 0;
@@ -51,6 +53,8 @@ export async function runPack(urls: string[], cache: PackCache, options: RunPack
 
       try {
         if (!(await cache.match(url))) {
+          await beforeEach?.();
+          if (signal?.aborted) return;
           const response = await fetcher(url, { signal });
           if (!response.ok || response.redirected) throw new Error(`Not cacheable: ${response.status}`);
           await cache.put(url, response);

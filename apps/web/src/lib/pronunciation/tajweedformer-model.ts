@@ -27,23 +27,40 @@ const progressListeners = new Set<ProgressListener>();
  */
 const DOWNLOAD_PENDING_KEY = "noor-model-download-pending";
 
-function setDownloadPending(isPending: boolean) {
+/**
+ * Set once the model has opened on this device. Creating a TajweedClient
+ * registers an install with Quran Lab and runs its bot check, so a page view
+ * must not create one just to ask whether a model is stored: without this
+ * note, every visitor (crawlers included) became an install that reported
+ * storage and Turnstile failures on its "first launch".
+ */
+const MODEL_ON_DEVICE_KEY = "noor-model-on-device";
+
+function writeNote(key: string, isSet: boolean) {
   try {
-    if (isPending) localStorage.setItem(DOWNLOAD_PENDING_KEY, "1");
-    else localStorage.removeItem(DOWNLOAD_PENDING_KEY);
+    if (isSet) localStorage.setItem(key, "1");
+    else localStorage.removeItem(key);
   } catch {
     // Private mode or storage blocked: the reader just taps the mic again.
   }
 }
 
-/** A download started on this device and never finished (the page was reloaded or closed). */
-export function hasUnfinishedTajweedDownload() {
-  if (!pronunciationConfig.quranLabKey || isModelOpen) return false;
+function readNote(key: string) {
   try {
-    return localStorage.getItem(DOWNLOAD_PENDING_KEY) === "1";
+    return localStorage.getItem(key) === "1";
   } catch {
     return false;
   }
+}
+
+function setDownloadPending(isPending: boolean) {
+  writeNote(DOWNLOAD_PENDING_KEY, isPending);
+}
+
+/** A download started on this device and never finished (the page was reloaded or closed). */
+export function hasUnfinishedTajweedDownload() {
+  if (!pronunciationConfig.quranLabKey || isModelOpen) return false;
+  return readNote(DOWNLOAD_PENDING_KEY);
 }
 
 function notifyProgress(bytesDone: number, bytesTotal: number) {
@@ -124,6 +141,7 @@ async function openModel() {
   const model = await client.model();
   isModelOpen = true;
   setDownloadPending(false);
+  writeNote(MODEL_ON_DEVICE_KEY, true);
   return model;
 }
 
@@ -154,6 +172,9 @@ function warnInDevelopment(error: unknown) {
 /** Bytes the model takes on this device (0 when not downloaded), or null without a Quran Lab key. */
 export async function tajweedModelBytes(): Promise<number | null> {
   if (!pronunciationConfig.quranLabKey) return null;
+  // Never opened or downloading here, so nothing is stored. Asking would create
+  // a client (an install, Quran Lab's script, frame and worker) for a page view.
+  if (!isModelOpen && !readNote(MODEL_ON_DEVICE_KEY) && !readNote(DOWNLOAD_PENDING_KEY)) return 0;
 
   const { models } = await (await getClient()).storage();
   return models.reduce((total, model) => total + model.bytes, 0);
@@ -165,6 +186,7 @@ export async function removeTajweedModel() {
   modelPromise = null;
   isModelOpen = false;
   setDownloadPending(false);
+  writeNote(MODEL_ON_DEVICE_KEY, false);
 }
 
 /**
@@ -176,10 +198,16 @@ export async function removeTajweedModel() {
 export function prewarmTajweedModel() {
   // A half download is resumed by the reader with progress shown, not here.
   if (!pronunciationConfig.quranLabKey || modelPromise || hasUnfinishedTajweedDownload()) return;
+  // Never opened here: nothing to warm, and no client (no install) for a mere visit.
+  if (!readNote(MODEL_ON_DEVICE_KEY)) return;
 
   const open = () => {
     tajweedModelBytes()
-      .then((bytes) => (bytes ? loadTajweedModel() : undefined))
+      .then((bytes) => {
+        if (bytes) return loadTajweedModel();
+        // The browser evicted the model: stop warming until the next real tap.
+        writeNote(MODEL_ON_DEVICE_KEY, false);
+      })
       .catch(() => {});
   };
 

@@ -95,12 +95,6 @@
       "ai": "Ovoz chiqarib o‘qing. AI har bir so‘zni to‘g‘ri, xato yoki tashlab ketilgan deb belgilaydi.",
       "memorize": "Oyatlar yashirilgan. Har bir so‘z siz o‘qiganingizda paydo bo‘ladi. To‘xtab qolsangiz, “Ko‘z tashlash”dan foydalaning."
     },
-    "legendLabel": "So‘z holati",
-    "legend": {
-      "correct": "To‘g‘ri {count}",
-      "wrong": "Xato {count}",
-      "skipped": "Tashlab ketilgan {count}"
-    },
     "peek": "Ko‘z tashlash",
     "hide": "Yashirish",
     "peekLabel": "{ref}-oyatga ko‘z tashlash",

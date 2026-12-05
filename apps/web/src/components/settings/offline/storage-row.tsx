@@ -50,4 +50,7 @@ export function RowButton({
   );
 }
 
+/** The "storage used" line under the group; the skeleton reserves its height. */
+export const STORAGE_LINE_CLASS = "-mt-4 px-4 text-[13px] text-muted";
+
 export const percentOf = (done: number, total: number) => (total > 0 ? Math.floor((done / total) * 100) : 0);

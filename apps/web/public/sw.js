@@ -36,7 +36,8 @@ const PRECACHE_URLS = [
   DEFAULT_LOCALE_HOME,
   "/surah",
   "/manifest.webmanifest",
-  "/quran-hero-poster.webp",
+  // Day mode is the default; other posters are cached on first use (CACHE_FIRST_PATTERNS).
+  "/quran-hero-light-poster-640.webp",
   "/brand/logo-128.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",

@@ -95,12 +95,6 @@
       "ai": "Lexo me zë. AI shënon çdo fjalë si të saktë, të gabuar ose të anashkaluar.",
       "memorize": "Ajetet janë të fshehura. Çdo fjalë shfaqet kur e recitosh. Përdor Shiko nëse ngec."
     },
-    "legendLabel": "Gjendja e fjalës",
-    "legend": {
-      "correct": "Të sakta {count}",
-      "wrong": "Të gabuara {count}",
-      "skipped": "Të anashkaluara {count}"
-    },
     "peek": "Shiko",
     "hide": "Fshih",
     "peekLabel": "Shiko ajetin {ref}",

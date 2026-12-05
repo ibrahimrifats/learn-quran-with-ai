@@ -95,12 +95,6 @@
       "ai": "Lisez à voix haute. L'IA marque chaque mot comme correct, faux ou sauté.",
       "memorize": "Les versets sont masqués. Chaque mot apparaît quand vous le récitez. Utilisez Aperçu si vous bloquez."
     },
-    "legendLabel": "État des mots",
-    "legend": {
-      "correct": "Corrects {count}",
-      "wrong": "Faux {count}",
-      "skipped": "Sautés {count}"
-    },
     "peek": "Aperçu",
     "hide": "Masquer",
     "peekLabel": "Aperçu du verset {ref}",

@@ -87,6 +87,30 @@ if [ -n "$EMPTY_FILES" ]; then
   echo "$EMPTY_FILES" | xargs -d '\n' rm -f --
 fi
 
+# Git keeps only the English translation; the other ~8,800 files live in
+# ~/shared/quran (filled by ~/download-quran-data.sh). Hard links: no copy
+# time or disk space, and the build's prerendering reads them like any file.
+SHARED_TRANSLATIONS=~/shared/quran/translations
+RELEASE_TRANSLATIONS=public/quran/translations
+if [ -d "$SHARED_TRANSLATIONS" ]; then
+  for dir in "$SHARED_TRANSLATIONS"/*/; do
+    id=$(basename "$dir")
+    [ -e "$RELEASE_TRANSLATIONS/$id" ] || cp -al "$dir" "$RELEASE_TRANSLATIONS/$id"
+  done
+fi
+
+# Every translation the manifest lists must be complete, or that language
+# would quietly show English. Stop here, while the live site is untouched.
+MISSING=""
+for id in $(grep -o '"id":"[a-z0-9_]*"' public/quran/manifest.json | cut -d'"' -f4); do
+  [ -s "$RELEASE_TRANSLATIONS/$id/114.json" ] || MISSING="$MISSING $id"
+done
+if [ -n "$MISSING" ]; then
+  echo "==> Translations missing:$MISSING" >&2
+  echo "==> Run ~/download-quran-data.sh, then deploy again." >&2
+  exit 1
+fi
+
 echo "==> Building in isolated folder (live site untouched)..."
 pnpm build
 

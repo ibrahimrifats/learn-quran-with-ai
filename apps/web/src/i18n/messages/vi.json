@@ -95,12 +95,6 @@
       "ai": "Đọc to lên. AI đánh dấu từng từ là đúng, sai hoặc bỏ qua.",
       "memorize": "Các câu kinh được ẩn. Mỗi từ hiện ra khi bạn đọc. Dùng Xem nhanh nếu bạn bị vấp."
     },
-    "legendLabel": "Trạng thái từ",
-    "legend": {
-      "correct": "Đúng {count}",
-      "wrong": "Sai {count}",
-      "skipped": "Bỏ qua {count}"
-    },
     "peek": "Xem nhanh",
     "hide": "Ẩn",
     "peekLabel": "Xem nhanh câu {ref}",

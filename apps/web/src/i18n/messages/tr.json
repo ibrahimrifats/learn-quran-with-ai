@@ -95,12 +95,6 @@
       "ai": "Sesli oku. Yapay zekâ her kelimeyi doğru, yanlış veya atlandı olarak işaretler.",
       "memorize": "Ayetler gizli. Her kelime sen okudukça görünür. Takılırsan Göz at'ı kullan."
     },
-    "legendLabel": "Kelime durumu",
-    "legend": {
-      "correct": "Doğru {count}",
-      "wrong": "Yanlış {count}",
-      "skipped": "Atlanan {count}"
-    },
     "peek": "Göz at",
     "hide": "Gizle",
     "peekLabel": "{ref}. ayete göz at",

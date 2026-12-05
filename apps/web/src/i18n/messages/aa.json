@@ -95,12 +95,6 @@
       "ai": "Yangayyi luk akriy. AI qangara inkih meqe, uma, hinnay radde axcuk astaysa.",
       "memorize": "Aayooti qellisime. Qangara inkih ta akriyuk uybulluk. Rigiddeh Able taamit."
     },
-    "legendLabel": "Qangarak xaala",
-    "legend": {
-      "correct": "Meqe {count}",
-      "wrong": "Uma {count}",
-      "skipped": "Radde {count}"
-    },
     "peek": "Able",
     "hide": "Qellis",
     "peekLabel": "Aaya {ref} able",

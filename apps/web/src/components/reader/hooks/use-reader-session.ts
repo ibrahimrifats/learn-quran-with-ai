@@ -112,20 +112,33 @@ export function useReaderSession({
     return preparingRef.current;
   }, [engine, handleEngineError]);
 
-  // A download cut short by a reload or a closed tab goes on by itself, with
-  // the same progress bar, from where it stopped. Otherwise open the model
-  // while the reader looks at the page, in every mode: a reader in "Follow
-  // along" often switches to Read with AI next. prewarm() only opens a model
-  // that is already on the device; it never downloads.
-  useEffect(() => {
-    if (!navigator.onLine || !engine.hasUnfinishedDownload?.()) {
+  // Opens the model before the mic tap, but only once the reader shows they
+  // want a mic mode: being in one, or hovering, focusing or pressing its tab.
+  // Warming it on every visit loaded Quran Lab's script, frame and worker for
+  // plain readers too, just as they started tapping (slow INP, Dec 2026).
+  // prewarm() only opens a model already on the device; it never downloads.
+  const prewarmRequestedRef = useRef(false);
+  const prewarmEngine = useCallback(
+    (forMode: ReaderMode) => {
+      if (forMode === "read" || prewarmRequestedRef.current) return;
+      prewarmRequestedRef.current = true;
       engine.prewarm?.();
-      return;
-    }
+    },
+    [engine],
+  );
+
+  // A download cut short by a reload or a closed tab goes on by itself, with
+  // the same progress bar, from where it stopped: the reader asked for it.
+  useEffect(() => {
+    if (!navigator.onLine || !engine.hasUnfinishedDownload?.()) return;
     // After the first paint, so the page shows before the download resumes.
     const timer = window.setTimeout(() => void prepareEngine(), 0);
     return () => window.clearTimeout(timer);
   }, [engine, prepareEngine]);
+
+  useEffect(() => {
+    prewarmEngine(mode);
+  }, [mode, prewarmEngine]);
 
   const stopListening = useCallback(() => {
     engine.stop();
@@ -270,6 +283,7 @@ export function useReaderSession({
     peekedAyat,
     permissionDialog,
     setMode,
+    prewarmEngine,
     setView,
     toggleMicrophone,
     allowMicrophone,

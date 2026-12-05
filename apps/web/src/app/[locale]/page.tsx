@@ -26,8 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const text = await getServerUiText();
-  const surahs = await services.surahs.list(await getLocale());
+  const locale = await getLocale();
+  const [text, surahs, defaultTranslationId] = await Promise.all([
+    getServerUiText(),
+    services.surahs.list(locale),
+    services.translations.defaultTranslationId(locale),
+  ]);
 
   // Who we are, the site and the free app: how search and AI answers name Noor.
   const structuredData = graph(
@@ -40,12 +44,17 @@ export default async function HomePage() {
     <AppShell current="home" flush>
       <JsonLd data={structuredData} />
 
-      <HeroSection>
+      <div className={layoutClasses.home.heroWrap}>
+        <HeroSection>
+          <SiteHeader />
+        </HeroSection>
+      </div>
+      <div className={layoutClasses.home.appHeader}>
         <SiteHeader />
-      </HeroSection>
+      </div>
 
       <main id={SURAH_LIST_ANCHOR_ID} className={cn(layoutClasses.listPage, "flex scroll-mt-4 flex-col gap-4 pt-2 pb-10")}>
-        <SurahBrowser surahs={surahs} />
+        <SurahBrowser surahs={surahs} defaultTranslationId={defaultTranslationId} />
       </main>
     </AppShell>
   );

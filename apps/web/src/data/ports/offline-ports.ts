@@ -14,6 +14,10 @@ export interface OfflineIndex {
 export interface DownloadOptions {
   signal?: AbortSignal;
   onProgress?: (progress: PackProgress) => void;
+  /** Parallel downloads; the default suits a download the reader asked for. */
+  concurrency?: number;
+  /** Awaited before each file, so a background pack can yield to the reader. */
+  beforeEach?: () => Promise<void>;
 }
 
 /** What is on the device now, counted from Cache Storage. */

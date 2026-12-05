@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { AyahTextBlock } from "@/components/tafseer/ayah-text-block";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
+import { warmBrandAssets } from "@/lib/brand/brand-assets";
 import type { Ayah, SurahDetail, Tafseer } from "@/types/quran";
 
 import type { SurahTafseerStatus } from "./hooks/use-surah-tafseer";
@@ -51,9 +52,17 @@ function TafseerBody({ status, onRetry, children }: { status: SurahTafseerStatus
 export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafseerLanguages, onClose }: TafseerSheetProps) {
   const text = useUiText();
   const reference = ayah ? `${surah.number}:${ayah.number}` : "";
+  const isOpen = ayah !== null;
+  const mayShowComingSoon = otherTafseerLanguages.length > 0;
+
+  // The "coming soon" card appears only after the slide-in and the tafseer
+  // request; starting its picture and font now, they are ready by then.
+  useEffect(() => {
+    if (isOpen && mayShowComingSoon) warmBrandAssets("tafseerCard");
+  }, [isOpen, mayShowComingSoon]);
 
   return (
-    <Sheet open={ayah !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <Sheet open={isOpen} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <SheetContent closeLabel={text.tafseer.close}>
         {ayah && (
           <>

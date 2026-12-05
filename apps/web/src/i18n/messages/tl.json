@@ -95,12 +95,6 @@
       "ai": "Magbasa nang malakas. Mamarkahan ng AI ang bawat salita bilang tama, mali o nalaktawan.",
       "memorize": "Nakatago ang mga ayah. Lalabas ang bawat salita habang binibigkas mo ito. Gamitin ang Silipin kung ikaw ay natigil."
     },
-    "legendLabel": "Katayuan ng salita",
-    "legend": {
-      "correct": "Tama {count}",
-      "wrong": "Mali {count}",
-      "skipped": "Nalaktawan {count}"
-    },
     "peek": "Silipin",
     "hide": "Itago",
     "peekLabel": "Silipin ang ayah {ref}",

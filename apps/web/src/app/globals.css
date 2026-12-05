@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Opened from the home screen as an installed app (PWA), not in a browser tab.
+   A media query, so the server's HTML is already right: no flash, no JS. */
+@custom-variant standalone (@media (display-mode: standalone));
 
 /*
  * Apple-style palette from the maintainer's design
@@ -40,6 +43,18 @@
   --glass-fill-active: var(--surface);
   --glass-edge: transparent;
   --glass-sheen: none;
+  /* Calm day hero: a soft grey-green band. The day video is blended onto it
+     (multiply), so its white background takes this colour instead of glaring. */
+  --hero-tint: #e6edeb;
+  --pastel-base: #eef5f2;
+  --pastel-a: #a6ebcd;
+  --pastel-b: #b4dafa;
+  --pastel-c: #fbd2ac;
+  --pastel-d: #dcd0f8;
+  --pastel-edge: rgb(255 255 255 / 0.7);
+  --pastel-chip: rgb(255 255 255 / 0.72);
+  --pastel-chip-edge: rgb(255 255 255 / 0.95);
+  --progress-track: rgb(0 112 78 / 0.12);
 
   color-scheme: light;
 }
@@ -76,6 +91,17 @@
   --glass-fill-active: var(--surface-2);
   --glass-edge: transparent;
   --glass-sheen: none;
+  /* Night hero stays black; the pastel cards use deep, low-glow versions. */
+  --hero-tint: #000000;
+  --pastel-base: #0f1c19;
+  --pastel-a: #12443a;
+  --pastel-b: #132f45;
+  --pastel-c: #3a2a1c;
+  --pastel-d: #2a2342;
+  --pastel-edge: rgb(255 255 255 / 0.08);
+  --pastel-chip: rgb(255 255 255 / 0.08);
+  --pastel-chip-edge: rgb(255 255 255 / 0.12);
+  --progress-track: rgb(76 215 166 / 0.16);
 
   color-scheme: dark;
 }
@@ -354,6 +380,53 @@
 
 @utility glass-active {
   background-color: var(--glass-fill-active);
+}
+
+/*
+ * Soft four-corner pastel card (Continue reading, search panel). The
+ * design's SVG noise layer is left out: an inline feTurbulence filter is
+ * re-run on every paint, which costs a lot on low-end phones.
+ */
+@utility pastel-surface {
+  background-color: var(--pastel-base);
+  background-image:
+    radial-gradient(circle at 0% 0%, var(--pastel-a), transparent 58%),
+    radial-gradient(circle at 100% 0%, var(--pastel-b), transparent 55%),
+    radial-gradient(circle at 100% 100%, var(--pastel-c), transparent 55%),
+    radial-gradient(circle at 0% 100%, var(--pastel-d), transparent 55%);
+  border: 1px solid var(--pastel-edge);
+}
+
+/* Frosted chip on a pastel surface: icon tiles, secondary buttons, pills. */
+@utility pastel-chip {
+  background-color: var(--pastel-chip);
+  border: 1px solid var(--pastel-chip-edge);
+}
+
+/*
+ * Veil over the home hero video so the headline reads. Day mode uses the
+ * hero's own soft tint instead of white, so the top of the page never glares.
+ */
+@utility hero-veil {
+  background-color: color-mix(in srgb, var(--hero-tint) 50%, transparent);
+
+  @media (width >= 641px) {
+    background-image: radial-gradient(
+      ellipse 44% 58% at 50% 48%,
+      color-mix(in srgb, var(--hero-tint) 85%, transparent) 25%,
+      transparent 100%
+    );
+  }
+}
+
+/*
+ * Film grain for the night-scene cards. A background image is rasterised
+ * once and tiled; the inline <svg filter> it replaces re-ran the noise
+ * filter over the whole card on every frame of the sheet's slide-in.
+ */
+@utility film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.3 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 @utility brand-sheen {
