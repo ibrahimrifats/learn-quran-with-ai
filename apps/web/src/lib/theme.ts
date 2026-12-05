@@ -32,6 +32,15 @@ export function applyTheme(theme: Theme) {
   }
 }
 
+/** The reader's saved theme, or the default when none (or storage is blocked). */
+export function storedTheme(): Theme {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
 export function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }

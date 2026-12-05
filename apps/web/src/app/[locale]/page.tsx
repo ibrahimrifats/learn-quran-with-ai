@@ -44,7 +44,7 @@ export default async function HomePage() {
         <SiteHeader />
       </HeroSection>
 
-      <main id={SURAH_LIST_ANCHOR_ID} className={cn(layoutClasses.appPage, "flex scroll-mt-4 flex-col gap-4 pt-2 pb-10")}>
+      <main id={SURAH_LIST_ANCHOR_ID} className={cn(layoutClasses.listPage, "flex scroll-mt-4 flex-col gap-4 pt-2 pb-10")}>
         <SurahBrowser surahs={surahs} />
       </main>
     </AppShell>

@@ -71,11 +71,8 @@ export function LanguageOptions({
                   isSelected && "bg-surface-2",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-xl leading-none ring-1 ring-line"
-                >
-                  <LanguageFlag language={language} fallback="code" />
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center text-muted">
+                  <LanguageFlag language={language} className="h-4 w-6" />
                 </span>
 
                 <span className="min-w-0 flex-1">

@@ -29,7 +29,7 @@ export default async function SurahListPage() {
 
   return (
     <AppShell current="home">
-      <main className={cn(layoutClasses.appPage, "flex flex-col gap-4 pb-10")}>
+      <main className={cn(layoutClasses.listPage, "flex flex-col gap-4 pb-10")}>
         <PageHeader
           title={text.footer.allSurahs}
           subtitle={text.home.allSurahsSummary(counts.all, counts.meccan, counts.medinan)}

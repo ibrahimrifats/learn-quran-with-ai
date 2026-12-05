@@ -14,6 +14,7 @@ import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
 import { readerSettingsInitScript } from "@/lib/reader/reader-settings-dom";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site-config";
+import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +78,7 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
       </head>
       <body className="flex min-h-full flex-col safe-area-y">
         <LocaleProvider locale={locale}>
+          <HtmlPreferencesSync />
           <UiTextProvider locale={locale} messages={messages}>
             <LanguageProvider languages={languages}>
               {children}

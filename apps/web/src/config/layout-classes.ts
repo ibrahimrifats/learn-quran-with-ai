@@ -23,6 +23,8 @@ export const layoutClasses = {
 
   // App screens (design): 16px phone margins; a centred 720px column from tablet up.
   appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
+  // Surah list pages: wider on desktop so the 3 desktop columns have room.
+  listPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7 desktop:max-w-[1180px]",
   // iOS large title: 34px on phones, 40px on iPad and up.
   largeTitle: "text-[34px] leading-tight font-bold tracking-[-0.02em] tablet:text-[40px]",
 
@@ -51,9 +53,10 @@ export const layoutClasses = {
     card: "tablet:w-[360px]",
   },
 
-  // Phones: one grouped list. Tablet+: a 2-column grid of cards (iPad design).
+  // Phones: one grouped list. Tablet: a 2-column grid of cards (iPad design).
+  // Desktop: 3 columns.
   surahList: {
-    container: "overflow-hidden rounded-2xl bg-surface tablet:grid tablet:grid-cols-2 tablet:gap-3 tablet:overflow-visible tablet:rounded-none tablet:bg-transparent",
+    container: "overflow-hidden rounded-2xl bg-surface tablet:grid tablet:grid-cols-2 tablet:gap-3 tablet:overflow-visible tablet:rounded-none tablet:bg-transparent desktop:grid-cols-3",
     row: "min-h-16 border-t border-line first:border-t-0 tablet:min-h-[68px] tablet:rounded-[18px] tablet:border-t-0 tablet:bg-surface",
   },
 

@@ -44,8 +44,8 @@ export function LanguageSwitcher({ variant = "pill", compact = false, iconOnly =
               className,
             )}
           >
-            <span aria-hidden="true" className="text-lg leading-none">
-              <LanguageFlag language={currentLanguage} fallback="icon" />
+            <span aria-hidden="true" className="inline-flex">
+              <LanguageFlag language={currentLanguage} />
             </span>
             {!iconOnly && (
               <>
@@ -68,8 +68,8 @@ export function LanguageSwitcher({ variant = "pill", compact = false, iconOnly =
             )}
           >
             <span className="inline-flex items-center gap-2.5">
-              <span aria-hidden="true" className="text-lg leading-none">
-                <LanguageFlag language={currentLanguage} fallback="icon" />
+              <span aria-hidden="true" className="inline-flex">
+                <LanguageFlag language={currentLanguage} />
               </span>
               {text.language.label}
             </span>
