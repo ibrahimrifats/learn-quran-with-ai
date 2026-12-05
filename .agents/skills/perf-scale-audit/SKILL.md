@@ -35,6 +35,14 @@ From the December 2026 audit (`docs/performance/2026-12-05-core-web-vitals.md`):
 - **Production-only code** (`NODE_ENV === "production"`) never runs in tests or dev. Keep it in small tested helpers, and reproduce bugs on a production build (`pnpm build && pnpm start`) with Playwright.
 - **Browser functions** are always called on `window`, never stored alone (`lib/offline/idle-task.ts`).
 
+From the 6 December follow-up (`docs/performance/2026-12-06-core-web-vitals.md`):
+
+- **React preloads images by itself.** Any `<img>` that isn't `loading="lazy"` or `fetchPriority="low"` gets a preload. Small icons above the fold should use `fetchPriority="low"`.
+- **Commas in a preload's `media`.** The preload goes out as an HTTP `Link` header, where a comma splits it. Use one media query, with no commas.
+- **Phone-sized LCP images.** Serve a ~640 px file under 641 px, with a matching `media` preload.
+- **No SDK client for a page view.** Read a local note first (`noor-model-on-device`), and warm the AI model only on intent.
+- **Client-only sections** (`dynamic(..., { ssr: false })`) need a `loading` skeleton of the same size.
+
 ## Tools
 
 - Install the recommended skills (`make agent-skills`): `web-quality-audit`, `core-web-vitals`, `seo`, `accessibility`, and `web-perf`.

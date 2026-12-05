@@ -95,7 +95,7 @@ These are the project's own rules, from `AGENTS.md`, `CLAUDE.md` and `INVARIANTS
 **Not done, on purpose:**
 - **Reading `?mode=ai` on the server.** It would make surah pages dynamic and break caching for every visitor.
 - **Reserving header space for the login/avatar button.** The gain is tiny, and it leaves an empty gap for signed-in users.
-- **Warming the AI model only in AI mode.** Warming it in every mode is a documented choice: readers often switch to Read with AI next.
+- **Warming the AI model only in AI mode.** Warming it in every mode is a documented choice: readers often switch to Read with AI next. *(Changed on 6 December: it now warms only on intent. See `2026-12-06-core-web-vitals.md`.)*
 
 **Waiting for approval:** the word-tap popup and the move to Quran Lab's documented engine. The current judge breaks the SDK rules, and the replacement is a feature, so it needs an OpenSpec proposal first.
 

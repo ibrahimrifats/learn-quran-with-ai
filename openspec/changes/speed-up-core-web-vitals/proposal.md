@@ -41,12 +41,13 @@ Field INP on surah pages should be < 200 ms after 2–4 weeks.
 
 | Area | Change |
 | --- | --- |
-| Fonts | Amiri Quran `display: optional` (still preloaded on surah pages, not on home). Only Inter latin is preloaded. |
+| Fonts | Amiri Quran `display: optional` (still preloaded). Only Inter latin is preloaded. |
 | Home hero | A 640-wide poster for phones, chosen by `imageSrcSet`. The logo is not preloaded. The video starts after `load`. |
 | AI warm-up | Only in AI mode, or on hover, focus or tap of the "Read with AI" tab. |
-| Offline pack | The key no longer includes `BUILD_ID`. The second-language prompt is a non-modal card with no blur, shown at idle. |
+| Offline pack | The second-language prompt opens at idle, with no backdrop blur. |
 | Settings | Skeleton for the offline group. Storage counts at idle, not on every progress change. |
-| Surah pages | Juz 30 prerendered. The `#ayah-N` anchor is re-aligned after the fonts load. |
+| Surah pages | Juz 30 prerendered in English. |
+| Settings, model | The model's size is read without creating a Quran Lab client (and so without an install) on devices where the model never opened. |
 
 ## Options considered (fonts)
 
