@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
+import { SHARE_IMAGE_SIZE, SHARE_IMAGES, type ShareImageKey } from "@/config/share-images";
 import { DEFAULT_LOCALE, withLocale } from "@/lib/locale-path";
 
 import { absoluteUrl, SITE_NAME } from "./site-config";
@@ -8,11 +9,13 @@ import { absoluteUrl, SITE_NAME } from "./site-config";
 export const META_DESCRIPTION_LENGTH = 160;
 
 /**
- * The site-wide preview image (src/app/opengraph-image.tsx). Named here
- * because pages live under [locale] and a page's own openGraph replaces,
- * not merges, the parent's, so the image must be part of every set.
+ * A page's preview image (config/share-images.ts). Set on every page because
+ * a page's own openGraph replaces, not merges, the parent's.
  */
-const SHARE_IMAGE = { url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: SITE_NAME };
+export function shareImage(key: ShareImageKey) {
+  const { path, alt } = SHARE_IMAGES[key];
+  return { url: absoluteUrl(path), ...SHARE_IMAGE_SIZE, alt, type: "image/jpeg" };
+}
 
 /** Cuts text to a search-snippet length at a word edge, with an ellipsis. */
 export function truncate(value: string, length = META_DESCRIPTION_LENGTH) {
@@ -47,6 +50,8 @@ export interface PageMetadataInput {
   locales?: readonly string[];
   /** False adds `noindex, follow`: links are still followed, the page is not listed. */
   index?: boolean;
+  /** The link-preview image. Default: the home image. */
+  image?: ShareImageKey;
 }
 
 /**
@@ -60,8 +65,10 @@ export function buildPageMetadata({
   description,
   locales,
   index = true,
+  image = "home",
 }: PageMetadataInput): Metadata {
   const canonical = absoluteUrl(withLocale(locale, path));
+  const preview = shareImage(image);
   const summary = description ? truncate(description) : undefined;
 
   return {
@@ -77,13 +84,13 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       url: canonical,
       locale,
-      images: [SHARE_IMAGE],
+      images: [preview],
       ...(title ? { title } : {}),
       ...(summary ? { description: summary } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      images: [SHARE_IMAGE.url],
+      images: [{ url: preview.url, alt: preview.alt }],
       ...(title ? { title } : {}),
       ...(summary ? { description: summary } : {}),
     },

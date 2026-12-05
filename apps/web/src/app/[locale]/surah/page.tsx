@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: routes.surahList,
     title: text.footer.allSurahs,
     description: text.seo.surahListDescription,
+    image: "surah",
   });
 }
 

@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
-  return buildPageMetadata({ locale, path: routes.practice, title: text.tabs.practice, description: text.practice.subtitle });
+  return buildPageMetadata({ locale, path: routes.practice, title: text.tabs.practice, description: text.practice.subtitle, image: "practice" });
 }
 
 function RowLabel({ title, body }: { title: string; body: string }) {

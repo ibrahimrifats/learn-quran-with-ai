@@ -109,6 +109,8 @@
   /* System font first (SF on Apple devices), as in the design; Inter elsewhere. */
   --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, "Segoe UI", sans-serif;
   --font-heading: var(--font-sans);
+  /* Brand serif from the share images, for the night-scene cards. */
+  --font-display: var(--font-crimson), Georgia, "Times New Roman", serif;
   --font-arabic: var(--font-amiri), "Noto Naskh Arabic", "Traditional Arabic", serif;
   --font-quran: var(--font-amiri-quran), var(--font-amiri), "Traditional Arabic", serif;
 

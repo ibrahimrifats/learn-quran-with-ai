@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: routes.faq,
     title: text.faq.title,
     description: text.faq.subtitle,
+    image: "faq",
   });
 }
 

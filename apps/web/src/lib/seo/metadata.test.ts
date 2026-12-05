@@ -44,8 +44,15 @@ describe("buildPageMetadata", () => {
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/bn/surah/al-mulk`);
     expect(metadata.openGraph?.url).toBe(`${SITE_URL}/bn/surah/al-mulk`);
     expect(metadata.openGraph?.locale).toBe("bn");
-    expect(JSON.stringify(metadata.openGraph?.images)).toContain(`${SITE_URL}/opengraph-image`);
+    expect(JSON.stringify(metadata.openGraph?.images)).toContain(`${SITE_URL}/og/home.jpg`);
     expect(metadata.robots).toBeUndefined();
+  });
+
+  it("uses the page's own preview image when given one", () => {
+    const metadata = buildPageMetadata({ locale: "en", path: "/practice", image: "practice" });
+
+    expect(JSON.stringify(metadata.openGraph?.images)).toContain(`${SITE_URL}/og/practice.jpg`);
+    expect(JSON.stringify(metadata.twitter?.images)).toContain(`${SITE_URL}/og/practice.jpg`);
   });
 
   it("marks thin pages noindex but still followed, with no hreflang", () => {

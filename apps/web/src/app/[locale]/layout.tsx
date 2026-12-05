@@ -7,14 +7,15 @@ import { LocaleProvider } from "@/components/navigation/locale-link";
 import { OfflinePackStarter } from "@/components/offline/offline-pack-starter";
 import { LastSeenTracker } from "@/components/profile/last-seen-tracker";
 import { ProfileDetailsPrompt } from "@/components/profile/profile-details-prompt";
+import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
 import { readerSettingsInitScript } from "@/lib/reader/reader-settings-dom";
+import { shareImage } from "@/lib/seo/metadata";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site-config";
-import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -27,8 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // Makes every relative URL in metadata (canonical, og:url, og:image) absolute.
     metadataBase: new URL(SITE_URL),
-    openGraph: { type: "website", siteName: SITE_NAME, locale },
-    twitter: { card: "summary_large_image" },
+    // Pages without their own metadata (sign-in, 404) still get a preview image.
+    openGraph: { type: "website", siteName: SITE_NAME, locale, images: [shareImage("home")] },
+    twitter: { card: "summary_large_image", images: [shareImage("home").url] },
     title: {
       default: `${text.brand.name} · ${text.hero.titleLine1} ${text.hero.titleLine2}`,
       template: `%s · ${text.brand.name}`,

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
-  return buildPageMetadata({ locale, path: routes.learn, title: text.tabs.learn, description: text.learn.subtitle });
+  return buildPageMetadata({ locale, path: routes.learn, title: text.tabs.learn, description: text.learn.subtitle, image: "learn" });
 }
 
 const LESSON_ICONS = { letters: BookA, tajweed: Music2, vocabulary: Languages, grammar: Network } as const;

@@ -1,4 +1,4 @@
-import { Amiri, Amiri_Quran, Inter } from "next/font/google";
+import { Amiri, Amiri_Quran, Crimson_Text, Inter } from "next/font/google";
 
 // Fallback for the system font stack (globals.css): Apple devices use SF.
 export const interFont = Inter({
@@ -22,8 +22,19 @@ export const amiriQuranFont = Amiri_Quran({
   preload: false,
 });
 
+// Brand serif (share images, tafseer card). Not preloaded: only a few
+// screens use it, so other pages don't download it.
+export const crimsonFont = Crimson_Text({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-crimson",
+  display: "swap",
+  preload: false,
+});
+
 export const fontVariables = [
   interFont.variable,
   amiriFont.variable,
   amiriQuranFont.variable,
+  crimsonFont.variable,
 ].join(" ");
