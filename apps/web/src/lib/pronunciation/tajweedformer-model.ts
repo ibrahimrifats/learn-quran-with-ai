@@ -102,6 +102,23 @@ async function openModel() {
     } catch {
       // model() below downloads again or reports the real problem.
     }
+  } else if (navigator.onLine) {
+    // storage() counts a half-finished download too (an earlier attempt that
+    // failed, or a phone that cleared our pending note). model() would then
+    // download the rest with no progress, and the mic would look dead for a
+    // minute. prefetch() returns at once when the model is complete, so the
+    // bar appears only when bytes are really missing.
+    try {
+      await client.prefetch({
+        onProgress: ({ bytesDone, bytesTotal }) => {
+          if (bytesDone >= bytesTotal) return;
+          setDownloadPending(true);
+          notifyProgress(bytesDone, bytesTotal);
+        },
+      });
+    } catch {
+      // model() below downloads again or reports the real problem.
+    }
   }
 
   const model = await client.model();

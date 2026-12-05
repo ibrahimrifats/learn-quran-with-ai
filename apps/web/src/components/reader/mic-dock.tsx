@@ -1,8 +1,11 @@
 import { ChartNoAxesColumn, Eye, LoaderCircle, Mic, RotateCcw, Square } from "lucide-react";
 
+import { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
 import { useUiText } from "@/i18n/ui-text/client";
+import { unlockSharedAudioContext } from "@/lib/reader/shared-audio-context";
 import { cn } from "@/lib/utils";
 
 import type { ReaderSession } from "./hooks/use-reader-session";
@@ -22,15 +25,41 @@ interface MicDockProps {
 
 /** How long each waiting message stays while the model downloads. */
 const TIP_INTERVAL_MS = 4000;
+/** An open slower than this (a slow phone, the SDK still starting) gets a spinner, so the tap never looks ignored. */
+const SLOW_OPEN_MS = 1200;
+
+/** True once `isActive` has stayed true for `delayMs`. */
+function useDelayedFlag(isActive: boolean, delayMs: number) {
+  const [isLate, setIsLate] = useState(false);
+
+  useEffect(() => {
+    if (!isActive) return;
+    const timer = window.setTimeout(() => setIsLate(true), delayMs);
+    return () => {
+      window.clearTimeout(timer);
+      setIsLate(false);
+    };
+  }, [isActive, delayMs]);
+
+  return isActive && isLate;
+}
 
 // Text is passed in (not read here) because hooks only work inside components.
-function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number | null, tipStep: number) {
+function getDockCopy(
+  session: ReaderSession,
+  text: UiText,
+  setupPercent: number | null,
+  tipStep: number,
+  isSlowOpen: boolean,
+) {
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
-    // No download reported: the model is on the device and opens in under a
-    // second, so the bar keeps its usual text and simply starts listening.
-    if (engineState.progress === null) return text.mic.titles[mode];
+    // No download reported: the model is on the device and usually opens in
+    // under a second, so the bar keeps its usual text unless it takes longer.
+    if (engineState.progress === null) {
+      return isSlowOpen ? [text.mic.preparing, text.mic.titles[mode][1]] : text.mic.titles[mode];
+    }
     return [text.mic.preparing, text.mic.preparingDetail(setupPercent, tipStep)];
   }
 
@@ -65,7 +94,9 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
   // The one-time model download (progress is null when the model is only opening).
   const isDownloading = isPreparing && engineState.progress !== null;
   const tipStep = useRotatingStep(isDownloading, TIP_INTERVAL_MS);
-  const [title, subtitle] = getDockCopy(session, text, setupPercent, tipStep);
+  const isSlowOpen = useDelayedFlag(isPreparing && !isDownloading, SLOW_OPEN_MS);
+  const showSpinner = isDownloading || isSlowOpen;
+  const [title, subtitle] = getDockCopy(session, text, setupPercent, tipStep, isSlowOpen);
   const barPercent = isDownloading ? (setupPercent ?? 0) : stats.progressPercent;
   const isError = engineState.status === "error" && !isListening;
   const hasStats = stats.processedWords > 0;
@@ -75,7 +106,8 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
-        "relative isolate flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl",
+        // Wide layouts hide the stats button, so the text needs its own start gap.
+          "relative isolate flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl @min-[860px]:ps-5",
         isError && "border-bad/50",
         className,
       )}
@@ -144,7 +176,11 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
         aria-label={micLabel}
         title={micLabel}
         disabled={isPreparing}
-        onClick={session.toggleMicrophone}
+        onClick={() => {
+          // Inside the tap, before any await: phones only start audio from a gesture.
+          unlockSharedAudioContext();
+          void session.toggleMicrophone();
+        }}
         className={cn(
           "relative grid size-12 shrink-0 place-items-center rounded-full text-white transition-colors disabled:cursor-wait",
           isListening ? "bg-bad" : "bg-text text-bg hover:opacity-90",
@@ -157,8 +193,8 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
             className="absolute inset-0 animate-ping rounded-full bg-bad/40 motion-reduce:animate-none"
           />
         )}
-        {/* Spinner only for the download: opening a downloaded model is too quick to need one. */}
-        {isDownloading ? (
+        {/* Spinner for the download, or an open that is taking longer than usual. */}
+        {showSpinner ? (
           <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" strokeWidth={2.5} />
         ) : isListening ? (
           <Square aria-hidden="true" fill="currentColor" className="relative size-4" strokeWidth={0} />
@@ -181,7 +217,10 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
       {permissionDialog && (
         <MicPermissionPanel
           dialog={permissionDialog}
-          onAllow={session.allowMicrophone}
+          onAllow={() => {
+            unlockSharedAudioContext();
+            void session.allowMicrophone();
+          }}
           onDismiss={session.dismissPermissionDialog}
         />
       )}

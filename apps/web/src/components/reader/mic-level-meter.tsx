@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { getSharedAudioContext } from "@/lib/reader/shared-audio-context";
 import { cn } from "@/lib/utils";
 
 const BAR_COUNT = 28;
@@ -23,11 +24,12 @@ export function MicLevelMeter({ stream, className }: { stream: MediaStream | nul
 
   useEffect(() => {
     const container = barsRef.current;
-    if (!stream || !container || typeof AudioContext === "undefined") return;
+    const context = getSharedAudioContext();
+    if (!stream || !container || !context) return;
 
-    const context = new AudioContext();
-    // Safari starts contexts suspended; the mic was opened from a click, so this is allowed.
-    void context.resume().catch(() => {});
+    // Already unlocked by the mic tap (see shared-audio-context.ts); this only
+    // helps desktop browsers, which allow it after any earlier click.
+    if (context.state !== "running") void context.resume().catch(() => {});
 
     const source = context.createMediaStreamSource(stream);
     const analyser = context.createAnalyser();
@@ -62,8 +64,8 @@ export function MicLevelMeter({ stream, className }: { stream: MediaStream | nul
 
     return () => {
       cancelAnimationFrame(frame);
+      // The context is shared and stays open: closing it would lock audio again until the next tap.
       source.disconnect();
-      void context.close().catch(() => {});
       bars.forEach((bar) => (bar.style.transform = `scaleY(${MIN_SCALE})`));
     };
   }, [stream]);
