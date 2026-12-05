@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { layoutClasses } from "@/config/layout-classes";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
-import { isReaderMode } from "@/lib/reader/reader-types";
+import { isReaderMode, type ReaderMode } from "@/lib/reader/reader-types";
 import { splitAyahWords } from "@/lib/reader/session-stats";
 import { ayahClips, fullTakeSegments, type PlaybackSegment } from "@/lib/reader/take-clips";
 import { cn } from "@/lib/utils";
@@ -156,6 +156,20 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
     if (isReaderMode(requested) && requested !== "read") setMode(requested);
   }, [setMode]);
 
+  // A tab change is written back to ?mode=, so a refresh (or a shared link)
+  // opens the same tab. replaceState, not a push: Back leaves the surah
+  // instead of stepping through tabs. Next.js keeps its router in sync with it.
+  const changeMode = useCallback(
+    (nextMode: ReaderMode) => {
+      setMode(nextMode);
+      const url = new URL(window.location.href);
+      if (nextMode === "read") url.searchParams.delete("mode");
+      else url.searchParams.set("mode", nextMode);
+      window.history.replaceState(window.history.state, "", url);
+    },
+    [setMode],
+  );
+
   const isChecking = session.mode !== "read";
 
   // Read with AI and Memorize need the mic and report, so only plain reading
@@ -195,7 +209,7 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
             mode={session.mode}
             view={session.view}
             stats={session.stats}
-            onModeChange={session.setMode}
+            onModeChange={changeMode}
             onViewChange={session.setView}
           />
 
