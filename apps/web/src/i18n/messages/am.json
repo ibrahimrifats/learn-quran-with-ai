@@ -141,7 +141,6 @@
     "deniedRetry": "እንደገና ሞክር",
     "deniedDialogLabel": "ማይክሮፎን ታግዷል",
     "preparing": "AI እየተዘጋጀ ነው…",
-    "preparingOpening": "ሞዴሉ በዚህ መሳሪያ ላይ እየተከፈተ ነው",
     "preparingDownloading": "አንድ ጊዜ ይወርዳል፣ ከዚያ ያለ ኢንተርኔት ይሰራል · {percent}%",
     "preparingProgress": "የAI ሞዴል ማውረድ",
     "retry": "እንደገና ለመሞከር ማይክሮፎኑን ይንኩ",

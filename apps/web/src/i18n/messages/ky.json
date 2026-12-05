@@ -141,7 +141,6 @@
     "deniedRetry": "Кайра аракет кылуу",
     "deniedDialogLabel": "Микрофон бөгөттөлгөн",
     "preparing": "AI даярдалууда…",
-    "preparingOpening": "Модель ушул түзмөктө ачылууда",
     "preparingDownloading": "Бир жолу жүктөлөт, андан кийин интернетсиз иштейт · {percent}%",
     "preparingProgress": "AI моделин жүктөө",
     "retry": "Кайра аракет кылуу үчүн микрофонду басыңыз",

@@ -28,14 +28,15 @@ function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number 
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
-    // No download reported: the model is on the device and just opening
-    // (under a second), so no "setup" wording, only a short "Almost ready".
-    if (engineState.progress === null) return [text.mic.preparingOpening, text.mic.titles[mode][1]];
+    // No download reported: the model is on the device and opens in under a
+    // second, so the bar keeps its usual text and simply starts listening.
+    if (engineState.progress === null) return text.mic.titles[mode];
     return [text.mic.preparing, text.mic.preparingDetail(setupPercent, tipStep)];
   }
 
+  // A short red "Failed", with the reason under it; the mic button retries.
   if (engineState.status === "error" && !isListening) {
-    return [text.mic.errors[engineState.reason], text.mic.retry];
+    return [text.mic.failed, text.mic.errors[engineState.reason]];
   }
 
   if (isListening) return [session.isCatchingUp ? text.mic.catchingUp : text.mic.listening, text.mic.listeningSub];
@@ -65,14 +66,17 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
   const isDownloading = isPreparing && engineState.progress !== null;
   const tipStep = useRotatingStep(isDownloading, TIP_INTERVAL_MS);
   const [title, subtitle] = getDockCopy(session, text, setupPercent, tipStep);
-  const barPercent = setupPercent ?? stats.progressPercent;
+  const barPercent = isDownloading ? (setupPercent ?? 0) : stats.progressPercent;
   const isError = engineState.status === "error" && !isListening;
+  const hasStats = stats.processedWords > 0;
+  const micLabel = isListening ? text.mic.stop : isError ? text.mic.retry : text.mic.start;
 
   return (
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
         "relative isolate flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl",
+        isError && "border-bad/50",
         className,
       )}
     >
@@ -89,7 +93,11 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
         aria-label={text.mic.stats}
         aria-haspopup="dialog"
         onClick={onOpenStats}
-        className="shrink-0 @min-[860px]:hidden"
+        // Blue once there is something to see (at least one word read), gray before.
+        className={cn(
+          "shrink-0 @min-[860px]:hidden",
+          hasStats && "bg-sky-500 text-white hover:bg-sky-600 dark:bg-sky-600 dark:hover:bg-sky-500",
+        )}
       >
         <ChartNoAxesColumn aria-hidden="true" className="size-5" strokeWidth={2} />
       </Button>
@@ -133,7 +141,8 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
         type="button"
         aria-pressed={isListening}
         aria-busy={isPreparing}
-        aria-label={isListening ? text.mic.stop : text.mic.start}
+        aria-label={micLabel}
+        title={micLabel}
         disabled={isPreparing}
         onClick={session.toggleMicrophone}
         className={cn(
@@ -148,7 +157,8 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
             className="absolute inset-0 animate-ping rounded-full bg-bad/40 motion-reduce:animate-none"
           />
         )}
-        {isPreparing ? (
+        {/* Spinner only for the download: opening a downloaded model is too quick to need one. */}
+        {isDownloading ? (
           <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" strokeWidth={2.5} />
         ) : isListening ? (
           <Square aria-hidden="true" fill="currentColor" className="relative size-4" strokeWidth={0} />
@@ -159,7 +169,7 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
 
       <div
         role="progressbar"
-        aria-label={isPreparing ? text.mic.preparingProgress : text.mic.progress}
+        aria-label={isDownloading ? text.mic.preparingProgress : text.mic.progress}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={barPercent}

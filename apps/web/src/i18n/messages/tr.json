@@ -141,7 +141,6 @@
     "deniedRetry": "Tekrar dene",
     "deniedDialogLabel": "Mikrofon engellendi",
     "preparing": "Yapay zekâ hazırlanıyor…",
-    "preparingOpening": "Model bu cihazda açılıyor",
     "preparingDownloading": "Bir kez indirilir, sonra çevrimdışı çalışır · %{percent}",
     "preparingProgress": "Yapay zekâ modeli indirmesi",
     "retry": "Tekrar denemek için mikrofona dokun",

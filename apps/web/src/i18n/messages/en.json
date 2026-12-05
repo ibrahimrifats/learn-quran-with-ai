@@ -316,7 +316,6 @@
     "deniedRetry": "Try again",
     "deniedDialogLabel": "Microphone blocked",
     "preparing": "Please wait, environment setup in progress",
-    "preparingOpening": "Almost ready…",
     "preparingDownloading": "One-time setup, then it works offline · {percent}%",
     "preparingTips": [
       "Please wait 1–2 minutes · {percent}%",
@@ -325,6 +324,7 @@
     ],
     "preparingProgress": "AI model download",
     "retry": "Tap the mic to try again",
+    "failed": "Failed",
     "errors": {
       "not_configured": "The recitation check isn't set up yet",
       "needs_connection": "Connect to the internet to download the AI model",

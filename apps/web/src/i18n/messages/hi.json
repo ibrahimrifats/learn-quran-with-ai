@@ -141,7 +141,6 @@
     "deniedRetry": "फिर से कोशिश करें",
     "deniedDialogLabel": "माइक्रोफ़ोन ब्लॉक है",
     "preparing": "AI तैयार हो रहा है…",
-    "preparingOpening": "इस डिवाइस पर मॉडल खुल रहा है",
     "preparingDownloading": "सिर्फ़ एक बार डाउनलोड, फिर ऑफ़लाइन चलेगा · {percent}%",
     "preparingProgress": "AI मॉडल डाउनलोड",
     "retry": "फिर से कोशिश करने के लिए माइक पर टैप करें",

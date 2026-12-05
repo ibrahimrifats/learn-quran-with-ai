@@ -141,7 +141,6 @@
     "deniedRetry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
     "deniedDialogLabel": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬਲੌਕ ਹੈ",
     "preparing": "AI ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…",
-    "preparingOpening": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਮਾਡਲ ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ",
     "preparingDownloading": "ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਡਾਊਨਲੋਡ, ਫਿਰ ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ · {percent}%",
     "preparingProgress": "AI ਮਾਡਲ ਡਾਊਨਲੋਡ",
     "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਮਾਈਕ 'ਤੇ ਟੈਪ ਕਰੋ",

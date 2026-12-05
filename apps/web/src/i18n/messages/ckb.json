@@ -141,7 +141,6 @@
     "deniedRetry": "دووبارە هەوڵ بدەرەوە",
     "deniedDialogLabel": "مایکرۆفۆن داخراوە",
     "preparing": "AI ئامادە دەکرێت…",
-    "preparingOpening": "مۆدێلەکە لەسەر ئەم ئامێرە دەکرێتەوە",
     "preparingDownloading": "تەنها یەک جار دادەبەزێت، پاشان بێ ئینتەرنێت کار دەکات · {percent}%",
     "preparingProgress": "داگرتنی مۆدێلی AI",
     "retry": "لە مایکەکە بدە بۆ دووبارە هەوڵدانەوە",

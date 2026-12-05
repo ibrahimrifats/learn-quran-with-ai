@@ -19,6 +19,33 @@ let isModelOpen = false;
 
 const progressListeners = new Set<ProgressListener>();
 
+/**
+ * Set while the model downloads, cleared once it opens. The SDK keeps the
+ * bytes it already has, but a reload stops its request and storage() cannot
+ * tell a half download from a whole one, so this note is how the next page
+ * knows to go on downloading (see hasUnfinishedTajweedDownload).
+ */
+const DOWNLOAD_PENDING_KEY = "noor-model-download-pending";
+
+function setDownloadPending(isPending: boolean) {
+  try {
+    if (isPending) localStorage.setItem(DOWNLOAD_PENDING_KEY, "1");
+    else localStorage.removeItem(DOWNLOAD_PENDING_KEY);
+  } catch {
+    // Private mode or storage blocked: the reader just taps the mic again.
+  }
+}
+
+/** A download started on this device and never finished (the page was reloaded or closed). */
+export function hasUnfinishedTajweedDownload() {
+  if (!pronunciationConfig.quranLabKey || isModelOpen) return false;
+  try {
+    return localStorage.getItem(DOWNLOAD_PENDING_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function notifyProgress(bytesDone: number, bytesTotal: number) {
   const fraction = bytesTotal > 0 ? Math.min(1, bytesDone / bytesTotal) : 0;
   progressListeners.forEach((listener) => listener(fraction));
@@ -64,7 +91,10 @@ async function openModel() {
   // touches it (it lives on Quran Lab's origin), and the SDK fetches a new
   // model version by itself in the background while online, so waiting on
   // prefetch() here would only add a network round trip to every first tap.
-  if (!(await isModelStored(client))) {
+  // A half download also has bytes on the device, so the pending note wins:
+  // prefetch() then fetches only what is missing (it resumes from the last byte).
+  if (hasUnfinishedTajweedDownload() || !(await isModelStored(client))) {
+    setDownloadPending(true);
     // Progress 0 tells the UI this is the one-time download, not a quick open.
     notifyProgress(0, 1);
     try {
@@ -76,6 +106,7 @@ async function openModel() {
 
   const model = await client.model();
   isModelOpen = true;
+  setDownloadPending(false);
   return model;
 }
 
@@ -116,6 +147,7 @@ export async function removeTajweedModel() {
   await (await getClient()).removeModels();
   modelPromise = null;
   isModelOpen = false;
+  setDownloadPending(false);
 }
 
 /**
@@ -125,7 +157,8 @@ export async function removeTajweedModel() {
  * a failure is left for the tap to report.
  */
 export function prewarmTajweedModel() {
-  if (!pronunciationConfig.quranLabKey || modelPromise) return;
+  // A half download is resumed by the reader with progress shown, not here.
+  if (!pronunciationConfig.quranLabKey || modelPromise || hasUnfinishedTajweedDownload()) return;
 
   const open = () => {
     tajweedModelBytes()
@@ -143,7 +176,11 @@ export async function loadTajweedModel(onProgress?: ProgressListener) {
   modelPromise ??= openModel().catch((error: unknown) => {
     modelPromise = null;
     warnInDevelopment(error);
-    throw toPronunciationEngineError(error);
+    const engineError = toPronunciationEngineError(error);
+    // Only a lost connection is worth resuming on the next page by itself; a
+    // full disk or an unsupported browser would just fail again on every visit.
+    if (engineError.reason !== "needs_connection") setDownloadPending(false);
+    throw engineError;
   });
 
   try {

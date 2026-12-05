@@ -71,6 +71,13 @@ export interface PronunciationEngine {
   /** True when prepare() would finish at once (the model is already open). Optional. */
   isReady?: () => boolean;
 
+  /**
+   * True when a model download started on this device and never finished
+   * (the page was reloaded or closed mid-download). The reader then calls
+   * prepare() by itself, so the download goes on. Optional.
+   */
+  hasUnfinishedDownload?: () => boolean;
+
   start: (options: PronunciationSessionOptions, handlers: PronunciationSessionHandlers) => void;
 
   /** Ends the take gracefully: words still being judged are reported, then onEnd. */

@@ -141,7 +141,6 @@
     "deniedRetry": "Provo përsëri",
     "deniedDialogLabel": "Mikrofoni i bllokuar",
     "preparing": "Po përgatitet AI…",
-    "preparingOpening": "Po hapet modeli në këtë pajisje",
     "preparingDownloading": "Shkarkohet një herë, pastaj punon jashtë linje · {percent}%",
     "preparingProgress": "Shkarkimi i modelit AI",
     "retry": "Prek mikrofonin për të provuar përsëri",

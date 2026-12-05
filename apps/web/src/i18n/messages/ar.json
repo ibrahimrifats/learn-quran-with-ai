@@ -155,7 +155,6 @@
     "deniedRetry": "حاول مرة أخرى",
     "deniedDialogLabel": "الميكروفون محظور",
     "preparing": "جارٍ تجهيز الذكاء الاصطناعي…",
-    "preparingOpening": "جارٍ فتح النموذج على هذا الجهاز",
     "preparingDownloading": "يُنزَّل مرة واحدة ثم يعمل دون اتصال · {percent}%",
     "preparingProgress": "تنزيل نموذج الذكاء الاصطناعي",
     "retry": "اضغط على الميكروفون للمحاولة مرة أخرى",

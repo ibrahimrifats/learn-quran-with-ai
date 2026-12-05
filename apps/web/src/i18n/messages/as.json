@@ -141,7 +141,6 @@
     "deniedRetry": "পুনৰ চেষ্টা কৰক",
     "deniedDialogLabel": "মাইক্ৰ'ফোন অৱৰুদ্ধ",
     "preparing": "AI সাজু কৰি থকা হৈছে…",
-    "preparingOpening": "এই ডিভাইচত মডেল খোলা হৈছে",
     "preparingDownloading": "এবাৰ ডাউনলোড হ'ব, তাৰ পিছত অফলাইনত চলিব · {percent}%",
     "preparingProgress": "AI মডেল ডাউনলোড",
     "retry": "পুনৰ চেষ্টা কৰিবলৈ মাইক টিপক",

@@ -141,7 +141,6 @@
     "deniedRetry": "Tentar de novo",
     "deniedDialogLabel": "Microfone bloqueado",
     "preparing": "Preparando a IA…",
-    "preparingOpening": "Abrindo o modelo neste dispositivo",
     "preparingDownloading": "Baixa só uma vez e depois funciona offline · {percent}%",
     "preparingProgress": "Download do modelo de IA",
     "retry": "Toque no microfone para tentar de novo",

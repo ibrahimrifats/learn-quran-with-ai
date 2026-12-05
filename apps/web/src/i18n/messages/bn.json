@@ -147,7 +147,6 @@
     "deniedRetry": "আবার চেষ্টা করুন",
     "deniedDialogLabel": "মাইক্রোফোন বন্ধ",
     "preparing": "AI প্রস্তুত হচ্ছে…",
-    "preparingOpening": "এই ডিভাইসে মডেল চালু হচ্ছে",
     "preparingDownloading": "একবার ডাউনলোড হবে, তারপর অফলাইনে চলবে · {percent}%",
     "preparingProgress": "AI মডেল ডাউনলোড",
     "retry": "আবার চেষ্টা করতে মাইক চাপুন",

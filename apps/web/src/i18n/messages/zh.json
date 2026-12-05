@@ -141,7 +141,6 @@
     "deniedRetry": "重试",
     "deniedDialogLabel": "麦克风已被阻止",
     "preparing": "正在准备 AI…",
-    "preparingOpening": "正在此设备上加载模型",
     "preparingDownloading": "只需下载一次，之后可离线使用 · {percent}%",
     "preparingProgress": "AI 模型下载",
     "retry": "轻点麦克风重试",

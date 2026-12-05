@@ -141,7 +141,6 @@
     "deniedRetry": "Försök igen",
     "deniedDialogLabel": "Mikrofonen är blockerad",
     "preparing": "Gör AI:n redo…",
-    "preparingOpening": "Öppnar modellen på den här enheten",
     "preparingDownloading": "Laddas ner en gång, sedan fungerar den offline · {percent} %",
     "preparingProgress": "Nedladdning av AI-modellen",
     "retry": "Tryck på mikrofonen för att försöka igen",

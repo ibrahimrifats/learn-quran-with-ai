@@ -141,7 +141,6 @@
     "deniedRetry": "Coba lagi",
     "deniedDialogLabel": "Mikrofon diblokir",
     "preparing": "Menyiapkan AI…",
-    "preparingOpening": "Membuka model di perangkat ini",
     "preparingDownloading": "Unduh sekali, lalu bisa dipakai offline · {percent}%",
     "preparingProgress": "Unduhan model AI",
     "retry": "Ketuk mikrofon untuk mencoba lagi",

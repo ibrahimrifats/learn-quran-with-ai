@@ -141,7 +141,6 @@
     "deniedRetry": "Subuki manem",
     "deniedDialogLabel": "Naka-block su mikropon",
     "preparing": "Pagsakapen su AI…",
-    "preparingOpening": "Pagabriin su model sa device a nya",
     "preparingDownloading": "Isa bu a download, mawli na makagana sa dala internet · {percent}%",
     "preparingProgress": "Download nu AI model",
     "retry": "Pindut ka sa mikropon andu subukan manem",

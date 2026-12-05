@@ -151,7 +151,6 @@
     "deniedRetry": "Bandyti dar kartą",
     "deniedDialogLabel": "Mikrofonas užblokuotas",
     "preparing": "Ruošiamas AI…",
-    "preparingOpening": "Modelis atidaromas šiame įrenginyje",
     "preparingDownloading": "Atsisiunčiama vieną kartą, vėliau veiks be interneto · {percent}%",
     "preparingProgress": "AI modelio atsisiuntimas",
     "retry": "Bakstelėkite mikrofoną, kad bandytumėte dar kartą",

@@ -141,7 +141,6 @@
     "deniedRetry": "សាកម្ដងទៀត",
     "deniedDialogLabel": "មីក្រូហ្វូនត្រូវបានរារាំង",
     "preparing": "កំពុងរៀបចំ AI…",
-    "preparingOpening": "កំពុងបើកម៉ូដែលនៅលើឧបករណ៍នេះ",
     "preparingDownloading": "ទាញយកតែម្ដង បន្ទាប់មកដំណើរការគ្មានអ៊ីនធឺណិត · {percent}%",
     "preparingProgress": "ការទាញយកម៉ូដែល AI",
     "retry": "ចុចមីក្រូហ្វូនដើម្បីសាកម្ដងទៀត",

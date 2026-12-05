@@ -141,7 +141,6 @@
     "deniedRetry": "Обиди се пак",
     "deniedDialogLabel": "Микрофонот е блокиран",
     "preparing": "Се подготвува AI…",
-    "preparingOpening": "Моделот се отвора на овој уред",
     "preparingDownloading": "Се презема еднаш, потоа работи без интернет · {percent}%",
     "preparingProgress": "Преземање на AI моделот",
     "retry": "Допрете го микрофонот за повторен обид",

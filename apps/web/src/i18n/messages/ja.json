@@ -141,7 +141,6 @@
     "deniedRetry": "もう一度試す",
     "deniedDialogLabel": "マイクがブロックされています",
     "preparing": "AIを準備しています…",
-    "preparingOpening": "この端末でモデルを開いています",
     "preparingDownloading": "初回のみダウンロード、その後はオフラインで使えます · {percent}%",
     "preparingProgress": "AIモデルのダウンロード",
     "retry": "マイクをタップしてもう一度",

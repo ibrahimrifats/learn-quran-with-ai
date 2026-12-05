@@ -141,7 +141,6 @@
     "deniedRetry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     "deniedDialogLabel": "ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
     "preparing": "AI ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",
-    "preparingOpening": "ಈ ಸಾಧನದಲ್ಲಿ ಮಾಡೆಲ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ",
     "preparingDownloading": "ಒಮ್ಮೆ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್, ನಂತರ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ · {percent}%",
     "preparingProgress": "AI ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್",
     "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಮೈಕ್ ಒತ್ತಿ",

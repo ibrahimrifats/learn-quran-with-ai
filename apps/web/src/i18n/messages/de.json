@@ -141,7 +141,6 @@
     "deniedRetry": "Erneut versuchen",
     "deniedDialogLabel": "Mikrofon blockiert",
     "preparing": "KI wird vorbereitet…",
-    "preparingOpening": "Modell wird auf diesem Gerät geöffnet",
     "preparingDownloading": "Einmaliger Download, danach funktioniert es offline · {percent} %",
     "preparingProgress": "Download des KI-Modells",
     "retry": "Tippe auf das Mikrofon, um es erneut zu versuchen",

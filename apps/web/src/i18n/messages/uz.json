@@ -141,7 +141,6 @@
     "deniedRetry": "Qayta urinish",
     "deniedDialogLabel": "Mikrofon bloklangan",
     "preparing": "AI tayyorlanmoqda…",
-    "preparingOpening": "Model shu qurilmada ochilmoqda",
     "preparingDownloading": "Bir marta yuklab olinadi, keyin oflayn ishlaydi · {percent}%",
     "preparingProgress": "AI modelini yuklab olish",
     "retry": "Qayta urinish uchun mikrofonni bosing",

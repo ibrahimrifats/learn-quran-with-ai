@@ -141,7 +141,6 @@
     "deniedRetry": "دوباره امتحان کنید",
     "deniedDialogLabel": "میکروفون مسدود است",
     "preparing": "در حال آماده‌سازی هوش مصنوعی…",
-    "preparingOpening": "در حال باز کردن مدل روی این دستگاه",
     "preparingDownloading": "فقط یک بار دانلود می‌شود و بعد آفلاین کار می‌کند · {percent}٪",
     "preparingProgress": "دانلود مدل هوش مصنوعی",
     "retry": "برای تلاش دوباره روی میکروفون بزنید",

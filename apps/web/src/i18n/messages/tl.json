@@ -141,7 +141,6 @@
     "deniedRetry": "Subukan muli",
     "deniedDialogLabel": "Naka-block ang mikropono",
     "preparing": "Inihahanda ang AI…",
-    "preparingOpening": "Binubuksan ang model sa device na ito",
     "preparingDownloading": "Isang beses lang ida-download, pagkatapos ay gagana offline · {percent}%",
     "preparingProgress": "Pag-download ng AI model",
     "retry": "I-tap ang mic para subukan muli",

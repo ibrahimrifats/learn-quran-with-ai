@@ -141,7 +141,6 @@
     "deniedRetry": "නැවත උත්සාහ කරන්න",
     "deniedDialogLabel": "මයික්‍රොෆෝනය අවහිරයි",
     "preparing": "AI සූදානම් කරමින්…",
-    "preparingOpening": "මෙම උපාංගයේ මාදිලිය විවෘත කරමින්",
     "preparingDownloading": "එක් වරක් බාගත වේ, ඉන්පසු offline ක්‍රියා කරයි · {percent}%",
     "preparingProgress": "AI මාදිලිය බාගැනීම",
     "retry": "නැවත උත්සාහ කිරීමට මයික් එක තට්ටු කරන්න",

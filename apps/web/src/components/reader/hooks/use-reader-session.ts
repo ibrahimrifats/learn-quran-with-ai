@@ -67,13 +67,6 @@ export function useReaderSession({
 
   useEffect(() => () => engine.cancel(), [engine]);
 
-  // Open the model while the reader looks at the page, in every mode: a
-  // reader in "Follow along" often switches to Read with AI next. prewarm()
-  // only opens a model that is already on the device; it never downloads.
-  useEffect(() => {
-    engine.prewarm?.();
-  }, [engine]);
-
   const handleEngineError = useCallback((reason: EngineErrorReason) => {
     setIsListening(false);
     setIsCatchingUp(false);
@@ -111,6 +104,21 @@ export function useReaderSession({
 
     return preparingRef.current;
   }, [engine, handleEngineError]);
+
+  // A download cut short by a reload or a closed tab goes on by itself, with
+  // the same progress bar, from where it stopped. Otherwise open the model
+  // while the reader looks at the page, in every mode: a reader in "Follow
+  // along" often switches to Read with AI next. prewarm() only opens a model
+  // that is already on the device; it never downloads.
+  useEffect(() => {
+    if (!navigator.onLine || !engine.hasUnfinishedDownload?.()) {
+      engine.prewarm?.();
+      return;
+    }
+    // After the first paint, so the page shows before the download resumes.
+    const timer = window.setTimeout(() => void prepareEngine(), 0);
+    return () => window.clearTimeout(timer);
+  }, [engine, prepareEngine]);
 
   const stopListening = useCallback(() => {
     engine.stop();

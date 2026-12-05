@@ -141,7 +141,6 @@
     "deniedRetry": "మళ్ళీ ప్రయత్నించండి",
     "deniedDialogLabel": "మైక్రోఫోన్ బ్లాక్ చేయబడింది",
     "preparing": "AI సిద్ధమవుతోంది…",
-    "preparingOpening": "ఈ పరికరంలో మోడల్ తెరుస్తోంది",
     "preparingDownloading": "ఒకసారి డౌన్‌లోడ్, తర్వాత ఆఫ్‌లైన్‌లో పనిచేస్తుంది · {percent}%",
     "preparingProgress": "AI మోడల్ డౌన్‌లోడ్",
     "retry": "మళ్ళీ ప్రయత్నించడానికి మైక్ నొక్కండి",

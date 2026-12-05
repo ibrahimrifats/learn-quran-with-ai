@@ -141,7 +141,6 @@
     "deniedRetry": "Sulayi pag-usab",
     "deniedDialogLabel": "Gi-block ang mikropono",
     "preparing": "Giandam ang AI…",
-    "preparingOpening": "Giablihan ang model niining device",
     "preparingDownloading": "Usa ra ka higayon i-download, dayon mogana bisan offline · {percent}%",
     "preparingProgress": "Pag-download sa AI model",
     "retry": "I-tap ang mic aron sulayan pag-usab",

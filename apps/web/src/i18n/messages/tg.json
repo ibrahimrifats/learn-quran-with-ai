@@ -141,7 +141,6 @@
     "deniedRetry": "Аз нав кӯшиш кунед",
     "deniedDialogLabel": "Микрофон баста аст",
     "preparing": "AI омода мешавад…",
-    "preparingOpening": "Модел дар ин дастгоҳ кушода мешавад",
     "preparingDownloading": "Як бор боргирӣ мешавад, баъд офлайн кор мекунад · {percent}%",
     "preparingProgress": "Боргирии модели AI",
     "retry": "Барои такрор микрофонро пахш кунед",

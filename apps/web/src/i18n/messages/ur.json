@@ -141,7 +141,6 @@
     "deniedRetry": "دوبارہ کوشش کریں",
     "deniedDialogLabel": "مائیکروفون بلاک ہے",
     "preparing": "AI تیار ہو رہا ہے…",
-    "preparingOpening": "اس آلے پر ماڈل کھولا جا رہا ہے",
     "preparingDownloading": "ایک بار ڈاؤن لوڈ، پھر آف لائن کام کرے گا · {percent}%",
     "preparingProgress": "AI ماڈل ڈاؤن لوڈ",
     "retry": "دوبارہ کوشش کے لیے مائیک پر ٹیپ کریں",

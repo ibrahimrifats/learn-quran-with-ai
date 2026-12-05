@@ -141,7 +141,6 @@
     "deniedRetry": "Isku day mar kale",
     "deniedDialogLabel": "Makarafoonka waa xannibban yahay",
     "preparing": "AI-ga waa la diyaarinayaa…",
-    "preparingOpening": "Moodelka waa laga furayaa qalabkan",
     "preparingDownloading": "Hal mar ayaa la soo dejinayaa, kadibna internet la'aan ayuu shaqeeyaa · {percent}%",
     "preparingProgress": "Soo dejinta moodelka AI",
     "retry": "Taabo makarafoonka si aad mar kale isugu daydo",

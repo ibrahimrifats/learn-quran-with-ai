@@ -141,7 +141,6 @@
     "deniedRetry": "Thử lại",
     "deniedDialogLabel": "Micrô bị chặn",
     "preparing": "Đang chuẩn bị AI…",
-    "preparingOpening": "Đang mở mô hình trên thiết bị này",
     "preparingDownloading": "Tải một lần, sau đó dùng ngoại tuyến · {percent}%",
     "preparingProgress": "Tải mô hình AI",
     "retry": "Nhấn micrô để thử lại",

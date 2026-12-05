@@ -141,7 +141,6 @@
     "deniedRetry": "Yenidən cəhd et",
     "deniedDialogLabel": "Mikrofon bloklanıb",
     "preparing": "Süni intellekt hazırlanır…",
-    "preparingOpening": "Model bu cihazda açılır",
     "preparingDownloading": "Bir dəfə yüklənir, sonra oflayn işləyir · {percent}%",
     "preparingProgress": "Süni intellekt modelinin yüklənməsi",
     "retry": "Yenidən cəhd üçün mikrofona toxun",

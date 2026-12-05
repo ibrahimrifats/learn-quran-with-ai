@@ -141,7 +141,6 @@
     "deniedRetry": "Jaribu tena",
     "deniedDialogLabel": "Maikrofoni imezuiwa",
     "preparing": "Inaandaa AI…",
-    "preparingOpening": "Inafungua modeli kwenye kifaa hiki",
     "preparingDownloading": "Inapakuliwa mara moja tu, kisha inafanya kazi bila mtandao · {percent}%",
     "preparingProgress": "Upakuaji wa modeli ya AI",
     "retry": "Gusa maikrofoni ujaribu tena",

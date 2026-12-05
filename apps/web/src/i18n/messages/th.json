@@ -141,7 +141,6 @@
     "deniedRetry": "ลองอีกครั้ง",
     "deniedDialogLabel": "ไมโครโฟนถูกบล็อก",
     "preparing": "กำลังเตรียม AI…",
-    "preparingOpening": "กำลังเปิดโมเดลบนอุปกรณ์นี้",
     "preparingDownloading": "ดาวน์โหลดครั้งเดียว แล้วใช้งานออฟไลน์ได้ · {percent}%",
     "preparingProgress": "ดาวน์โหลดโมเดล AI",
     "retry": "แตะไมค์เพื่อลองอีกครั้ง",

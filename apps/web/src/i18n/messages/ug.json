@@ -141,7 +141,6 @@
     "deniedRetry": "قايتا سىناش",
     "deniedDialogLabel": "مىكروفون چەكلەنگەن",
     "preparing": "AI تەييارلىنىۋاتىدۇ…",
-    "preparingOpening": "مودېل بۇ ئۈسكۈنىدە ئېچىلىۋاتىدۇ",
     "preparingDownloading": "بىر قېتىم چۈشۈرۈلىدۇ، ئاندىن تورسىز ئىشلەيدۇ · {percent}%",
     "preparingProgress": "AI مودېلىنى چۈشۈرۈش",
     "retry": "قايتا سىناش ئۈچۈن مىكروفوننى بېسىڭ",

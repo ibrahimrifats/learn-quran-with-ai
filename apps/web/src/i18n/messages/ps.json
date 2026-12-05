@@ -141,7 +141,6 @@
     "deniedRetry": "بيا هڅه وکړئ",
     "deniedDialogLabel": "مايکروفون بند دی",
     "preparing": "AI چمتو کېږي…",
-    "preparingOpening": "په دې وسيله کې ماډل پرانيستل کېږي",
     "preparingDownloading": "يو ځل ډاونلوډ کېږي، بيا آفلاین کار کوي · {percent}٪",
     "preparingProgress": "د AI ماډل ډاونلوډ",
     "retry": "د بيا هڅې لپاره پر مايکروفون ټک وکړئ",

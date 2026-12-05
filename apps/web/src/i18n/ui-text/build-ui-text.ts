@@ -83,9 +83,8 @@ export function buildUiText(messages: Messages, locale: string) {
       finishedAccuracy: (accuracy: number) => format(m.mic.finishedAccuracy, { accuracy }),
       /** `step` rotates through the waiting messages while the model downloads. */
       preparingDetail: (percent: number | null, step = 0) => {
-        if (percent === null || percent >= 100) return m.mic.preparingOpening;
         const messages = [...m.mic.preparingTips, m.mic.preparingDownloading];
-        return format(messages[step % messages.length], { percent });
+        return format(messages[step % messages.length], { percent: Math.min(100, percent ?? 0) });
       },
     },
 

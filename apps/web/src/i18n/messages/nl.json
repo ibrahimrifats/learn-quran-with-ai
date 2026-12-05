@@ -141,7 +141,6 @@
     "deniedRetry": "Opnieuw proberen",
     "deniedDialogLabel": "Microfoon geblokkeerd",
     "preparing": "AI wordt klaargezet…",
-    "preparingOpening": "Model wordt geopend op dit apparaat",
     "preparingDownloading": "Eenmalig downloaden, daarna werkt het offline · {percent}%",
     "preparingProgress": "Download AI-model",
     "retry": "Tik op de microfoon om opnieuw te proberen",

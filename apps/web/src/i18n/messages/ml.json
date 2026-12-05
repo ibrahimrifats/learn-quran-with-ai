@@ -141,7 +141,6 @@
     "deniedRetry": "വീണ്ടും ശ്രമിക്കുക",
     "deniedDialogLabel": "മൈക്രോഫോൺ തടഞ്ഞു",
     "preparing": "AI തയ്യാറാക്കുന്നു…",
-    "preparingOpening": "ഈ ഉപകരണത്തിൽ മോഡൽ തുറക്കുന്നു",
     "preparingDownloading": "ഒരിക്കൽ മാത്രം ഡൗൺലോഡ് ചെയ്യും, പിന്നെ ഓഫ്‌ലൈനായി പ്രവർത്തിക്കും · {percent}%",
     "preparingProgress": "AI മോഡൽ ഡൗൺലോഡ്",
     "retry": "വീണ്ടും ശ്രമിക്കാൻ മൈക്ക് ടാപ്പ് ചെയ്യുക",

@@ -141,7 +141,6 @@
     "deniedRetry": "Pokušaj ponovno",
     "deniedDialogLabel": "Mikrofon blokiran",
     "preparing": "Pripremam AI…",
-    "preparingOpening": "Otvaram model na ovom uređaju",
     "preparingDownloading": "Preuzima se jednom, zatim radi i bez interneta · {percent} %",
     "preparingProgress": "Preuzimanje AI modela",
     "retry": "Dodirni mikrofon za ponovni pokušaj",
