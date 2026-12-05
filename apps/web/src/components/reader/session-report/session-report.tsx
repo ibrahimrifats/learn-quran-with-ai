@@ -20,6 +20,8 @@ interface SessionReportProps {
   surahNumber: number;
   stats: SessionStats;
   isChecking: boolean;
+  /** A take is running: the statistics wait until it ends. */
+  isLocked: boolean;
   playback: {
     target: PlaybackTarget | null;
     positionSeconds: number;
@@ -34,7 +36,15 @@ interface SessionReportProps {
   className?: string;
 }
 
-export function SessionReport({ surahNumber, stats, isChecking, playback, recording, className }: SessionReportProps) {
+export function SessionReport({
+  surahNumber,
+  stats,
+  isChecking,
+  isLocked,
+  playback,
+  recording,
+  className,
+}: SessionReportProps) {
   const text = useUiText();
   const [audioTab, setAudioTab] = useState<AudioTab>("full");
 
@@ -70,6 +80,17 @@ export function SessionReport({ surahNumber, stats, isChecking, playback, record
         </span>
       </div>
 
+      {/* Said once when a take starts and the statistics lock. */}
+      <p aria-live="polite" className={cn("text-sm font-medium text-accent", !isLocked && "sr-only")}>
+        {isLocked ? text.mic.statsLocked : ""}
+      </p>
+
+      {/* Locked while reciting: dimmed and out of reach (inert), but kept in
+          place at full height, so the panel never jumps when the take ends. */}
+      <div
+        inert={isLocked}
+        className={cn("flex flex-col gap-5 transition-opacity duration-300", isLocked && "opacity-35 select-none")}
+      >
       <PronunciationScore stats={stats} isChecking={isChecking} />
 
       {isChecking && <p className="-mt-2 text-sm leading-normal text-muted">{text.mic.disclaimer}</p>}
@@ -108,6 +129,7 @@ export function SessionReport({ surahNumber, stats, isChecking, playback, record
             onToggle={playback.toggle}
           />
         )}
+      </div>
       </div>
     </aside>
   );

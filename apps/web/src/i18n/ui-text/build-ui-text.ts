@@ -80,7 +80,8 @@ export function buildUiText(messages: Messages, locale: string) {
 
     mic: {
       ...m.mic,
-      finishedAccuracy: (accuracy: number) => format(m.mic.finishedAccuracy, { accuracy }),
+      /** A finished take keeps its statistics until Start over, which the mic button no longer does. */
+      finishedTapReload: (accuracy: number) => format(m.mic.finishedTapReload, { accuracy }),
       /** The title while the model downloads: `step` rotates through the waiting messages. */
       preparingTitle: (step = 0) => m.mic.preparingTips[step % m.mic.preparingTips.length] ?? m.mic.preparing,
       /** The line under it: what the download is for, and how far it has got. */

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Search } from "lucide-react";
+import { Check, LoaderCircle, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { LanguageFlag } from "@/components/language-flag";
@@ -29,6 +29,10 @@ export function LanguageOptions({
   const text = useUiText();
   const { languages, currentLanguage, setLanguage } = useLanguage();
   const [query, setQuery] = useState("");
+  // Marked at once, before the new language's page arrives (a full route
+  // change): the tap gets visible feedback in the next frame, which is what
+  // INP measures, instead of nothing until the navigation ends.
+  const [pendingCode, setPendingCode] = useState<string | null>(null);
 
   const visibleLanguages = useMemo(
     () => (query ? languages.filter((language) => matchesQuery(language, query)) : languages),
@@ -36,8 +40,13 @@ export function LanguageOptions({
   );
 
   const handleSelect = (code: string) => {
+    if (code === currentLanguage.code) {
+      onSelected?.();
+      return;
+    }
+
+    setPendingCode(code);
     setLanguage(code);
-    setQuery("");
     onSelected?.();
   };
 
@@ -58,13 +67,15 @@ export function LanguageOptions({
 
       <ul className={cn("space-y-0.5", listClassName)}>
         {visibleLanguages.map((language) => {
-          const isSelected = language.code === currentLanguage.code;
+          const isPending = language.code === pendingCode;
+          const isSelected = pendingCode ? isPending : language.code === currentLanguage.code;
 
           return (
             <li key={language.code}>
               <button
                 type="button"
                 aria-pressed={isSelected}
+                aria-busy={isPending || undefined}
                 onClick={() => handleSelect(language.code)}
                 className={cn(
                   "flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 text-start transition-colors hover:bg-surface-2 focus-visible:bg-surface-2",
@@ -82,7 +93,11 @@ export function LanguageOptions({
                   <span className="block truncate text-sm text-muted">{language.nameEnglish}</span>
                 </span>
 
-                {isSelected && <Check aria-hidden="true" className="size-[18px] text-accent" strokeWidth={2.25} />}
+                {isPending ? (
+                  <LoaderCircle aria-hidden="true" className="size-[18px] animate-spin text-accent" />
+                ) : (
+                  isSelected && <Check aria-hidden="true" className="size-[18px] text-accent" strokeWidth={2.25} />
+                )}
               </button>
             </li>
           );

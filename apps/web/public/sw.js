@@ -36,7 +36,7 @@ const PRECACHE_URLS = [
   DEFAULT_LOCALE_HOME,
   "/surah",
   "/manifest.webmanifest",
-  "/quran-hero-poster.jpg",
+  "/quran-hero-poster.webp",
   "/brand/logo-128.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",

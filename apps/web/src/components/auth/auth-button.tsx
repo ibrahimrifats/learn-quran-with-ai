@@ -14,7 +14,7 @@ import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import { withLocale } from "@/lib/locale-path";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
 
 import { useAuthUser } from "./use-auth-user";
@@ -53,7 +53,7 @@ export function AuthButton({ className }: { className?: string }) {
   };
 
   const handleSignOut = async () => {
-    await getBrowserSupabase()?.auth.signOut();
+    await (await loadBrowserSupabase())?.auth.signOut();
     router.refresh();
   };
 

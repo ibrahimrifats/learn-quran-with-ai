@@ -10,6 +10,7 @@ import { BUILD_ID } from "@/config/build";
 import { clientServices } from "@/data/client-services";
 import { useUiText } from "@/i18n/ui-text/client";
 import { downloadActivity } from "@/lib/offline/download-activity";
+import { scheduleIdleTask } from "@/lib/offline/idle-task";
 import { acceptLocale, declineLocale, decidePack, parseConsent, type PackConsent } from "@/lib/offline/pack-consent";
 
 /** Remembers the last pack that finished, so a complete pack costs nothing on later visits. */
@@ -118,13 +119,11 @@ export function OfflinePackStarter() {
     const stop = () => downloadActivity.stop("quran");
     window.addEventListener("offline", stop);
 
-    const idle = window.requestIdleCallback
-      ? { id: window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS }), cancel: window.cancelIdleCallback }
-      : { id: window.setTimeout(run, IDLE_TIMEOUT_MS), cancel: window.clearTimeout };
+    const cancelRun = scheduleIdleTask(run, IDLE_TIMEOUT_MS);
 
     return () => {
       isCancelled = true;
-      idle.cancel(idle.id);
+      cancelRun();
       window.removeEventListener("offline", stop);
       stop();
     };

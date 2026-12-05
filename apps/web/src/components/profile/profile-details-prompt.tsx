@@ -17,7 +17,7 @@ import {
   saveProfileDetails,
   type Gender,
 } from "@/lib/profile/profile-api";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
 
 /**
@@ -41,11 +41,12 @@ export function ProfileDetailsPrompt() {
   const countries = useMemo(() => (isOpen ? getCountryOptions(locale) : []), [isOpen, locale]);
 
   useEffect(() => {
-    const supabase = getBrowserSupabase();
-    if (!user || !supabase) return;
+    if (!user) return;
 
     let isCancelled = false;
-    fetchProfileDetails(supabase, user.id).then((details) => {
+    void loadBrowserSupabase().then(async (supabase) => {
+      if (!supabase || isCancelled) return;
+      const details = await fetchProfileDetails(supabase, user.id);
       if (!isCancelled && details && details.promptedAt === null) setIsOpen(true);
     });
     return () => {
@@ -55,10 +56,9 @@ export function ProfileDetailsPrompt() {
 
   if (!isOpen || !user) return null;
 
-  const supabase = getBrowserSupabase();
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const supabase = await loadBrowserSupabase();
     if (!supabase) return;
     setIsSaving(true);
     await saveProfileDetails(supabase, user.id, { gender: gender || null, countryCode: countryCode || null });
@@ -67,7 +67,9 @@ export function ProfileDetailsPrompt() {
 
   const handleDismiss = () => {
     setIsOpen(false);
-    if (supabase) dismissProfilePrompt(supabase, user.id).catch(() => {});
+    void loadBrowserSupabase()
+      .then((supabase) => supabase && dismissProfilePrompt(supabase, user.id))
+      .catch(() => {});
   };
 
   return (

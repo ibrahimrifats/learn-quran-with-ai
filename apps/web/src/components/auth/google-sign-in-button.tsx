@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useUiText } from "@/i18n/ui-text/client";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { isBrowserSupabaseConfigured, loadBrowserSupabase } from "@/lib/supabase/browser";
 
 function GoogleMark() {
   return (
@@ -27,12 +27,16 @@ export function GoogleSignInButton({ returnTo }: { returnTo: string }) {
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
 
-  const supabase = getBrowserSupabase();
-
   const handleClick = async () => {
-    if (!supabase) return;
     setIsRedirecting(true);
     setHasFailed(false);
+
+    const supabase = await loadBrowserSupabase();
+    if (!supabase) {
+      setIsRedirecting(false);
+      setHasFailed(true);
+      return;
+    }
 
     const callbackUrl = new URL("/api/auth/callback", window.location.origin);
     callbackUrl.searchParams.set("next", returnTo);
@@ -49,7 +53,7 @@ export function GoogleSignInButton({ returnTo }: { returnTo: string }) {
     }
   };
 
-  if (!supabase) {
+  if (!isBrowserSupabaseConfigured) {
     return <p className="text-sm text-muted">{text.auth.notConfigured}</p>;
   }
 

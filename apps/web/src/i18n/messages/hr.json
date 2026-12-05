@@ -118,7 +118,6 @@
     "listeningSub": "Čitaj naglas svojim tempom",
     "finished": "Gotovo",
     "finishedRead": "Stigao si do kraja",
-    "finishedAccuracy": "Točnost {accuracy} %. Dodirni za ponovni pokušaj",
     "start": "Počni čitati uz mikrofon",
     "stop": "Zaustavi čitanje",
     "startOver": "Počni ispočetka",

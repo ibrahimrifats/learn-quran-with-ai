@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { useAuthUser } from "@/components/auth/use-auth-user";
 import { touchLastSeen } from "@/lib/profile/profile-api";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser";
 
 const MIN_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -21,15 +21,16 @@ export function LastSeenTracker() {
   const lastPingRef = useRef(0);
 
   useEffect(() => {
-    const supabase = getBrowserSupabase();
-    if (!user || !supabase) return;
+    if (!user) return;
 
     const ping = () => {
       const now = Date.now();
       if (document.visibilityState !== "visible" || now - lastPingRef.current < MIN_INTERVAL_MS) return;
       lastPingRef.current = now;
       // Best effort: a failed ping must never disturb the reader.
-      touchLastSeen(supabase).catch(() => {});
+      void loadBrowserSupabase()
+        .then((supabase) => supabase && touchLastSeen(supabase))
+        .catch(() => {});
     };
 
     ping();

@@ -1,4 +1,5 @@
 import { Sparkle } from "lucide-react";
+import { preload } from "react-dom";
 
 import { LoopingVideo } from "@/components/media/looping-video";
 import { LocaleLink } from "@/components/navigation/locale-link";
@@ -9,7 +10,8 @@ import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
 
 const HERO_VIDEO_SRC = "/quran-hero-720p.webm";
-const HERO_POSTER_SRC = "/quran-hero-poster.jpg";
+// 1280 wide like the video, WebP: about 108 KB instead of the 514 KB JPG.
+const HERO_POSTER_SRC = "/quran-hero-poster.webp";
 
 /** The id of the surah list below the hero, for "Browse surahs". */
 export const SURAH_LIST_ANCHOR_ID = "surahs";
@@ -21,6 +23,10 @@ export const SURAH_LIST_ANCHOR_ID = "surahs";
  */
 export async function HeroSection({ children }: { children?: React.ReactNode }) {
   const text = await getServerUiText();
+
+  // The poster is the home page's largest paint (LCP). Without this the
+  // browser finds it only once the <video> is parsed, behind fonts and scripts.
+  preload(HERO_POSTER_SRC, { as: "image", fetchPriority: "high", type: "image/webp" });
 
   return (
     <header data-theme="dark" className="relative overflow-hidden bg-black text-text">

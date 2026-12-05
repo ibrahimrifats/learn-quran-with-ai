@@ -31,7 +31,8 @@ import { SurahSidebar, type SidebarSurah } from "./surah-sidebar";
 // code is downloaded then, not with the page: less JavaScript to parse
 // before the ayat become interactive.
 const SettingsSheet = dynamic(() => import("./settings/settings-sheet").then((module) => module.SettingsSheet), { ssr: false });
-const StatsSheet = dynamic(() => import("./session-report/stats-sheet").then((module) => module.StatsSheet), { ssr: false });
+const loadStatsSheet = () => import("./session-report/stats-sheet");
+const StatsSheet = dynamic(() => loadStatsSheet().then((module) => module.StatsSheet), { ssr: false });
 const TafseerSheet = dynamic(() => import("./tafseer-sheet").then((module) => module.TafseerSheet), { ssr: false });
 const MicDock = dynamic(() => import("./mic-dock").then((module) => module.MicDock), { ssr: false });
 
@@ -178,11 +179,27 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
   const isReading = session.mode === "read";
   const isPanelVisible = settings.showSessionPanel || !isReading;
 
+  // The statistics button appears with the mic bar: fetch its sheet's code
+  // then, so the first tap slides the sheet in at once instead of waiting.
+  useEffect(() => {
+    if (!isReading) void loadStatsSheet();
+  }, [isReading]);
+
+  // A take that starts closes the statistics: they wait until it ends.
+  // Adjusted during render (React's pattern for state derived from a change).
+  const [wasListening, setWasListening] = useState(session.isListening);
+  if (session.isListening !== wasListening) {
+    setWasListening(session.isListening);
+    if (session.isListening && isStatsOpen) setIsStatsOpen(false);
+  }
+
   // The same report beside the ayat (wide) and in the statistics sheet (narrow).
   const reportProps = {
     surahNumber: surah.number,
     stats: session.stats,
     isChecking,
+    // Read mode has no take to wait for; it reports as the reader goes.
+    isLocked: isChecking && session.isListening,
     playback,
     recording: { fullSegments, clips, isUnavailable: recorder.isUnavailable },
   };

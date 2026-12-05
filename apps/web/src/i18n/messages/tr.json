@@ -118,7 +118,6 @@
     "listeningSub": "Kendi hızında sesli oku",
     "finished": "Bitti",
     "finishedRead": "Sona ulaştın",
-    "finishedAccuracy": "Doğruluk %{accuracy}. Tekrar denemek için dokun",
     "start": "Mikrofonla okumaya başla",
     "stop": "Okumayı durdur",
     "startOver": "Baştan başla",

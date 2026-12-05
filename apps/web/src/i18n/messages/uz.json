@@ -118,7 +118,6 @@
     "listeningSub": "O‘z sur’atingizda ovoz chiqarib o‘qing",
     "finished": "Tugadi",
     "finishedRead": "Oxiriga yetdingiz",
-    "finishedAccuracy": "Aniqlik {accuracy}%. Qayta urinish uchun bosing",
     "start": "Mikrofon bilan o‘qishni boshlash",
     "stop": "O‘qishni to‘xtatish",
     "startOver": "Qaytadan boshlash",

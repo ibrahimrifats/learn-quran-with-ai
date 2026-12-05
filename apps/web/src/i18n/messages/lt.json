@@ -128,7 +128,6 @@
     "listeningSub": "Skaitykite garsiai savo tempu",
     "finished": "Baigta",
     "finishedRead": "Pasiekėte pabaigą",
-    "finishedAccuracy": "Tikslumas {accuracy}%. Bakstelėkite, kad bandytumėte dar kartą",
     "start": "Pradėti skaityti su mikrofonu",
     "stop": "Sustabdyti skaitymą",
     "startOver": "Pradėti iš naujo",

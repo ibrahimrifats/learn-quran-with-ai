@@ -66,8 +66,8 @@ export const AyahItem = memo(function AyahItem({
   // memorizing need the Arabic on screen to follow the reciter's words.
   const isArabicHideable = !isFlow && mode === "read";
 
-  // The text itself is clickable for mouse/touch users; the Tafseer link
-  // below is the keyboard, screen reader and crawler path to the same content.
+  // Tafseer opens only from its own controls: the Arabic text stays free for
+  // reading and for tapping words in Read with AI.
   const openTafseer = () => onOpenTafseer(ayahIndex);
 
   const handleTafseerLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -102,16 +102,10 @@ export const AyahItem = memo(function AyahItem({
         <div
           lang="ar"
           dir="rtl"
-          onClick={openTafseer}
           className={cn(
-            "reader-arabic cursor-pointer font-quran transition-colors",
+            "reader-arabic font-quran",
             isArabicHideable && "reader-arabic-hideable",
-            isFlow
-              ? "inline rounded-lg hover:glass-hover"
-              : cn(
-                  "-mx-3 rounded-2xl px-3 pb-2 text-right hover:glass-hover",
-                  layoutClasses.reader.ayahArabic,
-                ),
+            isFlow ? "inline" : cn("pb-2 text-right", layoutClasses.reader.ayahArabic),
           )}
         >
           {words.map((word, wordIndex) => {
@@ -132,7 +126,19 @@ export const AyahItem = memo(function AyahItem({
             );
           })}
 
-          <AyahNumberMark number={ayah.number} reference={reference} />
+          {isFlow ? (
+            // Flow view has no action row, so the ayah's number is its way into tafseer.
+            <button
+              type="button"
+              aria-label={text.tafseer.open(reference)}
+              onClick={openTafseer}
+              className="rounded-lg transition-colors hover:glass-hover"
+            >
+              <AyahNumberMark number={ayah.number} reference={reference} />
+            </button>
+          ) : (
+            <AyahNumberMark number={ayah.number} reference={reference} />
+          )}
         </div>
       }
 

@@ -118,7 +118,6 @@
     "listeningSub": "自分のペースで声に出して読みましょう",
     "finished": "完了",
     "finishedRead": "最後まで読みました",
-    "finishedAccuracy": "正確さ {accuracy}%。タップしてもう一度",
     "start": "マイクで読み始める",
     "stop": "読むのをやめる",
     "startOver": "最初からやり直す",

@@ -7,7 +7,6 @@ import { useState } from "react";
 import { AuthButton } from "@/components/auth/auth-button";
 import { InstallAppPopover } from "@/components/layout/install-app-popover";
 import { useLanguage } from "@/components/providers/language-provider";
-import { SettingsSheet } from "@/components/reader/settings/settings-sheet";
 import { useIsDarkTheme } from "@/components/theme-toggle";
 import { ListButtonRow, ListGroup, ListItemRow, ListLinkRow, listRowClass } from "@/components/ui/list-group";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -23,6 +22,11 @@ const OfflineSettings = dynamic(() => import("./offline/offline-settings").then(
   ssr: false,
 });
 
+// Opened from "Reading text" only: its code loads on the first open, not with the page.
+const SettingsSheet = dynamic(() => import("@/components/reader/settings/settings-sheet").then((module) => module.SettingsSheet), {
+  ssr: false,
+});
+
 /**
  * The Settings tab's interactive groups. Every control reuses the one the
  * reader already has (the same theme store, text-settings sheet, install
@@ -34,6 +38,7 @@ export function SettingsList() {
   const { currentLanguage } = useLanguage();
   const isDark = useIsDarkTheme();
   const [isTextSheetOpen, setIsTextSheetOpen] = useState(false);
+  const [hasOpenedTextSheet, setHasOpenedTextSheet] = useState(false);
 
   const themeOptions: { value: Theme; label: string }[] = [
     { value: "light", label: t.light },
@@ -67,7 +72,10 @@ export function SettingsList() {
           detail={<span className="max-tablet:hidden">{t.readingTextBody}</span>}
           chevron
           aria-haspopup="dialog"
-          onClick={() => setIsTextSheetOpen(true)}
+          onClick={() => {
+            setHasOpenedTextSheet(true);
+            setIsTextSheetOpen(true);
+          }}
         />
       </ListGroup>
 
@@ -102,7 +110,7 @@ export function SettingsList() {
         </li>
       </ListGroup>
 
-      <SettingsSheet open={isTextSheetOpen} onOpenChange={setIsTextSheetOpen} />
+      {hasOpenedTextSheet && <SettingsSheet open={isTextSheetOpen} onOpenChange={setIsTextSheetOpen} />}
     </>
   );
 }

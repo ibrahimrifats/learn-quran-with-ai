@@ -22,6 +22,13 @@ function withHeardTime(result: WordResult): WordResult {
   return { ...result, heardFromMs: now - result.durationSeconds * 1000, heardToMs: now };
 }
 
+/** A continued take may resume far from where the reader scrolled: bring its next ayah back on screen. */
+function scrollAyahIntoView(ayahNumber: number | undefined) {
+  if (ayahNumber === undefined) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById(`ayah-${ayahNumber}`)?.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+}
+
 interface UseReaderSessionOptions {
   surahNumber: number;
   ayahNumbers: number[];
@@ -126,27 +133,25 @@ export function useReaderSession({
   }, [engine]);
 
   const startListening = useCallback(async () => {
+    // Also reached from the permission dialog, not only the mic button.
+    if (stats.isFinished) return;
     const take = ++takeRef.current;
 
     const isReady = await prepareEngine();
     if (!isReady || take !== takeRef.current) return;
 
-    // Where to begin. A take that stopped part-way continues if its next word
-    // is still on screen; otherwise the check starts at the ayah in view, so a
+    // Where to begin. The statistics belong to the reader until they tap Start
+    // over (reset), so a take with results always continues where it stopped
+    // and adds to them. Only a fresh session starts at the ayah in view, so a
     // reader who scrolled to ayah 70 is not judged against ayah 1.
-    const hasUnfinishedTake = results.length > 0 && !stats.isFinished;
-    const resumePosition = startOffset + results.length;
-    const resumeAyah = hasUnfinishedTake ? (globalWordIndex(ayatWords, resumePosition)?.ayahIndex ?? null) : null;
-    const ayahInView = readStartAyahInView(resumeAyah);
-
-    const isContinuing = hasUnfinishedTake && (ayahInView === null || ayahInView === resumeAyah);
-    const startPosition = isContinuing ? resumePosition : wordsBeforeAyah(ayatWords, ayahInView ?? 0);
+    const isContinuing = results.length > 0;
+    const startPosition = isContinuing
+      ? startOffset + results.length
+      : wordsBeforeAyah(ayatWords, readStartAyahInView(null) ?? 0);
     const startAt = globalWordIndex(ayatWords, startPosition) ?? { ayahIndex: 0, wordIndex: 0 };
 
-    if (!isContinuing) {
-      setStartOffset(startPosition);
-      if (results.length > 0) setResults([]);
-    }
+    if (isContinuing) scrollAyahIntoView(ayahNumbers[startAt.ayahIndex]);
+    else setStartOffset(startPosition);
 
     onListeningStart?.();
     setIsListening(true);
@@ -196,13 +201,14 @@ export function useReaderSession({
       return;
     }
 
-    if (engineState.status === "loading") return;
+    // Nothing left to read: the statistics stay until Start over (the dock says so).
+    if (engineState.status === "loading" || stats.isFinished) return;
 
     const permission = await engine.getPermission();
 
     if (permission === "granted") void startListening();
     else setPermissionDialog(permission === "denied" ? "denied" : "ask");
-  }, [engine, engineState.status, isListening, startListening, stopListening]);
+  }, [engine, engineState.status, isListening, startListening, stats.isFinished, stopListening]);
 
   const allowMicrophone = useCallback(async () => {
     const permission = await engine.requestPermission();

@@ -118,7 +118,6 @@
     "listeningSub": "Lees hardop in je eigen tempo",
     "finished": "Klaar",
     "finishedRead": "Je bent aan het einde",
-    "finishedAccuracy": "Nauwkeurigheid {accuracy}%. Tik om opnieuw te proberen",
     "start": "Begin met lezen met de microfoon",
     "stop": "Stop met lezen",
     "startOver": "Opnieuw beginnen",

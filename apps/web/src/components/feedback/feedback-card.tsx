@@ -10,7 +10,7 @@ import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { recordFeedbackSent } from "@/lib/feedback/engagement";
 import { MESSAGE_MAX_LENGTH, submitFeedback, validateFeedback, type FeedbackError } from "@/lib/feedback/feedback-api";
-import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { loadBrowserSupabase } from "@/lib/supabase/browser";
 import { cn } from "@/lib/utils";
 
 import { StarRating } from "./star-rating";
@@ -66,14 +66,16 @@ export function FeedbackCard({ onClose }: { onClose: () => void }) {
       return;
     }
 
-    const supabase = getBrowserSupabase();
+    setError(null);
+    setStatus("sending");
+
+    const supabase = await loadBrowserSupabase().catch(() => null);
     if (!supabase) {
       setError("failed");
+      setStatus("editing");
       return;
     }
 
-    setError(null);
-    setStatus("sending");
     const result = await submitFeedback(supabase, input, user?.id ?? null);
 
     if (result === "sent") {

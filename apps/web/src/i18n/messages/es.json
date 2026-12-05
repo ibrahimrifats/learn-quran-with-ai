@@ -118,7 +118,6 @@
     "listeningSub": "Lee en voz alta a tu ritmo",
     "finished": "Terminado",
     "finishedRead": "Llegaste al final",
-    "finishedAccuracy": "Precisión {accuracy}%. Toca para intentarlo de nuevo",
     "start": "Empezar a leer con el micrófono",
     "stop": "Dejar de leer",
     "startOver": "Empezar de nuevo",

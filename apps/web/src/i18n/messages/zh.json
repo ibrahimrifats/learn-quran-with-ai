@@ -118,7 +118,6 @@
     "listeningSub": "按自己的节奏大声朗读",
     "finished": "已完成",
     "finishedRead": "你已读到结尾",
-    "finishedAccuracy": "准确率 {accuracy}%。轻点再试一次",
     "start": "使用麦克风开始朗读",
     "stop": "停止朗读",
     "startOver": "重新开始",

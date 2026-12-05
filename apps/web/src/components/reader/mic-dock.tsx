@@ -71,7 +71,7 @@ function getDockCopy(
   if (isListening) return [session.isCatchingUp ? text.mic.catchingUp : text.mic.listening, text.mic.listeningSub];
 
   if (stats.isFinished) {
-    const detail = mode === "read" ? text.mic.finishedRead : text.mic.finishedAccuracy(stats.accuracyPercent);
+    const detail = mode === "read" ? text.mic.finishedRead : text.mic.finishedTapReload(stats.accuracyPercent);
     return [text.mic.finished, detail];
   }
 
@@ -122,13 +122,16 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
       <Button
         variant="fill"
         size="icon"
-        aria-label={text.mic.stats}
+        aria-label={isListening ? text.mic.statsLocked : text.mic.stats}
+        title={isListening ? text.mic.statsLocked : text.mic.stats}
         aria-haspopup="dialog"
+        // Locked while reciting: the statistics describe a take once it has ended.
+        disabled={isListening}
         onClick={onOpenStats}
         // Blue once there is something to see (at least one word read), gray before.
         className={cn(
-          "shrink-0 @min-[860px]:hidden",
-          hasStats && "bg-sky-500 text-white hover:bg-sky-600 dark:bg-sky-600 dark:hover:bg-sky-500",
+          "shrink-0 transition-[background-color,color,opacity,transform] duration-300 active:scale-95 disabled:opacity-40 @min-[860px]:hidden",
+          hasStats && !isListening && "bg-sky-500 text-white hover:bg-sky-600 dark:bg-sky-600 dark:hover:bg-sky-500",
         )}
       >
         <ChartNoAxesColumn aria-hidden="true" className="size-5" strokeWidth={2} />

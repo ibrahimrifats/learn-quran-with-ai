@@ -118,7 +118,6 @@
     "listeningSub": "Baca dengan suara keras sesuai kecepatanmu",
     "finished": "Selesai",
     "finishedRead": "Kamu sudah sampai di akhir",
-    "finishedAccuracy": "Akurasi {accuracy}%. Ketuk untuk mencoba lagi",
     "start": "Mulai membaca dengan mikrofon",
     "stop": "Berhenti membaca",
     "startOver": "Mulai dari awal",

@@ -118,7 +118,6 @@
     "listeningSub": "Läs högt i din egen takt",
     "finished": "Klart",
     "finishedRead": "Du har nått slutet",
-    "finishedAccuracy": "Träffsäkerhet {accuracy} %. Tryck för att försöka igen",
     "start": "Börja läsa med mikrofonen",
     "stop": "Sluta läsa",
     "startOver": "Börja om",

@@ -17,11 +17,18 @@ interface SheetContentProps extends ComponentProps<typeof DialogPrimitive.Conten
 export function SheetContent({ className, children, closeLabel, ...props }: SheetContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]" />
+      <DialogPrimitive.Overlay
+        className={cn(
+          "fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]",
+          "sheet-motion data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out",
+        )}
+      />
 
       <DialogPrimitive.Content
         className={cn(
-          "fixed z-50 flex flex-col bg-surface text-text shadow-elevation outline-none",
+          "sheet-motion fixed z-50 flex flex-col bg-surface text-text shadow-elevation outline-none",
+          "data-[state=open]:animate-sheet-up data-[state=closed]:animate-sheet-down",
+          "desktop:data-[state=open]:animate-panel-in desktop:data-[state=closed]:animate-panel-out",
           "inset-x-0 bottom-0 max-h-[88dvh] rounded-t-3xl border-t border-line-2 pb-[env(safe-area-inset-bottom)]",
           "desktop:inset-y-0 desktop:right-0 desktop:left-auto desktop:max-h-none desktop:w-[520px] desktop:rounded-none desktop:rounded-l-3xl desktop:border-t-0 desktop:border-l",
           className,
