@@ -128,3 +128,6 @@ Thumbs.db
 # AI assistant local settings
 # ------------------------------------------------------------
 .claude/settings.local.json
+
+# Quran Lab skill: last daily update check (local only)
+.agents/skills/quranlab-sdk/quranlab-sdk.checked
