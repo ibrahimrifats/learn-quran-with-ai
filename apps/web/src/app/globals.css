@@ -115,6 +115,19 @@
   --font-quran: var(--font-amiri-quran), var(--font-amiri), "Traditional Arabic", serif;
 
   --animate-mic-pulse: mic-pulse 1.6s infinite;
+  /* A waiting message that changes rises in softly instead of jumping. */
+  --animate-text-rise: text-rise 450ms ease-out;
+
+  @keyframes text-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
   @keyframes mic-pulse {
     0% {

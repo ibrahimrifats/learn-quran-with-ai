@@ -315,12 +315,12 @@
     "deniedClose": "Close",
     "deniedRetry": "Try again",
     "deniedDialogLabel": "Microphone blocked",
-    "preparing": "Please wait, environment setup in progress",
+    "preparing": "Getting AI ready…",
     "preparingDownloading": "One-time setup, then it works offline · {percent}%",
     "preparingTips": [
-      "Please wait 1–2 minutes · {percent}%",
-      "Setup will be complete soon · {percent}%",
-      "Thank you for your patience · {percent}%"
+      "Please wait 1–2 minutes",
+      "Setup will be complete soon",
+      "Thank you for your patience"
     ],
     "preparingProgress": "AI model download",
     "retry": "Tap the mic to try again",

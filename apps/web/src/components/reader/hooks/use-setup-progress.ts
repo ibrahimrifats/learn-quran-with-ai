@@ -1,40 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { SETUP_PROGRESS, displayedSetupPercent } from "@/lib/pronunciation/setup-progress";
+import { displayedSetupPercent } from "@/lib/pronunciation/setup-progress";
 
-const TICK_MS = 100;
+/** Five updates a second: smooth with the bar's CSS transition, and one cheap re-render each. */
+const TICK_MS = 200;
 
 /**
  * Turns the real model-download fraction (0–1, or null when unknown) into
- * the percent the bar shows (see setup-progress.ts). A timer runs only
- * during the simulated middle part; otherwise it re-renders only when the
- * real progress changes. Returns null when nothing is downloading.
+ * the percent the bar shows (see setup-progress.ts). While the download runs
+ * a timer ticks, so the intro and the creep keep the bar moving even when the
+ * network sends nothing for a while. Returns null when nothing is downloading.
  */
 export function useSetupProgress(realFraction: number | null, isLoading: boolean): number | null {
-  const [simulatedMs, setSimulatedMs] = useState(0);
-  const [highest, setHighest] = useState(0);
+  const isDownloading = isLoading && realFraction !== null;
+  const [shown, setShown] = useState<number | null>(null);
 
-  const real = (realFraction ?? 0) * 100;
-  const isSimulating = isLoading && real > SETUP_PROGRESS.realUntil && real < SETUP_PROGRESS.realFrom;
+  // Read by the timer, so a new fraction doesn't restart it.
+  const realRef = useRef(0);
+  useEffect(() => {
+    realRef.current = (realFraction ?? 0) * 100;
+  }, [realFraction]);
 
   useEffect(() => {
-    if (!isSimulating) return;
-    const timer = window.setInterval(() => setSimulatedMs((ms) => ms + TICK_MS), TICK_MS);
-    return () => window.clearInterval(timer);
-  }, [isSimulating]);
+    if (!isDownloading) return;
 
-  // Reset for the next download ("adjust state during render", per React docs).
-  if (!isLoading) {
-    if (simulatedMs !== 0) setSimulatedMs(0);
-    if (highest !== 0) setHighest(0);
-    return null;
-  }
+    const startedAt = performance.now();
+    let last = { value: realRef.current, at: startedAt };
+    let highest = 0;
 
-  const elapsed = real > SETUP_PROGRESS.realUntil ? simulatedMs : null;
-  // Never move backwards, even if the real progress dips or restarts.
-  const shown = Math.max(highest, displayedSetupPercent(real, elapsed));
-  if (shown !== highest) setHighest(shown);
-  return shown;
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const real = realRef.current;
+      if (real !== last.value) last = { value: real, at: now };
+
+      // Never move backwards, even if the real progress dips or restarts.
+      highest = Math.max(highest, displayedSetupPercent(real, now - startedAt, now - last.at));
+      setShown(highest);
+    }, TICK_MS);
+
+    return () => {
+      window.clearInterval(timer);
+      setShown(null);
+    };
+  }, [isDownloading]);
+
+  return isDownloading ? (shown ?? 0) : null;
 }

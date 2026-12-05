@@ -81,11 +81,11 @@ export function buildUiText(messages: Messages, locale: string) {
     mic: {
       ...m.mic,
       finishedAccuracy: (accuracy: number) => format(m.mic.finishedAccuracy, { accuracy }),
-      /** `step` rotates through the waiting messages while the model downloads. */
-      preparingDetail: (percent: number | null, step = 0) => {
-        const messages = [...m.mic.preparingTips, m.mic.preparingDownloading];
-        return format(messages[step % messages.length], { percent: Math.min(100, percent ?? 0) });
-      },
+      /** The title while the model downloads: `step` rotates through the waiting messages. */
+      preparingTitle: (step = 0) => m.mic.preparingTips[step % m.mic.preparingTips.length] ?? m.mic.preparing,
+      /** The line under it: what the download is for, and how far it has got. */
+      preparingDetail: (percent: number | null) =>
+        format(m.mic.preparingDownloading, { percent: Math.min(100, percent ?? 0) }),
     },
 
     report: {

@@ -60,7 +60,7 @@ function getDockCopy(
     if (engineState.progress === null) {
       return isSlowOpen ? [text.mic.preparing, text.mic.titles[mode][1]] : text.mic.titles[mode];
     }
-    return [text.mic.preparing, text.mic.preparingDetail(setupPercent, tipStep)];
+    return [text.mic.preparingTitle(tipStep), text.mic.preparingDetail(setupPercent)];
   }
 
   // A short red "Failed", with the reason under it; the mic button retries.
@@ -135,7 +135,17 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
       </Button>
 
       <div className="min-w-0 flex-1">
-        <b className={cn("block truncate text-[15px] font-semibold", isError && "text-bad")}>{title}</b>
+        {/* Keyed by the text, so each new waiting message mounts again and rises in. */}
+        <b
+          key={title}
+          className={cn(
+            "block truncate text-[15px] font-semibold",
+            isDownloading && "animate-text-rise motion-reduce:animate-none",
+            isError && "text-bad",
+          )}
+        >
+          {title}
+        </b>
         {/* Said once by screen readers when a slow phone falls behind; the title shows it in place. */}
         <span className="sr-only" aria-live="polite">
           {isListening && session.isCatchingUp ? text.mic.catchingUp : ""}
