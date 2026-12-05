@@ -21,7 +21,7 @@ Measure first, then fix, and report before and after numbers. Don't edit during 
 4. **Bundle.** Client components only where needed. Code-split heavy features (the dictionary, the AI assistant) with dynamic `import()`.
 5. **Assets.** Fonts through `next/font`. Lazy media. Recitation audio streams; it's never preloaded.
 6. **Database.** No query on the reading path. Indexes for every filter. User writes are throttled, like last seen.
-7. **Offline.** The service worker caches pages. Bumping `NEXT_PUBLIC_APP_VERSION` clears caches but never the AI model.
+7. **Offline.** The service worker caches pages. Every deploy gets a new `NEXT_PUBLIC_BUILD_ID`, which clears page caches but never the AI model.
 
 ## Tools
 

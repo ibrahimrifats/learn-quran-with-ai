@@ -135,6 +135,64 @@
 }
 
 /*
+ * The voice bar while the AI model downloads: blue water fills it from the
+ * start edge as the download goes, a light ripple keeps flowing across it and
+ * the front edge sways, so a slow download never looks frozen. Translucent,
+ * so the text on top stays readable in both themes.
+ */
+@keyframes water-flow {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 240px 0, 0 0; }
+}
+
+@keyframes water-sway {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%; transform: scaleX(1); }
+  50% { border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%; transform: scaleX(1.25); }
+}
+
+@utility water-fill {
+  --water-from: rgb(125 211 252 / 0.4);
+  --water-to: rgb(56 189 248 / 0.6);
+  position: relative;
+  height: 100%;
+  min-width: 10%;
+  background-image:
+    linear-gradient(100deg, transparent 0 30%, rgb(255 255 255 / 0.45) 45%, transparent 60% 100%),
+    linear-gradient(90deg, var(--water-from), var(--water-to));
+  background-size: 240px 100%, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  animation: water-flow 2.4s linear infinite;
+  transition: width 600ms ease-out;
+
+  [data-theme="dark"] & {
+    --water-from: rgb(2 132 199 / 0.35);
+    --water-to: rgb(14 165 233 / 0.55);
+  }
+
+  /* Right to left languages: the water fills and flows from the right. */
+  [dir="rtl"] & {
+    animation-direction: reverse;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: -20%;
+    inset-inline-end: -10px;
+    width: 20px;
+    background: var(--water-to);
+    animation: water-sway 1.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+/*
  * Grainy gradient orb (the mic button). Colour blobs drift slowly behind a
  * film-grain layer; while listening both speed up and the orb breathes.
  * Palette comes from --orb-* so it follows the selected day/dark theme.

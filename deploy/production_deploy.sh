@@ -58,6 +58,13 @@ else
   echo "==> WARNING: $SHARED_ENV not found. Building without real keys."
 fi
 
+# A new id per deploy: installed apps (service worker) see the new release and
+# drop their cached pages (see next.config.ts). Written into the release's env
+# file, not exported, so `next start` under PM2 reads the same id as the build.
+BUILD_ID="$TIMESTAMP-$(git -C "$NEW_RELEASE" rev-parse --short HEAD)"
+printf '\nNEXT_PUBLIC_BUILD_ID=%s\n' "$BUILD_ID" >> .env.production.local
+echo "==> Build id: $BUILD_ID"
+
 echo "==> Installing dependencies (pnpm store cache makes this fast)..."
 # A dependency build script not listed in pnpm-workspace.yaml `allowBuilds`
 # should warn, not block an unattended deploy.

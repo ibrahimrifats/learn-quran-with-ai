@@ -6,6 +6,7 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 import type { ReaderSession } from "./hooks/use-reader-session";
+import { useRotatingStep } from "./hooks/use-rotating-step";
 import { useSetupProgress } from "./hooks/use-setup-progress";
 import { MicLevelMeter } from "./mic-level-meter";
 import { MicPermissionPanel } from "./mic-permission-panel";
@@ -19,15 +20,18 @@ interface MicDockProps {
   className?: string;
 }
 
+/** How long each waiting message stays while the model downloads. */
+const TIP_INTERVAL_MS = 4000;
+
 // Text is passed in (not read here) because hooks only work inside components.
-function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number | null) {
+function getDockCopy(session: ReaderSession, text: UiText, setupPercent: number | null, tipStep: number) {
   const { mode, isListening, stats, engineState } = session;
 
   if (engineState.status === "loading") {
     // No download reported: the model is on the device and just opening
     // (under a second), so no "setup" wording, only a short "Almost ready".
     if (engineState.progress === null) return [text.mic.preparingOpening, text.mic.titles[mode][1]];
-    return [text.mic.preparing, text.mic.preparingDetail(setupPercent)];
+    return [text.mic.preparing, text.mic.preparingDetail(setupPercent, tipStep)];
   }
 
   if (engineState.status === "error" && !isListening) {
@@ -57,7 +61,10 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
   const isPreparing = engineState.status === "loading";
   // Real progress at the start and end, a quicker simulated middle (see setup-progress.ts).
   const setupPercent = useSetupProgress(isPreparing ? engineState.progress : null, isPreparing);
-  const [title, subtitle] = getDockCopy(session, text, setupPercent);
+  // The one-time model download (progress is null when the model is only opening).
+  const isDownloading = isPreparing && engineState.progress !== null;
+  const tipStep = useRotatingStep(isDownloading, TIP_INTERVAL_MS);
+  const [title, subtitle] = getDockCopy(session, text, setupPercent, tipStep);
   const barPercent = setupPercent ?? stats.progressPercent;
   const isError = engineState.status === "error" && !isListening;
 
@@ -65,10 +72,16 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
     <aside
       aria-label={text.mic.dockLabel}
       className={cn(
-        "relative flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl",
+        "relative isolate flex items-center gap-2.5 rounded-[28px] border border-line bg-surface/95 py-2.5 ps-2.5 pe-2.5 shadow-elevation backdrop-blur-xl",
         className,
       )}
     >
+      {/* Blue water fills the bar as the model downloads (globals.css, water-fill). */}
+      {isDownloading && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
+          <div className="water-fill" style={{ width: `${setupPercent ?? 0}%` }} />
+        </div>
+      )}
       {/* Narrow layouts only: on wide ones the report is beside the ayat. */}
       <Button
         variant="fill"

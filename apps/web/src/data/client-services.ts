@@ -1,4 +1,4 @@
-import { pronunciationConfig } from "@/config/pronunciation";
+import { BUILD_ID } from "@/config/build";
 import { QURAN_DATA_PUBLIC_URL } from "@/config/quran-data";
 
 import { CacheApiOfflineStore } from "./adapters/cache-api-offline-store";
@@ -22,5 +22,5 @@ export interface ClientServices {
 export const clientServices: ClientServices = {
   recitationTimings: new StaticRecitationTimingReader(QURAN_DATA_PUBLIC_URL),
   surahTafseer: new HttpSurahTafseerSource(),
-  offline: new CacheApiOfflineStore(pronunciationConfig.appVersion, QURAN_DATA_PUBLIC_URL),
+  offline: new CacheApiOfflineStore(BUILD_ID, QURAN_DATA_PUBLIC_URL),
 };

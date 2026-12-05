@@ -1,8 +1,8 @@
 /**
- * The app version arrives in the worker's own URL (/sw.js?v=0.2.0, set by
- * service-worker-register.tsx from NEXT_PUBLIC_APP_VERSION). A new version
- * is a new URL, so the browser installs a new worker, and `activate` below
- * deletes the page and asset caches of older versions.
+ * The build id arrives in the worker's own URL (/sw.js?v=<build id>, set by
+ * service-worker-register.tsx from NEXT_PUBLIC_BUILD_ID, new on every
+ * deploy). A new build is a new URL, so the browser installs a new worker,
+ * and `activate` below deletes the page and asset caches of older builds.
  *
  * Two things survive an update on purpose:
  *  - The recitation model. The TajweedFormer SDK keeps it in Quran Lab's

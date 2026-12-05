@@ -81,10 +81,12 @@ export function buildUiText(messages: Messages, locale: string) {
     mic: {
       ...m.mic,
       finishedAccuracy: (accuracy: number) => format(m.mic.finishedAccuracy, { accuracy }),
-      preparingDetail: (percent: number | null) =>
-        percent === null || percent >= 100
-          ? m.mic.preparingOpening
-          : format(m.mic.preparingDownloading, { percent }),
+      /** `step` rotates through the waiting messages while the model downloads. */
+      preparingDetail: (percent: number | null, step = 0) => {
+        if (percent === null || percent >= 100) return m.mic.preparingOpening;
+        const messages = [...m.mic.preparingTips, m.mic.preparingDownloading];
+        return format(messages[step % messages.length], { percent });
+      },
     },
 
     report: {

@@ -29,7 +29,7 @@ const pathOf = (key: Request) => new URL(key.url).pathname;
  */
 export class CacheApiOfflineStore implements OfflineStore {
   constructor(
-    private readonly appVersion: string,
+    private readonly buildId: string,
     private readonly dataBaseUrl: string,
   ) {}
 
@@ -51,7 +51,7 @@ export class CacheApiOfflineStore implements OfflineStore {
 
   async status(locale: string, index: OfflineIndex): Promise<OfflineStatus> {
     const [pages, data] = await Promise.all([
-      caches.open(pageCacheName(this.appVersion)),
+      caches.open(pageCacheName(this.buildId)),
       caches.open(DATA_CACHE),
     ]);
     const [pageKeys, dataKeys] = await Promise.all([pages.keys(), data.keys()]);
@@ -82,7 +82,7 @@ export class CacheApiOfflineStore implements OfflineStore {
   }
 
   async downloadQuran(locale: string, index: OfflineIndex, translationId: string | null, options?: DownloadOptions) {
-    const pages = await caches.open(pageCacheName(this.appVersion));
+    const pages = await caches.open(pageCacheName(this.buildId));
     const result = await runPack(quranPageUrls(locale, index.surahs), pages, options);
     if (!translationId || result.aborted) return result;
 

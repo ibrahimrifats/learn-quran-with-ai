@@ -1,5 +1,26 @@
+import { execSync } from "node:child_process";
+
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
+
+/**
+ * A new id on every deploy, so installed apps drop the old pages and the
+ * service worker updates without anyone bumping a version by hand. The
+ * deploy script passes "<timestamp>-<commit>" (a redeploy of the same commit
+ * with new env values still counts as new); otherwise the commit is used.
+ * Never Date.now() here: Next.js loads this file in several processes, and
+ * they must all agree on the id.
+ */
+function readBuildId() {
+  if (process.env.NEXT_PUBLIC_BUILD_ID) return process.env.NEXT_PUBLIC_BUILD_ID;
+  try {
+    return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || "dev";
+  } catch {
+    return "dev";
+  }
+}
+
+const buildId = readBuildId();
 
 /**
  * Cross-origin isolation gives the page SharedArrayBuffer, which the
@@ -19,7 +40,10 @@ const isolationHeaders = isolation
   : [{ key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }];
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: { NEXT_PUBLIC_BUILD_ID: buildId },
+  // Version skew protection: a tab still running the previous deploy that
+  // navigates gets a full reload instead of mixing old and new code.
+  deploymentId: buildId,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
@@ -50,6 +74,8 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
           // The mic is the product; camera, location and the rest are never used.
           { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=(), payment=(self)" },
+          // public/sw.js compares this on a cached page and its fresh copy to spot a new deploy.
+          { key: "X-Noor-Build", value: buildId },
         ],
       },
       {

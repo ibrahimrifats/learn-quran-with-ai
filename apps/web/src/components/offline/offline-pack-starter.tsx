@@ -6,7 +6,7 @@ import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { pronunciationConfig } from "@/config/pronunciation";
+import { BUILD_ID } from "@/config/build";
 import { clientServices } from "@/data/client-services";
 import { useUiText } from "@/i18n/ui-text/client";
 import { downloadActivity } from "@/lib/offline/download-activity";
@@ -82,7 +82,8 @@ export function OfflinePackStarter() {
   const { translationId } = useReaderSettings().settings;
   const [isAsking, setIsAsking] = useState(false);
 
-  const packKey = [pronunciationConfig.appVersion, locale, translationId ?? ""].join("|");
+  // The pages live in this build's page cache, so a new deploy needs them again.
+  const packKey = [BUILD_ID, locale, translationId ?? ""].join("|");
 
   const start = useCallback(() => {
     void downloadPack(locale, translationId, packKey).catch(() => {
