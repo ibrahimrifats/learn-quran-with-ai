@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { SITE_URL } from "@/config/site-url";
 import { safeReturnPath } from "@/lib/security/safe-return-path";
 import { createSessionSupabase } from "@/lib/supabase/server";
 
@@ -13,7 +14,11 @@ import { createSessionSupabase } from "@/lib/supabase/server";
  */
 
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const { searchParams } = request.nextUrl;
+  // Behind nginx the server sees itself as http://localhost:3000, so the
+  // request's own origin would send signed-in visitors to localhost. In
+  // production the public address is used instead (src/config/site-url.ts).
+  const origin = process.env.NODE_ENV === "production" ? SITE_URL : request.nextUrl.origin;
   const code = searchParams.get("code");
   // Same-site paths only: otherwise ?next= would make login an open redirect
   // to any site (used in phishing). See safe-return-path.ts for the tricks.
