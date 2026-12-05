@@ -32,7 +32,8 @@ function withExamples(template: string, examples: Record<string, string>): React
     const key = /^\{(\w+)\}$/.exec(part)?.[1];
     const example = key ? examples[key] : undefined;
     return example ? (
-      <b key={i} className="font-semibold text-accent">
+      // Not accent-coloured: green bold text reads as a link, and these aren't.
+      <b key={i} className="font-semibold text-text tabular-nums">
         {example}
       </b>
     ) : (
@@ -116,17 +117,15 @@ export function SearchIdle({ surahs, recent, onPick, onRemoveRecent, onClearRece
         </div>
       </section>
 
-      <div className="pastel-surface flex items-start gap-3 rounded-[22px] p-4 text-text">
-        <span aria-hidden="true" className="pastel-chip flex size-9 shrink-0 items-center justify-center rounded-[11px] text-accent">
-          <Sparkle className="size-[18px]" strokeWidth={1.8} />
+      {/* A plain hint, not a card: a boxed panel looked tappable and drew dead clicks.
+          The examples it names are already tappable in the chips above. */}
+      <p className="flex items-start gap-2 px-2 text-[13px] leading-[1.45] text-muted">
+        <Sparkle aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-accent" strokeWidth={2} />
+        <span>
+          <span className="font-semibold text-text">{text.search.tipTitle}.</span>{" "}
+          {withExamples(text.search.tipBody, { first: "2:255", second: "36:1" })}
         </span>
-        <div>
-          <p className="text-[15px] font-semibold">{text.search.tipTitle}</p>
-          <p className="mt-1 text-sm leading-[1.45] text-muted">
-            {withExamples(text.search.tipBody, { first: "2:255", second: "36:1" })}
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
   );
 }
