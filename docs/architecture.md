@@ -89,7 +89,6 @@ All of these are typed and documented. None is implemented or visible yet.
 | AI assistant per word, with quick questions | `WordAssistant.ask` (streams), `.quickPrompts` |
 | Daily AI limit ("5/5") | `UsageLimiter` |
 | Bookmarks | `BookmarkStore` |
-| Mushaf page view (Madani 15-line, IndoPak 15-line), static files only, no database | `MushafReader`, `MushafPage` (proposed in `openspec/changes/add-mushaf-page-view/`) |
 
 Voice search and the Arabic keyboard are UI only. They produce a text query
 for `Dictionary.search`.

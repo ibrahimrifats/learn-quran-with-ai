@@ -78,13 +78,6 @@ export function buildUiText(messages: Messages, locale: string) {
       showMore: (count: number) => plural(m.surahs.showMore, count),
     },
 
-    mushaf: {
-      ...m.mushaf,
-      pageOf: (page: number, total: number) => format(m.mushaf.pageOf, { page, total }),
-      juz: (juz: number) => format(m.mushaf.juz, { juz }),
-      source: (source: string) => format(m.mushaf.source, { source }),
-      title: (mushaf: string, page: number) => format(m.mushaf.title, { mushaf, page }),
-    },
 
     footer: {
       ...m.footer,

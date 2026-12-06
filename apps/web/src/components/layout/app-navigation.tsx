@@ -1,8 +1,10 @@
 "use client";
 
-import { Bookmark, Download, GraduationCap, House, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { Bookmark, Download, GraduationCap, House, SlidersHorizontal, UserRound, type LucideIcon } from "lucide-react";
 
 import { AuthButton } from "@/components/auth/auth-button";
+import { useAuthUser } from "@/components/auth/use-auth-user";
+import { UserAvatar } from "@/components/auth/user-avatar";
 import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocaleLink } from "@/components/navigation/locale-link";
@@ -26,9 +28,14 @@ interface NavProps {
   className?: string;
 }
 
-/** Phones: the bottom tab bar (design, 390 px). Hidden while a recitation take runs. */
+/**
+ * Phones: the bottom tab bar (design, 390 px). Hidden while a recitation take runs.
+ * The last tab is "Profile" here: the same page as Settings, opening with the
+ * account, so it shows the signed-in photo (from the shared session store, no extra request).
+ */
 export function TabBar({ current, className }: NavProps) {
   const text = useUiText();
+  const user = useAuthUser();
 
   return (
     <nav
@@ -52,8 +59,14 @@ export function TabBar({ current, className }: NavProps) {
               isCurrent ? "text-accent" : "text-muted",
             )}
           >
-            <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.8} />
-            <span>{text.tabs[tab]}</span>
+            {tab !== "settings" ? (
+              <Icon aria-hidden="true" className="size-5.5" strokeWidth={1.8} />
+            ) : user ? (
+              <UserAvatar user={user} className={cn("size-6 text-[11px]", isCurrent && "ring-2 ring-accent")} />
+            ) : (
+              <UserRound aria-hidden="true" className="size-5.5" strokeWidth={1.8} />
+            )}
+            <span>{tab === "settings" ? text.tabs.profile : text.tabs[tab]}</span>
           </LocaleLink>
         );
       })}

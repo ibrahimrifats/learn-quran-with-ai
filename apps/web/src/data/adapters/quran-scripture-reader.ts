@@ -11,7 +11,12 @@ export class QuranScriptureReader implements ScriptureReader {
   constructor(
     private readonly surahs: SurahCatalog,
     private readonly translations: TranslationSource,
+    private readonly indopakWords: (surahNumber: number) => Promise<string[][] | null> = async () => null,
   ) {}
+
+  getIndopakWords(surahNumber: number) {
+    return this.indopakWords(surahNumber);
+  }
 
   async getSurah(slug: string, languageCode: string, preferredTranslationId?: string | null): Promise<SurahDetail | null> {
     const summary = await this.surahs.findBySlug(slug, languageCode);

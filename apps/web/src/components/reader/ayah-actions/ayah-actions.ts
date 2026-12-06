@@ -1,4 +1,4 @@
-import { BookOpen, BookOpenText, Copy, Link2, type LucideIcon } from "lucide-react";
+import { BookOpen, Copy, Link2, type LucideIcon } from "lucide-react";
 
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
 import type { Ayah } from "@/types/quran";
@@ -12,8 +12,6 @@ export interface AyahActionContext {
   /** Absolute link to this ayah's page, in the visitor's language. */
   url: string;
   openTafseer: () => void;
-  /** This ayah on its printed mushaf page. */
-  openMushaf: () => void;
 }
 
 export type AyahActionResult = "copied" | "failed" | "done";
@@ -64,15 +62,6 @@ export const AYAH_ACTIONS: AyahAction[] = [
     label: (text) => text.ayahMenu.tafseer,
     run: async (context) => {
       context.openTafseer();
-      return "done";
-    },
-  },
-  {
-    id: "open-mushaf",
-    icon: BookOpenText,
-    label: (text) => text.mushaf.open,
-    run: async (context) => {
-      context.openMushaf();
       return "done";
     },
   },

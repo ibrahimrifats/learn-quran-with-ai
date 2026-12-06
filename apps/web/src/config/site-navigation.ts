@@ -32,7 +32,6 @@ export const routes = {
   surahWithAi: (slug: string) => `/surah/${slug}?mode=ai`,
   surahMemorize: (slug: string) => `/surah/${slug}?mode=memorize`,
   ayah: (slug: string, ayahNumber: number) => `/surah/${slug}/${ayahNumber}`,
-  mushafPage: (mushaf: string, page: number) => `/mushaf/${mushaf}/${page}`,
 } as const;
 
 /** The app's main sections: the phone tab bar and the tablet/desktop sidebar (design). */

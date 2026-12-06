@@ -1,7 +1,6 @@
 #!/bin/bash
 # Downloads every Quran translation the app lists (manifest.json) from the
-# Supabase Storage bucket "quran" onto the server, into ~/shared/quran, and
-# the printed-mushaf fonts (see the end of this script).
+# Supabase Storage bucket "quran" onto the server, into ~/shared/quran.
 # production_deploy.sh links them into each release before `next build`.
 #
 # Why this exists: git keeps only english_saheeh (the rest are ~8,800 generated
@@ -65,31 +64,4 @@ missing_files | xargs -P "$PARALLEL" -I {} bash -c 'download_one "$1"' _ {}
 left=$(missing_files | wc -l)
 echo "==> Done. $((total - left)) of $total present, $left missing."
 du -sh "$TARGET"
-
-# Mushaf fonts (git-ignored, ~98 MB): the Madani page fonts (one per printed
-# page) and the IndoPak font, from the sources named in each mushaf's
-# index.json. Same rules as above: skip what is there, write to .part first.
-MUSHAF_TARGET=~/shared/quran/mushaf
-mkdir -p "$MUSHAF_TARGET/madani/fonts" "$MUSHAF_TARGET/indopak/fonts"
-mushaf_font_jobs() {
-  for page in $(seq 1 604); do
-    [ -s "$MUSHAF_TARGET/madani/fonts/p$page.woff2" ] ||       echo "https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p$page.woff2 $MUSHAF_TARGET/madani/fonts/p$page.woff2"
-  done
-  [ -s "$MUSHAF_TARGET/indopak/fonts/indopak-nastaleeq.woff2" ] ||     echo "https://quran.com/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2 $MUSHAF_TARGET/indopak/fonts/indopak-nastaleeq.woff2"
-}
-download_font() {
-  local url="$1" dest="$2"
-  if curl --fail --silent --show-error --location --retry 3 --retry-delay 2 --max-time 60 -o "$dest.part" "$url"; then
-    mv "$dest.part" "$dest"
-  else
-    rm -f "$dest.part"
-    echo "FAILED $url" >&2
-  fi
-}
-export -f download_font
-echo "==> $(mushaf_font_jobs | wc -l) mushaf font files to download into $MUSHAF_TARGET"
-mushaf_font_jobs | xargs -P "$PARALLEL" -L 1 bash -c 'download_font "$1" "$2"' _
-fonts_left=$(mushaf_font_jobs | wc -l)
-du -sh "$MUSHAF_TARGET"
-
-[ "$left" -eq 0 ] && [ "$fonts_left" -eq 0 ] || { echo "Re-run the script to retry the missing files." >&2; exit 1; }
+[ "$left" -eq 0 ] || { echo "Re-run the script to retry the missing files." >&2; exit 1; }

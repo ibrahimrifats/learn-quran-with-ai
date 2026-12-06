@@ -1,6 +1,5 @@
-import { BookOpenText, ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings2 } from "lucide-react";
 
-import { useOpenInMushaf } from "@/components/mushaf/use-open-in-mushaf";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/site-navigation";
@@ -50,7 +49,6 @@ export function ReaderTopBar({
   onToggleSurahList,
 }: ReaderTopBarProps) {
   const text = useUiText();
-  const openInMushaf = useOpenInMushaf();
   const place = text.surahs.filters[surah.revelationPlace];
 
   return (
@@ -97,16 +95,6 @@ export function ReaderTopBar({
           <ChevronRight aria-hidden="true" className="size-4 rtl:-scale-x-100" strokeWidth={2} />
         </SurahStepLink>
       </div>
-
-      <Button
-        variant="icon"
-        size="icon"
-        aria-label={text.mushaf.open}
-        title={text.mushaf.open}
-        onClick={() => void openInMushaf(surah.number)}
-      >
-        <BookOpenText aria-hidden="true" className="size-[18px]" strokeWidth={2} />
-      </Button>
 
       <Button variant="icon" size="icon" aria-label={text.reader.settings} onClick={onOpenSettings}>
         <Settings2 aria-hidden="true" className="size-[18px]" strokeWidth={2} />

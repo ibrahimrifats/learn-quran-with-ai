@@ -38,7 +38,8 @@
     "learn": "Learn",
     "practice": "Practice",
     "saved": "Saved",
-    "settings": "Settings"
+    "settings": "Settings",
+    "profile": "Profile"
   },
   "learn": {
     "subtitle": "Short lessons to read the Quran with confidence.",
@@ -117,7 +118,8 @@
     "app": "App",
     "install": "Install Noor",
     "more": "More",
-    "storageNote": "Bookmarks, your reading position and downloads are stored on this device only."
+    "storageNote": "Bookmarks, your reading position and downloads are stored on this device only.",
+    "signInHint": "Log in with Google to save your progress."
   },
   "downloads": {
     "title": "Offline & storage",
@@ -573,6 +575,8 @@
     "tafsirs": "Tafseer",
     "wordByWordLanguage": "Word-by-word language",
     "font": "Font",
+    "arabicScript": "Arabic script",
+    "scriptNames": { "uthmani": "Uthmani (Madani)", "indopak": "IndoPak" },
     "arabicFont": "Arabic font",
     "fontNames": {
       "amiri-quran": "Amiri Quran",
@@ -582,26 +586,6 @@
     "translationFontSize": "Translation font size: {size}px",
     "reset": "Reset to defaults",
     "translationSource": "Translations from QuranEnc.com"
-  },
-  "mushaf": {
-    "type": "Mushaf",
-    "typeHint": "The printed mushaf \"Open in mushaf\" shows, page by page.",
-    "names": {
-      "madani": "Madani (15 lines)",
-      "indopak": "IndoPak (15 lines)"
-    },
-    "languageDefault": "Default for this language",
-    "open": "Open in mushaf",
-    "pageOf": "Page {page} of {total}",
-    "juz": "Juz {juz}",
-    "next": "Next page",
-    "previous": "Previous page",
-    "readWithTranslation": "Read with translation",
-    "close": "Close",
-    "loadFailed": "This page could not load.",
-    "retry": "Try again",
-    "source": "Source: {source}",
-    "title": "{mushaf} mushaf · page {page}"
   },
   "sidebar": {
     "label": "All surahs"
@@ -624,6 +608,10 @@
       {
         "q": "Where do the translations come from?",
         "a": "The 77 translations come from QuranEnc.com and are shown unchanged. Translated surah names come from quran.com. You can pick any translation in Settings."
+      },
+      {
+        "q": "Where does the IndoPak script come from?",
+        "a": "The IndoPak text and its Nastaleeq font come from quran.com and are shown unchanged, word for word. You can switch between the Uthmani and IndoPak scripts in the reader's settings."
       },
       {
         "q": "How does Read with AI work?",

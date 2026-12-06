@@ -1,5 +1,6 @@
-import { MUSHAF_IDS } from "@/types/mushaf";
 import { z } from "zod";
+
+import { ARABIC_SCRIPTS } from "./arabic-script";
 
 /**
  * The reader's display settings, saved in a cookie.
@@ -46,8 +47,8 @@ const settingsSchema = z.object({
   /** A translation id from the manifest; null means "this language's default". */
   translationId: z.string().regex(/^[a-z_]+$/).max(64).nullable(),
   arabicFont: z.enum(ARABIC_FONTS),
-  /** The printed mushaf "Open in mushaf" shows; null means "this language's default" (mushaf-config.ts). */
-  mushaf: z.enum(MUSHAF_IDS).nullable(),
+  /** Uthmani or IndoPak; null means "this language's default" (arabic-script.ts). */
+  arabicScript: z.enum(ARABIC_SCRIPTS).nullable(),
   /** Null keeps the responsive default size for each screen. */
   arabicFontSize: z.number().int().min(FONT_SIZE_LIMITS.arabic.min).max(FONT_SIZE_LIMITS.arabic.max).nullable(),
   translationFontSize: z
@@ -67,7 +68,7 @@ export const DEFAULT_READER_SETTINGS: ReaderSettings = {
   showTranslation: true,
   translationId: null,
   arabicFont: "amiri-quran",
-  mushaf: null,
+  arabicScript: null,
   arabicFontSize: null,
   translationFontSize: null,
 };

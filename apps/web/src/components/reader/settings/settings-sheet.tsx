@@ -14,17 +14,16 @@ import {
   FONT_SIZE_LIMITS,
   type ArabicFont,
 } from "@/lib/reader/reader-settings";
-import { isMushafId } from "@/lib/mushaf/mushaf-config";
+import { ARABIC_SCRIPTS, isArabicScript } from "@/lib/reader/arabic-script";
 import type { TranslationOption } from "@/lib/reader/translation-options";
-import { MUSHAF_IDS } from "@/types/mushaf";
 
 import { useReaderSettings } from "./reader-settings-context";
 import { useTranslationOptions } from "./use-translation-options";
 
 // "Reset" restores how text looks but keeps the chosen translation and
-// mushaf: leaving translationId out also avoids a needless server re-render.
+// script: leaving translationId out also avoids a needless server re-render.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- picked out on purpose, see above
-const { translationId: _keptTranslation, mushaf: _keptMushaf, ...VISUAL_DEFAULTS } = DEFAULT_READER_SETTINGS;
+const { translationId: _keptTranslation, arabicScript: _keptScript, ...VISUAL_DEFAULTS } = DEFAULT_READER_SETTINGS;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -187,24 +186,25 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
             </div>
           </Section>
 
-          <Section title={text.mushaf.type}>
-            <NativeSelect
-              value={settings.mushaf ?? ""}
-              onChange={(event) => update({ mushaf: isMushafId(event.target.value) ? event.target.value : null })}
-              aria-label={text.mushaf.type}
-            >
-              <option value="">{text.mushaf.languageDefault}</option>
-              {MUSHAF_IDS.map((id) => (
-                <option key={id} value={id}>
-                  {text.mushaf.names[id]}
-                </option>
-              ))}
-            </NativeSelect>
-            <p className="mt-2 text-xs text-muted">{text.mushaf.typeHint}</p>
-          </Section>
-
           <Section title={t.font}>
             <label className="block">
+              <span className="text-[15px]">{t.arabicScript}</span>
+              <NativeSelect
+                value={settings.arabicScript ?? ""}
+                onChange={(event) => update({ arabicScript: isArabicScript(event.target.value) ? event.target.value : null })}
+                className="mt-2"
+              >
+                <option value="">{t.translationDefault}</option>
+                {ARABIC_SCRIPTS.map((script) => (
+                  <option key={script} value={script}>
+                    {t.scriptNames[script]}
+                  </option>
+                ))}
+              </NativeSelect>
+            </label>
+
+            {/* IndoPak has its own font; the choice below is for the Uthmani script. */}
+            <label className="mt-4 block">
               <span className="text-[15px]">{t.arabicFont}</span>
               <NativeSelect
                 value={settings.arabicFont}

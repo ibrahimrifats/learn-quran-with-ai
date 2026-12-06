@@ -63,7 +63,7 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLang
   const isLast = ayah.number === surah.ayahCount;
 
   return (
-    <AppShell current="home">
+    <AppShell current="home" footer={false}>
       <main className={cn(layoutClasses.appPage, "pb-16")}>
         <LocaleLink
           href={routes.surah(surah.slug)}

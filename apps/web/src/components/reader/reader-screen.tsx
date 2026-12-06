@@ -22,6 +22,7 @@ import { useTakeRecorder } from "./hooks/use-take-recorder";
 import { useLastReadTracker } from "./hooks/use-last-read-tracker";
 import { useProgressiveAyat } from "./hooks/use-progressive-ayat";
 import { useSurahTafseer } from "./hooks/use-surah-tafseer";
+import { useArabicScript } from "./hooks/use-arabic-script";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
 import { ReaderControls } from "./reader-controls";
 import { ReaderTopBar } from "./reader-top-bar";
@@ -47,6 +48,8 @@ function useHasBeenTrue(value: boolean) {
 
 interface ReaderScreenProps {
   surah: SurahDetail;
+  /** The ayat in IndoPak script, sent where that is the language's default (else fetched if chosen). */
+  indopakWords: string[][] | null;
   /** Languages with tafseer other than the visitor's, offered when theirs has none. */
   otherTafseerLanguages: string[];
   previousSlug: string | null;
@@ -63,10 +66,11 @@ export function ReaderScreen(props: ReaderScreenProps) {
   );
 }
 
-function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
+function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
   const { settings, update } = useReaderSettings();
   // The chosen translation, if it differs from the cached default (loaded from the CDN).
   const displaySurah = useTranslatedSurah(surah, settings.translationId);
+  const script = useArabicScript(surah.number, indopakWords, settings.arabicScript);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isStatsOpen, setIsStatsOpen] = useState(false);
 
@@ -244,6 +248,8 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
               surah={displaySurah}
               renderedCount={renderedCount}
               ayatWords={ayatWords}
+              script={script.script}
+              scriptWords={script.words}
               session={session}
               onOpenTafseer={setTafseerAyahIndex}
               className={isReading ? "reader-focus-target" : layoutClasses.reader.ayahColumn}

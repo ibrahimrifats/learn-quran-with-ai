@@ -548,6 +548,22 @@
   font-family: var(--font-arabic);
 }
 
+/*
+ * IndoPak script (Settings › Font › Arabic script): its words come with their
+ * own Nastaleeq font. After the Amiri rule, so it wins whichever font is set.
+ * "block": the text waits up to 3 s for the font (84 KB, preloaded on
+ * IndoPak-default pages) rather than re-wrapping every ayah when it arrives.
+ */
+@font-face {
+  font-family: "Noor IndoPak";
+  src: url("/fonts/indopak-nastaleeq.woff2") format("woff2");
+  font-display: block;
+}
+
+[data-script="indopak"] .reader-arabic {
+  font-family: "Noor IndoPak", var(--font-quran);
+}
+
 [data-reader-arabic-size] .reader-arabic {
   font-size: var(--reader-arabic-size);
 }

@@ -4,7 +4,6 @@ import { ChevronRight, Download, Globe, MessageSquare, Moon, Type } from "lucide
 import dynamic from "next/dynamic";
 import { useState } from "react";
 
-import { AuthButton } from "@/components/auth/auth-button";
 import { InstallAppPopover } from "@/components/layout/install-app-popover";
 import { useLanguage } from "@/components/providers/language-provider";
 import { useIsDarkTheme } from "@/components/theme-toggle";
@@ -84,13 +83,6 @@ export function SettingsList() {
       </ListGroup>
 
       <OfflineSettings />
-
-      <ListGroup title={t.account}>
-        <ListItemRow>
-          <span className="min-w-0 flex-1 text-[16px]">{t.account}</span>
-          <AuthButton />
-        </ListItemRow>
-      </ListGroup>
 
       <ListGroup title={t.app}>
         <ListButtonRow

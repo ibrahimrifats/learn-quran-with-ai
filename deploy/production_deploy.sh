@@ -99,18 +99,6 @@ if [ -d "$SHARED_TRANSLATIONS" ]; then
   done
 fi
 
-# Mushaf fonts are git-ignored too (~98 MB); link them in the same way.
-SHARED_MUSHAF=~/shared/quran/mushaf
-for mushaf in madani indopak; do
-  if [ -d "$SHARED_MUSHAF/$mushaf/fonts" ] && [ ! -e "public/quran/mushaf/$mushaf/fonts" ]; then
-    cp -al "$SHARED_MUSHAF/$mushaf/fonts" "public/quran/mushaf/$mushaf/fonts"
-  fi
-done
-if [ ! -s public/quran/mushaf/madani/fonts/p604.woff2 ] || [ ! -s public/quran/mushaf/indopak/fonts/indopak-nastaleeq.woff2 ]; then
-  echo "==> Mushaf fonts missing. Run ~/download-quran-data.sh, then deploy again." >&2
-  exit 1
-fi
-
 # Every translation the manifest lists must be complete, or that language
 # would quietly show English. Stop here, while the live site is untouched.
 MISSING=""

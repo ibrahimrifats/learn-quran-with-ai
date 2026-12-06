@@ -37,6 +37,8 @@ export interface ScriptureReader {
    * else English.
    */
   getSurah(slug: string, languageCode: string, preferredTranslationId?: string | null): Promise<SurahDetail | null>;
+  /** The surah's words in IndoPak script, index for index with the Uthmani words; null when not available. */
+  getIndopakWords(surahNumber: number): Promise<string[][] | null>;
 }
 
 export interface TafseerReader {

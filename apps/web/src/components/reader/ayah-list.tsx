@@ -1,4 +1,5 @@
 import { layoutClasses } from "@/config/layout-classes";
+import type { ArabicScript } from "@/lib/reader/arabic-script";
 import { cn } from "@/lib/utils";
 import type { SurahDetail } from "@/types/quran";
 
@@ -11,16 +12,19 @@ interface AyahListProps {
   /** Rows drawn so far (use-progressive-ayat.ts); the rest of the surah follows. */
   renderedCount: number;
   ayatWords: string[][];
+  /** The script drawn; IndoPak words replace the Uthmani ones index for index (see use-arabic-script.ts). */
+  script: ArabicScript;
+  scriptWords: string[][] | null;
   session: ReaderSession;
   onOpenTafseer: (ayahIndex: number) => void;
   className?: string;
 }
 
-export function AyahList({ surah, renderedCount, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
+export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords, session, onOpenTafseer, className }: AyahListProps) {
   const isFlow = session.view === "flow";
 
   return (
-    <section aria-label={surah.nameTransliterated} className={cn(layoutClasses.reader.page, className)}>
+    <section aria-label={surah.nameTransliterated} data-script={script} className={cn(layoutClasses.reader.page, className)}>
       <SurahTitleBanner titleArabic={surah.titleArabic} />
 
       <div
@@ -36,7 +40,7 @@ export function AyahList({ surah, renderedCount, ayatWords, session, onOpenTafse
             key={ayah.number}
             ayah={ayah}
             ayahIndex={ayahIndex}
-            words={ayatWords[ayahIndex]}
+            words={scriptWords?.[ayahIndex] ?? ayatWords[ayahIndex]}
             surahNumber={surah.number}
             surahSlug={surah.slug}
             surahName={surah.nameTransliterated}

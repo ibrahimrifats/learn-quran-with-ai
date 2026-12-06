@@ -6,7 +6,7 @@ import { layoutClasses } from "@/config/layout-classes";
 import { cn } from "@/lib/utils";
 
 interface PageHeaderProps {
-  title: string;
+  title: ReactNode;
   subtitle?: ReactNode;
   /** Controls at the end of the title row (e.g. the language button). */
   actions?: ReactNode;

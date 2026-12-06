@@ -50,6 +50,4 @@ next-env.d.ts
 # Only Arabic + English Saheeh (~4 MB) are committed, as the default text a
 # fresh clone always has; the other 76 translations (~150 MB) stay out of git.
 /public/quran/translations/*
-# Mushaf fonts (~98 MB): `pnpm data:mushaf --fonts`; on the server, deploy/download-quran-data.sh.
-/public/quran/mushaf/*/fonts/
 !/public/quran/translations/english_saheeh/

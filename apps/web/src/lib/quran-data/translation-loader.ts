@@ -3,6 +3,7 @@ import "server-only";
 import * as Sentry from "@sentry/nextjs";
 import { cacheLife } from "next/cache";
 
+import type { IndopakSurahFile } from "@/lib/reader/arabic-script";
 import type { Ayah } from "@/types/quran";
 import type {
   ArabicSurahFile,
@@ -65,6 +66,20 @@ export async function getArabicSurah(surah: number): Promise<ArabicSurahFile> {
   const file = await quranDataSource.readJson<ArabicSurahFile>(`arabic/${surah}.json`);
   if (!file) throw new Error(`Arabic text missing for surah ${surah}`);
   return file;
+}
+
+/**
+ * The surah's words in IndoPak script (scripts/build-indopak.ts), one list per
+ * ayah, at the same indexes as the Uthmani words. Null when the file is missing:
+ * the reader then shows the Uthmani text.
+ */
+export async function getIndopakWords(surah: number): Promise<string[][] | null> {
+  "use cache";
+  cacheLife("max");
+
+  assertSurahNumber(surah);
+  const file = await quranDataSource.readJson<IndopakSurahFile>(`arabic-indopak/${surah}.json`);
+  return file ? file.ayat.map((ayah) => ayah.words) : null;
 }
 
 /**

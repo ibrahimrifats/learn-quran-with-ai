@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
+import { preload } from "react-dom";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { ReaderScreen } from "@/components/reader/reader-screen";
@@ -9,6 +10,7 @@ import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { DEFAULT_LOCALE, withLocale } from "@/lib/locale-path";
+import { defaultScriptFor, INDOPAK_FONT_URL } from "@/lib/reader/arabic-script";
 import { breadcrumbs, graph } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site-config";
@@ -71,6 +73,12 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
 
   if (!surah) notFound();
 
+  // Languages that read the Quran in IndoPak (Bengali, Urdu…) get it in the HTML, with its
+  // font, so it paints at once. Still one static page per language: no cookie is read here.
+  const isIndopak = defaultScriptFor(locale) === "indopak";
+  const indopakWords = isIndopak ? await services.scripture.getIndopakWords(surah.number) : null;
+  if (indopakWords) preload(INDOPAK_FONT_URL, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   const position = surahList.findIndex((item) => item.number === surah.number);
 
   const trail = breadcrumbs([
@@ -84,6 +92,7 @@ export default async function SurahReaderPage({ params }: PageProps<"/[locale]/s
       <JsonLd data={graph(trail)} />
       <ReaderScreen
         surah={surah}
+        indopakWords={indopakWords}
         otherTafseerLanguages={tafseerLanguages.filter((code) => code !== locale)}
         previousSlug={surahList[position - 1]?.slug ?? null}
         nextSlug={surahList[position + 1]?.slug ?? null}
