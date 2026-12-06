@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 
 import { ClarityScript } from "@/components/analytics/clarity-script";
+import { GoogleAnalyticsScript } from "@/components/analytics/google-analytics-script";
 import { FeedbackHost } from "@/components/feedback/feedback-host";
 import { LocaleProvider } from "@/components/navigation/locale-link";
 import { OfflinePackStarter } from "@/components/offline/offline-pack-starter";
@@ -96,6 +97,7 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
         </LocaleProvider>
         <ServiceWorkerRegister />
         <ClarityScript />
+        <GoogleAnalyticsScript />
       </body>
     </html>
   );

@@ -637,13 +637,14 @@
         "heading": "How the site is used",
         "paragraphs": [
           "To see which pages are hard to use, we use Microsoft Clarity. It records how visitors move through the site: clicks, scrolling, the pages visited, and the device, browser and approximate country. It sets cookies to recognise repeat visits. Text you type, and your name, email and photo when signed in, are hidden from these recordings. Clarity never records your microphone or your recitation.",
-          "Microsoft processes this data for us under its privacy statement (privacy.microsoft.com). We use it only to improve Noor, never for advertising. You can stop it by blocking cookies or scripts from clarity.ms in your browser."
+          "Microsoft processes this data for us under its privacy statement (privacy.microsoft.com). We use it only to improve Noor, never for advertising. You can stop it by blocking cookies or scripts from clarity.ms in your browser.",
+          "We also use Google Analytics to count visits: the pages you open, the site that sent you, your device, browser, language and approximate country. It sets cookies to recognise repeat visits. Google processes this data for us under its privacy policy (policies.google.com/privacy). Google signals and ad personalisation are turned off, and we never use it for advertising. You can stop it by blocking cookies or scripts from googletagmanager.com and google-analytics.com, or with Google's opt-out add-on (tools.google.com/dlpage/gaoptout)."
         ]
       },
       {
         "heading": "Services we use",
         "paragraphs": [
-          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Microsoft Clarity shows us how the site is used. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
+          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Microsoft Clarity and Google Analytics show us how the site is used. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
         ]
       },
       {
