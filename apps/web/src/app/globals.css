@@ -459,6 +459,14 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Home only (main#surahs = SURAH_LIST_ANCHOR_ID): the hero buttons glide to the surah list. Site-wide smooth
+     scrolling would also animate the reader's ayah jumps. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(main#surahs) {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 /*

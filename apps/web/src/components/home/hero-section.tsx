@@ -2,10 +2,8 @@ import { Sparkle } from "lucide-react";
 import { preload } from "react-dom";
 
 import { LoopingVideo } from "@/components/media/looping-video";
-import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { layoutClasses } from "@/config/layout-classes";
-import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { cn } from "@/lib/utils";
@@ -94,11 +92,12 @@ export async function HeroSection({ children }: { children?: React.ReactNode }) 
 
         <div className={layoutClasses.hero.actions}>
           <Button asChild variant="gradient" size="large">
-            <LocaleLink href={routes.practice}>
+            {/* Picking a surah is the first step of practice, so stay on home and scroll to the list. */}
+            <a href={`#${SURAH_LIST_ANCHOR_ID}`}>
               <Sparkle aria-hidden="true" className="size-5" fill="currentColor" strokeWidth={0} />
               {text.hero.practiceAction}
               <span className="rounded-full bg-black/18 px-2 py-[3px] text-xs font-bold">{text.hero.freeBadge}</span>
-            </LocaleLink>
+            </a>
           </Button>
 
           <Button asChild variant="ghost" size="large">
