@@ -10,6 +10,11 @@
     "home": "La lecture fonctionne toujours. La pratique avec l'IA nécessite Internet.",
     "reader": "La lecture fonctionne toujours. Lire avec l'IA et Mémoriser nécessitent Internet."
   },
+  "update": {
+    "ready": "Une nouvelle version de Noor est prête.",
+    "refresh": "Actualiser",
+    "dismiss": "Plus tard"
+  },
   "nav": {
     "home": "Accueil",
     "blog": "Blog",

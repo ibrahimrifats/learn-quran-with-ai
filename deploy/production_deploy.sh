@@ -99,6 +99,18 @@ if [ -d "$SHARED_TRANSLATIONS" ]; then
   done
 fi
 
+# Mushaf fonts are git-ignored too (~98 MB); link them in the same way.
+SHARED_MUSHAF=~/shared/quran/mushaf
+for mushaf in madani indopak; do
+  if [ -d "$SHARED_MUSHAF/$mushaf/fonts" ] && [ ! -e "public/quran/mushaf/$mushaf/fonts" ]; then
+    cp -al "$SHARED_MUSHAF/$mushaf/fonts" "public/quran/mushaf/$mushaf/fonts"
+  fi
+done
+if [ ! -s public/quran/mushaf/madani/fonts/p604.woff2 ] || [ ! -s public/quran/mushaf/indopak/fonts/indopak-nastaleeq.woff2 ]; then
+  echo "==> Mushaf fonts missing. Run ~/download-quran-data.sh, then deploy again." >&2
+  exit 1
+fi
+
 # Every translation the manifest lists must be complete, or that language
 # would quietly show English. Stop here, while the live site is untouched.
 MISSING=""
@@ -113,6 +125,18 @@ fi
 
 echo "==> Building in isolated folder (live site untouched)..."
 pnpm build
+
+# Tabs and installed apps still running the previous deploy load its JS
+# chunks lazily (a dialog, the mic dock). Copy them in, never overwriting the
+# new build's files, so those tabs keep working until they update themselves.
+# -p keeps each file's age, so chunks older than 14 days stop being carried
+# forward and the folder never grows deploy after deploy.
+PREVIOUS_STATIC="$CURRENT_LINK/$APP_SUBDIR/.next/static"
+NEW_STATIC="$NEW_RELEASE/$APP_SUBDIR/.next/static"
+if [ -d "$PREVIOUS_STATIC" ]; then
+  echo "==> Keeping recent JS/CSS chunks of the previous release for open tabs..."
+  (cd "$PREVIOUS_STATIC" && find . -type f -mtime -14 -exec cp -np --parents {} "$NEW_STATIC/" \;)
+fi
 
 echo "==> Build succeeded. Switching 'current' to new release..."
 ln -sfn "$NEW_RELEASE" "$CURRENT_LINK"

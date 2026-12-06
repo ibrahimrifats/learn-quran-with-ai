@@ -10,6 +10,11 @@
     "home": "Membaca tetap bisa. Latihan dengan AI butuh internet.",
     "reader": "Membaca tetap bisa. Baca dengan AI dan Hafalan butuh internet."
   },
+  "update": {
+    "ready": "Versi baru Noor sudah siap.",
+    "refresh": "Muat ulang",
+    "dismiss": "Nanti"
+  },
   "nav": {
     "home": "Beranda",
     "blog": "Blog",

@@ -10,6 +10,11 @@
     "home": "Akhrintu weli way shaqaynaysaa. Tababarka AI wuxuu u baahan yahay internet.",
     "reader": "Akhrintu weli way shaqaynaysaa. \"Ku akhri AI\" iyo \"Xifdi\" waxay u baahan yihiin internet."
   },
+  "update": {
+    "ready": "Nooc cusub oo Noor ah ayaa diyaar ah.",
+    "refresh": "Cusboonaysii",
+    "dismiss": "Mar dambe"
+  },
   "nav": {
     "home": "Bogga hore",
     "blog": "Blog",

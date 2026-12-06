@@ -10,6 +10,11 @@
     "home": "Dubbisuun ammallee ni hojjeta. Shaakalli AI interneetii barbaada.",
     "reader": "Dubbisuun ammallee ni hojjeta. \"AI waliin dubbisi\" fi \"Qalbiin qabadhu\" interneetii barbaadu."
   },
+  "update": {
+    "ready": "Gosni haaraan Noor qophaa'eera.",
+    "refresh": "Haaromsi",
+    "dismiss": "Booda"
+  },
   "nav": {
     "home": "Jalqaba",
     "blog": "Bilooggii",

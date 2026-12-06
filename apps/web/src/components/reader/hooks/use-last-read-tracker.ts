@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { saveLastRead } from "@/hooks/use-on-device-reading";
+import { recordAyatSeen } from "@/lib/activity/activity-store";
 
 const SAVE_DELAY_MS = 1000;
 
@@ -10,8 +11,9 @@ const SAVE_DELAY_MS = 1000;
  * Remembers the ayah at the top of the screen (on this device only), for the
  * home "Continue reading" card. One IntersectionObserver for all ayat; the
  * write waits until scrolling settles, so fast scrolling costs one write.
+ * `renderedCount` re-attaches it when more rows appear (use-progressive-ayat.ts).
  */
-export function useLastReadTracker(surahNumber: number) {
+export function useLastReadTracker(surahNumber: number, renderedCount: number) {
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
 
@@ -28,7 +30,10 @@ export function useLastReadTracker(surahNumber: number) {
 
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
-          if (visible.size > 0) saveLastRead(surahNumber, Math.min(...visible));
+          if (visible.size === 0) return;
+          saveLastRead(surahNumber, Math.min(...visible));
+          // Ayat the reader stopped on count as read today (dashboard); fast scrolling past doesn't.
+          recordAyatSeen(surahNumber, [...visible]);
         }, SAVE_DELAY_MS);
       },
       // The top half of the viewport counts as "being read".
@@ -41,5 +46,5 @@ export function useLastReadTracker(surahNumber: number) {
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, [surahNumber]);
+  }, [surahNumber, renderedCount]);
 }

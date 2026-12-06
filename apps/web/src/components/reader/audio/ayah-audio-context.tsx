@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ayahAudioSources } from "@/config/recitation";
 import { clientServices } from "@/data/client-services";
 import type { SurahTimings } from "@/data/ports/recitation-ports";
+import { holdUpdates } from "@/lib/pwa/update-guard";
 import { wordIndexAt } from "@/lib/reader/word-at-time";
 
 import { createPlaybackStore, type AyahAudioStatus, type PlaybackStore } from "./playback-store";
@@ -82,13 +83,20 @@ export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
 
     const audio = new Audio();
     audio.preload = "auto";
+    // An app update waits while a recitation plays (see update-guard.ts).
+    let releaseUpdates = () => {};
     audio.addEventListener("playing", () => {
+      releaseUpdates = holdUpdates("ayah-audio");
       setStatus("playing");
       followWords();
     });
     audio.addEventListener("waiting", () => setStatus("loading"));
-    audio.addEventListener("pause", stopFollowing);
+    audio.addEventListener("pause", () => {
+      releaseUpdates();
+      stopFollowing();
+    });
     audio.addEventListener("ended", () => {
+      releaseUpdates();
       stopFollowing();
       playback.set({ activeKey: null, status: "idle" });
     });

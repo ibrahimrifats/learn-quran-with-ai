@@ -56,7 +56,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(PAGE_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      // cache: "reload" skips the browser's HTTP cache, so the new worker
+      // never stores a page from the previous deploy.
+      .then((cache) => cache.addAll(PRECACHE_URLS.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting()),
   );
 });

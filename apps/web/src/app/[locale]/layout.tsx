@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
+import { Suspense } from "react";
 
 import { ClarityScript } from "@/components/analytics/clarity-script";
 import { GoogleAnalyticsScript } from "@/components/analytics/google-analytics-script";
@@ -93,9 +94,13 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
             <LastSeenTracker />
             <ProfileDetailsPrompt />
             <FeedbackHost />
+            {/* Inside the text provider: it shows a translated "new version" toast.
+                Suspense: it reads the pathname, unknown while a page's shell is prerendered. */}
+            <Suspense fallback={null}>
+              <ServiceWorkerRegister />
+            </Suspense>
           </UiTextProvider>
         </LocaleProvider>
-        <ServiceWorkerRegister />
         <ClarityScript />
         <GoogleAnalyticsScript />
       </body>

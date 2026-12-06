@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
 import { useUiText } from "@/i18n/ui-text/client";
+import { holdUpdates } from "@/lib/pwa/update-guard";
 import { unlockSharedAudioContext } from "@/lib/reader/shared-audio-context";
 import { cn } from "@/lib/utils";
 
@@ -101,6 +102,9 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
   const isError = engineState.status === "error" && !isListening;
   const hasStats = stats.processedWords > 0;
   const micLabel = isListening ? text.mic.stop : isError ? text.mic.retry : text.mic.start;
+
+  // An app update never reloads mid-recitation or mid-download of the model.
+  useEffect(() => (isListening || isPreparing ? holdUpdates("mic") : undefined), [isListening, isPreparing]);
 
   return (
     <aside

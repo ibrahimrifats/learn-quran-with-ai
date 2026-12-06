@@ -50,6 +50,13 @@ export const layoutClasses = {
     columns: "desktop:grid desktop:grid-cols-2 desktop:items-start desktop:gap-2.5",
   },
 
+  // My dashboard: stacked on phones; today and the week side by side from tablet up.
+  dashboard: {
+    topRow: "grid gap-3 tablet:grid-cols-2",
+    tiles: "grid grid-cols-2 gap-3 tablet:grid-cols-4",
+    card: "rounded-2xl bg-surface p-4",
+  },
+
   // App screens (design): 16px phone margins; a centred 720px column from tablet up.
   appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
   // Surah list pages: wider on desktop so the 3 desktop columns have room.
@@ -75,6 +82,11 @@ export const layoutClasses = {
 
   // Centred on phones, bottom-right (bottom-left in RTL) from tablet up.
   feedbackPopup: {
+    card: "inset-x-4 mx-auto max-w-[400px] tablet:inset-x-auto tablet:end-6 tablet:mx-0 tablet:w-[380px]",
+  },
+
+  // Same corner as the feedback card: centred on phones, bottom-end from tablet up.
+  updateToast: {
     card: "inset-x-4 mx-auto max-w-[400px] tablet:inset-x-auto tablet:end-6 tablet:mx-0 tablet:w-[380px]",
   },
 

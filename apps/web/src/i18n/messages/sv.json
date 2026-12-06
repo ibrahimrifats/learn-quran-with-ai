@@ -10,6 +10,11 @@
     "home": "Läsningen fungerar fortfarande. Övning med AI kräver internet.",
     "reader": "Läsningen fungerar fortfarande. Läs med AI och Memorera kräver internet."
   },
+  "update": {
+    "ready": "En ny version av Noor är klar.",
+    "refresh": "Uppdatera",
+    "dismiss": "Senare"
+  },
   "nav": {
     "home": "Hem",
     "blog": "Blogg",

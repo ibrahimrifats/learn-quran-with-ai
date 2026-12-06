@@ -10,6 +10,11 @@
     "home": "O‘qish ishlayveradi. AI bilan mashq uchun internet kerak.",
     "reader": "O‘qish ishlayveradi. “AI bilan o‘qish” va “Yodlash” uchun internet kerak."
   },
+  "update": {
+    "ready": "Noor ilovasining yangi versiyasi tayyor.",
+    "refresh": "Yangilash",
+    "dismiss": "Keyinroq"
+  },
   "nav": {
     "home": "Bosh sahifa",
     "blog": "Blog",

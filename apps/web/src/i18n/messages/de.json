@@ -10,6 +10,11 @@
     "home": "Lesen funktioniert weiterhin. Das Üben mit KI braucht Internet.",
     "reader": "Lesen funktioniert weiterhin. Mit KI lesen und Auswendiglernen brauchen Internet."
   },
+  "update": {
+    "ready": "Eine neue Version von Noor ist bereit.",
+    "refresh": "Aktualisieren",
+    "dismiss": "Später"
+  },
   "nav": {
     "home": "Startseite",
     "blog": "Blog",

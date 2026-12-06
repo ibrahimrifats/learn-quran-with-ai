@@ -8,13 +8,15 @@ import { SurahTitleBanner } from "./surah-title-banner";
 
 interface AyahListProps {
   surah: SurahDetail;
+  /** Rows drawn so far (use-progressive-ayat.ts); the rest of the surah follows. */
+  renderedCount: number;
   ayatWords: string[][];
   session: ReaderSession;
   onOpenTafseer: (ayahIndex: number) => void;
   className?: string;
 }
 
-export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
+export function AyahList({ surah, renderedCount, ayatWords, session, onOpenTafseer, className }: AyahListProps) {
   const isFlow = session.view === "flow";
 
   return (
@@ -29,7 +31,7 @@ export function AyahList({ surah, ayatWords, session, onOpenTafseer, className }
           isFlow && layoutClasses.reader.flowArabic,
         )}
       >
-        {surah.ayat.map((ayah, ayahIndex) => (
+        {surah.ayat.slice(0, renderedCount).map((ayah, ayahIndex) => (
           <AyahItem
             key={ayah.number}
             ayah={ayah}

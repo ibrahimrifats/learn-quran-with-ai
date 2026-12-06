@@ -10,6 +10,11 @@
     "home": "Lezen werkt nog steeds. Oefenen met AI heeft internet nodig.",
     "reader": "Lezen werkt nog steeds. Lezen met AI en Memoriseren hebben internet nodig."
   },
+  "update": {
+    "ready": "Er is een nieuwe versie van Noor klaar.",
+    "refresh": "Vernieuwen",
+    "dismiss": "Later"
+  },
   "nav": {
     "home": "Home",
     "blog": "Blog",

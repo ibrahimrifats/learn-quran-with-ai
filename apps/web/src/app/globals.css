@@ -592,10 +592,9 @@
   }
 }
 
-/* Side panels are only hideable from tablet width; on phones the panel is the mic bar. */
+/* The surah list is only hideable from tablet width. */
 @media (min-width: 641px) {
-  [data-reader-hide-sidebar] .reader-sidebar,
-  [data-reader-hide-panel] .reader-panel-hideable {
+  [data-reader-hide-sidebar] .reader-sidebar {
     display: none;
   }
 
@@ -603,12 +602,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-reader-hide-panel] .reader-grid-read {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Both sides hidden: one centred column at a comfortable line length. */
-  [data-reader-hide-sidebar][data-reader-hide-panel] .reader-focus-target {
+  /* Read mode with the surah list hidden: one centred column at a comfortable line length. */
+  [data-reader-hide-sidebar] .reader-focus-target {
     width: 100%;
     max-width: 860px;
     margin-inline: auto;

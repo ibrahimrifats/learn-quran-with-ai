@@ -10,6 +10,11 @@
     "home": "Okuma çalışmaya devam ediyor. Yapay zekâ pratiği için internet gerekir.",
     "reader": "Okuma çalışmaya devam ediyor. Yapay zekâ ile oku ve Ezberle için internet gerekir."
   },
+  "update": {
+    "ready": "Noor uygulamasının yeni sürümü hazır.",
+    "refresh": "Yenile",
+    "dismiss": "Sonra"
+  },
   "nav": {
     "home": "Ana sayfa",
     "blog": "Blog",

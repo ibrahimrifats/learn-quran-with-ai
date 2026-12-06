@@ -10,6 +10,11 @@
     "home": "Gumagana pa rin ang pagbabasa. Kailangan ng internet ang pagsasanay sa AI.",
     "reader": "Gumagana pa rin ang pagbabasa. Kailangan ng internet ang Basahin kasama ang AI at Isaulo."
   },
+  "update": {
+    "ready": "Handa na ang bagong bersyon ng Noor.",
+    "refresh": "I-refresh",
+    "dismiss": "Mamaya"
+  },
   "nav": {
     "home": "Home",
     "blog": "Blog",

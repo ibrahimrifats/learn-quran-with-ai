@@ -1,5 +1,6 @@
-import { ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Settings2 } from "lucide-react";
+import { BookOpenText, ChevronLeft, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings2 } from "lucide-react";
 
+import { useOpenInMushaf } from "@/components/mushaf/use-open-in-mushaf";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/config/site-navigation";
@@ -13,9 +14,6 @@ interface ReaderTopBarProps {
   onOpenSettings: () => void;
   isSurahListVisible: boolean;
   onToggleSurahList: () => void;
-  isPanelVisible: boolean;
-  /** Null in Read with AI / Memorize: the panel holds the mic, so it can't be hidden. */
-  onTogglePanel: (() => void) | null;
 }
 
 function SurahStepLink({ slug, label, children }: { slug: string | null; label: string; children: React.ReactNode }) {
@@ -39,8 +37,8 @@ function SurahStepLink({ slug, label, children }: { slug: string | null; label: 
 /**
  * Reader header (design): back on phones, the surah name with its Arabic
  * name and details, previous/next surah, and a settings button for text settings. On wide
- * screens the side navigation replaces Back, and two toggles show or hide
- * the surah list and the practice panel. Language and theme live in the
+ * screens the side navigation replaces Back, and a toggle shows or hides
+ * the surah list. Language and theme live in the
  * side navigation and the Settings tab.
  */
 export function ReaderTopBar({
@@ -50,10 +48,9 @@ export function ReaderTopBar({
   onOpenSettings,
   isSurahListVisible,
   onToggleSurahList,
-  isPanelVisible,
-  onTogglePanel,
 }: ReaderTopBarProps) {
   const text = useUiText();
+  const openInMushaf = useOpenInMushaf();
   const place = text.surahs.filters[surah.revelationPlace];
 
   return (
@@ -101,22 +98,15 @@ export function ReaderTopBar({
         </SurahStepLink>
       </div>
 
-      {onTogglePanel && (
-        <Button
-          variant="icon"
-          size="icon"
-          aria-pressed={isPanelVisible}
-          aria-label={isPanelVisible ? text.reader.hidePanel : text.reader.showPanel}
-          onClick={onTogglePanel}
-          className="max-tablet:hidden"
-        >
-          {isPanelVisible ? (
-            <PanelRightClose aria-hidden="true" className="size-[18px] rtl:-scale-x-100" strokeWidth={2} />
-          ) : (
-            <PanelRightOpen aria-hidden="true" className="size-[18px] rtl:-scale-x-100" strokeWidth={2} />
-          )}
-        </Button>
-      )}
+      <Button
+        variant="icon"
+        size="icon"
+        aria-label={text.mushaf.open}
+        title={text.mushaf.open}
+        onClick={() => void openInMushaf(surah.number)}
+      >
+        <BookOpenText aria-hidden="true" className="size-[18px]" strokeWidth={2} />
+      </Button>
 
       <Button variant="icon" size="icon" aria-label={text.reader.settings} onClick={onOpenSettings}>
         <Settings2 aria-hidden="true" className="size-[18px]" strokeWidth={2} />

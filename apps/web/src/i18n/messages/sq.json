@@ -10,6 +10,11 @@
     "home": "Leximi funksionon ende. Praktika me AI kërkon internet.",
     "reader": "Leximi funksionon ende. Lexo me AI dhe Mëso përmendësh kërkojnë internet."
   },
+  "update": {
+    "ready": "Një version i ri i Noor është gati.",
+    "refresh": "Rifresko",
+    "dismiss": "Më vonë"
+  },
   "nav": {
     "home": "Kreu",
     "blog": "Blogu",

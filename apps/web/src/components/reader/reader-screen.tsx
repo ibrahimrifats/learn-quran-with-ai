@@ -13,12 +13,14 @@ import { cn } from "@/lib/utils";
 import type { PronunciationEngine } from "@/types/pronunciation";
 import type { SurahDetail } from "@/types/quran";
 
-import { AyahAudioProvider } from "./audio/ayah-audio-context";
+import { AyahAudioProvider, useAyahAudio } from "./audio/ayah-audio-context";
 import { AyahList } from "./ayah-list";
+import { useActivityTracker } from "./hooks/use-activity-tracker";
 import { useReaderSession } from "./hooks/use-reader-session";
 import { useRecordingPlayback, type PlaybackTarget } from "./hooks/use-recording-playback";
 import { useTakeRecorder } from "./hooks/use-take-recorder";
 import { useLastReadTracker } from "./hooks/use-last-read-tracker";
+import { useProgressiveAyat } from "./hooks/use-progressive-ayat";
 import { useSurahTafseer } from "./hooks/use-surah-tafseer";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
 import { ReaderControls } from "./reader-controls";
@@ -141,7 +143,13 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
 
   const { setMode } = session;
 
-  useLastReadTracker(surah.number);
+  const renderedCount = useProgressiveAyat(surah.ayat.length);
+  useLastReadTracker(surah.number, renderedCount);
+
+  // Listening to a recitation or reciting counts as active even without touching the screen.
+  const ayahAudio = useAyahAudio();
+  const isListening = session.isListening;
+  useActivityTracker(surah.number, session.mode, () => isListening || ayahAudio.playback.get().status === "playing");
 
   // Phones: in Read with AI and Memorize the mic bar takes the tab bar's place (globals.css).
   const isPractising = session.mode !== "read";
@@ -173,11 +181,9 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
 
   const isChecking = session.mode !== "read";
 
-  // Read with AI and Memorize need the mic and report, so only plain reading
-  // lets the panel be hidden. Hiding itself is CSS (data-reader-* on <html>,
-  // see globals.css), so the server HTML is identical for every reader.
+  // The session report only means something with the mic (Read with AI,
+  // Memorize), so plain reading shows the ayat alone in one column.
   const isReading = session.mode === "read";
-  const isPanelVisible = settings.showSessionPanel || !isReading;
 
   // The statistics button appears with the mic bar: fetch its sheet's code
   // then, so the first tap slides the sheet in at once instead of waiting.
@@ -218,8 +224,6 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
             onOpenSettings={() => setIsSettingsOpen(true)}
             isSurahListVisible={settings.showSurahList}
             onToggleSurahList={() => update({ showSurahList: !settings.showSurahList })}
-            isPanelVisible={isPanelVisible}
-            onTogglePanel={isReading ? () => update({ showSessionPanel: !settings.showSessionPanel }) : null}
           />
 
           <ReaderControls
@@ -233,22 +237,19 @@ function ReaderLayout({ surah, otherTafseerLanguages, previousSlug, nextSlug, su
           <div
             className={cn(
               "grid items-start gap-x-6 gap-y-4 pb-12",
-              layoutClasses.reader.layout,
-              isReading && "reader-grid-read",
+              isReading ? "grid-cols-1" : layoutClasses.reader.layout,
             )}
           >
             <AyahList
               surah={displaySurah}
+              renderedCount={renderedCount}
               ayatWords={ayatWords}
               session={session}
               onOpenTafseer={setTafseerAyahIndex}
-              className={cn(layoutClasses.reader.ayahColumn, isReading && "reader-focus-target")}
+              className={isReading ? "reader-focus-target" : layoutClasses.reader.ayahColumn}
             />
 
-            <SessionReport
-              {...reportProps}
-              className={cn(layoutClasses.reader.reportColumn, isReading && "reader-panel-hideable")}
-            />
+            {!isReading && <SessionReport {...reportProps} className={layoutClasses.reader.reportColumn} />}
           </div>
 
           {/* Floating voice bar, only where the mic is used (Read with AI, Memorize).

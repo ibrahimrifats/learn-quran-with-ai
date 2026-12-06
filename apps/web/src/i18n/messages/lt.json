@@ -10,6 +10,11 @@
     "home": "Skaityti vis tiek galima. Praktikai su AI reikia interneto.",
     "reader": "Skaityti vis tiek galima. Režimams „Skaityti su AI“ ir „Mintinai“ reikia interneto."
   },
+  "update": {
+    "ready": "Nauja Noor versija paruošta.",
+    "refresh": "Atnaujinti",
+    "dismiss": "Vėliau"
+  },
   "nav": {
     "home": "Pradžia",
     "blog": "Tinklaraštis",

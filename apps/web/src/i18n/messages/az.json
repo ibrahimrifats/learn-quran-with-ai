@@ -10,6 +10,11 @@
     "home": "Oxumaq yenə də mümkündür. Süni intellektlə məşq üçün internet lazımdır.",
     "reader": "Oxumaq yenə də mümkündür. Süni intellektlə oxu və Əzbərlə rejimləri üçün internet lazımdır."
   },
+  "update": {
+    "ready": "Noor tətbiqinin yeni versiyası hazırdır.",
+    "refresh": "Yenilə",
+    "dismiss": "Sonra"
+  },
   "nav": {
     "home": "Ana səhifə",
     "blog": "Bloq",

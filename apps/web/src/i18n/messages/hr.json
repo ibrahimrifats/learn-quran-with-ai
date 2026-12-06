@@ -10,6 +10,11 @@
     "home": "Čitanje i dalje radi. Za vježbu uz AI potreban je internet.",
     "reader": "Čitanje i dalje radi. Za Čitanje uz AI i Učenje napamet potreban je internet."
   },
+  "update": {
+    "ready": "Nova verzija aplikacije Noor je spremna.",
+    "refresh": "Osvježi",
+    "dismiss": "Kasnije"
+  },
   "nav": {
     "home": "Početna",
     "blog": "Blog",

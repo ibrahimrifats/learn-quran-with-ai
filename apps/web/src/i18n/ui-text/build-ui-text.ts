@@ -47,6 +47,14 @@ export function buildUiText(messages: Messages, locale: string) {
       count: (count: number) => format(m.saved.count, { count }),
     },
 
+    dashboard: {
+      ...m.dashboard,
+      goalOf: (goal: string) => format(m.dashboard.goalOf, { goal }),
+      goalLabel: (done: string, goal: string) => format(m.dashboard.goalLabel, { done, goal }),
+      days: (count: number) => plural(m.dashboard.days, count),
+      calendarSummary: (count: number, weeks: number) => formatPlural(locale, m.dashboard.calendarSummary, count, { weeks }),
+    },
+
     search: {
       ...m.search,
       removeRecent: (query: string) => format(m.search.removeRecent, { query }),
@@ -68,6 +76,14 @@ export function buildUiText(messages: Messages, locale: string) {
       found: (count: number) => plural(m.surahs.found, count),
       showing: (shown: number, total: number) => format(m.surahs.showing, { shown, total }),
       showMore: (count: number) => plural(m.surahs.showMore, count),
+    },
+
+    mushaf: {
+      ...m.mushaf,
+      pageOf: (page: number, total: number) => format(m.mushaf.pageOf, { page, total }),
+      juz: (juz: number) => format(m.mushaf.juz, { juz }),
+      source: (source: string) => format(m.mushaf.source, { source }),
+      title: (mushaf: string, page: number) => format(m.mushaf.title, { mushaf, page }),
     },
 
     footer: {

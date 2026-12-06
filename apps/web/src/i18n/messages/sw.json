@@ -10,6 +10,11 @@
     "home": "Bado unaweza kusoma. Mazoezi na AI yanahitaji intaneti.",
     "reader": "Bado unaweza kusoma. Soma na AI na Hifadhi zinahitaji intaneti."
   },
+  "update": {
+    "ready": "Toleo jipya la Noor liko tayari.",
+    "refresh": "Onyesha upya",
+    "dismiss": "Baadaye"
+  },
   "nav": {
     "home": "Mwanzo",
     "blog": "Blogu",

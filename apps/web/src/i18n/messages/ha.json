@@ -10,6 +10,11 @@
     "home": "Karatu yana aiki har yanzu. Aiki da AI yana buƙatar intanet.",
     "reader": "Karatu yana aiki har yanzu. Karatu da AI da Haddacewa suna buƙatar intanet."
   },
+  "update": {
+    "ready": "Sabon sigar Noor ya shirya.",
+    "refresh": "Sabunta",
+    "dismiss": "Daga baya"
+  },
   "nav": {
     "home": "Gida",
     "blog": "Bulogi",

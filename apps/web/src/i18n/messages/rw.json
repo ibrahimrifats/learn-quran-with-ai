@@ -10,6 +10,11 @@
     "home": "Gusoma birakora. Kwimenyereza ukoresheje AI bisaba interineti.",
     "reader": "Gusoma birakora. Gusoma ukoresheje AI no Gufata mu mutwe bisaba interineti."
   },
+  "update": {
+    "ready": "Verisiyo nshya ya Noor irateguye.",
+    "refresh": "Vugurura",
+    "dismiss": "Nyuma"
+  },
   "nav": {
     "home": "Ahabanza",
     "blog": "Blogu",

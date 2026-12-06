@@ -10,6 +10,11 @@
     "home": "Vẫn có thể đọc. Luyện tập với AI cần có internet.",
     "reader": "Vẫn có thể đọc. Đọc cùng AI và Học thuộc cần có internet."
   },
+  "update": {
+    "ready": "Phiên bản mới của Noor đã sẵn sàng.",
+    "refresh": "Làm mới",
+    "dismiss": "Để sau"
+  },
   "nav": {
     "home": "Trang chủ",
     "blog": "Blog",

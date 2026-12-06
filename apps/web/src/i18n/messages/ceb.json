@@ -10,6 +10,11 @@
     "home": "Mahimo gihapon ang pagbasa. Ang praktis sa AI nagkinahanglan og internet.",
     "reader": "Mahimo gihapon ang pagbasa. Ang Basa uban sa AI ug Sag-ulo nagkinahanglan og internet."
   },
+  "update": {
+    "ready": "Andam na ang bag-ong bersyon sa Noor.",
+    "refresh": "I-refresh",
+    "dismiss": "Unya"
+  },
   "nav": {
     "home": "Home",
     "blog": "Blog",

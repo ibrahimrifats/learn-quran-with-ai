@@ -10,6 +10,11 @@
     "home": "Reading still works. AI practice needs internet.",
     "reader": "Reading still works. Read with AI and Memorize need internet."
   },
+  "update": {
+    "ready": "A new version of Noor is ready.",
+    "refresh": "Refresh",
+    "dismiss": "Later"
+  },
   "nav": {
     "home": "Home",
     "blog": "Blog",
@@ -45,7 +50,7 @@
       "vocabulary": { "title": "Quran vocabulary", "body": "The most frequent words, one by one" },
       "grammar": { "title": "Grammar", "body": "How the words of an ayah fit together" }
     },
-    "practiceHint": "Until then, practise any surah with the AI."
+    "arabicCourse": "Upcoming Arabic course"
   },
   "practice": {
     "subtitle": "Recite and let the AI follow along, on your device.",
@@ -63,6 +68,42 @@
     "emptyBody": "Tap the bookmark on any ayah to save it.",
     "remove": "Remove {ref}",
     "count": "{count} saved"
+  },
+  "dashboard": {
+    "title": "My dashboard",
+    "subtitle": "Your reading on this device. Nothing here is sent to us.",
+    "today": "Today",
+    "goalOf": "of {goal}",
+    "goalReached": "Daily goal reached",
+    "goalLabel": "{done} of today's {goal} goal",
+    "ayatRead": "Ayat read",
+    "practice": "Practice",
+    "currentStreak": "Current streak",
+    "longestStreak": "Longest streak",
+    "days": { "one": "{count} day", "other": "{count} days" },
+    "thisWeek": "This week",
+    "thisMonth": "This month",
+    "allTime": "All time",
+    "weekChartLabel": "Reading time on each of the last 7 days",
+    "calendarTitle": "Activity calendar",
+    "calendarSummary": {
+      "one": "{count} active day in the last {weeks} weeks",
+      "other": "{count} active days in the last {weeks} weeks"
+    },
+    "less": "Less",
+    "more": "More",
+    "recentTitle": "Recent activity",
+    "emptyTitle": "No reading yet",
+    "emptyBody": "Open any surah and start reading. Your time and streak appear here.",
+    "startReading": "Choose a surah",
+    "settingsTitle": "Dashboard settings",
+    "dailyGoal": "Daily goal",
+    "clearHistory": "Clear activity history",
+    "clearTitle": "Clear activity history?",
+    "clearBody": "Your reading time, streaks and recent activity on this device will be deleted. This can't be undone.",
+    "clearConfirm": "Clear history",
+    "cancel": "Cancel",
+    "howCounted": "Time counts only while you are reading or practising a surah, not while the page sits idle. It is stored in this browser only."
   },
   "settingsPage": {
     "general": "General",
@@ -459,6 +500,7 @@
     "accountLabel": "Account menu, {name}",
     "signedInAs": "Signed in as {email}",
     "dashboard": "Dashboard",
+    "myDashboard": "My dashboard",
     "signOut": "Log out"
   },
   "profile": {
@@ -541,6 +583,26 @@
     "reset": "Reset to defaults",
     "translationSource": "Translations from QuranEnc.com"
   },
+  "mushaf": {
+    "type": "Mushaf",
+    "typeHint": "The printed mushaf \"Open in mushaf\" shows, page by page.",
+    "names": {
+      "madani": "Madani (15 lines)",
+      "indopak": "IndoPak (15 lines)"
+    },
+    "languageDefault": "Default for this language",
+    "open": "Open in mushaf",
+    "pageOf": "Page {page} of {total}",
+    "juz": "Juz {juz}",
+    "next": "Next page",
+    "previous": "Previous page",
+    "readWithTranslation": "Read with translation",
+    "close": "Close",
+    "loadFailed": "This page could not load.",
+    "retry": "Try again",
+    "source": "Source: {source}",
+    "title": "{mushaf} mushaf · page {page}"
+  },
   "sidebar": {
     "label": "All surahs"
   },
@@ -603,7 +665,7 @@
         "heading": "Without an account",
         "paragraphs": [
           "We don't ask for personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
-          "The ayat you bookmark, your recent searches and the last ayah you read (for Continue reading) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
+          "The ayat you bookmark, your recent searches, the last ayah you read (for Continue reading) and your reading activity for My dashboard (minutes read each day, ayat read, streaks, your daily goal and the surahs you recently opened) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings."
         ]
       },
       {

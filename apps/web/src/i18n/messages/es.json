@@ -10,6 +10,11 @@
     "home": "Puedes seguir leyendo. La práctica con IA necesita internet.",
     "reader": "Puedes seguir leyendo. Leer con IA y Memorizar necesitan internet."
   },
+  "update": {
+    "ready": "Hay una nueva versión de Noor lista.",
+    "refresh": "Actualizar",
+    "dismiss": "Más tarde"
+  },
   "nav": {
     "home": "Inicio",
     "blog": "Blog",

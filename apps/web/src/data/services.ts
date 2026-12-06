@@ -1,5 +1,6 @@
 import "server-only";
 
+import { readMushafJson } from "@/lib/quran-data/mushaf-source";
 import { getSurahIndex } from "@/lib/quran-data/surah-index";
 import { loadSurahTafseer, loadTafseerLanguages } from "@/lib/quran-data/tafseer-source";
 import { getAdminSupabase } from "@/lib/supabase/admin";
@@ -16,9 +17,11 @@ import { SupabaseAdminReader } from "./adapters/supabase-admin-reader";
 import { QuranScriptureReader } from "./adapters/quran-scripture-reader";
 import { QuranSurahCatalog } from "./adapters/quran-surah-catalog";
 import { StaticLanguageCatalog } from "./adapters/static-catalogs";
+import { StaticMushafReader } from "./adapters/static-mushaf-reader";
 import { NoTafseerReader, SourcedTafseerReader } from "./adapters/tafseer-readers";
 import { MOCK_LANGUAGES } from "./mock/languages";
 import type { AdminStatsReader } from "./ports/admin-ports";
+import type { MushafReader } from "./ports/mushaf-ports";
 import type { LanguageCatalog, ScriptureReader, SurahCatalog, TafseerReader, TranslationSource } from "./ports/quran-ports";
 
 /**
@@ -36,6 +39,8 @@ export interface Services {
   scripture: ScriptureReader;
   tafseer: TafseerReader;
   translations: TranslationSource;
+  /** Printed mushaf pages (Madani, IndoPak) from static files. */
+  mushaf: MushafReader;
   /** Null without a secret key. Only use after requireAdmin(). */
   admin: AdminStatsReader | null;
   // Planned: wordByWord: WordByWordReader; dictionary: Dictionary; verbs: VerbConjugator;
@@ -60,6 +65,7 @@ function createServices(): Services {
     // Tafseer from the database; none until rows are added ("coming soon").
     tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer, loadTafseerLanguages) : new NoTafseerReader(),
     translations,
+    mushaf: new StaticMushafReader(readMushafJson),
     admin: createAdminReader(),
   };
 }

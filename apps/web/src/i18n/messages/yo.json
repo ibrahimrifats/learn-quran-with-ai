@@ -10,6 +10,11 @@
     "home": "Kíkà ṣì ń ṣiṣẹ́. Àdánwò pẹ̀lú AI nílò íntánẹ́ẹ̀tì.",
     "reader": "Kíkà ṣì ń ṣiṣẹ́. Ka pẹ̀lú AI àti Há sórí nílò íntánẹ́ẹ̀tì."
   },
+  "update": {
+    "ready": "Ẹ̀dà tuntun ti Noor ti ṣetán.",
+    "refresh": "Sọ di tuntun",
+    "dismiss": "Nígbà míì"
+  },
   "nav": {
     "home": "Ilé",
     "blog": "Búlọ́ọ̀gì",

@@ -4,7 +4,7 @@ import { locale as getLocale } from "next/root-params";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/layout/page-header";
-import { ListGroup, ListItemRow, ListLinkRow } from "@/components/ui/list-group";
+import { ListGroup, ListItemRow } from "@/components/ui/list-group";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { getServerUiText } from "@/i18n/ui-text/server";
@@ -50,8 +50,14 @@ export default async function LearnPage() {
           })}
         </ListGroup>
 
+        {/* Not a link until the course exists: shown greyed out, like the lessons above. */}
         <ListGroup>
-          <ListLinkRow href={routes.practice} label={text.learn.practiceHint} />
+          <ListItemRow className="opacity-70">
+            <span className="min-w-0 flex-1 text-[16px]">{text.learn.arabicCourse}</span>
+            <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted">
+              {text.learn.comingSoon}
+            </span>
+          </ListItemRow>
         </ListGroup>
       </main>
     </AppShell>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { BarChart3, LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
@@ -97,6 +97,14 @@ export function AuthButton({ className }: { className?: string }) {
           <p className="truncate text-[15px] font-semibold">{name}</p>
           {user.email && <p className="truncate text-sm text-muted">{text.auth.signedInAs(user.email)}</p>}
         </div>
+
+        <LocaleLink
+          href={routes.dashboard}
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[15px] text-text no-underline hover:bg-surface-2"
+        >
+          <BarChart3 aria-hidden="true" className="size-4" />
+          {text.auth.myDashboard}
+        </LocaleLink>
 
         {isAdmin && (
           // English-only operator page outside the locale routes, so a plain link.

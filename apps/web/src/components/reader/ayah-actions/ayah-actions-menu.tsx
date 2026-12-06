@@ -3,6 +3,7 @@
 import { Bookmark, Check, ChevronDown, EllipsisVertical, Mail, Share2, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 
+import { useOpenInMushaf } from "@/components/mushaf/use-open-in-mushaf";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
@@ -40,6 +41,7 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
   const text = useUiText();
   const locale = useCurrentLocale();
   const isSaved = useIsAyahSaved(surahNumber, ayah.number);
+  const openInMushaf = useOpenInMushaf();
   const [isOpen, setIsOpen] = useState(false);
   // Share links are built once, at click time (they need window.location).
   const [shareLinks, setShareLinks] = useState<ShareLink[] | null>(null);
@@ -55,6 +57,7 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
     surahName,
     url: new URL(withLocale(locale, routes.ayah(surahSlug, ayah.number)), window.location.origin).toString(),
     openTafseer: onOpenTafseer,
+    openMushaf: () => void openInMushaf(surahNumber, ayah.number),
   });
 
   const close = () => {
