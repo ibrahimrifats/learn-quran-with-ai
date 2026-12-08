@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  title: Noor public API
+  version: "1"
+  summary: Read-only route handlers the web and the native apps share.
+  description: |
+    The route handlers in apps/web/src/app/api that the iOS and Android apps call.
+    Static Quran files (text, translations, words, timings) are not here: see
+    docs/api/mobile-contract.md and data/schemas. All responses are the same for
+    every visitor, so they are cached by browsers, the CDN and the apps.
+  license:
+    name: PolyForm Noncommercial 1.0.0
+    url: https://polyformproject.org/licenses/noncommercial/1.0.0/
+servers:
+  - url: https://learnquranwithai.org
+    description: Production
+  - url: http://localhost:3000
+    description: Local web app (make dev); debug builds only
+
+paths:
+  /api/tafseer/{lang}/{slug}:
+    get:
+      operationId: getSurahTafseer
+      summary: A whole surah's tafseer, as ranges of ayat
+      parameters:
+        - $ref: "#/components/parameters/Lang"
+        - $ref: "#/components/parameters/Slug"
+      responses:
+        "200":
+          description: One entry per run of consecutive ayat that share the same commentary. Empty when there is no tafseer yet ("coming soon").
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/DayCache"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TafseerRange"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /api/tafseer/{lang}/{slug}/{ayah}:
+    get:
+      operationId: getAyahTafseer
+      summary: One ayah's tafseer in exactly this language
+      parameters:
+        - $ref: "#/components/parameters/Lang"
+        - $ref: "#/components/parameters/Slug"
+        - name: ayah
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1, maximum: 286 }
+      responses:
+        "200":
+          description: The commentary that covers this ayah.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/DayCache"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tafseer"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          description: No tafseer for this ayah in this language yet. Cached for 5 minutes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/offline/{locale}:
+    get:
+      operationId: getOfflineIndex
+      summary: What the offline downloader needs to plan, in one request
+      parameters:
+        - name: locale
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/LanguageCode"
+      responses:
+        "200":
+          description: The 114 surahs and the size of this language's tafseer download.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/DayCache"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfflineIndex"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+components:
+  parameters:
+    Lang:
+      name: lang
+      in: path
+      required: true
+      description: An interface language code from apps/web/src/config/languages.ts.
+      schema:
+        $ref: "#/components/schemas/LanguageCode"
+    Slug:
+      name: slug
+      in: path
+      required: true
+      description: The surah slug from surahs.json, e.g. "al-ikhlas".
+      schema: { type: string, pattern: "^[a-z0-9-]{1,40}$" }
+
+  headers:
+    DayCache:
+      description: "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800"
+      schema: { type: string }
+
+  responses:
+    BadRequest:
+      description: Unknown language or malformed slug.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+  schemas:
+    LanguageCode:
+      type: string
+      pattern: "^[a-z]{2,3}$"
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+
+    TafseerBody:
+      type: object
+      required: [languageCode, sourceName, sourceDescription, paragraphs]
+      properties:
+        languageCode: { $ref: "#/components/schemas/LanguageCode" }
+        sourceName: { type: string, description: Credit line; always shown. }
+        sourceDescription:
+          type: [string, "null"]
+          description: Who wrote it and what kind of tafseer it is.
+        paragraphs:
+          type: array
+          items: { type: string, description: Plain text. Never render as HTML. }
+
+    Tafseer:
+      allOf:
+        - $ref: "#/components/schemas/TafseerBody"
+        - type: object
+          required: [ayahNumber]
+          properties:
+            ayahNumber: { type: integer, minimum: 1 }
+
+    TafseerRange:
+      allOf:
+        - $ref: "#/components/schemas/TafseerBody"
+        - type: object
+          required: [ayahFrom, ayahTo]
+          properties:
+            ayahFrom: { type: integer, minimum: 1 }
+            ayahTo: { type: integer, minimum: 1, description: Inclusive. }
+
+    OfflineIndex:
+      type: object
+      required: [surahs, tafseer]
+      properties:
+        surahs:
+          type: array
+          items:
+            type: object
+            required: [number, slug, ayahCount, name]
+            properties:
+              number: { type: integer, minimum: 1, maximum: 114 }
+              slug: { type: string }
+              ayahCount: { type: integer }
+              name: { type: string, description: Transliterated name. }
+        tafseer:
+          description: Null when this language has no tafseer to download.
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [bytes, languageCode]
+              properties:
+                bytes: { type: integer, minimum: 0 }
+                languageCode: { $ref: "#/components/schemas/LanguageCode" }

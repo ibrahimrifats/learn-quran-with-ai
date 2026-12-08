@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnquranwithai.org/schemas/app-config.schema.json",
+  "title": "Native app remote configuration",
+  "description": "File: apps/web/public/quran/app-config.json, served at https://learnquranwithai.org/quran/app-config.json (cached up to a day). The iOS and Android apps read it at launch, keep the last good copy, and ship a bundled default, so a bad or missing file never stops reading. Contract: docs/api/mobile-contract.md. Checked by apps/web/scripts/mobile-contract.test.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "data", "api", "audio", "minAppVersion", "features"],
+  "properties": {
+    "contractVersion": {
+      "const": 1,
+      "description": "Bumped only for a breaking change; a v2 file is served at a new path so v1 apps keep working."
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseUrls"],
+      "properties": {
+        "baseUrls": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Where static Quran JSON lives, tried in order (e.g. {base}/arabic/1.json). \"{supabaseStorage}\" means {SUPABASE_URL}/storage/v1/object/public/quran from the app's build config: the complete copy of every file.",
+          "items": { "type": "string", "pattern": "^(\\{supabaseStorage\\}|https://[^ ]*[^/])$" }
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseUrl"],
+      "properties": {
+        "baseUrl": { "type": "string", "pattern": "^https://[^ ]*[^/]$", "description": "Origin of the route handlers in docs/api/openapi.yaml." }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reciter", "sources", "startTimeoutMs"],
+      "properties": {
+        "reciter": { "type": "string", "description": "Matches audio-sizes.json \"reciter\"." },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Per-ayah MP3 folders, tried in order: {source}/{SSS}{AAA}.mp3. The first is EveryAyah; later ones are our own backup copy.",
+          "items": { "type": "string", "pattern": "^https://[^ ]*[^/]$" }
+        },
+        "startTimeoutMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000,
+          "description": "Move to the next source when playback has not started by then (only while a next source exists)."
+        }
+      }
+    },
+    "minAppVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ios", "android"],
+      "description": "Below this version the app asks the reader to update; reading still works offline.",
+      "properties": {
+        "ios": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "android": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "description": "Remote switches. A feature missing here counts as on, so an older file never hides a newer feature.",
+      "additionalProperties": { "type": "boolean" }
+    }
+  }
+}

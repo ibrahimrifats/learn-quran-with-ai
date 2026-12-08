@@ -122,6 +122,16 @@ The `WordAssistant` port hides the model. The first adapter can call an API
 from a Route Handler. Later it can call the FastAPI service from the
 roadmap. The UI doesn't change either way.
 
+## Native apps (iOS and Android)
+
+The apps live in their own repos (`noor-quran-iOS-app`, `noor-quran-android-app`).
+They read the same static files, routes and tables as the web, through one
+contract this repo owns: `docs/api/mobile-contract.md`, `docs/api/openapi.yaml`
+and the fixtures in `data/contract/fixtures/` (ADR 0008). If a change touches
+a file listed there, update the contract in the same pull request and run
+`pnpm data:mobile-contract`. If it changes UI text the apps show, run
+`pnpm data:mobile-strings`.
+
 ## Built for millions of readers
 
 The aim is the same as large feeds like Instagram or Pinterest: **most requests should never reach application code.** Each layer answers what it can, and only misses go one layer deeper.

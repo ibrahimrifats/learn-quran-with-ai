@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnquranwithai.org/schemas/surah-index.schema.json",
+  "title": "The 114 surahs",
+  "description": "File: apps/web/public/quran/surahs.json, written by `pnpm data:mobile-contract` from the site's surah list (src/data/mock/surah-list.ts). Translated names come separately from surah-names/{lang}.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "surahs"],
+  "properties": {
+    "version": { "const": 1 },
+    "surahs": {
+      "type": "array",
+      "minItems": 114,
+      "maxItems": 114,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "slug", "nameTransliterated", "nameTranslated", "nameArabic", "ayahCount", "juz", "revelationPlace"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1, "maximum": 114 },
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$", "description": "Used in /api/tafseer/{lang}/{slug} and web URLs." },
+          "nameTransliterated": { "type": "string" },
+          "nameTranslated": { "type": "string", "description": "English meaning." },
+          "nameArabic": { "type": "string" },
+          "ayahCount": { "type": "integer", "minimum": 3, "maximum": 286 },
+          "juz": { "type": "integer", "minimum": 1, "maximum": 30, "description": "The juz the surah starts in." },
+          "revelationPlace": { "enum": ["meccan", "medinan"] }
+        }
+      }
+    }
+  }
+}
