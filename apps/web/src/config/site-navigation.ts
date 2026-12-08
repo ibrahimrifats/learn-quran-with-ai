@@ -31,16 +31,32 @@ export const routes = {
   surah: (slug: string) => `/surah/${slug}`,
   surahWithAi: (slug: string) => `/surah/${slug}?mode=ai`,
   surahMemorize: (slug: string) => `/surah/${slug}?mode=memorize`,
+  /** Opens the reader and starts recitation playback at the given ayah (read in the browser, so the page stays static). */
+  surahListen: (slug: string, ayah: number) => `/surah/${slug}?listen=${ayah}#ayah-${ayah}`,
   ayah: (slug: string, ayahNumber: number) => `/surah/${slug}/${ayahNumber}`,
+  ramadan: "/ramadan",
+  verseCards: "/verse-cards",
+  /** The card editor with this ayah already chosen (read in the browser, so the page stays static). */
+  verseCard: (surah: number, ayah: number) => `/verse-cards?ref=${surah}:${ayah}`,
 } as const;
 
-/** The app's main sections: the phone tab bar and the tablet/desktop sidebar (design). */
-export const APP_TABS = ["home", "learn", "saved", "settings"] as const;
+/** The app's main sections, in the tablet/desktop sidebar and header (design). */
+export const APP_TABS = ["home", "learn", "dashboard", "saved", "settings"] as const;
 export type AppTab = (typeof APP_TABS)[number];
+
+/**
+ * The phone tab bar has room for four: Saved lives inside Dashboard there
+ * (maintainer, 2026-12-08), and the Dashboard tab stays lit on the Saved page.
+ */
+export const PHONE_TABS = ["home", "learn", "dashboard", "settings"] as const satisfies readonly AppTab[];
+
+/** The phone tab that represents a section, e.g. Saved → Dashboard. */
+export const phoneTabFor = (tab: AppTab | null): AppTab | null => (tab === "saved" ? "dashboard" : tab);
 
 export const TAB_HREFS: Record<AppTab, string> = {
   home: routes.home,
   learn: routes.learn,
+  dashboard: routes.dashboard,
   saved: routes.saved,
   settings: routes.settings,
 };

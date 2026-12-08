@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Download, GraduationCap, House, SlidersHorizontal, UserRound, type LucideIcon } from "lucide-react";
+import { Bookmark, Download, GraduationCap, House, LayoutDashboard, SlidersHorizontal, UserRound, type LucideIcon } from "lucide-react";
 
 import { AuthButton } from "@/components/auth/auth-button";
 import { useAuthUser } from "@/components/auth/use-auth-user";
@@ -9,7 +9,7 @@ import { NoorLogo } from "@/components/brand/noor-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_TABS, TAB_HREFS, type AppTab } from "@/config/site-navigation";
+import { APP_TABS, PHONE_TABS, phoneTabFor, TAB_HREFS, type AppTab } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,7 @@ import { InstallAppPopover } from "./install-app-popover";
 const TAB_ICONS: Record<AppTab, LucideIcon> = {
   home: House,
   learn: GraduationCap,
+  dashboard: LayoutDashboard,
   saved: Bookmark,
   settings: SlidersHorizontal,
 };
@@ -32,6 +33,7 @@ interface NavProps {
  * Phones: the bottom tab bar (design, 390 px). Hidden while a recitation take runs.
  * The last tab is "Profile" here: the same page as Settings, opening with the
  * account, so it shows the signed-in photo (from the shared session store, no extra request).
+ * Four tabs only: Saved is reached from Dashboard on phones (PHONE_TABS).
  */
 export function TabBar({ current, className }: NavProps) {
   const text = useUiText();
@@ -45,9 +47,9 @@ export function TabBar({ current, className }: NavProps) {
         className,
       )}
     >
-      {APP_TABS.map((tab) => {
+      {PHONE_TABS.map((tab) => {
         const Icon = TAB_ICONS[tab];
-        const isCurrent = tab === current;
+        const isCurrent = tab === phoneTabFor(current);
 
         return (
           <LocaleLink

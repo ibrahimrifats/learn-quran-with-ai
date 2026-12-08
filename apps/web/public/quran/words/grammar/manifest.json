@@ -1,0 +1,23 @@
+{
+ "source": {
+  "name": "Quranic Universal Library (QUL) · Tarteel",
+  "url": "https://qul.tarteel.ai/resources/morphology",
+  "licence": "Not yet confirmed (as shown on QUL)",
+  "approvedBy": "maintainer, 2026-12-08",
+  "files": [
+   {
+    "name": "word-root.db.zip",
+    "sha256": "a85c325c669fdf3295f8c150f9fbe780391ec9fc3c29b2c8b37b93083038db69"
+   },
+   {
+    "name": "word-lemma.db.zip",
+    "sha256": "8fd431f0b765d9a66e8ad584edbfc19bb2c62091bb1809a97666e47648f4a356"
+   },
+   {
+    "name": "word-stem.db.zip",
+    "sha256": "57992661ebd776d2400fb129562ab931a7ea2211a8cd5b757d72e59556924784"
+   }
+  ],
+  "builtAt": "2026-12-08"
+ }
+}

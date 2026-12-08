@@ -20,6 +20,15 @@ No keys are needed to run it. Without Supabase, data comes from the files in
 `apps/web/public/quran`, and sign-in shows "not set up". To connect your own
 Supabase project, see `apps/web/supabase/README.md`.
 
+> **Local translations:** only `english_saheeh` is committed in
+> `apps/web/public/quran/translations/` (the other 76 translations are
+> git-ignored and served from the CDN in production). When switching to another
+> language locally without extra files, surahs fall back to English. To load
+> other translations locally, either run
+> `cd apps/web && pnpm data:translations <csv-folder>` or set
+> `NEXT_PUBLIC_QURAN_DATA_BASE_URL` in `apps/web/.env.local` to your Quran data
+> CDN. Do not commit generated translation files.
+
 ## How work flows
 
 ```

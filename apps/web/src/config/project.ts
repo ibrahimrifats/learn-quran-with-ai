@@ -5,4 +5,4 @@ export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 export const CONTACT_EMAIL = "hello@learnquranwithai.org";
 
 /** Shown on the privacy policy; update it whenever the policy text changes. */
-export const PRIVACY_POLICY_UPDATED = "2026-12-06";
+export const PRIVACY_POLICY_UPDATED = "2026-12-08";

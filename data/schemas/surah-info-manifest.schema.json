@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnquranwithai.org/schemas/surah-info-manifest.schema.json",
+  "title": "Surah introductions: manifest",
+  "description": "File: apps/web/public/quran/surah-info/manifest.json. Lists every language and the surahs it covers. English should cover all 114: it is the fallback for every other language. Without this file the Tadabbur sheet shows \"coming soon\".",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider", "languages"],
+  "properties": {
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "description": "Who prepared these files, e.g. \"Noor team, from the printed edition\"." },
+        "url": { "type": "string", "format": "uri" },
+        "license": { "type": "string", "description": "Permission to publish, e.g. \"Permission from the publisher, 2026-12-10\" or a licence name." },
+        "retrievedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["languageCode", "author", "source", "surahs"],
+        "properties": {
+          "languageCode": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+          "author": { "type": "string", "description": "e.g. \"Sayyid Abul Ala Maududi\"" },
+          "translator": { "type": "string", "description": "For a translated edition." },
+          "source": { "type": "string", "description": "The work, e.g. \"Tafhim al-Qur'an\"." },
+          "surahs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "integer", "minimum": 1, "maximum": 114 },
+            "description": "Surahs this language has a file for; the others fall back to English."
+          }
+        }
+      }
+    }
+  }
+}

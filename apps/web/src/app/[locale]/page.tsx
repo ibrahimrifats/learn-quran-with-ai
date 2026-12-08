@@ -3,6 +3,7 @@ import { locale as getLocale } from "next/root-params";
 
 import { SurahBrowser } from "@/components/home/surah-browser/surah-browser";
 import { HeroSection, SURAH_LIST_ANCHOR_ID } from "@/components/home/hero-section";
+import { RamadanHomeCard } from "@/components/ramadan/ramadan-home-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -54,6 +55,7 @@ export default async function HomePage() {
       </div>
 
       <main id={SURAH_LIST_ANCHOR_ID} className={cn(layoutClasses.listPage, "flex scroll-mt-4 flex-col gap-4 pt-2 pb-10")}>
+        <RamadanHomeCard />
         <SurahBrowser surahs={surahs} defaultTranslationId={defaultTranslationId} />
       </main>
     </AppShell>

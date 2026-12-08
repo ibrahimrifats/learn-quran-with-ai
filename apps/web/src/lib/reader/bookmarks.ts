@@ -6,6 +6,26 @@ export interface Bookmark {
   ayah: number;
   /** Epoch ms, newest first in the list. */
   savedAt: number;
+  /** A named set, e.g. "ramadan-1448" for Ramadan Saved Verses; none for plain bookmarks. */
+  collection?: string;
+  /** The reader's own note, plain text. */
+  note?: string;
+  tags?: string[];
+}
+
+const MAX_NOTE = 2000;
+const MAX_TAGS = 12;
+
+/** Keeps only well-formed optional fields, so a hand-edited value can't break the list. */
+function cleanExtras(item: Bookmark): Bookmark {
+  const clean: Bookmark = { surah: item.surah, ayah: item.ayah, savedAt: item.savedAt };
+  if (typeof item.collection === "string" && item.collection.length <= 40) clean.collection = item.collection;
+  if (typeof item.note === "string" && item.note) clean.note = item.note.slice(0, MAX_NOTE);
+  if (Array.isArray(item.tags)) {
+    const tags = item.tags.filter((tag): tag is string => typeof tag === "string" && tag.length > 0 && tag.length <= 30);
+    if (tags.length) clean.tags = [...new Set(tags)].slice(0, MAX_TAGS);
+  }
+  return clean;
 }
 
 export interface BookmarkData {
@@ -35,7 +55,7 @@ export function parseBookmarks(raw: unknown): BookmarkData | null {
       typeof (item as Bookmark).savedAt === "number",
   );
 
-  return { v: 1, items: items.slice(0, MAX_BOOKMARKS) };
+  return { v: 1, items: items.slice(0, MAX_BOOKMARKS).map(cleanExtras) };
 }
 
 export const bookmarkKey = (surah: number, ayah: number) => `${surah}:${ayah}`;
@@ -51,5 +71,28 @@ export function toggleBookmark(data: BookmarkData, surah: number, ayah: number, 
   }
   return { v: 1, items: [{ surah, ayah, savedAt: now }, ...data.items].slice(0, MAX_BOOKMARKS) };
 }
+
+/**
+ * Saves the ayah with a collection, note and tags, or updates them if it is
+ * already saved (Ramadan Saved Verses). Pure: returns new data.
+ */
+export function saveBookmarkDetails(
+  data: BookmarkData,
+  surah: number,
+  ayah: number,
+  details: Pick<Bookmark, "collection" | "note" | "tags">,
+  now: number,
+): BookmarkData {
+  const existing = data.items.find((item) => item.surah === surah && item.ayah === ayah);
+  const updated = cleanExtras({ ...(existing ?? { surah, ayah, savedAt: now }), ...details });
+  const others = data.items.filter((item) => item !== existing);
+  return { v: 1, items: [updated, ...others].slice(0, MAX_BOOKMARKS) };
+}
+
+/** Removes one saved ayah (pure). */
+export const removeBookmark = (data: BookmarkData, surah: number, ayah: number): BookmarkData => ({
+  v: 1,
+  items: data.items.filter((item) => !(item.surah === surah && item.ayah === ayah)),
+});
 
 export const bookmarkStore = createLocalJsonStore<BookmarkData>("noor-bookmarks", EMPTY, parseBookmarks);

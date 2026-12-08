@@ -44,8 +44,18 @@ const settingsSchema = z.object({
   showSessionPanel: z.boolean(),
   showArabic: z.boolean(),
   showTranslation: z.boolean(),
-  /** A translation id from the manifest; null means "this language's default". */
+  /** Latin transliteration under each ayah. Off by default: most readers read the Arabic. */
+  showTransliteration: z.boolean(),
+  /** Each word's meaning under it (list view). Off by default. */
+  showWordByWord: z.boolean(),
+  /** Language of the word meanings (legacy global field, kept for safe cookie migration). */
+  wordByWordLanguage: z.string().regex(/^[a-z]{2,3}$/).nullable(),
+  /** Word-by-word meaning language remembered per interface language. */
+  wordByWordByLanguage: z.record(z.string().regex(/^[a-z]{2,3}$/), z.string().regex(/^[a-z]{2,3}$/)),
+  /** Translation id (legacy global field, kept for safe cookie migration). */
   translationId: z.string().regex(/^[a-z_]+$/).max(64).nullable(),
+  /** Chosen translation id remembered per interface language, so switching languages uses that language's own default. */
+  translationByLanguage: z.record(z.string().regex(/^[a-z]{2,3}$/), z.string().regex(/^[a-z_]+$/).max(64)),
   arabicFont: z.enum(ARABIC_FONTS),
   /** Uthmani or IndoPak; null means "this language's default" (arabic-script.ts). */
   arabicScript: z.enum(ARABIC_SCRIPTS).nullable(),
@@ -66,7 +76,12 @@ export const DEFAULT_READER_SETTINGS: ReaderSettings = {
   showSessionPanel: true,
   showArabic: true,
   showTranslation: true,
+  showTransliteration: false,
+  showWordByWord: false,
+  wordByWordLanguage: null,
+  wordByWordByLanguage: {},
   translationId: null,
+  translationByLanguage: {},
   arabicFont: "amiri-quran",
   arabicScript: null,
   arabicFontSize: null,
@@ -95,6 +110,38 @@ export function parseReaderSettings(raw: string | undefined): ReaderSettings {
     if (field.success) (settings as Record<string, unknown>)[key] = field.data;
   }
   return settings;
+}
+
+/** The reader's chosen translation for this interface language, or null for its default. */
+export function translationForLocale(settings: ReaderSettings, locale: string): string | null {
+  return settings.translationByLanguage[locale] ?? null;
+}
+
+/** The reader's chosen word-by-word language for this interface language, or null for its default. */
+export function wordByWordForLocale(settings: ReaderSettings, locale: string): string | null {
+  return settings.wordByWordByLanguage[locale] ?? null;
+}
+
+export function withLocaleTranslation(
+  settings: ReaderSettings,
+  locale: string,
+  translationId: string | null,
+): Partial<ReaderSettings> {
+  const next = { ...settings.translationByLanguage };
+  if (translationId) next[locale] = translationId;
+  else delete next[locale];
+  return { translationByLanguage: next, translationId: null };
+}
+
+export function withLocaleWordByWord(
+  settings: ReaderSettings,
+  locale: string,
+  languageCode: string | null,
+): Partial<ReaderSettings> {
+  const next = { ...settings.wordByWordByLanguage };
+  if (languageCode) next[locale] = languageCode;
+  else delete next[locale];
+  return { wordByWordByLanguage: next, wordByWordLanguage: null };
 }
 
 /** The `document.cookie` string that saves `settings` for a year. */

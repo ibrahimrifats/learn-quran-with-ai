@@ -51,3 +51,6 @@ next-env.d.ts
 # fresh clone always has; the other 76 translations (~150 MB) stay out of git.
 /public/quran/translations/*
 !/public/quran/translations/english_saheeh/
+# Word data: rebuild with `pnpm data:words`. English and transliteration stay in git (tests read them).
+/public/quran/words/gloss/*
+!/public/quran/words/gloss/en/

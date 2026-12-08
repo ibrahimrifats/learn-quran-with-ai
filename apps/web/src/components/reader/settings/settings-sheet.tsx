@@ -12,18 +12,42 @@ import {
   DEFAULT_FONT_SIZES,
   DEFAULT_READER_SETTINGS,
   FONT_SIZE_LIMITS,
+  translationForLocale,
+  withLocaleTranslation,
+  withLocaleWordByWord,
+  wordByWordForLocale,
   type ArabicFont,
 } from "@/lib/reader/reader-settings";
 import { ARABIC_SCRIPTS, isArabicScript } from "@/lib/reader/arabic-script";
-import type { TranslationOption } from "@/lib/reader/translation-options";
 
+import { useCurrentLocale } from "@/components/navigation/locale-link";
+
+import { useWordGlossLanguages } from "../hooks/use-word-data";
 import { useReaderSettings } from "./reader-settings-context";
+import { TranslationPicker } from "./translation-picker";
 import { useTranslationOptions } from "./use-translation-options";
 
-// "Reset" restores how text looks but keeps the chosen translation and
-// script: leaving translationId out also avoids a needless server re-render.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- picked out on purpose, see above
-const { translationId: _keptTranslation, arabicScript: _keptScript, ...VISUAL_DEFAULTS } = DEFAULT_READER_SETTINGS;
+// "Reset" restores how text looks but keeps the chosen translation,
+// script and word-meaning language: leaving translationId out also avoids a needless server re-render.
+/* eslint-disable @typescript-eslint/no-unused-vars -- picked out on purpose, see above */
+const {
+  translationId: _keptTranslation,
+  translationByLanguage: _keptTranslations,
+  arabicScript: _keptScript,
+  wordByWordLanguage: _keptWordLanguage,
+  wordByWordByLanguage: _keptWordLanguages,
+  ...VISUAL_DEFAULTS
+} = DEFAULT_READER_SETTINGS;
+/* eslint-enable @typescript-eslint/no-unused-vars */
+
+/** "bn" → "বাংলা" in the visitor's language; the code itself if the browser can't name it. */
+function languageName(code: string, locale: string) {
+  try {
+    return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -77,13 +101,6 @@ function ComingSoonRow({ label, hint }: { label: string; hint: string }) {
   );
 }
 
-/** Translations grouped by language, the visitor's language first (sorted on the server). */
-function groupByLanguage(options: TranslationOption[]) {
-  const groups = new Map<string, TranslationOption[]>();
-  for (const option of options) groups.set(option.languageName, [...(groups.get(option.languageName) ?? []), option]);
-  return [...groups];
-}
-
 function SizeSlider({
   label,
   value,
@@ -120,6 +137,8 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
   const text = useUiText();
   const { settings, update } = useReaderSettings();
   const translationOptions = useTranslationOptions(open);
+  const locale = useCurrentLocale();
+  const glossLanguages = useWordGlossLanguages(open && settings.showWordByWord);
   const t = text.settings;
 
   // Not chosen yet: show the size this screen really uses, not one fixed number.
@@ -147,28 +166,26 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
                 checked={settings.showTranslation}
                 onChange={(value) => update({ showTranslation: value })}
               />
-              <Toggle label={t.wordByWord} checked={false} hint={t.comingSoon} />
+              <Toggle
+                label={t.transliteration}
+                checked={settings.showTransliteration}
+                onChange={(value) => update({ showTransliteration: value })}
+              />
+              <Toggle
+                label={t.wordByWord}
+                checked={settings.showWordByWord}
+                onChange={(value) => update({ showWordByWord: value })}
+              />
               <Toggle label={t.tajweed} checked={false} hint={t.comingSoon} />
             </div>
           </Section>
 
           <Section title={t.translations}>
-            <NativeSelect
-              value={settings.translationId ?? ""}
-              onChange={(event) => update({ translationId: event.target.value || null })}
-              aria-label={t.translations}
-            >
-              <option value="">{t.translationDefault}</option>
-              {groupByLanguage(translationOptions).map(([languageName, options]) => (
-                <optgroup key={languageName} label={languageName}>
-                  {options.map((option) => (
-                    <option key={option.id} value={option.id}>
-                      {option.label}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </NativeSelect>
+            <TranslationPicker
+              options={translationOptions}
+              value={translationForLocale(settings, locale)}
+              onChange={(translationId) => update(withLocaleTranslation(settings, locale, translationId))}
+            />
 
             {/* Attribution: the translations are QuranEnc's work (INVARIANTS.md #1). */}
             <a
@@ -182,8 +199,37 @@ export function SettingsSheet({ open, onOpenChange }: { open: boolean; onOpenCha
 
             <div className="mt-2">
               <ComingSoonRow label={t.tafsirs} hint={t.comingSoon} />
-              <ComingSoonRow label={t.wordByWordLanguage} hint={t.comingSoon} />
             </div>
+
+            {settings.showWordByWord && (
+              <label className="mt-2 block">
+                <span className="text-[15px]">{t.wordByWordLanguage}</span>
+                <NativeSelect
+                  value={wordByWordForLocale(settings, locale) ?? ""}
+                  onChange={(event) => update(withLocaleWordByWord(settings, locale, event.target.value || null))}
+                  className="mt-2"
+                >
+                  <option value="">{t.wordByWordDefault}</option>
+                  {glossLanguages.map((code) => (
+                    <option key={code} value={code}>
+                      {languageName(code, locale)}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </label>
+            )}
+
+            {(settings.showWordByWord || settings.showTransliteration) && (
+              // Attribution: the word data is Quran.com's work (INVARIANT 1).
+              <a
+                href="https://quran.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-xs text-muted hover:text-text hover:underline"
+              >
+                {t.wordByWordSource}
+              </a>
+            )}
           </Section>
 
           <Section title={t.font}>

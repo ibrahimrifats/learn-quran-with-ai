@@ -5,7 +5,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ayahAudioSources } from "@/config/recitation";
 import { clientServices } from "@/data/client-services";
 import type { SurahTimings } from "@/data/ports/recitation-ports";
+import { saveLastRead } from "@/hooks/use-on-device-reading";
+import { recordAyatSeen } from "@/lib/activity/activity-store";
 import { holdUpdates } from "@/lib/pwa/update-guard";
+import { recordRamadanAyat } from "@/lib/ramadan/ramadan-tracking";
 import { wordIndexAt } from "@/lib/reader/word-at-time";
 
 import { createPlaybackStore, type AyahAudioStatus, type PlaybackStore } from "./playback-store";
@@ -98,6 +101,15 @@ export function AyahAudioProvider({ children }: { children: React.ReactNode }) {
     audio.addEventListener("ended", () => {
       releaseUpdates();
       stopFollowing();
+      const finished = playingRef.current;
+      if (finished) {
+        const [surahNum] = finished.key.split(":").map(Number);
+        if (surahNum >= 1 && finished.ayah >= 1) {
+          saveLastRead(surahNum, finished.ayah);
+          recordAyatSeen(surahNum, [finished.ayah]);
+          void recordRamadanAyat(surahNum, [finished.ayah], "listen");
+        }
+      }
       playback.set({ activeKey: null, status: "idle" });
     });
     // Errors go through the failover: the reader sees "error" only after

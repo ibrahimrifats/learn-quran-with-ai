@@ -94,6 +94,7 @@ export function buildUiText(messages: Messages, locale: string) {
       ayahOptions: (ref: string) => format(m.reader.ayahOptions, { ref }),
       grammarLabel: (ref: string) => format(m.reader.grammarLabel, { ref }),
       tadabburLabel: (ref: string) => format(m.reader.tadabburLabel, { ref }),
+      continueFromPrompt: (ref: string) => format(m.reader.continueFromPrompt, { ref }),
       translationCredit: (source: string) => format(m.reader.translationCredit, { source }),
     },
 
@@ -152,6 +153,49 @@ export function buildUiText(messages: Messages, locale: string) {
       ...m.auth,
       accountLabel: (name: string) => format(m.auth.accountLabel, { name }),
       signedInAs: (email: string) => format(m.auth.signedInAs, { email }),
+    },
+
+    ramadan: {
+      ...m.ramadan,
+      khatms: (count: number) => plural(m.ramadan.khatms, count),
+      homeCountdown: (count: number, year: number) => formatPlural(locale, m.ramadan.homeCountdown, count, { year }),
+      savedCount: (count: number, notes: number) => formatPlural(locale, m.ramadan.savedCount, count, { notes }),
+      /** Fills a Ramadan message's {placeholders}: t.fill(t.dayOf, { day, days, date }). */
+      fill: (template: string, values: Record<string, string | number>) => format(template, values),
+    },
+
+    tadabbur: {
+      ...m.tadabbur,
+      ayahHeading: (surah: string, ref: string) => format(m.tadabbur.ayahHeading, { surah, ref }),
+      aboutSurah: (surah: string) => format(m.tadabbur.aboutSurah, { surah }),
+      source: (source: string) => format(m.tadabbur.source, { source }),
+    },
+
+    grammar: {
+      ...m.grammar,
+      ayahHeading: (surah: string, ref: string) => format(m.grammar.ayahHeading, { surah, ref }),
+    },
+
+    verseCards: {
+      ...m.verseCards,
+      ayahOf: (ayah: number, count: number) => format(m.verseCards.ayahOf, { ayah, count }),
+      cardCount: (count: number) => format(m.verseCards.cardCount, { count }),
+      chooseCard: (name: string) => format(m.verseCards.chooseCard, { name }),
+      downloadCard: (name: string) => format(m.verseCards.downloadCard, { name }),
+      textSize: (percent: number) => format(m.verseCards.textSize, { percent }),
+      exportSize: (width: number, height: number) => format(m.verseCards.exportSize, { width, height }),
+      translationCredit: (name: string) => format(m.verseCards.translationCredit, { name }),
+      imageAlt: (arabic: string, translation: string, surah: string, ref: string) =>
+        format(m.verseCards.imageAlt, { arabic, translation, surah, ref }),
+      animated: {
+        ...m.verseCards.animated,
+        removeScene: (ref: string) => format(m.verseCards.animated.removeScene, { ref }),
+        sceneDuration: (seconds: string) => format(m.verseCards.animated.sceneDuration, { seconds }),
+        totalDuration: (seconds: string) => format(m.verseCards.animated.totalDuration, { seconds }),
+        exportingVideo: (percent: number) => format(m.verseCards.animated.exportingVideo, { percent }),
+        exportMeta: (formatName: string, width: number, height: number) =>
+          format(m.verseCards.animated.exportMeta, { format: formatName, width, height }),
+      },
     },
 
     tafseer: {

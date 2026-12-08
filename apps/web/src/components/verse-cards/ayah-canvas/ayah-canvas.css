@@ -1,0 +1,55 @@
+/*
+ * The AyahCanvas templates' own CSS (design/verse-cards/quran_verse_card_templates_50_designs.html),
+ * scoped to .ac-card so it never touches the rest of the app. Their font
+ * classes (font-quran, font-amiri, …) mean other fonts than the app's
+ * classes of the same name; the scope makes theirs win inside a card.
+ */
+.ac-card .font-sans { font-family: var(--card-font-inter), sans-serif; }
+.ac-card .font-amiri { font-family: var(--card-font-amiri), serif; }
+.ac-card .font-quran { font-family: var(--card-font-scheherazade), var(--card-font-amiri), serif; }
+.ac-card .font-ruqaa { font-family: var(--card-font-aref-ruqaa), serif; }
+.ac-card .font-serifEditorial { font-family: var(--card-font-cormorant), serif; }
+.ac-card .font-playfair { font-family: var(--card-font-playfair), serif; }
+.ac-card .font-monoType { font-family: var(--card-font-courier), monospace; }
+
+.ac-card .texture-paper {
+  background-image:
+    radial-gradient(rgba(120, 100, 70, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(80, 65, 45, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.ac-card .texture-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.45) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(0, 0, 0, 0.45) 0.75px, transparent 0.75px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+.ac-card .texture-linen {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.015) 0px, rgba(0, 0, 0, 0.015) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.015) 0px, rgba(0, 0, 0, 0.015) 1px, transparent 1px, transparent 4px);
+}
+
+/* The reader's font choices (Settings in the card panel); unset = the design's own font. */
+.ac-card[data-arabic-font] .arabic-text {
+  font-family: var(--card-arabic-font);
+}
+.ac-card[data-translation-font] .ac-translation {
+  font-family: var(--card-translation-font);
+}
+
+.ac-card .arabic-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.85;
+  font-feature-settings: "liga" 1, "calt" 1;
+}

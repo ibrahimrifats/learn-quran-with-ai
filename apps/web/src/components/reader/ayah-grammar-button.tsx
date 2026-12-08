@@ -1,60 +1,71 @@
 "use client";
 
-import { Languages, Lightbulb, type LucideIcon } from "lucide-react";
+import { Languages, Lightbulb } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useState } from "react";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
+import type { Ayah } from "@/types/quran";
 
-interface ComingSoonActionProps {
-  icon: LucideIcon;
-  label: string;
-  ariaLabel: string;
-  message: string;
+// Its own chunk, fetched on the first tap: most readers never open it.
+const GrammarSheet = dynamic(() => import("./grammar-sheet").then((module) => module.GrammarSheet), { ssr: false });
+const TadabburSheet = dynamic(() => import("./tadabbur-sheet").then((module) => module.TadabburSheet), { ssr: false });
+
+interface AyahGrammarButtonProps {
+  ayah: Ayah;
+  surahNumber: number;
+  surahName: string;
 }
 
-/**
- * An ayah action whose content is not in the app yet. Grammar needs a
- * verified morphology dataset and Tadabbur needs reviewed reflections
- * (INVARIANT 2: never AI-written), so for now each one says so honestly.
- */
-function ComingSoonAction({ icon: Icon, label, ariaLabel, message }: ComingSoonActionProps) {
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <button type="button" aria-label={ariaLabel} className={layoutClasses.reader.ayahAction}>
-          <Icon aria-hidden="true" className="size-4" strokeWidth={2} />
-          <span aria-hidden="true">{label}</span>
-        </button>
-      </PopoverTrigger>
+/** Opens the ayah's word by word grammar (grammar-sheet.tsx). */
+export function AyahGrammarButton({ ayah, surahNumber, surahName }: AyahGrammarButtonProps) {
+  const text = useUiText();
+  const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const reference = `${surahNumber}:${ayah.number}`;
 
-      <PopoverContent align="start" className="w-[min(300px,calc(100vw-32px))] p-4 text-sm leading-relaxed text-muted">
-        {message}
-      </PopoverContent>
-    </Popover>
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={text.reader.grammarLabel(reference)}
+        onClick={() => {
+          setHasOpened(true);
+          setIsOpen(true);
+        }}
+        className={layoutClasses.reader.ayahAction}
+      >
+        <Languages aria-hidden="true" className="size-4" strokeWidth={2} />
+        <span aria-hidden="true">{text.reader.grammar}</span>
+      </button>
+      {hasOpened && <GrammarSheet open={isOpen} onOpenChange={setIsOpen} ayah={ayah} surahNumber={surahNumber} surahName={surahName} />}
+    </>
   );
 }
 
-export function AyahGrammarButton({ reference }: { reference: string }) {
+/** Opens the ayah's Tadabbur sheet (tadabbur-sheet.tsx): "coming soon" until verified introductions exist. */
+export function AyahTadabburButton({ ayah, surahNumber, surahName }: AyahGrammarButtonProps) {
   const text = useUiText();
-  return (
-    <ComingSoonAction
-      icon={Languages}
-      label={text.reader.grammar}
-      ariaLabel={text.reader.grammarLabel(reference)}
-      message={text.reader.grammarSoon}
-    />
-  );
-}
+  const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const reference = `${surahNumber}:${ayah.number}`;
 
-export function AyahTadabburButton({ reference }: { reference: string }) {
-  const text = useUiText();
   return (
-    <ComingSoonAction
-      icon={Lightbulb}
-      label={text.reader.tadabbur}
-      ariaLabel={text.reader.tadabburLabel(reference)}
-      message={text.reader.tadabburSoon}
-    />
+    <>
+      <button
+        type="button"
+        aria-label={text.reader.tadabburLabel(reference)}
+        onClick={() => {
+          setHasOpened(true);
+          setIsOpen(true);
+        }}
+        className={layoutClasses.reader.ayahAction}
+      >
+        <Lightbulb aria-hidden="true" className="size-4" strokeWidth={2} />
+        <span aria-hidden="true">{text.reader.tadabbur}</span>
+      </button>
+      {hasOpened && <TadabburSheet open={isOpen} onOpenChange={setIsOpen} ayah={ayah} surahNumber={surahNumber} surahName={surahName} />}
+    </>
   );
 }

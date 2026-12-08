@@ -131,3 +131,6 @@ Thumbs.db
 
 # Quran Lab skill: last daily update check (local only)
 .agents/skills/quranlab-sdk/quranlab-sdk.checked
+
+# Hand-off notes for other AI agents (local only, never committed)
+antigravity-task/

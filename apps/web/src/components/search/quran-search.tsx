@@ -3,7 +3,9 @@
 import { Search, X } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from "react";
 
+import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
+import { translationForLocale } from "@/lib/reader/reader-settings";
 import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { parseQuery } from "@/lib/search/parse-query";
@@ -44,7 +46,8 @@ export function QuranSearch({ surahs, defaultTranslationId }: QuranSearchProps) 
   const [filter, setFilter] = useState<SearchFilter>("all");
 
   const recent = useSyncExternalStore(recentSearchStore.subscribe, recentSearchStore.read, () => recentSearchStore.empty);
-  const translationId = useReaderSettings().settings.translationId ?? defaultTranslationId;
+  const locale = useCurrentLocale();
+  const translationId = translationForLocale(useReaderSettings().settings, locale) ?? defaultTranslationId;
 
   const index = useMemo(() => buildSearchIndex(surahs), [surahs]);
   const parsed = useMemo(() => parseQuery(query, [text.surahs.juzPrefix]), [query, text.surahs.juzPrefix]);

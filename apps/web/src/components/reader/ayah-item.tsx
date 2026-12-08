@@ -10,6 +10,7 @@ import { useUiText } from "@/i18n/ui-text/client";
 import type { ReaderMode, ReaderView } from "@/lib/reader/reader-types";
 import { statusAt } from "@/lib/reader/session-stats";
 import { cn } from "@/lib/utils";
+import { joinTransliteration } from "@/lib/reader/word-data";
 import type { Ayah } from "@/types/quran";
 
 import { AyahActionsMenu } from "./ayah-actions/ayah-actions-menu";
@@ -22,6 +23,9 @@ interface AyahItemProps {
   ayah: Ayah;
   ayahIndex: number;
   words: string[];
+  /** Per word, same indexes as `words`; undefined when off or not loaded. */
+  transliteration: (string | null)[] | undefined;
+  glosses: (string | null)[] | undefined;
   surahNumber: number;
   surahSlug: string;
   surahName: string;
@@ -45,6 +49,8 @@ export const AyahItem = memo(function AyahItem({
   ayah,
   ayahIndex,
   words,
+  transliteration,
+  glosses,
   surahNumber,
   surahSlug,
   surahName,
@@ -65,6 +71,10 @@ export const AyahItem = memo(function AyahItem({
   // "Hide Arabic" (a CSS setting) applies to reading only: AI practice and
   // memorizing need the Arabic on screen to follow the reciter's words.
   const isArabicHideable = !isFlow && mode === "read";
+  // Memorizing hides the words; their meaning or sound would give them away.
+  const isWordHelpHidden = isFlow || (mode === "memorize" && !isRevealed);
+  const wordGlosses = isWordHelpHidden ? undefined : glosses;
+  const transliterationLine = isWordHelpHidden || !transliteration ? "" : joinTransliteration(transliteration);
 
   // Tafseer opens only from its own controls: the Arabic text stays free for
   // reading and for tapping words in Read with AI.
@@ -122,6 +132,7 @@ export const AyahItem = memo(function AyahItem({
                 isHidden={isHidden}
                 isCurrent={currentWordIndex === wordIndex}
                 isReciting={recitingWordIndex === wordIndex}
+                gloss={wordGlosses?.[wordIndex] ?? null}
               />
             );
           })}
@@ -141,6 +152,12 @@ export const AyahItem = memo(function AyahItem({
           )}
         </div>
       }
+
+      {transliterationLine && (
+        <p lang="ar-Latn" dir="ltr" className={cn("text-start leading-relaxed text-muted italic", layoutClasses.reader.transliteration)}>
+          {transliterationLine}
+        </p>
+      )}
 
       {!isFlow && (
         <p
@@ -167,9 +184,9 @@ export const AyahItem = memo(function AyahItem({
             <span aria-hidden="true">{text.tafseer.title}</span>
           </LocaleLink>
 
-          <AyahGrammarButton reference={reference} />
+          <AyahGrammarButton ayah={ayah} surahNumber={surahNumber} surahName={surahName} />
 
-          <AyahTadabburButton reference={reference} />
+          <AyahTadabburButton ayah={ayah} surahNumber={surahNumber} surahName={surahName} />
 
           {mode === "memorize" && (
             <button

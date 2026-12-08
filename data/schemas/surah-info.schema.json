@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learnquranwithai.org/schemas/surah-info.schema.json",
+  "title": "Surah introduction (one surah, one language)",
+  "description": "File: apps/web/public/quran/surah-info/{languageCode}/{surah}.json. The text is the source's own words, copied exactly (no summarising, no AI-written text: INVARIANTS.md #2). Shown in the Tadabbur sheet as plain text, never as HTML.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["surah", "languageCode", "source", "summary", "sections"],
+  "properties": {
+    "surah": { "type": "integer", "minimum": 1, "maximum": 114, "description": "Must equal the file name." },
+    "languageCode": { "type": "string", "pattern": "^[a-z]{2,3}$", "description": "ISO 639 code, e.g. \"en\", \"bn\", \"ur\". Must equal the folder name." },
+    "source": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Credit line shown under the text, e.g. \"Sayyid Abul Ala Maududi, Tafhim al-Qur'an (tr. Zafar Ishaq Ansari)\"."
+    },
+    "edition": { "type": "string", "description": "Edition, publisher and year, e.g. \"Islamic Foundation, Leicester, 1988\"." },
+    "pages": { "type": "string", "description": "Where this introduction is in the edition, e.g. \"vol. 1, pp. 33-46\"." },
+    "summary": { "type": "string", "description": "The source's own opening sentence(s) for this surah; empty string if the source has none." },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "paragraphs"],
+        "properties": {
+          "heading": {
+            "type": ["string", "null"],
+            "description": "The source's heading (\"Name\", \"Period of Revelation\", \"Theme\"...); null for text before the first heading."
+          },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$", "description": "Plain text, one paragraph. No HTML tags." }
+          }
+        }
+      }
+    }
+  }
+}

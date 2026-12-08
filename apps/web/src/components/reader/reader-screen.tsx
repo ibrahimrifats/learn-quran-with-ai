@@ -1,12 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { layoutClasses } from "@/config/layout-classes";
+import { useLastRead } from "@/hooks/use-on-device-reading";
+import { useUiText } from "@/i18n/ui-text/client";
 import { createPronunciationEngine } from "@/lib/pronunciation/create-pronunciation-engine";
 import { isReaderMode, type ReaderMode } from "@/lib/reader/reader-types";
+import { translationForLocale, wordByWordForLocale } from "@/lib/reader/reader-settings";
 import { splitAyahWords } from "@/lib/reader/session-stats";
 import { ayahClips, fullTakeSegments, type PlaybackSegment } from "@/lib/reader/take-clips";
 import { cn } from "@/lib/utils";
@@ -24,6 +28,8 @@ import { useProgressiveAyat } from "./hooks/use-progressive-ayat";
 import { useSurahTafseer } from "./hooks/use-surah-tafseer";
 import { useArabicScript } from "./hooks/use-arabic-script";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
+import { useWordData } from "./hooks/use-word-data";
+import { useRamadanPlan } from "@/components/ramadan/use-has-ramadan-plan";
 import { ReaderControls } from "./reader-controls";
 import { ReaderTopBar } from "./reader-top-bar";
 import { SessionReport } from "./session-report/session-report";
@@ -58,6 +64,9 @@ interface ReaderScreenProps {
   engine?: PronunciationEngine;
 }
 
+// Only readers with a Ramadan plan download the bar (and the plan maths behind it).
+const RamadanReaderBar = dynamic(() => import("@/components/ramadan/ramadan-reader-bar").then((module) => module.RamadanReaderBar), { ssr: false });
+
 export function ReaderScreen(props: ReaderScreenProps) {
   return (
     <AyahAudioProvider>
@@ -67,16 +76,17 @@ export function ReaderScreen(props: ReaderScreenProps) {
 }
 
 function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
+  const locale = useCurrentLocale();
   const { settings, update } = useReaderSettings();
-  // The chosen translation, if it differs from the cached default (loaded from the CDN).
-  const displaySurah = useTranslatedSurah(surah, settings.translationId);
+  const hasRamadanPlan = useRamadanPlan() !== null;
+  // The chosen translation for this interface language, if it differs from the cached default (loaded from the CDN).
+  const displaySurah = useTranslatedSurah(surah, translationForLocale(settings, locale));
   const script = useArabicScript(surah.number, indopakWords, settings.arabicScript);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isStatsOpen, setIsStatsOpen] = useState(false);
 
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);
 
-  const locale = useCurrentLocale();
   const isTafseerOpen = tafseerAyahIndex !== null;
   const surahTafseer = useSurahTafseer(locale, surah.slug, isTafseerOpen);
 
@@ -90,7 +100,15 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
   const activeEngine = engine ?? defaultEngine;
 
   const ayatWords = useMemo(() => splitAyahWords(surah.ayat), [surah.ayat]);
+  const ayahWordCounts = useMemo(() => ayatWords.map((words) => words.length), [ayatWords]);
   const ayahNumbers = useMemo(() => surah.ayat.map((ayah) => ayah.number), [surah.ayat]);
+  const wordData = useWordData({
+    surahNumber: surah.number,
+    ayahNumbers,
+    showTransliteration: settings.showTransliteration,
+    showWordByWord: settings.showWordByWord,
+    glossLanguage: wordByWordForLocale(settings, locale),
+  });
 
   const recorder = useTakeRecorder();
 
@@ -148,7 +166,18 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
   const { setMode } = session;
 
   const renderedCount = useProgressiveAyat(surah.ayat.length);
-  useLastReadTracker(surah.number, renderedCount);
+  useLastReadTracker(surah.number, renderedCount, ayahWordCounts, settings.arabicFontSize);
+
+  // Quiet "Continue from X:Y?" banner when reopening a surah past ayah 1 without a hash.
+  const readerText = useUiText().reader;
+  const lastRead = useLastRead();
+  const [dismissedContinue, setDismissedContinue] = useState(false);
+  const showContinueBanner =
+    !dismissedContinue &&
+    lastRead?.surah === surah.number &&
+    lastRead.ayah > 1 &&
+    lastRead.ayah <= surah.ayat.length &&
+    (typeof window === "undefined" || !window.location.hash.startsWith("#ayah-"));
 
   // Listening to a recitation or reciting counts as active even without touching the screen.
   const ayahAudio = useAyahAudio();
@@ -162,12 +191,27 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
     return () => document.documentElement.removeAttribute("data-reader-practising");
   }, [isPractising]);
 
-  // ?mode=ai links ("Read with AI") are read here, not on the server, so the
-  // page HTML stays the same for every URL variant and stays cacheable.
+  // ?mode=ai links ("Read with AI") and ?listen=<ayah> ("Listen to today's
+  // recitation") are read here, not on the server, so the page HTML stays
+  // the same for every URL variant and stays cacheable.
+  const autoListenDoneRef = useRef(false);
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("mode");
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("mode");
     if (isReaderMode(requested) && requested !== "read") setMode(requested);
-  }, [setMode]);
+
+    const listenRaw = params.get("listen");
+    if (listenRaw && !autoListenDoneRef.current) {
+      const listenAyah = Number(listenRaw);
+      if (Number.isInteger(listenAyah) && listenAyah >= 1 && listenAyah <= surah.ayat.length) {
+        autoListenDoneRef.current = true;
+        ayahAudio.toggle(surah.number, listenAyah);
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.delete("listen");
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [setMode, ayahAudio, surah.number, surah.ayat.length]);
 
   // A tab change is written back to ?mode=, so a refresh (or a shared link)
   // opens the same tab. replaceState, not a push: Back leaves the surah
@@ -230,6 +274,34 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
             onToggleSurahList={() => update({ showSurahList: !settings.showSurahList })}
           />
 
+          {hasRamadanPlan && <RamadanReaderBar />}
+
+          {showContinueBanner && lastRead && (
+            <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl bg-surface px-4 py-2 text-sm">
+              <span className="font-medium">{readerText.continueFromPrompt(`${surah.number}:${lastRead.ayah}`)}</span>
+              <span className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDismissedContinue(true);
+                    document.getElementById(`ayah-${lastRead.ayah}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                  className="min-h-9 rounded-full bg-accent px-3.5 text-xs font-semibold text-on-accent"
+                >
+                  {readerText.continueJump}
+                </button>
+                <button
+                  type="button"
+                  aria-label={readerText.hidePanel}
+                  onClick={() => setDismissedContinue(true)}
+                  className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              </span>
+            </div>
+          )}
+
           <ReaderControls
             mode={session.mode}
             view={session.view}
@@ -250,6 +322,7 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
               ayatWords={ayatWords}
               script={script.script}
               scriptWords={script.words}
+              wordData={wordData}
               session={session}
               onOpenTafseer={setTafseerAyahIndex}
               className={isReading ? "reader-focus-target" : layoutClasses.reader.ayahColumn}

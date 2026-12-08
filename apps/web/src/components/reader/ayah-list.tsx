@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { SurahDetail } from "@/types/quran";
 
 import { AyahItem } from "./ayah-item";
+import type { WordData } from "./hooks/use-word-data";
 import type { ReaderSession } from "./hooks/use-reader-session";
 import { SurahTitleBanner } from "./surah-title-banner";
 
@@ -15,12 +16,14 @@ interface AyahListProps {
   /** The script drawn; IndoPak words replace the Uthmani ones index for index (see use-arabic-script.ts). */
   script: ArabicScript;
   scriptWords: string[][] | null;
+  /** Transliteration and word meanings, when the reader turned them on. */
+  wordData: WordData;
   session: ReaderSession;
   onOpenTafseer: (ayahIndex: number) => void;
   className?: string;
 }
 
-export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords, session, onOpenTafseer, className }: AyahListProps) {
+export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords, wordData, session, onOpenTafseer, className }: AyahListProps) {
   const isFlow = session.view === "flow";
 
   return (
@@ -41,6 +44,8 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
             ayah={ayah}
             ayahIndex={ayahIndex}
             words={scriptWords?.[ayahIndex] ?? ayatWords[ayahIndex]}
+            transliteration={wordData.transliteration?.[ayahIndex]}
+            glosses={wordData.glosses?.[ayahIndex]}
             surahNumber={surah.number}
             surahSlug={surah.slug}
             surahName={surah.nameTransliterated}

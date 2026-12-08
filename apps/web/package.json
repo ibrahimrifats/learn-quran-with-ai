@@ -15,6 +15,10 @@
     "data:tafseer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/import-tafseer.ts",
     "data:timings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-recitation-timings.ts",
     "data:indopak": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-indopak.ts",
+    "data:words": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-words.ts",
+    "data:mushaf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-mushaf-pages.ts",
+    "data:grammar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/build-grammar.ts",
+    "cards:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verse-cards/import-noor-cards.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verse-cards/import-ayah-canvas.ts",
     "data:audio-sizes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-audio-sizes.ts",
     "data:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/sync-supabase.ts"
   },
@@ -26,6 +30,7 @@
     "@supabase/supabase-js": "2.119.0",
     "class-variance-authority": "~0.7.1",
     "clsx": "^2.1.1",
+    "html-to-image": "1.11.13",
     "lucide-react": "^1.83.0",
     "next": "16.4.6",
     "radix-ui": "^1.8.1",

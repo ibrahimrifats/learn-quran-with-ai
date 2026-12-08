@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyahCanvas — 50 Quran Social Media Card Templates</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas for high-resolution PNG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Google Fonts: Arabic Calligraphy & Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        quran: ['Scheherazade New', 'Amiri', 'serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif'],
+                        serifEditorial: ['Cormorant Garamond', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        monoType: ['Courier Prime', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Reusable subtle paper & film grain textures using CSS radial/SVG data */
+        .texture-paper {
+            background-image:
+                radial-gradient(rgba(120, 100, 70, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(80, 65, 45, 0.04) 1px, transparent 0);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+        }
+
+        .texture-grain::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            background-image: radial-gradient(rgba(255,255,255,0.45) 0.75px, transparent 0.75px),
+                              radial-gradient(rgba(0,0,0,0.45) 0.75px, transparent 0.75px);
+            background-size: 6px 6px;
+            background-position: 0 0, 3px 3px;
+        }
+
+        .texture-linen {
+            background-image:
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 4px);
+        }
+
+        /* Card aspect ratios */
+        .ratio-4-3 { aspect-ratio: 4 / 3; }
+        .ratio-1-1 { aspect-ratio: 1 / 1; }
+        .ratio-4-5 { aspect-ratio: 4 / 5; }
+        .ratio-9-16 { aspect-ratio: 9 / 16; }
+
+        /* Arabic text rendering optimization */
+        .arabic-text {
+            direction: rtl;
+            unicode-bidi: isolate;
+            line-height: 1.85;
+            font-feature-settings: "liga" 1, "calt" 1;
+        }
+
+        /* Card hover elevation */
+        .card-shell {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .card-shell:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold tracking-tight text-white flex items-center gap-2">
+                        AyahCanvas
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">50 Templates</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Social Media Quran Card Template Kit for Your App</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="toggleEditorBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                    </svg>
+                    Customize Verse
+                </button>
+                <button id="exportAllJsonBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shadow-lg shadow-emerald-950/50 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                    </svg>
+                    Copy All 50 JSON
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Live Verse Customizer Drawer (Collapsible) -->
+        <section id="editorPanel" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 shadow-2xl space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-sm font-semibold text-white">Live Verse Previewer</h2>
+                    <p class="text-xs text-slate-400">Edit any field below to see all 50 templates update instantly.</p>
+                </div>
+                <!-- Preset Verses -->
+                <div class="flex flex-wrap items-center gap-1.5" id="presetContainer">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">Surah Name (Arabic)</label>
+                    <input id="inputSurahAr" type="text" dir="rtl" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-3.5 py-2.5 text-sm font-quran text-white focus:outline-none focus:border-emerald-500 transition" value="سُورَةُ التَّوْبَةِ">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">Reference (English)</label>
+                    <input id="inputRef" type="text" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition" value="Surah Tawbah, Ayah 28">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">App Watermark (Optional)</label>
+                    <input id="inputWatermark" type="text" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition" value="@MyQuranApp">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">Text Scale: <span id="scaleValue" class="text-emerald-400">100%</span></label>
+                    <input id="inputScale" type="range" min="80" max="125" value="100" class="w-full accent-emerald-500 mt-2.5 cursor-pointer">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">Arabic Verse (Ayah)</label>
+                    <textarea id="inputArabic" rows="2" dir="rtl" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-3.5 py-2.5 text-lg font-quran text-white focus:outline-none focus:border-emerald-500 transition">فَسَوْفَ يُغْنِيكُمُ اللَّهُ مِن فَضْلِهِ</textarea>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-slate-400">English Translation</label>
+                    <textarea id="inputEnglish" rows="2" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 transition">Allah will enrich you from His grace.</textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter & Aspect Ratio Toolbar -->
+        <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <!-- Category Pills -->
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                <button data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white transition">All (50)</button>
+                <button data-cat="classic" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">Classic & Mushaf</button>
+                <button data-cat="nature" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">Nature & Moody</button>
+                <button data-cat="islamic" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">Islamic Art</button>
+                <button data-cat="minimal" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition">Minimal & Editorial</button>
+            </div>
+
+            <!-- Aspect Ratio Selector -->
+            <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <span class="text-[11px] text-slate-400 px-2">Ratio:</span>
+                <button data-ratio="ratio-4-3" class="ratio-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-700 text-white transition">4:3</button>
+                <button data-ratio="ratio-1-1" class="ratio-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">1:1</button>
+                <button data-ratio="ratio-4-5" class="ratio-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">4:5</button>
+                <button data-ratio="ratio-9-16" class="ratio-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">9:16</button>
+            </div>
+        </section>
+
+        <!-- 50 Templates Gallery Grid -->
+        <section id="templatesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7 pb-12">
+            <!-- Dynamically rendered 50 cards -->
+        </section>
+
+    </main>
+
+    <!-- Fullscreen Preview & Export Modal -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 id="modalTitle" class="text-base font-semibold text-white">Template Preview</h3>
+                    <p id="modalSubtitle" class="text-xs text-slate-400">Ready for high-res PNG export</p>
+                </div>
+                <button id="closeModalBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modalCardHost" class="flex items-center justify-center bg-slate-950/70 rounded-xl p-4 sm:p-6 overflow-hidden">
+                <!-- Cloned high-res card appears here -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button id="modalCopyJsonBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                    </svg>
+                    Copy Template Config
+                </button>
+                <button id="modalDownloadBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-950/60 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    Download High-Res PNG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-800 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMsg">Action completed</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * AYAHCANVAS — 20 QURAN SOCIAL MEDIA CARD TEMPLATES
+         * Pure HTML/Tailwind/SVG templates for zero-CORS, crisp PNG export & easy
+         * integration into any Quran mobile or web app.
+         * ============================================================================
+         */
+
+        // Preset verses (including the exact 3 verses from your reference images!)
+        const PRESET_VERSES = [
+            {
+                label: "Tawbah 9:28",
+                surahAr: "سُورَةُ التَّوْبَةِ",
+                arabic: "فَسَوْفَ يُغْنِيكُمُ اللَّهُ مِن فَضْلِهِ",
+                english: "Allah will enrich you from His grace.",
+                ref: "Surah Tawbah, Ayah 28"
+            },
+            {
+                label: "Az-Zumar 39:53",
+                surahAr: "سُورَةُ الزُّمَرِ",
+                arabic: "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",
+                english: "Do not lose hope in Allah's mercy",
+                ref: "Quran 39:53"
+            },
+            {
+                label: "Al-Baqarah 2:216",
+                surahAr: "سُورَةُ الْبَقَرَةِ",
+                arabic: "وَاللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ",
+                english: "And Allah knows, while you do not know",
+                ref: "Surah Al-Baqarah, 2:216"
+            },
+            {
+                label: "Ash-Sharh 94:5",
+                surahAr: "سُورَةُ الشَّرْحِ",
+                arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                english: "For indeed, with hardship comes ease.",
+                ref: "Surah Ash-Sharh, 94:5"
+            },
+            {
+                label: "Ar-Ra'd 13:28",
+                surahAr: "سُورَةُ الرَّعْدِ",
+                arabic: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+                english: "Verily, in the remembrance of Allah do hearts find rest.",
+                ref: "Surah Ar-Ra'd, 13:28"
+            }
+        ];
+
+        // Global Reactive State
+        const state = {
+            surahAr: PRESET_VERSES[0].surahAr,
+            arabic: PRESET_VERSES[0].arabic,
+            english: PRESET_VERSES[0].english,
+            ref: PRESET_VERSES[0].ref,
+            watermark: "@MyQuranApp",
+            scale: 1,
+            ratio: "ratio-4-3",
+            category: "all",
+            activeModalTemplateId: null
+        };
+
+        // Helper: Safe HTML escape
+        function esc(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        // Helper: Show custom toast notification
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Helper: Clipboard copy compatible with iframes
+        function copyToClipboard(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(successMsg || "Copied to clipboard!");
+            } catch (err) {
+                showToast("Could not copy to clipboard.");
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 20 DISTINCT TEMPLATE DEFINITIONS
+         * Each template has metadata (for app JSON config) + a self-contained renderer
+         * ============================================================================
+         */
+        const TEMPLATES = [
+            // 1. CLASSIC MUSHAF PARCHMENT (Directly inspired by Reference Image #1)
+            {
+                id: "mushaf-parchment",
+                num: "01",
+                name: "Classic Mushaf Parchment",
+                category: "classic",
+                tag: "Ref #1 Style",
+                palette: ["#E9E1D2", "#1B2A4A", "#1C1917"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 overflow-hidden texture-paper select-none"
+                         style="background: radial-gradient(circle at 50% 45%, #F3ECE0 0%, #DFD5C3 100%); color: #1C1917;">
+                        <!-- Subtle paper vignette -->
+                        <div class="absolute inset-0 pointer-events-none" style="box-shadow: inset 0 0 60px rgba(92,74,50,0.22);"></div>
+
+                        <!-- Ornate Islamic Surah Banner -->
+                        <div class="relative z-10 w-[88%] max-w-[360px] mb-5 flex items-center justify-center">
+                            <svg viewBox="0 0 420 56" class="w-full h-auto drop-shadow-sm">
+                                <!-- Outer double frame -->
+                                <path d="M22,28 L46,8 L374,8 L398,28 L374,48 L46,48 Z" fill="#F6F0E4" stroke="#1E293B" stroke-width="1.8"/>
+                                <path d="M28,28 L49,12 L371,12 L392,28 L371,44 L49,44 Z" fill="none" stroke="#1E293B" stroke-width="0.9"/>
+                                <!-- Left navy floral medallion -->
+                                <path d="M28,28 L49,12 L74,12 C66,22 66,34 74,44 L49,44 Z" fill="#172554" stroke="#0F172A" stroke-width="1"/>
+                                <circle cx="48" cy="28" r="5" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+                                <circle cx="48" cy="28" r="2" fill="#93C5FD"/>
+                                <path d="M56,19 Q63,28 56,37" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+                                <!-- Right navy floral medallion -->
+                                <path d="M392,28 L371,12 L346,12 C354,22 354,34 346,44 L371,44 Z" fill="#172554" stroke="#0F172A" stroke-width="1"/>
+                                <circle cx="372" cy="28" r="5" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+                                <circle cx="372" cy="28" r="2" fill="#93C5FD"/>
+                                <path d="M364,19 Q357,28 364,37" fill="none" stroke="#CBD5E1" stroke-width="0.9"/>
+                            </svg>
+                            <span class="absolute font-quran text-slate-900 font-semibold tracking-wide" style="font-size: calc(1.15rem * ${d.scale});">${esc(d.surahAr)}</span>
+                        </div>
+
+                        <!-- Arabic Verse with Ornate Brackets -->
+                        <div class="relative z-10 flex items-center justify-center gap-2 text-center px-2 mb-3">
+                            <span class="text-slate-700 font-amiri opacity-80" style="font-size: calc(1.5rem * ${d.scale});">﴿</span>
+                            <p class="arabic-text font-quran text-stone-900 font-medium" style="font-size: calc(1.55rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <span class="text-slate-700 font-amiri opacity-80" style="font-size: calc(1.5rem * ${d.scale});">﴾</span>
+                        </div>
+
+                        <!-- Italic Serif Translation -->
+                        <p class="relative z-10 font-serifEditorial italic text-stone-800 text-center max-w-[85%] leading-snug mb-2" style="font-size: calc(1.12rem * ${d.scale});">
+                            ${esc(d.english)}
+                        </p>
+
+                        <!-- Reference -->
+                        <p class="relative z-10 font-serifEditorial italic text-stone-600 text-center" style="font-size: calc(0.82rem * ${d.scale});">
+                            [${esc(d.ref)}]
+                        </p>
+
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[10px] font-sans text-stone-500/60 tracking-wider">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 2. VINTAGE GARDEN WHISPER (Directly inspired by Reference Image #2)
+            {
+                id: "vintage-garden",
+                num: "02",
+                name: "Vintage Garden Whisper",
+                category: "nature",
+                tag: "Ref #2 Style",
+                palette: ["#1E281E", "#3B4A38", "#F8FAFC"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-between p-6 sm:p-8 overflow-hidden texture-grain select-none"
+                         style="background: radial-gradient(circle at 25% 18%, #475442 0%, #1F2A1E 48%, #101610 100%);">
+                        <!-- Atmospheric forest mist & foliage silhouettes -->
+                        <svg class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="mistLight" cx="15%" cy="15%" r="55%">
+                                    <stop offset="0%" stop-color="#D9E4D3" stop-opacity="0.38"/>
+                                    <stop offset="100%" stop-color="#1A2419" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="400" height="300" fill="url(#mistLight)"/>
+                            <!-- Subtle vintage window pane on right -->
+                            <g opacity="0.16" stroke="#CBD5C0" stroke-width="2" fill="none">
+                                <rect x="310" y="95" width="44" height="68" transform="skewY(-6)"/>
+                                <line x1="332" y1="92" x2="332" y2="160"/>
+                                <line x1="310" y1="126" x2="354" y2="122"/>
+                            </g>
+                            <!-- Lush botanical foreground meadow -->
+                            <path d="M0,255 Q50,210 105,245 T215,235 T330,248 L400,225 L400,300 L0,300 Z" fill="#172016"/>
+                            <path d="M-10,275 Q60,235 120,265 T260,255 T410,270 L410,300 L-10,300 Z" fill="#0D140D"/>
+                            <!-- Soft white wildflower clusters -->
+                            <g fill="#E2E8DF" opacity="0.55">
+                                <circle cx="52" cy="252" r="2.2"/><circle cx="60" cy="247" r="1.8"/><circle cx="46" cy="248" r="1.6"/>
+                                <circle cx="156" cy="258" r="2.3"/><circle cx="164" cy="252" r="1.8"/><circle cx="171" cy="260" r="1.5"/>
+                                <circle cx="242" cy="266" r="2.1"/><circle cx="250" cy="261" r="1.7"/><circle cx="235" cy="262" r="1.5"/>
+                                <circle cx="88" cy="268" r="1.9"/><circle cx="95" cy="264" r="1.4"/>
+                            </g>
+                            <!-- Soft glowing moonlit silhouette accent -->
+                            <ellipse cx="195" cy="238" rx="34" ry="28" fill="#E8EEE4" opacity="0.12" filter="blur(8px)"/>
+                        </svg>
+
+                        <!-- Top centered typography -->
+                        <div class="relative z-10 flex flex-col items-center text-center mt-4 sm:mt-6 px-2">
+                            <p class="arabic-text font-quran text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] mb-2" style="font-size: calc(1.45rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-white text-center leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] max-w-[90%]" style="font-size: calc(1.3rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <p class="font-serifEditorial text-white/75 mt-2 tracking-wide" style="font-size: calc(0.82rem * ${d.scale});">
+                                (${esc(d.ref)})
+                            </p>
+                        </div>
+
+                        <!-- Bottom subtle vintage watermark -->
+                        <div class="relative z-10 w-full flex items-center justify-between text-[10px] text-white/60 px-1">
+                            <span>${esc(d.watermark)}</span>
+                            <span class="font-quran text-xs opacity-70">${esc(d.surahAr)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 3. CALM HORIZON & SAILS (Directly inspired by Reference Image #3)
+            {
+                id: "calm-horizon",
+                num: "03",
+                name: "Calm Horizon & Sails",
+                category: "nature",
+                tag: "Ref #3 Style",
+                palette: ["#E6E4D9", "#3B627E", "#1E3A52"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between overflow-hidden select-none">
+                        <!-- Sky half (48%) -->
+                        <div class="relative h-[48%] w-full flex flex-col items-center justify-center px-6 pt-4"
+                             style="background: linear-gradient(180deg, #E2E0D5 0%, #ECECE2 75%, #D5DEE3 100%);">
+                            <p class="arabic-text font-quran text-[#284052] text-center leading-relaxed" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                        </div>
+
+                        <!-- Horizon line with two minimalist sailboats -->
+                        <div class="relative h-[52%] w-full flex flex-col items-center justify-center px-6"
+                             style="background: linear-gradient(180deg, #3A6482 0%, #2C506B 45%, #234259 100%);">
+                            <!-- Shimmering water ripples SVG -->
+                            <svg class="absolute inset-0 w-full h-full opacity-30 pointer-events-none" viewBox="0 0 400 160" preserveAspectRatio="none">
+                                <g stroke="#E2EEF5" stroke-width="0.9" stroke-linecap="round">
+                                    <line x1="20" y1="18" x2="65" y2="18"/><line x1="110" y1="24" x2="170" y2="24"/>
+                                    <line x1="240" y1="16" x2="310" y2="16"/><line x1="330" y1="28" x2="380" y2="28"/>
+                                    <line x1="40" y1="48" x2="120" y2="48"/><line x1="200" y1="52" x2="290" y2="52"/>
+                                    <line x1="70" y1="90" x2="150" y2="90"/><line x1="250" y1="102" x2="340" y2="102"/>
+                                    <line x1="15" y1="130" x2="95" y2="130"/><line x1="210" y1="138" x2="310" y2="138"/>
+                                </g>
+                            </svg>
+
+                            <!-- Two tiny distant sailboats sitting right on the horizon -->
+                            <svg class="absolute -top-6 left-1/2 -translate-x-1/2 w-24 h-8 pointer-events-none" viewBox="0 0 100 32">
+                                <!-- Boat 1 -->
+                                <polygon points="34,26 42,6 45,26" fill="#4B6273" opacity="0.85"/>
+                                <polygon points="46,26 43,10 51,26" fill="#D8E2E8" opacity="0.8"/>
+                                <path d="M32,26 L53,26 L49,29 L35,29 Z" fill="#2A4254"/>
+                                <!-- Boat 2 -->
+                                <polygon points="64,26 70,11 72,26" fill="#5A7282" opacity="0.75"/>
+                                <polygon points="73,26 71,14 77,26" fill="#E2E8EE" opacity="0.7"/>
+                                <path d="M62,26 L78,26 L75,28.5 L64,28.5 Z" fill="#324B5E"/>
+                            </svg>
+
+                            <!-- Typewriter English translation over the ocean -->
+                            <p class="relative z-10 font-monoType text-white/95 text-center leading-relaxed max-w-[88%] drop-shadow-sm" style="font-size: calc(1.02rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <p class="relative z-10 font-monoType text-sky-100/70 text-[11px] mt-2 tracking-wider">
+                                — ${esc(d.ref)}
+                            </p>
+                            ${d.watermark ? `<span class="absolute bottom-2.5 right-3.5 text-[10px] font-monoType text-white/50">${esc(d.watermark)}</span>` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 4. ANDALUSIAN ARCHWAY
+            {
+                id: "andalusian-arch",
+                num: "04",
+                name: "Andalusian Gold Arch",
+                category: "islamic",
+                tag: "Islamic Art",
+                palette: ["#FAF5EC", "#B68D40", "#2C241B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: linear-gradient(160deg, #FCF8F0 0%, #EFE5D3 100%);">
+                        <!-- Moorish Arch SVG Frame -->
+                        <svg class="absolute inset-0 w-full h-full p-3 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="none">
+                            <path d="M35,285 L35,120 C35,45 110,18 200,18 C290,18 365,45 365,120 L365,285 Z" fill="none" stroke="#B68D40" stroke-width="1.5"/>
+                            <path d="M44,278 L44,122 C44,54 114,27 200,27 C286,27 356,54 356,122 L356,278 Z" fill="none" stroke="#B68D40" stroke-width="0.7" stroke-dasharray="3 3"/>
+                            <!-- Top finial ornament -->
+                            <polygon points="200,7 205,15 200,23 195,15" fill="#B68D40"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-8 pt-4">
+                            <span class="font-quran text-[#9A7228] text-sm mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-stone-900 mb-3" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <div class="w-10 h-[1px] bg-[#B68D40]/60 my-1.5"></div>
+                            <p class="font-playfair text-stone-700 leading-relaxed max-w-[85%]" style="font-size: calc(0.95rem * ${d.scale});">
+                                "${esc(d.english)}"
+                            </p>
+                            <span class="mt-2.5 text-[10px] uppercase tracking-[0.2em] text-[#9A7228] font-medium">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 text-[9px] tracking-widest text-stone-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 5. MIDNIGHT CRESCENT
+            {
+                id: "midnight-crescent",
+                num: "05",
+                name: "Midnight Crescent",
+                category: "nature",
+                tag: "Night Sky",
+                palette: ["#0A1026", "#162447", "#F2D28B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 overflow-hidden select-none"
+                         style="background: radial-gradient(ellipse at 50% 15%, #1B2D56 0%, #0C142B 58%, #060914 100%);">
+                        <!-- Stars & Glowing Crescent -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <g fill="#F8E7B9" opacity="0.65">
+                                <circle cx="48" cy="42" r="1.2"/><circle cx="95" cy="78" r="0.9"/><circle cx="140" cy="34" r="1.1"/>
+                                <circle cx="290" cy="48" r="1.3"/><circle cx="345" cy="82" r="1"/><circle cx="320" cy="145" r="0.9"/>
+                                <circle cx="62" cy="190" r="1.1"/><circle cx="355" cy="220" r="1.2"/><circle cx="110" cy="248" r="0.8"/>
+                                <circle cx="265" cy="260" r="1"/>
+                            </g>
+                            <!-- Glowing Crescent Moon top-center -->
+                            <path d="M204,24 A16,16 0 1,0 220,44 A12,12 0 1,1 204,24 Z" fill="#F3D68A" opacity="0.92"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center mt-8 px-2">
+                            <p class="arabic-text font-quran text-[#F7E3AC] mb-3 drop-shadow-[0_0_16px_rgba(243,214,138,0.25)]" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-slate-200/95 leading-snug max-w-[88%]" style="font-size: calc(1.15rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <div class="mt-3 flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-[#F3D68A]/70">
+                                <span>✦</span>
+                                <span>${esc(d.ref)}</span>
+                                <span>✦</span>
+                            </div>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[10px] text-slate-400/50">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 6. EMERALD & GOLD FOIL
+            {
+                id: "emerald-gold",
+                num: "06",
+                name: "Emerald & Gold Foil",
+                category: "islamic",
+                tag: "Royal",
+                palette: ["#063B2C", "#04261C", "#D4AF37"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 50%, #094D3A 0%, #04281E 100%);">
+                        <!-- Geometric Double Border with Corner Stars -->
+                        <div class="absolute inset-3.5 border border-[#D4AF37]/50 rounded-sm pointer-events-none"></div>
+                        <div class="absolute inset-5 border border-[#D4AF37]/25 rounded-sm pointer-events-none"></div>
+                        <!-- Corner diamond accents -->
+                        <div class="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#E5C76B]"></div>
+                        <div class="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#E5C76B]"></div>
+                        <div class="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#E5C76B]"></div>
+                        <div class="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#E5C76B]"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <span class="px-3 py-0.5 rounded-full border border-[#D4AF37]/40 bg-[#04241B]/60 font-quran text-[#E5C76B] text-xs mb-3">
+                                ${esc(d.surahAr)}
+                            </span>
+                            <p class="arabic-text font-quran text-[#F9E7A8] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-emerald-50/90 leading-snug max-w-[88%]" style="font-size: calc(1.08rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <p class="mt-3 text-[10px] tracking-[0.22em] uppercase text-[#D4AF37]/80 font-medium">
+                                ${esc(d.ref)}
+                            </p>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 text-[9px] tracking-widest text-[#D4AF37]/40">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 7. SAHARA DUSK DUNES
+            {
+                id: "sahara-dusk",
+                num: "07",
+                name: "Sahara Dusk Dunes",
+                category: "nature",
+                tag: "Warm Sunset",
+                palette: ["#F2B880", "#C86D51", "#3D1E26"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-8 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #F6CFA6 0%, #E3966F 42%, #9B4B49 78%, #47212B 100%);">
+                        <!-- Sun & Layered Desert Dunes -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+                            <circle cx="200" cy="182" r="34" fill="#FFF3D6" opacity="0.55"/>
+                            <path d="M0,215 Q110,175 230,210 T400,198 L400,300 L0,300 Z" fill="#8A3E3F" opacity="0.85"/>
+                            <path d="M0,245 Q140,208 270,242 T400,230 L400,300 L0,300 Z" fill="#59262E"/>
+                            <path d="M0,270 Q95,248 210,275 T400,262 L400,300 L0,300 Z" fill="#32151C"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-[#3B1820] mb-2 drop-shadow-sm" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-playfair italic text-[#4A1F28] max-w-[88%] leading-snug" style="font-size: calc(1.02rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-3.5 inset-x-5 z-10 flex items-center justify-between text-[10px] text-amber-100/80">
+                            <span class="tracking-widest uppercase">${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 8. CARRARA MARBLE & INK
+            {
+                id: "carrara-marble",
+                num: "08",
+                name: "Carrara Marble & Ink",
+                category: "minimal",
+                tag: "Luxury",
+                palette: ["#F8F9FA", "#DCE0E5", "#18181B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(135deg, #FFFFFF 0%, #EFF1F4 48%, #E5E8ED 100%);">
+                        <!-- Subtle Marble Veins SVG -->
+                        <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="none">
+                            <path d="M-20,60 Q90,95 170,40 T380,110" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+                            <path d="M20,240 Q140,190 230,235 T420,170" fill="none" stroke="#CBD5E1" stroke-width="2.2"/>
+                            <path d="M80,-10 Q130,120 260,150 T340,310" fill="none" stroke="#94A3B8" stroke-width="0.7"/>
+                        </svg>
+                        <!-- Thin Black Editorial Frame -->
+                        <div class="absolute inset-4 border border-zinc-900/20 pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <span class="text-[10px] tracking-[0.28em] uppercase text-zinc-500 mb-3">${esc(d.ref)}</span>
+                            <p class="arabic-text font-quran text-zinc-900 mb-3" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <div class="w-8 h-[1px] bg-zinc-900/40 my-1.5"></div>
+                            <p class="font-serifEditorial text-zinc-700 leading-snug max-w-[85%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-5 text-[9px] tracking-[0.2em] uppercase text-zinc-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 9. BOTANICAL SAGE LEAF
+            {
+                id: "botanical-sage",
+                num: "09",
+                name: "Botanical Sage Leaf",
+                category: "classic",
+                tag: "Organic",
+                palette: ["#DCE3D5", "#5B6E54", "#273324"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden texture-linen select-none"
+                         style="background: radial-gradient(circle at 50% 45%, #E8EEE2 0%, #CFD9C6 100%);">
+                        <!-- Delicate Olive Branch Corner Illustrations -->
+                        <svg class="absolute top-0 left-0 w-32 h-32 text-[#5B6E54]/45 pointer-events-none" viewBox="0 0 120 120">
+                            <path d="M5,110 Q30,55 95,12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                            <ellipse cx="32" cy="64" rx="11" ry="4.5" transform="rotate(-35 32 64)" fill="currentColor" opacity="0.5"/>
+                            <ellipse cx="52" cy="44" rx="12" ry="4.5" transform="rotate(-25 52 44)" fill="currentColor" opacity="0.6"/>
+                            <ellipse cx="74" cy="27" rx="10" ry="4" transform="rotate(-18 74 27)" fill="currentColor" opacity="0.5"/>
+                            <ellipse cx="44" cy="74" rx="10" ry="4" transform="rotate(20 44 74)" fill="currentColor" opacity="0.4"/>
+                        </svg>
+                        <svg class="absolute bottom-0 right-0 w-32 h-32 text-[#5B6E54]/45 rotate-180 pointer-events-none" viewBox="0 0 120 120">
+                            <path d="M5,110 Q30,55 95,12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                            <ellipse cx="32" cy="64" rx="11" ry="4.5" transform="rotate(-35 32 64)" fill="currentColor" opacity="0.5"/>
+                            <ellipse cx="52" cy="44" rx="12" ry="4.5" transform="rotate(-25 52 44)" fill="currentColor" opacity="0.6"/>
+                            <ellipse cx="74" cy="27" rx="10" ry="4" transform="rotate(-18 74 27)" fill="currentColor" opacity="0.5"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-4">
+                            <p class="arabic-text font-quran text-[#233120] mb-3" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#384A33] leading-snug max-w-[85%]" style="font-size: calc(1.15rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[11px] font-serifEditorial text-[#556B4E] tracking-wide">— ${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 left-4 text-[10px] text-[#556B4E]/60">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 10. OBSIDIAN MINIMAL
+            {
+                id: "obsidian-minimal",
+                num: "10",
+                name: "Obsidian Minimal",
+                category: "minimal",
+                tag: "Dark Mode",
+                palette: ["#0C0C0E", "#1C1C21", "#E5C07B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-8 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 42%, #1D1D22 0%, #09090B 82%);">
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#E5C07B] mb-4 opacity-80"></div>
+                            <p class="arabic-text font-quran text-white mb-4" style="font-size: calc(1.55rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#E5C07B]/70 to-transparent mb-4"></div>
+                            <p class="font-sans font-light text-zinc-300 tracking-wide leading-relaxed max-w-[86%]" style="font-size: calc(0.92rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <p class="mt-4 text-[10px] tracking-[0.25em] uppercase text-[#E5C07B]/75">
+                                ${esc(d.ref)}
+                            </p>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3.5 text-[9px] tracking-[0.2em] text-zinc-600">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 11. FAJR DAWN MIST
+            {
+                id: "fajr-dawn",
+                num: "11",
+                name: "Fajr Dawn Mist",
+                category: "nature",
+                tag: "Serene",
+                palette: ["#3B4371", "#F3904F", "#F7D9C4"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #2B3459 0%, #6A5D7B 38%, #D39B9B 72%, #F3D1BF 100%);">
+                        <!-- Layered Misty Mountain Ridges -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[46%] pointer-events-none" viewBox="0 0 400 140" preserveAspectRatio="none">
+                            <path d="M0,75 L75,35 L155,68 L245,25 L335,62 L400,40 L400,140 L0,140 Z" fill="#463E5C" opacity="0.45"/>
+                            <path d="M0,95 L95,58 L195,88 L290,52 L400,82 L400,140 L0,140 Z" fill="#2A2640" opacity="0.72"/>
+                            <path d="M0,115 L120,88 L260,112 L400,95 L400,140 L0,140 Z" fill="#181729"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center -mt-6 px-3">
+                            <p class="arabic-text font-quran text-white drop-shadow-[0_2px_10px_rgba(24,23,41,0.4)] mb-2" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-white/95 drop-shadow-sm leading-snug max-w-[88%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-3 inset-x-5 z-10 flex items-center justify-between text-[10px] text-rose-100/75">
+                            <span>${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 12. EDITORIAL MAGAZINE
+            {
+                id: "editorial-mag",
+                num: "12",
+                name: "Editorial Magazine",
+                category: "minimal",
+                tag: "Modern",
+                palette: ["#F5F2EB", "#141414", "#8C7A6B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between p-6 sm:p-7 overflow-hidden select-none"
+                         style="background: #F6F3EC; color: #161616;">
+                        <!-- Top Editorial Bar -->
+                        <div class="flex items-center justify-between border-b border-stone-900/15 pb-2.5 text-[10px] uppercase tracking-[0.2em] text-stone-500">
+                            <span>${esc(d.ref)}</span>
+                            <span class="font-quran text-sm text-stone-800 normal-case tracking-normal">${esc(d.surahAr)}</span>
+                        </div>
+
+                        <!-- Main Asymmetric Content -->
+                        <div class="my-auto py-3 space-y-3">
+                            <p class="arabic-text font-quran text-stone-900 text-right leading-relaxed" style="font-size: calc(1.45rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-playfair text-stone-800 text-left leading-snug border-l-2 border-stone-900 pl-3.5" style="font-size: calc(1.05rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="flex items-center justify-between border-t border-stone-900/15 pt-2 text-[10px] text-stone-400">
+                            <span class="tracking-widest uppercase">Daily Reflection</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 13. MOROCCAN ZELLIGE TILE
+            {
+                id: "moroccan-zellige",
+                num: "13",
+                name: "Moroccan Zellige Frame",
+                category: "islamic",
+                tag: "Artisan",
+                palette: ["#154C59", "#C98A3E", "#FBF7F0"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-5 overflow-hidden select-none"
+                         style="background-color: #134855; background-image: radial-gradient(#C98A3E 1.2px, transparent 1.2px), radial-gradient(#1E6778 1.2px, #134855 1.2px); background-size: 20px 20px; background-position: 0 0, 10px 10px;">
+                        <!-- Inner Cream Illuminated Card -->
+                        <div class="relative w-full h-full bg-[#FCF8F0] rounded-xl border-2 border-[#C98A3E] shadow-xl flex flex-col items-center justify-center p-5 text-center">
+                            <div class="absolute inset-1.5 border border-[#134855]/20 rounded-lg pointer-events-none"></div>
+                            <span class="font-quran text-[#134855] text-sm mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-stone-900 mb-2.5" style="font-size: calc(1.4rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-stone-700 leading-snug max-w-[90%]" style="font-size: calc(1.05rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#B07329]">${esc(d.ref)}</span>
+                            ${d.watermark ? `<span class="absolute bottom-2 right-3 text-[9px] text-stone-400">${esc(d.watermark)}</span>` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 14. ROSEWATER CLOUD
+            {
+                id: "rosewater-cloud",
+                num: "14",
+                name: "Rosewater Cloud",
+                category: "nature",
+                tag: "Soft Pastel",
+                palette: ["#F9E5E5", "#E8C5C5", "#5C3D42"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 20% 20%, #FFF7F5 0%, #F5DCE0 50%, #E7C3CB 100%);">
+                        <!-- Soft diffused cloud blobs -->
+                        <div class="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-white/45 blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-12 -left-10 w-52 h-52 rounded-full bg-rose-200/50 blur-2xl pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-[#4D2E35] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#633E46] leading-snug max-w-[86%]" style="font-size: calc(1.16rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 px-3 py-0.5 rounded-full bg-white/50 text-[#7A4E58] text-[10px] tracking-widest uppercase">
+                                ${esc(d.ref)}
+                            </span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 text-[9px] text-[#7A4E58]/60">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 15. RAINY WINDOW GLASS
+            {
+                id: "rainy-glass",
+                num: "15",
+                name: "Rainy Window Glass",
+                category: "minimal",
+                tag: "Glassmorphism",
+                palette: ["#16222A", "#3A6073", "#FFFFFF"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: linear-gradient(135deg, #13202B 0%, #243E52 50%, #192B38 100%);">
+                        <!-- Warm Bokeh Lights behind glass -->
+                        <div class="absolute top-6 left-8 w-20 h-20 rounded-full bg-amber-300/20 blur-xl"></div>
+                        <div class="absolute bottom-8 right-10 w-28 h-28 rounded-full bg-sky-300/20 blur-2xl"></div>
+                        <div class="absolute top-1/2 left-1/3 w-16 h-16 rounded-full bg-teal-300/15 blur-xl"></div>
+
+                        <!-- Frosted Glass Card -->
+                        <div class="relative z-10 w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 text-center shadow-2xl">
+                            <p class="arabic-text font-quran text-white mb-2.5" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-light text-sky-50/90 leading-relaxed" style="font-size: calc(0.92rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[10px] text-sky-100/70">
+                                <span>${esc(d.ref)}</span>
+                                <span>${esc(d.watermark)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 16. TERRACOTTA BOHO ARCH
+            {
+                id: "terracotta-arch",
+                num: "16",
+                name: "Terracotta Clay Arch",
+                category: "minimal",
+                tag: "Earthy",
+                palette: ["#EFE3D6", "#C27556", "#3E251B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-end justify-center pt-5 px-5 overflow-hidden select-none"
+                         style="background: #EFE4D8;">
+                        <!-- Warm Terracotta Arch Block -->
+                        <div class="relative w-full h-full rounded-t-[160px] flex flex-col items-center justify-center p-6 text-center shadow-inner"
+                             style="background: linear-gradient(180deg, #C97A5B 0%, #A95C40 100%);">
+                            <span class="font-quran text-amber-100/80 text-xs mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#FFF8F2] mb-3" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-[#FCECE2] leading-snug max-w-[88%]" style="font-size: calc(1.06rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.2em] uppercase text-amber-100/75">${esc(d.ref)}</span>
+                            ${d.watermark ? `<span class="absolute bottom-2.5 text-[9px] text-amber-100/45">${esc(d.watermark)}</span>` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 17. ROYAL SAPPHIRE MANUSCRIPT
+            {
+                id: "sapphire-manuscript",
+                num: "17",
+                name: "Royal Lapis Manuscript",
+                category: "islamic",
+                tag: "Illuminated",
+                palette: ["#0E2249", "#1B3B78", "#E6C27A"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 50%, #19366B 0%, #0A1936 100%);">
+                        <!-- Illuminated Manuscript SVG Frame -->
+                        <svg class="absolute inset-0 w-full h-full p-2.5 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="none">
+                            <rect x="10" y="10" width="380" height="280" rx="6" fill="none" stroke="#E6C27A" stroke-width="1.2" opacity="0.7"/>
+                            <rect x="16" y="16" width="368" height="268" rx="4" fill="none" stroke="#E6C27A" stroke-width="0.6" opacity="0.4"/>
+                            <!-- Corner Illuminations -->
+                            <circle cx="16" cy="16" r="14" fill="#E6C27A" opacity="0.18"/>
+                            <circle cx="384" cy="16" r="14" fill="#E6C27A" opacity="0.18"/>
+                            <circle cx="16" cy="284" r="14" fill="#E6C27A" opacity="0.18"/>
+                            <circle cx="384" cy="284" r="14" fill="#E6C27A" opacity="0.18"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <div class="text-[#E6C27A] text-xs mb-1 opacity-80">۞</div>
+                            <p class="arabic-text font-quran text-white mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-blue-100/90 leading-snug max-w-[88%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <p class="mt-3 text-[10px] tracking-[0.2em] uppercase text-[#E6C27A]/85">${esc(d.ref)}</p>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3.5 text-[9px] text-blue-200/40">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 18. VINTAGE POLAROID FRAME
+            {
+                id: "vintage-polaroid",
+                num: "18",
+                name: "Vintage Polaroid Note",
+                category: "classic",
+                tag: "Aesthetic",
+                palette: ["#C8BFB2", "#FFFFFF", "#2E352D"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-5 overflow-hidden select-none"
+                         style="background: linear-gradient(145deg, #D5CEC2 0%, #B8AFA2 100%);">
+                        <!-- Polaroid Card -->
+                        <div class="w-[86%] h-[92%] bg-[#FCFBF8] p-3 pb-4 shadow-xl rounded-sm flex flex-col justify-between">
+                            <!-- Moody Photo Window -->
+                            <div class="relative flex-1 w-full rounded-[2px] overflow-hidden flex flex-col items-center justify-center px-4 text-center texture-grain"
+                                 style="background: linear-gradient(160deg, #3C493F 0%, #242E27 55%, #181F1A 100%);">
+                                <p class="relative z-10 arabic-text font-quran text-white/95 drop-shadow" style="font-size: calc(1.3rem * ${d.scale});">
+                                    ${esc(d.arabic)}
+                                </p>
+                            </div>
+                            <!-- Polaroid Bottom Caption -->
+                            <div class="pt-3 px-1 text-center">
+                                <p class="font-monoType text-stone-800 leading-snug" style="font-size: calc(0.8rem * ${d.scale});">
+                                    ${esc(d.english)}
+                                </p>
+                                <div class="mt-1.5 flex items-center justify-between text-[9px] font-monoType text-stone-400">
+                                    <span>${esc(d.ref)}</span>
+                                    <span>${esc(d.watermark)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 19. GOLDEN HOUR MOSQUE SILHOUETTE
+            {
+                id: "golden-mosque",
+                num: "19",
+                name: "Golden Hour Silhouette",
+                category: "islamic",
+                tag: "Ramadan / Jummah",
+                palette: ["#F6B951", "#C75B2B", "#1C1018"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-7 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #2D1832 0%, #7A3244 32%, #D46C43 68%, #F4B95F 100%);">
+                        <!-- Minimalist Mosque Dome & Minarets Silhouette -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[36%] pointer-events-none" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice">
+                            <path d="M0,110 L0,92 L65,92 L65,55 L70,35 L75,55 L75,92 L135,92 C145,52 175,38 200,34 C225,38 255,52 265,92 L325,92 L325,55 L330,35 L335,55 L335,92 L400,92 L400,110 Z" fill="#180D16"/>
+                            <circle cx="200" cy="27" r="2.2" fill="#FDE68A"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-amber-50 drop-shadow-[0_2px_10px_rgba(24,13,22,0.5)] mb-2" style="font-size: calc(1.45rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-white/95 drop-shadow-sm leading-snug max-w-[88%]" style="font-size: calc(1.06rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2 text-[10px] tracking-[0.2em] uppercase text-amber-100/85">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 right-3.5 z-10 text-[9px] text-amber-200/60">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 20. NORDIC LINEN CALM
+            {
+                id: "nordic-linen",
+                num: "20",
+                name: "Nordic Linen Calm",
+                category: "classic",
+                tag: "Pure Minimal",
+                palette: ["#EFECE6", "#D6CFC2", "#2F2B26"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-8 overflow-hidden texture-linen select-none"
+                         style="background: #EFECE6; color: #2B2723;">
+                        <div class="relative z-10 flex flex-col items-center text-center max-w-[90%]">
+                            <span class="text-[10px] tracking-[0.3em] uppercase text-stone-500 mb-4">${esc(d.ref)}</span>
+                            <p class="arabic-text font-amiri text-stone-800 mb-4" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-stone-600 leading-relaxed" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+                        <div class="absolute bottom-4 inset-x-6 flex items-center justify-between text-[9px] text-stone-400 tracking-widest uppercase">
+                            <span>${esc(d.surahAr)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 21. OTTOMAN IZNIK CERAMIC
+            {
+                id: "ottoman-iznik",
+                num: "21",
+                name: "Ottoman Iznik Blue",
+                category: "islamic",
+                tag: "Ceramic Art",
+                palette: ["#164E63", "#0E7490", "#F8FAFC"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-5 overflow-hidden select-none"
+                         style="background: linear-gradient(135deg, #0E4D64 0%, #13718A 50%, #0A3A4A 100%);">
+                        <!-- Subtle Iznik Corner Florals -->
+                        <div class="relative w-full h-full bg-[#F8FAFB] rounded-lg border-2 border-[#38BDF8]/40 p-5 flex flex-col items-center justify-center text-center shadow-lg">
+                            <div class="absolute inset-2 border border-[#0E7490]/30 rounded pointer-events-none"></div>
+                            <span class="font-quran text-[#0E7490] text-sm mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#0C2D3E] mb-2.5" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <div class="flex items-center gap-2 my-1 text-[#0E7490]/60 text-xs">
+                                <span>—</span><span>❖</span><span>—</span>
+                            </div>
+                            <p class="font-serifEditorial italic text-slate-700 leading-snug max-w-[88%]" style="font-size: calc(1.06rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2.5 text-[10px] tracking-[0.2em] uppercase text-[#0E7490] font-medium">${esc(d.ref)}</span>
+                            ${d.watermark ? `<span class="absolute bottom-2.5 right-3.5 text-[9px] text-slate-400">${esc(d.watermark)}</span>` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 22. MISTY PINE FOREST
+            {
+                id: "misty-pine",
+                num: "22",
+                name: "Misty Pine Forest",
+                category: "nature",
+                tag: "Atmospheric",
+                palette: ["#1C2E2B", "#364F4A", "#E2ECE9"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-7 px-6 overflow-hidden texture-grain select-none"
+                         style="background: linear-gradient(180deg, #9BB0A9 0%, #58726B 38%, #243833 78%, #13201D 100%);">
+                        <!-- Layered Pine Tree Silhouettes -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[42%] pointer-events-none" viewBox="0 0 400 130" preserveAspectRatio="none">
+                            <path d="M0,130 L0,75 L15,45 L28,72 L45,32 L62,75 L82,42 L98,78 L120,38 L138,74 L165,48 L185,82 L212,34 L234,76 L260,44 L280,79 L308,30 L330,74 L355,46 L378,76 L400,40 L400,130 Z" fill="#1D2F2B" opacity="0.65"/>
+                            <path d="M0,130 L0,92 L22,62 L40,95 L68,54 L92,98 L125,65 L150,100 L186,58 L214,98 L248,66 L274,102 L315,56 L342,96 L376,68 L400,92 L400,130 Z" fill="#0F1B18"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-white drop-shadow-[0_2px_8px_rgba(15,27,24,0.5)] mb-2" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-emerald-50/95 leading-snug max-w-[88%] drop-shadow-sm" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-3 inset-x-5 z-10 flex items-center justify-between text-[10px] text-emerald-100/70">
+                            <span>${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 23. AGED LEATHER FOLIO
+            {
+                id: "aged-leather",
+                num: "23",
+                name: "Aged Leather Folio",
+                category: "classic",
+                tag: "Heirloom",
+                palette: ["#2E1B14", "#4A2C20", "#D9B372"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden texture-grain select-none"
+                         style="background: radial-gradient(circle at 50% 45%, #4A2D21 0%, #2B1810 72%, #1C0F0A 100%);">
+                        <!-- Embossed Gold Folio Border -->
+                        <div class="absolute inset-3.5 border border-[#D9B372]/50 pointer-events-none"></div>
+                        <div class="absolute inset-5 border border-[#D9B372]/25 pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <span class="font-quran text-[#D9B372]/80 text-xs mb-2.5">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#F4DFB4] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#E7D5BC] leading-snug max-w-[86%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-[#D9B372]/75">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 text-[9px] text-[#D9B372]/40">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 24. SWISS GRID EDITORIAL
+            {
+                id: "swiss-grid",
+                num: "24",
+                name: "Swiss Grid Editorial",
+                category: "minimal",
+                tag: "Typography",
+                palette: ["#FFFFFF", "#111111", "#E5E7EB"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between p-6 overflow-hidden select-none bg-white text-neutral-900">
+                        <!-- Top Grid Row -->
+                        <div class="grid grid-cols-2 border-b border-neutral-900 pb-2 text-[10px] font-medium uppercase tracking-widest">
+                            <span>${esc(d.ref)}</span>
+                            <span class="text-right font-quran text-xs normal-case tracking-normal">${esc(d.surahAr)}</span>
+                        </div>
+
+                        <!-- Center Typographic Focus -->
+                        <div class="my-auto py-3">
+                            <p class="arabic-text font-quran text-neutral-950 text-right mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-medium text-neutral-800 leading-snug max-w-[92%]" style="font-size: calc(0.96rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Grid Row -->
+                        <div class="flex items-center justify-between border-t border-neutral-300 pt-2 text-[10px] text-neutral-500">
+                            <span>AL-QUR'AN</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 25. AURORA BOREALIS NIGHT
+            {
+                id: "aurora-night",
+                num: "25",
+                name: "Aurora Borealis Night",
+                category: "nature",
+                tag: "Celestial",
+                palette: ["#050B18", "#10B981", "#8B5CF6"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #060D1F 0%, #0C1E33 65%, #07131D 100%);">
+                        <!-- Flowing Northern Lights Ribbons -->
+                        <div class="absolute -top-12 -left-10 w-64 h-44 rounded-full bg-emerald-400/25 blur-3xl rotate-12 pointer-events-none"></div>
+                        <div class="absolute top-6 -right-10 w-60 h-40 rounded-full bg-violet-500/25 blur-3xl -rotate-12 pointer-events-none"></div>
+                        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-teal-950/60 to-transparent pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <p class="arabic-text font-quran text-emerald-50 drop-shadow-[0_0_16px_rgba(52,211,153,0.3)] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-light text-slate-200/95 leading-relaxed max-w-[88%]" style="font-size: calc(0.95rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-emerald-300/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[9px] text-slate-400/50">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 26. DAMASCUS BRASS LANTERN
+            {
+                id: "damascus-lantern",
+                num: "26",
+                name: "Damascus Brass Lantern",
+                category: "islamic",
+                tag: "Warm Glow",
+                palette: ["#1A1412", "#D99B43", "#FDE68A"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 24%, #4D351B 0%, #1F1612 56%, #120D0B 100%);">
+                        <!-- Hanging SVG Lantern Top Center -->
+                        <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-20 pointer-events-none opacity-90" viewBox="0 0 64 84">
+                            <line x1="32" y1="0" x2="32" y2="20" stroke="#D99B43" stroke-width="1.5"/>
+                            <path d="M22,28 Q32,16 42,28 Z" fill="#D99B43"/>
+                            <rect x="22" y="28" width="20" height="28" rx="3" fill="#FDE68A" fill-opacity="0.28" stroke="#D99B43" stroke-width="1.5"/>
+                            <line x1="32" y1="28" x2="32" y2="56" stroke="#D99B43" stroke-width="0.9"/>
+                            <path d="M20,56 L44,56 L36,64 L28,64 Z" fill="#D99B43"/>
+                            <circle cx="32" cy="42" r="5" fill="#FEF3C7" opacity="0.85"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center mt-12 px-2">
+                            <p class="arabic-text font-quran text-amber-100 mb-2.5 drop-shadow" style="font-size: calc(1.45rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-amber-50/90 leading-snug max-w-[88%]" style="font-size: calc(1.08rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2.5 text-[10px] tracking-[0.2em] uppercase text-[#D99B43]">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2.5 right-3.5 text-[9px] text-amber-200/40">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 27. LAVENDER TWILIGHT
+            {
+                id: "lavender-twilight",
+                num: "27",
+                name: "Lavender Twilight",
+                category: "nature",
+                tag: "Dreamy",
+                palette: ["#4A3F6B", "#9B8AB4", "#F4EFFA"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(160deg, #3D335B 0%, #746496 52%, #C9B8DC 100%);">
+                        <div class="absolute -bottom-10 right-6 w-48 h-48 rounded-full bg-purple-100/25 blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <span class="text-purple-100/70 text-xs mb-2">☾</span>
+                            <p class="arabic-text font-quran text-white mb-3 drop-shadow-sm" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-purple-50/95 leading-snug max-w-[88%]" style="font-size: calc(1.14rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-purple-100/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 left-4 text-[9px] text-purple-100/60">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 28. MONOCHROME NEWSPAPER
+            {
+                id: "monochrome-newsprint",
+                num: "28",
+                name: "Vintage Newsprint",
+                category: "classic",
+                tag: "Broadsheet",
+                palette: ["#ECEAE4", "#1F1F1F", "#6B6B6B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between p-6 overflow-hidden texture-paper select-none"
+                         style="background: #EAE7DF; color: #1A1A1A;">
+                        <div class="border-y-2 border-double border-neutral-800 py-1.5 flex items-center justify-between text-[9px] uppercase tracking-[0.2em] font-serifEditorial font-semibold">
+                            <span>THE DAILY VERSE</span>
+                            <span>${esc(d.ref)}</span>
+                        </div>
+
+                        <div class="my-auto text-center px-2 py-3">
+                            <p class="arabic-text font-amiri text-neutral-900 mb-3" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-playfair italic text-neutral-800 leading-snug max-w-[90%] mx-auto" style="font-size: calc(1.06rem * ${d.scale});">
+                                “${esc(d.english)}”
+                            </p>
+                        </div>
+
+                        <div class="border-t border-neutral-800/40 pt-1.5 flex items-center justify-between text-[9px] font-monoType text-neutral-600">
+                            <span>${esc(d.surahAr)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 29. MATCHA CREAM MINIMAL
+            {
+                id: "matcha-cream",
+                num: "29",
+                name: "Matcha Cream Pill",
+                category: "minimal",
+                tag: "Soft Modern",
+                palette: ["#8A9A7B", "#F7F5EE", "#2D3827"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-5 overflow-hidden select-none"
+                         style="background: #8B9B7E;">
+                        <div class="w-full h-full bg-[#F8F6EF] rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#E5EBDF] text-[#46573C] text-[10px] font-medium mb-3">${esc(d.ref)}</span>
+                            <p class="arabic-text font-quran text-[#283322] mb-2.5" style="font-size: calc(1.44rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-normal text-[#4B5943] leading-relaxed max-w-[88%]" style="font-size: calc(0.92rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            ${d.watermark ? `<span class="mt-3 text-[9px] text-[#7D8C73]">${esc(d.watermark)}</span>` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 30. KAABA KISWAH GOLD
+            {
+                id: "kaaba-kiswah",
+                num: "30",
+                name: "Kiswah Black & Gold",
+                category: "islamic",
+                tag: "Sacred",
+                palette: ["#090909", "#D4AF37", "#F3E5AB"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 50%, #171717 0%, #070707 100%);">
+                        <!-- Top Kiswah Gold Band -->
+                        <div class="w-full py-2 px-4 border-y border-[#D4AF37]/60 bg-gradient-to-r from-[#1A1405] via-[#2E2208] to-[#1A1405] mt-4 flex items-center justify-center">
+                            <span class="font-quran text-[#E8C96D] text-sm tracking-wide">${esc(d.surahAr)}</span>
+                        </div>
+
+                        <!-- Center Verse -->
+                        <div class="flex flex-col items-center justify-center text-center px-6 my-auto">
+                            <p class="arabic-text font-quran text-[#F9E7A8] mb-3" style="font-size: calc(1.5rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-stone-200/90 leading-snug max-w-[88%]" style="font-size: calc(1.06rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Thin Gold Rule -->
+                        <div class="w-full py-2 px-5 border-t border-[#D4AF37]/40 mb-3 flex items-center justify-between text-[10px] text-[#D4AF37]/80">
+                            <span class="uppercase tracking-widest">${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 31. AUTUMN MAPLE GLOW
+            {
+                id: "autumn-maple",
+                num: "31",
+                name: "Autumn Amber Glow",
+                category: "nature",
+                tag: "Seasonal",
+                palette: ["#7C2D12", "#D97706", "#FEF3C7"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(145deg, #431407 0%, #9A3412 52%, #D97706 100%);">
+                        <!-- Soft Falling Leaves SVG -->
+                        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 300">
+                            <ellipse cx="60" cy="55" rx="14" ry="6" transform="rotate(35 60 55)" fill="#FDE68A"/>
+                            <ellipse cx="335" cy="70" rx="16" ry="7" transform="rotate(-25 335 70)" fill="#FDE68A"/>
+                            <ellipse cx="85" cy="235" rx="12" ry="5" transform="rotate(-40 85 235)" fill="#FDE68A"/>
+                            <ellipse cx="310" cy="240" rx="15" ry="6" transform="rotate(20 310 240)" fill="#FDE68A"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <p class="arabic-text font-quran text-amber-50 mb-3 drop-shadow" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-playfair italic text-amber-100/95 leading-snug max-w-[88%]" style="font-size: calc(1.04rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.2em] uppercase text-amber-200/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[9px] text-amber-100/55">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 32. PARCHMENT WAX SEAL
+            {
+                id: "parchment-seal",
+                num: "32",
+                name: "Parchment Wax Seal",
+                category: "classic",
+                tag: "Letterpress",
+                palette: ["#F4EDE1", "#881337", "#292524"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden texture-paper select-none"
+                         style="background: #F4ECE0; color: #292524;">
+                        <div class="absolute inset-4 border border-stone-400/40 pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <p class="arabic-text font-quran text-stone-900 mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-stone-700 leading-snug max-w-[86%] mb-3" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="text-[10px] tracking-widest uppercase text-stone-500 mb-3">${esc(d.ref)}</span>
+
+                            <!-- Burgundy Wax Seal Emblem -->
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-900 to-rose-950 shadow-md border-2 border-rose-800/60 flex items-center justify-center text-amber-200/90 text-xs">
+                                ۞
+                            </div>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 right-5 text-[9px] text-stone-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 33. MIDNIGHT OCEAN WAVE
+            {
+                id: "midnight-ocean",
+                num: "33",
+                name: "Midnight Ocean Wave",
+                category: "nature",
+                tag: "Deep Sea",
+                palette: ["#0B192C", "#1E3E62", "#CBD5E1"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-8 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #091526 0%, #153152 55%, #1E4976 100%);">
+                        <!-- Stylized Moonlit Ocean Waves -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[38%] pointer-events-none" viewBox="0 0 400 120" preserveAspectRatio="none">
+                            <path d="M0,45 Q65,15 130,45 T260,45 T400,45 L400,120 L0,120 Z" fill="#133354" opacity="0.7"/>
+                            <path d="M0,70 Q80,38 160,70 T320,70 T400,65 L400,120 L0,120 Z" fill="#0B223B" opacity="0.85"/>
+                            <path d="M0,92 Q100,68 200,92 T400,88 L400,120 L0,120 Z" fill="#061424"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-sky-50 mb-2.5 drop-shadow" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-sky-100/90 leading-snug max-w-[88%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-3 inset-x-5 z-10 flex items-center justify-between text-[10px] text-sky-200/70">
+                            <span>${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 34. WARM SANDSTONE ARCH
+            {
+                id: "sandstone-arch",
+                num: "34",
+                name: "Sandstone Minimal Arch",
+                category: "minimal",
+                tag: "Neutral",
+                palette: ["#E7DDD0", "#B5A18B", "#3B3128"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: #E8DFD3;">
+                        <!-- Minimal Double Arch Lines -->
+                        <div class="w-[88%] h-[88%] rounded-t-[150px] border border-[#9E8B76] flex flex-col items-center justify-center p-5 text-center relative">
+                            <div class="absolute inset-1.5 rounded-t-[146px] border border-[#9E8B76]/40 pointer-events-none"></div>
+                            <p class="arabic-text font-quran text-[#362C23] mb-2.5" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-light text-[#594B3E] leading-relaxed max-w-[88%]" style="font-size: calc(0.9rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.2em] uppercase text-[#8A7662]">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 text-[9px] text-[#8A7662]/70">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 35. MAMLUK BURGUNDY STAR
+            {
+                id: "mamluk-burgundy",
+                num: "35",
+                name: "Mamluk Burgundy Star",
+                category: "islamic",
+                tag: "Heritage",
+                palette: ["#4A0E1C", "#2B0710", "#E8C57B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 50%, #5E1426 0%, #2C0711 100%);">
+                        <!-- Subtle 8-Pointed Geometric Star Watermark -->
+                        <svg class="absolute w-56 h-56 opacity-[0.09] pointer-events-none" viewBox="0 0 200 200">
+                            <rect x="40" y="40" width="120" height="120" fill="none" stroke="#E8C57B" stroke-width="2"/>
+                            <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)" fill="none" stroke="#E8C57B" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="82" fill="none" stroke="#E8C57B" stroke-width="1"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <span class="font-quran text-[#E8C57B]/85 text-xs mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#FAF0D7] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-rose-100/90 leading-snug max-w-[88%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-[#E8C57B]/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[9px] text-rose-200/40">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 36. CHERRY BLOSSOM BREEZE
+            {
+                id: "sakura-breeze",
+                num: "36",
+                name: "Sakura Blossom Breeze",
+                category: "nature",
+                tag: "Delicate",
+                palette: ["#FDF2F8", "#F9A8D4", "#500724"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(155deg, #FFF5F8 0%, #FCE7F3 55%, #FBCFE8 100%);">
+                        <!-- Floating Sakura Petals -->
+                        <svg class="absolute inset-0 w-full h-full opacity-55 pointer-events-none" viewBox="0 0 400 300">
+                            <path d="M45,45 Q55,35 65,45 Q55,58 45,45 Z" fill="#F472B6" transform="rotate(20 55 45)"/>
+                            <path d="M330,60 Q342,48 352,60 Q342,74 330,60 Z" fill="#F472B6" transform="rotate(-30 340 60)"/>
+                            <path d="M70,245 Q80,235 90,245 Q80,257 70,245 Z" fill="#EC4899" opacity="0.6" transform="rotate(-15 80 245)"/>
+                            <path d="M315,230 Q325,220 335,230 Q325,242 315,230 Z" fill="#F472B6" transform="rotate(35 325 230)"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <p class="arabic-text font-quran text-[#5B1A34] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#7A2848] leading-snug max-w-[86%]" style="font-size: calc(1.14rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.2em] uppercase text-[#9D174D]/70">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 text-[9px] text-[#9D174D]/50">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 37. INK WASH SUMI-E
+            {
+                id: "ink-wash",
+                num: "37",
+                name: "Sumi-e Ink Wash",
+                category: "classic",
+                tag: "Zen",
+                palette: ["#F1F1EE", "#71717A", "#18181B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden texture-paper select-none"
+                         style="background: linear-gradient(180deg, #F5F5F2 0%, #E7E7E2 100%);">
+                        <!-- Misty Ink Mountain Strokes -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[38%] opacity-20 pointer-events-none" viewBox="0 0 400 120" preserveAspectRatio="none">
+                            <path d="M0,120 L0,80 Q90,25 180,78 T400,55 L400,120 Z" fill="#27272A"/>
+                            <path d="M0,120 L0,96 Q130,58 260,96 T400,82 L400,120 Z" fill="#09090B"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3 -mt-3">
+                            <p class="arabic-text font-amiri text-zinc-900 mb-3" style="font-size: calc(1.52rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-zinc-700 leading-snug max-w-[86%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.25em] uppercase text-zinc-500">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2.5 right-4 text-[9px] text-zinc-500">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 38. CYBER SLATE GLOW
+            {
+                id: "cyber-slate",
+                num: "38",
+                name: "Modern App Dark UI",
+                category: "minimal",
+                tag: "App Native",
+                palette: ["#0F172A", "#10B981", "#F8FAFC"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between p-6 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 85% 15%, rgba(16,185,129,0.18) 0%, #0F172A 55%, #020617 100%);">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-medium">
+                                ${esc(d.ref)}
+                            </span>
+                            <span class="font-quran text-slate-400 text-xs">${esc(d.surahAr)}</span>
+                        </div>
+
+                        <div class="my-auto py-3 text-center">
+                            <p class="arabic-text font-quran text-white mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-sans font-light text-slate-300 leading-relaxed max-w-[92%] mx-auto" style="font-size: calc(0.92rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[10px] text-slate-500">
+                            <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Daily Ayah</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 39. OLIVE GROVE SUNBEAMS
+            {
+                id: "olive-sunbeams",
+                num: "39",
+                name: "Olive Grove Sunbeams",
+                category: "nature",
+                tag: "Warm Light",
+                palette: ["#3F4E2E", "#8A9A5B", "#FAF7E8"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(135deg, #2D3820 0%, #4E5E38 48%, #8F9B62 100%);">
+                        <!-- Diagonal Golden Sunbeam -->
+                        <div class="absolute -top-10 -right-10 w-56 h-72 bg-amber-100/20 blur-2xl rotate-[28deg] pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <p class="arabic-text font-quran text-[#FDFBF2] mb-3 drop-shadow" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#F4F2E4] leading-snug max-w-[88%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-amber-100/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 left-4 text-[9px] text-amber-100/55">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 40. CORDOBA STRIPED ARCH
+            {
+                id: "cordoba-arch",
+                num: "40",
+                name: "Cordoba Red & Cream",
+                category: "islamic",
+                tag: "Andalusia",
+                palette: ["#9B2C2C", "#F6EFE2", "#2D1E17"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: #F6EFE2;">
+                        <!-- Cordoba Striped Arch Header SVG -->
+                        <svg class="absolute top-0 inset-x-0 w-full h-16 pointer-events-none" viewBox="0 0 400 60" preserveAspectRatio="none">
+                            <path d="M0,0 L400,0 L400,24 Q200,72 0,24 Z" fill="#8C2626"/>
+                            <path d="M40,0 L70,0 L65,36 L35,32 Z" fill="#F6EFE2" opacity="0.85"/>
+                            <path d="M120,0 L150,0 L148,46 L118,44 Z" fill="#F6EFE2" opacity="0.85"/>
+                            <path d="M250,0 L280,0 L282,44 L252,46 Z" fill="#F6EFE2" opacity="0.85"/>
+                            <path d="M330,0 L360,0 L365,32 L335,36 Z" fill="#F6EFE2" opacity="0.85"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center mt-8 px-3">
+                            <span class="font-quran text-[#8C2626] text-xs mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#2B1D16] mb-2.5" style="font-size: calc(1.46rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#523A2E] leading-snug max-w-[88%]" style="font-size: calc(1.08rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2.5 text-[10px] tracking-[0.2em] uppercase text-[#8C2626]/80 font-semibold">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2.5 right-4 text-[9px] text-stone-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 41. TYPEWRITER INDEX CARD
+            {
+                id: "index-card",
+                num: "41",
+                name: "Study Index Card",
+                category: "classic",
+                tag: "Journal",
+                palette: ["#FAF8F2", "#EF4444", "#3B82F6"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col justify-between p-6 overflow-hidden select-none"
+                         style="background-color: #FAF8F2; background-image: repeating-linear-gradient(transparent, transparent 25px, rgba(59,130,246,0.16) 26px); background-position: 0 38px;">
+                        <!-- Red Top Rule -->
+                        <div class="border-b-2 border-rose-400/60 pb-1.5 flex items-center justify-between text-[10px] font-monoType text-stone-500">
+                            <span>NOTE: ${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+
+                        <div class="my-auto text-center px-2">
+                            <p class="arabic-text font-quran text-stone-900 mb-3" style="font-size: calc(1.44rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-monoType text-stone-700 leading-relaxed max-w-[92%] mx-auto" style="font-size: calc(0.86rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="text-right font-quran text-xs text-stone-400">
+                            ${esc(d.surahAr)}
+                        </div>
+                    </div>
+                `
+            },
+
+            // 42. ARCTIC GLACIER ICE
+            {
+                id: "arctic-glacier",
+                num: "42",
+                name: "Arctic Glacier Mist",
+                category: "nature",
+                tag: "Crisp Cool",
+                palette: ["#E0F2FE", "#7DD3FC", "#0C4A6E"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: linear-gradient(160deg, #F0F9FF 0%, #CBE8FA 52%, #93C5FD 100%);">
+                        <!-- Geometric Ice Facets -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[35%] opacity-40 pointer-events-none" viewBox="0 0 400 110" preserveAspectRatio="none">
+                            <polygon points="0,110 85,35 170,110" fill="#FFFFFF"/>
+                            <polygon points="120,110 235,20 340,110" fill="#E0F2FE"/>
+                            <polygon points="270,110 360,45 400,85 400,110" fill="#FFFFFF"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2 -mt-2">
+                            <p class="arabic-text font-quran text-[#0C3B5E] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-[#164E75] leading-snug max-w-[88%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-[#0369A1]/80 font-medium">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2.5 right-4 text-[9px] text-[#0369A1]/60">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 43. VELVET PLUM & ROSE GOLD
+            {
+                id: "velvet-plum",
+                num: "43",
+                name: "Velvet Plum & Rose Gold",
+                category: "islamic",
+                tag: "Elegant",
+                palette: ["#2E1028", "#4C1D42", "#E5B2A8"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 45%, #4A1C40 0%, #240B1F 100%);">
+                        <!-- Rose Gold Corner Brackets -->
+                        <div class="absolute top-4 left-4 w-5 h-5 border-t border-l border-[#E5B2A8]/70"></div>
+                        <div class="absolute top-4 right-4 w-5 h-5 border-t border-r border-[#E5B2A8]/70"></div>
+                        <div class="absolute bottom-4 left-4 w-5 h-5 border-b border-l border-[#E5B2A8]/70"></div>
+                        <div class="absolute bottom-4 right-4 w-5 h-5 border-b border-r border-[#E5B2A8]/70"></div>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-3">
+                            <span class="font-quran text-[#E5B2A8] text-xs mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#FDF2F0] mb-3" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#F5D8D3] leading-snug max-w-[88%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-[#E5B2A8]/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 text-[9px] text-[#E5B2A8]/45">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 44. SOFT BRUTALIST INDIE
+            {
+                id: "soft-brutalist",
+                num: "44",
+                name: "Indie Pop Offset Card",
+                category: "minimal",
+                tag: "Gen-Z Clean",
+                palette: ["#FEF9C3", "#FFFFFF", "#18181B"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex items-center justify-center p-6 overflow-hidden select-none"
+                         style="background: #FDE68A;">
+                        <div class="w-full h-full bg-white border-2 border-zinc-900 rounded-xl shadow-[5px_5px_0px_#18181B] p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-900">
+                                <span class="px-2 py-0.5 bg-amber-200 border border-zinc-900 rounded">${esc(d.ref)}</span>
+                                <span class="font-quran text-xs font-normal">${esc(d.surahAr)}</span>
+                            </div>
+                            <div class="my-auto text-center py-2">
+                                <p class="arabic-text font-quran text-zinc-950 mb-2" style="font-size: calc(1.4rem * ${d.scale});">
+                                    ${esc(d.arabic)}
+                                </p>
+                                <p class="font-sans font-medium text-zinc-800 leading-snug" style="font-size: calc(0.92rem * ${d.scale});">
+                                    ${esc(d.english)}
+                                </p>
+                            </div>
+                            <div class="text-right text-[9px] font-monoType text-zinc-500">${esc(d.watermark)}</div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 45. STARRY DESERT RIDGE
+            {
+                id: "starry-desert",
+                num: "45",
+                name: "Starry Desert Camp",
+                category: "nature",
+                tag: "Milky Way",
+                palette: ["#090A1A", "#1E224A", "#E2E8F0"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-8 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #070917 0%, #151B3B 55%, #2B2D52 100%);">
+                        <!-- Starfield & Desert Ridge -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+                            <g fill="#FFFFFF" opacity="0.7">
+                                <circle cx="35" cy="30" r="1"/><circle cx="115" cy="55" r="1.2"/><circle cx="195" cy="24" r="0.9"/>
+                                <circle cx="275" cy="40" r="1.3"/><circle cx="355" cy="28" r="1"/><circle cx="70" cy="115" r="0.8"/>
+                                <circle cx="325" cy="120" r="1.1"/><circle cx="240" cy="85" r="0.9"/><circle cx="155" cy="95" r="0.8"/>
+                            </g>
+                            <path d="M0,255 Q120,215 240,250 T400,235 L400,300 L0,300 Z" fill="#0D0F21"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-white mb-2.5 drop-shadow" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-indigo-100/95 leading-snug max-w-[88%]" style="font-size: calc(1.1rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-3 inset-x-5 z-10 flex items-center justify-between text-[10px] text-indigo-200/70">
+                            <span>${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 46. CALLIGRAPHY BRUSH STROKE
+            {
+                id: "brush-stroke",
+                num: "46",
+                name: "Gold Brush Accent",
+                category: "classic",
+                tag: "Artistic",
+                palette: ["#FAF8F5", "#E5D3B3", "#1C1917"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: #FAF8F5; color: #1C1917;">
+                        <!-- Artistic Soft Gold Brush Wash Behind Verse -->
+                        <svg class="absolute w-[82%] h-24 opacity-45 pointer-events-none -translate-y-4" viewBox="0 0 320 80" preserveAspectRatio="none">
+                            <path d="M12,48 Q90,15 170,38 T308,32 Q295,62 190,64 T18,62 Z" fill="#DFC394"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-2">
+                            <p class="arabic-text font-ruqaa text-stone-900 mb-3" style="font-size: calc(1.42rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-stone-700 leading-snug max-w-[86%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-3 text-[10px] tracking-[0.22em] uppercase text-stone-500">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-3 right-4 text-[9px] text-stone-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 47. MEDINA GREEN DOME
+            {
+                id: "medina-dome",
+                num: "47",
+                name: "Medina Green Dome",
+                category: "islamic",
+                tag: "Peaceful",
+                palette: ["#0F4C3A", "#1E6F5C", "#E6F4F1"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-7 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #0D3D30 0%, #196452 58%, #28856D 100%);">
+                        <!-- Minimalist Green Dome Silhouette at Bottom -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[32%] pointer-events-none" viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice">
+                            <path d="M0,100 L0,84 L125,84 C135,44 168,26 200,20 C232,26 265,44 275,84 L400,84 L400,100 Z" fill="#092920"/>
+                            <line x1="200" y1="8" x2="200" y2="21" stroke="#A7F3D0" stroke-width="1.5"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-emerald-50 mb-2 drop-shadow-sm" style="font-size: calc(1.46rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial text-emerald-100/95 leading-snug max-w-[88%]" style="font-size: calc(1.08rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2 text-[10px] tracking-[0.2em] uppercase text-emerald-200/80">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2 right-3.5 z-10 text-[9px] text-emerald-200/50">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            },
+
+            // 48. WARM LATTE ACCENT
+            {
+                id: "warm-latte",
+                num: "48",
+                name: "Warm Latte Sidebar",
+                category: "minimal",
+                tag: "Cozy",
+                palette: ["#E6D8C8", "#8B6F56", "#33281E"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex overflow-hidden select-none"
+                         style="background: #F2E8DC; color: #33271D;">
+                        <!-- Left Latte Vertical Accent Strip -->
+                        <div class="w-4 h-full bg-[#8B6F56] shrink-0"></div>
+                        <div class="flex-1 flex flex-col justify-between p-6">
+                            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#8B6F56]">
+                                <span>${esc(d.ref)}</span>
+                                <span class="font-quran text-xs normal-case tracking-normal">${esc(d.surahAr)}</span>
+                            </div>
+                            <div class="my-auto py-2">
+                                <p class="arabic-text font-quran text-[#2E231A] text-right mb-3" style="font-size: calc(1.45rem * ${d.scale});">
+                                    ${esc(d.arabic)}
+                                </p>
+                                <p class="font-serifEditorial italic text-[#544132] leading-snug" style="font-size: calc(1.1rem * ${d.scale});">
+                                    ${esc(d.english)}
+                                </p>
+                            </div>
+                            <div class="text-[9px] text-[#9C846E] tracking-widest">${esc(d.watermark)}</div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 49. GOLDEN WHEAT FIELD
+            {
+                id: "golden-wheat",
+                num: "49",
+                name: "Golden Harvest Dusk",
+                category: "nature",
+                tag: "Warmth",
+                palette: ["#FDE68A", "#CA8A04", "#422006"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-start pt-8 px-6 overflow-hidden select-none"
+                         style="background: linear-gradient(180deg, #FEF3C7 0%, #F5C36A 52%, #B47218 85%, #5C3608 100%);">
+                        <!-- Swaying Wheat Stalk Silhouettes -->
+                        <svg class="absolute bottom-0 inset-x-0 w-full h-[32%] opacity-65 pointer-events-none" viewBox="0 0 400 95" preserveAspectRatio="none">
+                            <path d="M0,95 L0,75 Q100,60 200,76 T400,70 L400,95 Z" fill="#422006"/>
+                            <g stroke="#422006" stroke-width="1.5" fill="none">
+                                <path d="M40,95 Q48,55 58,28"/><path d="M95,95 Q102,60 112,34"/>
+                                <path d="M160,95 Q154,58 146,32"/><path d="M250,95 Q258,56 268,30"/>
+                                <path d="M320,95 Q314,58 306,36"/><path d="M365,95 Q372,62 380,38"/>
+                            </g>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <p class="arabic-text font-quran text-[#3B1D05] mb-2" style="font-size: calc(1.48rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#4F290A] leading-snug max-w-[88%]" style="font-size: calc(1.12rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-2.5 inset-x-5 z-10 flex items-center justify-between text-[10px] text-amber-100/85">
+                            <span>${esc(d.ref)}</span>
+                            <span>${esc(d.watermark)}</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            // 50. PEARL WHITE ILLUMINATED
+            {
+                id: "pearl-illuminated",
+                num: "50",
+                name: "Pearl Arabesque Diamond",
+                category: "islamic",
+                tag: "Bridal / Pure",
+                palette: ["#FFFFFF", "#D6C5A5", "#3F3A34"],
+                render: (d) => `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-7 overflow-hidden select-none"
+                         style="background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F4F0E8 100%);">
+                        <!-- Subtle Pearl-Gold Diamond Frame -->
+                        <svg class="absolute inset-0 w-full h-full p-3 pointer-events-none" viewBox="0 0 400 300" preserveAspectRatio="none">
+                            <polygon points="200,10 390,150 200,290 10,150" fill="none" stroke="#CBB58B" stroke-width="1" opacity="0.65"/>
+                            <rect x="14" y="14" width="372" height="272" fill="none" stroke="#CBB58B" stroke-width="0.7" opacity="0.45"/>
+                        </svg>
+
+                        <div class="relative z-10 flex flex-col items-center text-center px-5">
+                            <span class="font-quran text-[#9C8458] text-xs mb-2">${esc(d.surahAr)}</span>
+                            <p class="arabic-text font-quran text-[#2E2A25] mb-2.5" style="font-size: calc(1.46rem * ${d.scale});">
+                                ${esc(d.arabic)}
+                            </p>
+                            <p class="font-serifEditorial italic text-[#5C544B] leading-snug max-w-[85%]" style="font-size: calc(1.08rem * ${d.scale});">
+                                ${esc(d.english)}
+                            </p>
+                            <span class="mt-2.5 text-[10px] tracking-[0.22em] uppercase text-[#9C8458]">${esc(d.ref)}</span>
+                        </div>
+                        ${d.watermark ? `<span class="absolute bottom-2.5 right-4 text-[9px] text-stone-400">${esc(d.watermark)}</span>` : ''}
+                    </div>
+                `
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * RENDERING & INTERACTION LOGIC
+         * ============================================================================
+         */
+
+        function renderPresets() {
+            const container = document.getElementById('presetContainer');
+            container.innerHTML = PRESET_VERSES.map((v, idx) => `
+                <button data-preset="${idx}" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-emerald-600/30 hover:text-emerald-200 text-slate-300 border border-slate-700/80 transition">
+                    ${v.label}
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const v = PRESET_VERSES[Number(btn.dataset.preset)];
+                    state.surahAr = v.surahAr;
+                    state.arabic = v.arabic;
+                    state.english = v.english;
+                    state.ref = v.ref;
+
+                    document.getElementById('inputSurahAr').value = v.surahAr;
+                    document.getElementById('inputArabic').value = v.arabic;
+                    document.getElementById('inputEnglish').value = v.english;
+                    document.getElementById('inputRef').value = v.ref;
+
+                    renderCards();
+                    showToast(`Loaded ${v.label}`);
+                });
+            });
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('templatesGrid');
+            const filtered = state.category === 'all'
+                ? TEMPLATES
+                : TEMPLATES.filter(t => t.category === state.category);
+
+            grid.innerHTML = filtered.map(t => `
+                <article class="card-shell group bg-slate-900/80 border border-slate-800/90 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                    <!-- Live Renderable Card Canvas -->
+                    <div class="p-3 bg-slate-950/60 flex items-center justify-center">
+                        <div id="card-${t.id}" class="w-full ${state.ratio} rounded-xl overflow-hidden shadow-lg relative">
+                            ${t.render(state)}
+                        </div>
+                    </div>
+
+                    <!-- Card Metadata & Quick Actions -->
+                    <div class="px-4 py-3.5 flex items-center justify-between gap-2 border-t border-slate-800/80 bg-slate-900">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">${t.num}</span>
+                                <h3 class="text-xs font-semibold text-white truncate">${t.name}</h3>
+                            </div>
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                ${t.palette.map(hex => `<span class="w-3 h-3 rounded-full border border-white/20" style="background:${hex}" title="${hex}"></span>`).join('')}
+                                <span class="text-[10px] text-slate-400 ml-1">${t.tag}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openPreview('${t.id}')" title="Preview & Inspect" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                            <button onclick="downloadCardPng('${t.id}', '${t.name}')" title="Download PNG" class="px-2.5 py-2 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-medium transition flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                </svg>
+                                PNG
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // High-Resolution PNG Export using html2canvas
+        async function downloadCardPng(templateId, templateName, targetElId = null) {
+            const el = document.getElementById(targetElId || `card-${templateId}`);
+            if (!el) return;
+
+            showToast(`Rendering high-res PNG for "${templateName}"...`);
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+                const canvas = await html2canvas(el, {
+                    scale: 3, // Crisp 3x retina export
+                    useCORS: true,
+                    backgroundColor: null,
+                    logging: false
+                });
+                const link = document.createElement('a');
+                const safeName = templateId.replace(/[^a-z0-9-]/gi, '_');
+                link.download = `quran-card-${safeName}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`Downloaded "${templateName}" PNG!`);
+            } catch (err) {
+                console.error(err);
+                showToast("Export failed. Please try again.");
+            }
+        }
+
+        // Fullscreen Preview Modal
+        function openPreview(templateId) {
+            const t = TEMPLATES.find(item => item.id === templateId);
+            if (!t) return;
+            state.activeModalTemplateId = templateId;
+
+            document.getElementById('modalTitle').textContent = `${t.num} — ${t.name}`;
+            document.getElementById('modalSubtitle').textContent = `Category: ${t.category.toUpperCase()} • Style: ${t.tag}`;
+
+            const host = document.getElementById('modalCardHost');
+            const maxW = state.ratio === 'ratio-9-16' ? 'max-w-[290px]' : state.ratio === 'ratio-4-5' ? 'max-w-[380px]' : 'max-w-[520px]';
+            host.innerHTML = `
+                <div id="modal-export-card" class="w-full ${maxW} ${state.ratio} rounded-xl overflow-hidden shadow-2xl relative">
+                    ${t.render(state)}
+                </div>
+            `;
+
+            const modal = document.getElementById('previewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activeModalTemplateId = null;
+        }
+
+        // Build clean JSON config for developer integration in their Quran app
+        function buildTemplateJson(t) {
+            return {
+                id: t.id,
+                number: t.num,
+                name: t.name,
+                category: t.category,
+                tag: t.tag,
+                palette: t.palette
+            };
+        }
+
+        // Event Listeners Initialization
+        function initEvents() {
+            // Live Inputs
+            document.getElementById('inputSurahAr').addEventListener('input', e => { state.surahAr = e.target.value; renderCards(); });
+            document.getElementById('inputArabic').addEventListener('input', e => { state.arabic = e.target.value; renderCards(); });
+            document.getElementById('inputEnglish').addEventListener('input', e => { state.english = e.target.value; renderCards(); });
+            document.getElementById('inputRef').addEventListener('input', e => { state.ref = e.target.value; renderCards(); });
+            document.getElementById('inputWatermark').addEventListener('input', e => { state.watermark = e.target.value; renderCards(); });
+            document.getElementById('inputScale').addEventListener('input', e => {
+                const val = Number(e.target.value);
+                state.scale = val / 100;
+                document.getElementById('scaleValue').textContent = `${val}%`;
+                renderCards();
+            });
+
+            // Toggle Editor Panel
+            document.getElementById('toggleEditorBtn').addEventListener('click', () => {
+                document.getElementById('editorPanel').classList.toggle('hidden');
+            });
+
+            // Copy All 50 JSON Configs
+            document.getElementById('exportAllJsonBtn').addEventListener('click', () => {
+                const payload = JSON.stringify(TEMPLATES.map(buildTemplateJson), null, 2);
+                copyToClipboard(payload, "Copied all 50 template JSON configs!");
+            });
+
+            // Category Filter Buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('bg-emerald-600', 'text-white');
+                        b.classList.add('bg-slate-800/80', 'text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                    state.category = btn.dataset.cat;
+                    renderCards();
+                });
+            });
+
+            // Aspect Ratio Switcher
+            document.querySelectorAll('.ratio-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.ratio-btn').forEach(b => {
+                        b.classList.remove('bg-slate-700', 'text-white');
+                        b.classList.add('text-slate-400');
+                    });
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('bg-slate-700', 'text-white');
+                    state.ratio = btn.dataset.ratio;
+                    renderCards();
+                });
+            });
+
+            // Modal Actions
+            document.getElementById('closeModalBtn').addEventListener('click', closePreview);
+            document.getElementById('previewModal').addEventListener('click', (e) => {
+                if (e.target.id === 'previewModal') closePreview();
+            });
+            document.getElementById('modalDownloadBtn').addEventListener('click', () => {
+                const t = TEMPLATES.find(item => item.id === state.activeModalTemplateId);
+                if (t) downloadCardPng(t.id, t.name, 'modal-export-card');
+            });
+            document.getElementById('modalCopyJsonBtn').addEventListener('click', () => {
+                const t = TEMPLATES.find(item => item.id === state.activeModalTemplateId);
+                if (t) copyToClipboard(JSON.stringify(buildTemplateJson(t), null, 2), `Copied "${t.name}" JSON!`);
+            });
+        }
+
+        // Boot App
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPresets();
+            initEvents();
+            renderCards();
+        });
+    </script>
+</body>
+</html>

@@ -61,6 +61,8 @@ export const layoutClasses = {
   appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
   // Surah list pages: wider on desktop so the 3 desktop columns have room.
   listPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7 desktop:max-w-[1180px]",
+  // Tools with a gallery and a side panel (verse cards): wide on every screen.
+  toolPage: "mx-auto w-full max-w-[1360px] px-4 tablet:px-7",
   // iOS large title: 34px on phones, 40px on iPad and up.
   largeTitle: "text-[34px] leading-tight font-bold tracking-[-0.02em] tablet:text-[40px]",
 
@@ -134,6 +136,11 @@ export const layoutClasses = {
     flowArabic: "text-[24px] leading-[2.7] tablet:text-[28px] desktop:text-[32px]",
     // A clear gap below the Arabic: its tall line box still lets descending harakat crowd the translation.
     translation: "mt-5 text-[14px] tablet:mt-6 tablet:text-[15px] desktop:text-base",
+    // Under the Arabic, before the translation; smaller so the Arabic stays the focus.
+    transliteration: "mt-3 text-[13px] tablet:text-[14px] desktop:text-[15px]",
+    // A word's meaning under it: fixed small size (not the Arabic's) and a
+    // width cap, so a long English meaning wraps instead of pushing words apart.
+    wordGloss: "mt-0.5 mb-2 max-w-[9rem] font-sans text-[11px] leading-tight text-muted text-center whitespace-normal tablet:text-[12px]",
     bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
     // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
     ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",

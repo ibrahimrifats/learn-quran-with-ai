@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useLanguage } from "@/components/providers/language-provider";
+import { translationForLocale } from "@/lib/reader/reader-settings";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { BUILD_ID } from "@/config/build";
@@ -86,7 +87,7 @@ export function OfflinePackStarter() {
   const text = useUiText();
   const locale = useCurrentLocale();
   const { currentLanguage } = useLanguage();
-  const { translationId } = useReaderSettings().settings;
+  const translationId = translationForLocale(useReaderSettings().settings, locale);
   const [isAsking, setIsAsking] = useState(false);
 
   // The pages live in this build's page cache, so a new deploy needs them again.
