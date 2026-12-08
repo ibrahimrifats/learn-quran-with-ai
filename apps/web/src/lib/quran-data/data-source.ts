@@ -40,14 +40,30 @@ function createHttpSource(baseUrl: string): QuranDataSource {
   };
 }
 
+function createFallbackSource(primary: QuranDataSource, fallback: QuranDataSource): QuranDataSource {
+  return {
+    async readJson<T>(relativePath: string) {
+      const local = await primary.readJson<T>(relativePath);
+      if (local !== null) return local;
+      return fallback.readJson<T>(relativePath).catch(() => null);
+    },
+  };
+}
+
 /**
  * NEXT_PUBLIC_QURAN_DATA_BASE_URL set   → fetch over HTTP (CDN). The browser
  *   uses the same address for files it loads itself (src/config/quran-data.ts).
- * NEXT_PUBLIC_QURAN_DATA_BASE_URL unset → read `public/quran` from disk (local dev,
- * build-time prerendering, self-hosted `next start`).
+ * NEXT_PUBLIC_QURAN_DATA_BASE_URL unset → read `public/quran` from disk first
+ *   (so local dev & newly generated files work immediately), falling back to
+ *   Supabase Storage when configured (so all 77 translations work locally
+ *   without committing them to git).
  */
 const publicBaseUrl = process.env.NEXT_PUBLIC_QURAN_DATA_BASE_URL;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+const localSource = createFileSource(path.join(process.cwd(), "public", "quran"));
 
 export const quranDataSource: QuranDataSource = publicBaseUrl
   ? createHttpSource(publicBaseUrl)
-  : createFileSource(path.join(process.cwd(), "public", "quran"));
+  : supabaseUrl
+    ? createFallbackSource(localSource, createHttpSource(`${supabaseUrl}/storage/v1/object/public/quran`))
+    : localSource;

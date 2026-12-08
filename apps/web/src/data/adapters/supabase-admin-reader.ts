@@ -27,10 +27,15 @@ interface FeedbackDbRow {
   id: string;
   user_id: string | null;
   email: string | null;
+  feedback_type: "bug" | "idea" | "content" | "praise" | null;
+  area: string | null;
+  ayah_ref: string | null;
+  translation_name: string | null;
   rating: number | null;
   message: string | null;
   locale: string | null;
   page_path: string | null;
+  device_info: Record<string, unknown> | null;
   created_at: string;
 }
 
@@ -47,10 +52,15 @@ export function withSenders(rows: FeedbackDbRow[], profiles: SenderProfile[]): A
     const profile = row.user_id ? byId.get(row.user_id) : undefined;
     return {
       id: row.id,
+      feedbackType: row.feedback_type ?? null,
+      area: row.area ?? null,
+      ayahRef: row.ayah_ref ?? null,
+      translationName: row.translation_name ?? null,
       rating: row.rating,
       message: row.message,
       locale: row.locale,
       pagePath: row.page_path,
+      deviceInfo: row.device_info ?? null,
       createdAt: row.created_at,
       userId: row.user_id,
       email: row.email ?? profile?.email ?? null,
@@ -80,6 +90,10 @@ export class SupabaseAdminReader implements AdminStatsReader {
     if (error || !data) throw new Error(`admin_audience_stats failed: ${error?.message ?? "no data"}`);
 
     const genders = data.genders ?? {};
+    const fb = data.feedbackStats ?? {};
+    const byType = fb.byType ?? {};
+    const byRating = fb.byRating ?? {};
+    const feedbackCount = Number(data.feedbackCount ?? 0);
     return {
       totalSignIns: Number(data.total ?? 0),
       genders: {
@@ -97,7 +111,35 @@ export class SupabaseAdminReader implements AdminStatsReader {
         count: Number(row.count),
       })),
       monthlyActive: Number(data.monthlyActive ?? 0),
-      feedbackCount: Number(data.feedbackCount ?? 0),
+      feedbackCount,
+      ramadanPlanCount: Number(data.ramadanPlanCount ?? 0),
+      feedbackStats: {
+        total: Number(fb.total ?? feedbackCount),
+        ratedCount: Number(fb.ratedCount ?? 0),
+        averageRating: fb.averageRating === null || fb.averageRating === undefined ? null : Number(fb.averageRating),
+        withMessageCount: Number(fb.withMessageCount ?? 0),
+        signedInCount: Number(fb.signedInCount ?? 0),
+        guestCount: Number(fb.guestCount ?? 0),
+        last7Days: Number(fb.last7Days ?? 0),
+        byType: {
+          idea: Number(byType.idea ?? 0),
+          bug: Number(byType.bug ?? 0),
+          content: Number(byType.content ?? 0),
+          praise: Number(byType.praise ?? 0),
+          unset: Number(byType.unset ?? 0),
+        },
+        byArea: (fb.byArea ?? []).map((row: { area: string; count: number }) => ({
+          area: String(row.area),
+          count: Number(row.count),
+        })),
+        byRating: {
+          "1": Number(byRating["1"] ?? 0),
+          "2": Number(byRating["2"] ?? 0),
+          "3": Number(byRating["3"] ?? 0),
+          "4": Number(byRating["4"] ?? 0),
+          "5": Number(byRating["5"] ?? 0),
+        },
+      },
     };
   }
 
@@ -107,7 +149,9 @@ export class SupabaseAdminReader implements AdminStatsReader {
 
     let query = this.client
       .from("feedback")
-      .select("id, user_id, email, rating, message, locale, page_path, created_at")
+      .select(
+        "id, user_id, email, feedback_type, area, ayah_ref, translation_name, rating, message, locale, page_path, device_info, created_at",
+      )
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .limit(size + 1);

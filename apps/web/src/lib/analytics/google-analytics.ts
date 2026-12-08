@@ -28,3 +28,18 @@ export function gaInitScript(id: string): string {
     `gtag('config',${JSON.stringify(id)},${JSON.stringify(config)});`,
   ].join("");
 }
+
+/**
+ * Fires a lightweight, non-PII Google Analytics 4 event when gtag is loaded.
+ * Safe no-op on the server, when GA is unconfigured, or when blocked.
+ */
+export function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
+  if (typeof window === "undefined") return;
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return;
+  try {
+    gtag("event", name, params ?? {});
+  } catch {
+    // Analytics must never break user flows.
+  }
+}

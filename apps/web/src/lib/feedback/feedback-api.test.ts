@@ -1,28 +1,34 @@
 import { describe, expect, it } from "vitest";
 
-import { validateFeedback, type FeedbackInput } from "./feedback-api";
+import { MESSAGE_MAX_LENGTH, validateFeedback, type FeedbackInput } from "./feedback-api";
 
-const base: FeedbackInput = { rating: null, message: "", email: "", locale: "en", pagePath: "/" };
+const base = (overrides: Partial<FeedbackInput> = {}): FeedbackInput => ({
+  type: "idea",
+  area: "Reading",
+  rating: 5,
+  message: "Love the clean reading view.",
+  email: "",
+  locale: "en",
+  pagePath: "/en",
+  ...overrides,
+});
 
 describe("validateFeedback", () => {
-  it("needs a rating or a message", () => {
-    expect(validateFeedback(base, true)).toBe("contentRequired");
-    expect(validateFeedback({ ...base, message: "   " }, true)).toBe("contentRequired");
+  it("allows optional email for both guests and signed-in users", () => {
+    expect(validateFeedback(base({ email: "" }))).toBeNull();
+    expect(validateFeedback(base({ email: "reader@example.com" }))).toBeNull();
   });
 
-  it("accepts a rating alone, or a message alone, for a signed-in user", () => {
-    expect(validateFeedback({ ...base, rating: 5 }, true)).toBeNull();
-    expect(validateFeedback({ ...base, message: "Great" }, true)).toBeNull();
+  it("rejects malformed email when one is typed", () => {
+    expect(validateFeedback(base({ email: "not-an-email" }))).toBe("emailInvalid");
   });
 
-  it("asks guests for a valid email", () => {
-    expect(validateFeedback({ ...base, rating: 4 }, false)).toBe("emailRequired");
-    expect(validateFeedback({ ...base, rating: 4, email: "nope" }, false)).toBe("emailInvalid");
-    expect(validateFeedback({ ...base, rating: 4, email: "a@b.co" }, false)).toBeNull();
+  it("requires either a rating or a message", () => {
+    expect(validateFeedback(base({ rating: null, message: "   " }))).toBe("contentRequired");
+    expect(validateFeedback(base({ rating: 4, message: "" }))).toBeNull();
   });
 
-  it("rejects messages over 1000 characters", () => {
-    expect(validateFeedback({ ...base, message: "x".repeat(1001) }, true)).toBe("messageTooLong");
-    expect(validateFeedback({ ...base, message: "x".repeat(1000) }, true)).toBeNull();
+  it("enforces message max length", () => {
+    expect(validateFeedback(base({ message: "a".repeat(MESSAGE_MAX_LENGTH + 1) }))).toBe("messageTooLong");
   });
 });

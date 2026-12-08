@@ -20,7 +20,8 @@
     "data:grammar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/build-grammar.ts",
     "cards:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verse-cards/import-noor-cards.ts && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verse-cards/import-ayah-canvas.ts",
     "data:audio-sizes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-audio-sizes.ts",
-    "data:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/sync-supabase.ts"
+    "data:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/sync-supabase.ts",
+    "db:push": "npx -y supabase@latest db push --linked"
   },
   "dependencies": {
     "@quran-lab/tajweedformer": "4.0.3",

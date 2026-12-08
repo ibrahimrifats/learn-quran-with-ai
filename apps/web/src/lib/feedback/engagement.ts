@@ -1,25 +1,23 @@
 /**
  * When to ask for feedback, decided from counters kept in this browser only
- * (localStorage). Nothing is sent to a server, so it costs nothing at scale
- * and respects privacy.
+ * (localStorage + sessionStorage). Nothing is sent to a server.
  *
- * Rules: ask after the reader finished 2 recitation checks AND visited on 5
- * different days inside a 30-day window. If 30 days pass without reaching 5
- * days, counting starts again from day 1. Closing the popup hides it for the
- * rest of the session; sending feedback stops it from asking again.
- *
- * Everything here is a pure function of (state, today), so it is easy to
- * test; storage is a thin wrapper at the bottom.
+ * Rules: count each session visit once; once the reader has visited at least
+ * 2 times (`REQUIRED_VISITS = 2`), show the feedback popup (at most once per
+ * session) until they submit feedback once (`doneAt !== null`).
  */
 
+export const REQUIRED_VISITS = 2;
 export const REQUIRED_CHECKS = 2;
 export const REQUIRED_DAYS = 5;
 export const WINDOW_DAYS = 30;
 
 export interface EngagementState {
-  /** Finished recitation checks (capped, we only compare with REQUIRED_CHECKS). */
+  /** Number of distinct visits (counted once per session). */
+  visits: number;
+  /** Finished recitation checks (kept for backward compatibility). */
   checks: number;
-  /** Distinct local calendar days ("YYYY-MM-DD") with a visit, inside the window. */
+  /** Distinct local calendar days ("YYYY-MM-DD") with a visit. */
   days: string[];
   /** First day of the current window; null before the first visit. */
   windowStart: string | null;
@@ -27,7 +25,13 @@ export interface EngagementState {
   doneAt: string | null;
 }
 
-export const EMPTY_ENGAGEMENT: EngagementState = { checks: 0, days: [], windowStart: null, doneAt: null };
+export const EMPTY_ENGAGEMENT: EngagementState = {
+  visits: 0,
+  checks: 0,
+  days: [],
+  windowStart: null,
+  doneAt: null,
+};
 
 const DAY_MS = 86_400_000;
 
@@ -42,15 +46,15 @@ export function toLocalDay(date: Date): string {
 }
 
 export function registerVisit(state: EngagementState, today: string): EngagementState {
-  if (state.windowStart === null) return { ...state, days: [today], windowStart: today };
-
-  // The window ran out before reaching the goal: start again at day 1.
-  if (daysBetween(state.windowStart, today) >= WINDOW_DAYS) {
-    return { ...state, days: [today], windowStart: today };
+  const nextVisits = state.visits + 1;
+  if (state.windowStart === null) {
+    return { ...state, visits: nextVisits, days: [today], windowStart: today };
   }
-
-  if (state.days.includes(today)) return state;
-  return { ...state, days: [...state.days, today] };
+  if (daysBetween(state.windowStart, today) >= WINDOW_DAYS) {
+    return { ...state, visits: nextVisits, days: [today], windowStart: today };
+  }
+  const days = state.days.includes(today) ? state.days : [...state.days, today];
+  return { ...state, visits: nextVisits, days };
 }
 
 export function registerCheck(state: EngagementState): EngagementState {
@@ -61,33 +65,42 @@ export function markFeedbackDone(state: EngagementState, today: string): Engagem
   return { ...state, doneAt: today };
 }
 
+/** Eligible once the user has visited at least 2 times and hasn't submitted feedback yet. */
 export function isEligibleForPrompt(state: EngagementState): boolean {
-  return state.doneAt === null && state.checks >= REQUIRED_CHECKS && state.days.length >= REQUIRED_DAYS;
+  return state.doneAt === null && state.visits >= REQUIRED_VISITS;
+}
+
+/**
+ * True while the reader is inside a surah or single-ayah reading page
+ * (`/[locale]/surah/<slug>` or `/[locale]/surah/<slug>/<ayah>`).
+ * The feedback popup stays hidden there so it never interrupts reading or recitation.
+ */
+export function isReadingPath(pathname: string): boolean {
+  return /(?:^|\/)surah\/[^/]+/.test(pathname);
 }
 
 // --- storage (browser only; every access guarded: private mode can throw) ---
 
 const STORAGE_KEY = "noor.feedback.v1";
 const SESSION_KEY = "noor.feedback.shown";
+const SESSION_VISIT_KEY = "noor.feedback.visit-counted";
 export const PROGRESS_EVENT = "noor:feedback-progress";
 
-function isState(value: unknown): value is EngagementState {
-  if (typeof value !== "object" || value === null) return false;
-  const state = value as Record<string, unknown>;
-  return (
-    typeof state.checks === "number" &&
-    Array.isArray(state.days) &&
-    state.days.every((day) => typeof day === "string") &&
-    (state.windowStart === null || typeof state.windowStart === "string") &&
-    (state.doneAt === null || typeof state.doneAt === "string")
-  );
+function parseState(value: unknown): EngagementState {
+  if (typeof value !== "object" || value === null) return EMPTY_ENGAGEMENT;
+  const raw = value as Record<string, unknown>;
+  const days = Array.isArray(raw.days) && raw.days.every((d) => typeof d === "string") ? raw.days : [];
+  const visits = typeof raw.visits === "number" && Number.isFinite(raw.visits) ? raw.visits : days.length;
+  const checks = typeof raw.checks === "number" && Number.isFinite(raw.checks) ? raw.checks : 0;
+  const windowStart = typeof raw.windowStart === "string" ? raw.windowStart : null;
+  const doneAt = typeof raw.doneAt === "string" ? raw.doneAt : null;
+  return { visits, checks, days, windowStart, doneAt };
 }
 
 export function loadEngagement(): EngagementState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return isState(parsed) ? parsed : EMPTY_ENGAGEMENT;
+    return raw ? parseState(JSON.parse(raw)) : EMPTY_ENGAGEMENT;
   } catch {
     return EMPTY_ENGAGEMENT;
   }
@@ -100,13 +113,16 @@ function saveEngagement(state: EngagementState) {
   window.dispatchEvent(new Event(PROGRESS_EVENT));
 }
 
+/** Counts a visit once per browser session so page reloads within one session don't double-count. */
 export function recordVisitToday() {
+  try {
+    if (window.sessionStorage.getItem(SESSION_VISIT_KEY) === "1") return;
+    window.sessionStorage.setItem(SESSION_VISIT_KEY, "1");
+  } catch {}
   const before = loadEngagement();
-  const after = registerVisit(before, toLocalDay(new Date()));
-  if (after !== before) saveEngagement(after);
+  saveEngagement(registerVisit(before, toLocalDay(new Date())));
 }
 
-/** Call when a recitation check ended after the reader recited at least one word. */
 export function recordRecitationCheck() {
   saveEngagement(registerCheck(loadEngagement()));
 }

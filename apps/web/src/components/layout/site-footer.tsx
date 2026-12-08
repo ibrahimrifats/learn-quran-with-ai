@@ -50,7 +50,11 @@ export async function SiteFooter() {
               )}
 
               {groupIndex === groups.length - 1 && (
-                <OpenFeedbackButton className="text-[15px] text-text hover:text-accent" />
+                <OpenFeedbackButton
+                  showIcon
+                  iconClassName="text-[#1B1030]"
+                  className="mt-3 inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-white/70 px-4 py-2 text-sm font-semibold text-[#1B1030] shadow-[0_10px_24px_rgba(20,8,50,0.28),inset_0_1px_0_rgba(255,255,255,0.85)] transition-transform hover:brightness-[1.03] active:scale-[0.97] [background:radial-gradient(90%_160%_at_0%_0%,#C9B8FF_0%,rgba(201,184,255,0)_62%),radial-gradient(70%_150%_at_55%_120%,#FFFFFF_0%,rgba(255,255,255,0)_70%),radial-gradient(80%_170%_at_100%_0%,#FFD28A_0%,rgba(255,210,138,0)_60%),radial-gradient(70%_140%_at_100%_100%,#FFA977_0%,rgba(255,169,119,0)_65%),#F7F3FF]"
+                />
               )}
             </nav>
           ))}

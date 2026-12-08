@@ -29,7 +29,6 @@ import { useSurahTafseer } from "./hooks/use-surah-tafseer";
 import { useArabicScript } from "./hooks/use-arabic-script";
 import { useTranslatedSurah } from "./hooks/use-translated-surah";
 import { useWordData } from "./hooks/use-word-data";
-import { useRamadanPlan } from "@/components/ramadan/use-has-ramadan-plan";
 import { ReaderControls } from "./reader-controls";
 import { ReaderTopBar } from "./reader-top-bar";
 import { SessionReport } from "./session-report/session-report";
@@ -64,9 +63,6 @@ interface ReaderScreenProps {
   engine?: PronunciationEngine;
 }
 
-// Only readers with a Ramadan plan download the bar (and the plan maths behind it).
-const RamadanReaderBar = dynamic(() => import("@/components/ramadan/ramadan-reader-bar").then((module) => module.RamadanReaderBar), { ssr: false });
-
 export function ReaderScreen(props: ReaderScreenProps) {
   return (
     <AyahAudioProvider>
@@ -78,7 +74,6 @@ export function ReaderScreen(props: ReaderScreenProps) {
 function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug, nextSlug, surahList, engine }: ReaderScreenProps) {
   const locale = useCurrentLocale();
   const { settings, update } = useReaderSettings();
-  const hasRamadanPlan = useRamadanPlan() !== null;
   // The chosen translation for this interface language, if it differs from the cached default (loaded from the CDN).
   const displaySurah = useTranslatedSurah(surah, translationForLocale(settings, locale));
   const script = useArabicScript(surah.number, indopakWords, settings.arabicScript);
@@ -273,8 +268,6 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
             isSurahListVisible={settings.showSurahList}
             onToggleSurahList={() => update({ showSurahList: !settings.showSurahList })}
           />
-
-          {hasRamadanPlan && <RamadanReaderBar />}
 
           {showContinueBanner && lastRead && (
             <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl bg-surface px-4 py-2 text-sm">

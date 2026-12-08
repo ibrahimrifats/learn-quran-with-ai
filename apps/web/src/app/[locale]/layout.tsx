@@ -10,6 +10,7 @@ import { LocaleProvider } from "@/components/navigation/locale-link";
 import { OfflinePackStarter } from "@/components/offline/offline-pack-starter";
 import { LastSeenTracker } from "@/components/profile/last-seen-tracker";
 import { ProfileDetailsPrompt } from "@/components/profile/profile-details-prompt";
+import { RamadanSyncStarter } from "@/components/ramadan/ramadan-sync-starter";
 import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
@@ -92,11 +93,11 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
             </LanguageProvider>
             {/* Signed-in extras: render nothing for visitors, never shift the layout. */}
             <LastSeenTracker />
+            <RamadanSyncStarter />
             <ProfileDetailsPrompt />
-            <FeedbackHost />
-            {/* Inside the text provider: it shows a translated "new version" toast.
-                Suspense: it reads the pathname, unknown while a page's shell is prerendered. */}
+            {/* Inside the text provider: both read pathname, unknown while a page's shell is prerendered. */}
             <Suspense fallback={null}>
+              <FeedbackHost />
               <ServiceWorkerRegister />
             </Suspense>
           </UiTextProvider>

@@ -29,8 +29,23 @@ export function useTranslatedSurah(surah: SurahDetail, preferredId: string | nul
     if (!wantsOther) return;
     const controller = new AbortController();
 
-    fetch(`${QURAN_DATA_PUBLIC_URL}/translations/${preferredId}/${surah.number}.json`, { signal: controller.signal })
-      .then((response) => (response.ok ? (response.json() as Promise<TranslationSurahFile>) : null))
+    const relative = `translations/${preferredId}/${surah.number}.json`;
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    const fallbackUrl =
+      QURAN_DATA_PUBLIC_URL === "/quran" && supabaseUrl
+        ? `${supabaseUrl}/storage/v1/object/public/quran/${relative}`
+        : null;
+
+    fetch(`${QURAN_DATA_PUBLIC_URL}/${relative}`, { signal: controller.signal })
+      .then((response) => {
+        if (response.ok) return response.json() as Promise<TranslationSurahFile>;
+        if (response.status === 404 && fallbackUrl) {
+          return fetch(fallbackUrl, { signal: controller.signal }).then((r) =>
+            r.ok ? (r.json() as Promise<TranslationSurahFile>) : null,
+          );
+        }
+        return null;
+      })
       .then((file) => file && setLoaded({ key, file }))
       .catch(() => {
         // Offline, aborted or missing file: the default translation stays.

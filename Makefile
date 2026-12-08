@@ -3,7 +3,7 @@
 
 WEB := apps/web
 
-.PHONY: help setup dev lint typecheck test check build start agent-skills openspec
+.PHONY: help setup dev lint typecheck test check build start db-push agent-skills openspec
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ build: ## Production build (shows which pages are static)
 
 start: ## Serve the production build
 	cd $(WEB) && pnpm start
+
+db-push: ## Push pending SQL migrations to the linked Supabase project
+	cd $(WEB) && pnpm db:push
 
 agent-skills: ## Install the recommended third-party AI skills (on your machine only)
 	./scripts/install-agent-skills.sh

@@ -38,6 +38,8 @@ export const routes = {
   verseCards: "/verse-cards",
   /** The card editor with this ayah already chosen (read in the browser, so the page stays static). */
   verseCard: (surah: number, ayah: number) => `/verse-cards?ref=${surah}:${ayah}`,
+  verseCardAnimated: (surah?: number, ayah?: number) =>
+    surah && ayah ? `/verse-cards/animated?ref=${surah}:${ayah}` : "/verse-cards/animated",
 } as const;
 
 /** The app's main sections, in the tablet/desktop sidebar and header (design). */

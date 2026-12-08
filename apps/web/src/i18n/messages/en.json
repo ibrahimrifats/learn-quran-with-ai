@@ -777,7 +777,27 @@
     "homeTodayBody": "{read} of {target} pages today",
     "readerBar": "Today: {read} of {target} pages",
     "resetPlan": "Delete this plan",
-    "resetConfirm": "Delete your Ramadan plan and its reading progress on this device? Saved verses are kept."
+    "resetConfirm": "Delete your Ramadan plan and its reading progress on this device? Saved verses are kept.",
+    "pagesToGo": "{left} pages to go today",
+    "pageToGo": "{left} page to go today",
+    "todayDoneTitle": "Today is done. Well done.",
+    "todayDoneSub": "You read {read} pages. See you tomorrow, in shaa Allah.",
+    "todaySubline": "Pages {from}–{to} · {juzRange} · about {time}",
+    "pageLabel": "Page {page}",
+    "continuePage": "Continue · {surah}, page {page}",
+    "readMore": "Read a little more",
+    "sessionHint": "Tap a session when you finish it. Split your day however suits you.",
+    "madaniPages": "Madani · {total} pages",
+    "completeWord": "complete",
+    "khatmPageJuz": "Page {page} of {total} · Juz {juz} of 30",
+    "daysToGo": "days to go",
+    "comingUp": "Coming up",
+    "dayNumber": "Day {day}",
+    "pagesRange": "Pages {from}–{to}",
+    "open": "Open",
+    "noSavedTitle": "No saved verses yet",
+    "noSavedBody": "Tap the bookmark on any ayah while reading to keep it here with a note.",
+    "openReader": "Open reader"
   },
   "tafseer": {
     "title": "Tafseer",
@@ -848,8 +868,42 @@
     "emailHint": "So we can reply. We never share it.",
     "send": "Send feedback",
     "sending": "Sending…",
-    "thanksTitle": "Jazakallahu khairan",
-    "thanksBody": "Thank you. Your feedback was received.",
+    "thanksTitle": "Thank you",
+    "thanksBody": "We read every message.",
+    "thanksContent": "We will check this against our sources before changing anything.",
+    "thanksReply": "We read every message and may reply to your email.",
+    "done": "Done",
+    "optional": "optional",
+    "typeLabel": "What is this about?",
+    "types": {
+      "bug": "Bug",
+      "idea": "Idea",
+      "content": "Quran or translation error",
+      "praise": "Praise"
+    },
+    "areaLabel": "Where?",
+    "ayahLabel": "Which ayah?",
+    "ayahHint": "helps us check it",
+    "ayahPlaceholder": "Surah : ayah, e.g. 2:255",
+    "translationPlaceholder": "Translation name",
+    "messageLabels": {
+      "bug": "What went wrong?",
+      "idea": "Your idea",
+      "content": "What is wrong?",
+      "praise": "What do you like?"
+    },
+    "messagePlaceholders": {
+      "bug": "What happened? What did you expect to happen?",
+      "idea": "What would make Noor better for you?",
+      "content": "What looks wrong, and what should it say? Add a source if you have one.",
+      "praise": "What do you like most?"
+    },
+    "replyLabel": "Want a reply?",
+    "replyPlaceholder": "you@example.com",
+    "deviceInfoTitle": "Include device info",
+    "deviceInfoOn": "Browser, language, screen size, installed or not, online or offline.",
+    "deviceInfoOff": "Off. We will only get what you write.",
+    "privacyNote": "Never sent: your recitation audio, reading history or saved verses. Email is used only to reply.",
     "errors": {
       "contentRequired": "Please give a star rating or write a message.",
       "emailRequired": "Please enter your email so we can reply.",
@@ -973,7 +1027,7 @@
         "paragraphs": [
           "We don't ask for personal information. Your settings (language, translation, text size, theme) are saved only in your browser, in a cookie or local storage, so the site remembers them.",
           "The ayat you bookmark, your recent searches, the last ayah you read (for Continue reading) and your reading activity for My dashboard (minutes read each day, ayat read, streaks, your daily goal and the surahs you recently opened) are also kept only in this browser's local storage. They are never sent to us, and clearing your browser data removes them. The same goes for what Noor saves for offline reading (Quran pages, and any tafseer or recitation audio you download): it is stored only on this device, nothing about it is sent to us, and you can delete it in Settings.",
-      "Your Ramadan plan (your target, start date and prayer sessions), the pages you reach while it is active, and the notes and tags on your Ramadan saved verses are kept only in this browser's local storage too. They are never sent to us. Deleting the plan in the Ramadan page removes the plan and its reading progress; clearing your browser data removes everything."
+      "Your Ramadan plan (your target, start date and prayer sessions), the pages you reach while it is active, and the notes and tags on your Ramadan saved verses are kept in this browser's local storage. If you are signed in, a compact summary of your plan and merged pages read is synced to our database at most once a day while idle so you can restore it when signing in on another device (web, iOS, or Android); deleting the plan removes it from both your device and our database. Anonymous counts of plans created (target and length, with no personal data) are sent to Google Analytics."
         ]
       },
       {

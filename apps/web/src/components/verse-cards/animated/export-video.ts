@@ -1,7 +1,6 @@
 import { ayahAudioSources } from "@/config/recitation";
 import {
   sceneAtTime,
-  type AnimatedLook,
   type AnimatedMotion,
   type AnimatedTimeline,
 } from "@/lib/verse-cards/animated-timing";
@@ -15,7 +14,7 @@ export const VIDEO_FPS = 30;
 export interface ExportVideoParams {
   scenes: readonly AnimatedSceneData[];
   timeline: AnimatedTimeline;
-  look: AnimatedLook;
+  look: string;
   motion: AnimatedMotion;
   options: CardOptions;
   includeAudio: boolean;

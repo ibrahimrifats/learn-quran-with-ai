@@ -11,7 +11,15 @@ import { cn } from "@/lib/utils";
  * event keeps the footer (a Server Component) and the settings sheet free of
  * any shared state or provider.
  */
-export function OpenFeedbackButton({ className, showIcon = false }: { className?: string; showIcon?: boolean }) {
+export function OpenFeedbackButton({
+  className,
+  iconClassName = "text-accent",
+  showIcon = false,
+}: {
+  className?: string;
+  iconClassName?: string;
+  showIcon?: boolean;
+}) {
   const text = useUiText();
 
   return (
@@ -20,7 +28,7 @@ export function OpenFeedbackButton({ className, showIcon = false }: { className?
       onClick={() => window.dispatchEvent(new Event(OPEN_FEEDBACK_EVENT))}
       className={cn("flex min-h-9 items-center gap-2 text-start", className)}
     >
-      {showIcon && <MessageSquareHeart aria-hidden="true" className="size-4 shrink-0 text-accent" />}
+      {showIcon && <MessageSquareHeart aria-hidden="true" className={cn("size-4 shrink-0", iconClassName)} />}
       {text.feedback.open}
     </button>
   );

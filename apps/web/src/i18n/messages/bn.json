@@ -124,7 +124,9 @@
     "ayahOptions": "আয়াত {ref}-এর অপশন",
     "translationCredit": "অনুবাদ: {source}",
     "tadabbur": "তাদাব্বুর",
-    "tadabburLabel": "আয়াত {ref} নিয়ে তাদাব্বুর (চিন্তাভাবনা)"
+    "tadabburLabel": "আয়াত {ref} নিয়ে তাদাব্বুর (চিন্তাভাবনা)",
+    "continueFromPrompt": "{ref} থেকে চালিয়ে যাবেন?",
+    "continueJump": "যান"
   },
   "mic": {
     "dockLabel": "কণ্ঠ অনুশীলন",

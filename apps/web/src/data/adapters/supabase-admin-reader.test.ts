@@ -3,14 +3,34 @@ import { describe, expect, it } from "vitest";
 import { decodeCursor, encodeCursor, withSenders } from "./supabase-admin-reader";
 
 describe("feedback senders", () => {
-  const base = { rating: 5, message: "Great", locale: "en", page_path: "/en", created_at: "2026-12-06T10:00:00Z" };
+  const base = {
+    feedback_type: "idea" as const,
+    area: "Reading",
+    ayah_ref: null,
+    translation_name: null,
+    rating: 5,
+    message: "Great",
+    locale: "en",
+    page_path: "/en",
+    device_info: { viewport: "390x844", platform: "iPhone" },
+    created_at: "2026-12-06T10:00:00Z",
+  };
 
-  it("shows a signed-in user's account email and name", () => {
+  it("shows a signed-in user's account email, name, and extended feedback fields", () => {
     const [row] = withSenders(
-      [{ ...base, id: "f1", user_id: "u1", email: null }],
+      [{ ...base, id: "f1", user_id: "u1", email: null, feedback_type: "content", ayah_ref: "2:255", translation_name: "Sahih" }],
       [{ id: "u1", full_name: "Aisha", email: "aisha@example.org" }],
     );
-    expect(row).toMatchObject({ userId: "u1", email: "aisha@example.org", name: "Aisha" });
+    expect(row).toMatchObject({
+      userId: "u1",
+      email: "aisha@example.org",
+      name: "Aisha",
+      feedbackType: "content",
+      area: "Reading",
+      ayahRef: "2:255",
+      translationName: "Sahih",
+      deviceInfo: { viewport: "390x844", platform: "iPhone" },
+    });
   });
 
   it("keeps a guest's typed email", () => {

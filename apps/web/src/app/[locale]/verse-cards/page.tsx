@@ -30,7 +30,7 @@ export default async function VerseCardsPage() {
   ]);
 
   return (
-    <AppShell current={null}>
+    <AppShell current={null} footer={false}>
       <main className={cn(layoutClasses.toolPage, "flex flex-col gap-6 pb-10")}>
         <PageHeader title={text.verseCards.title} subtitle={text.verseCards.subtitle} />
         <VerseCardStudio surahs={surahs} defaultTranslationId={defaultTranslationId} />

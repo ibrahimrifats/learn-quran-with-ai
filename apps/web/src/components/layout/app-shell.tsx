@@ -17,12 +17,15 @@ interface AppShellProps {
   footer?: boolean;
 }
 
+const NO_FOOTER_TABS = new Set<AppTab>(["learn", "dashboard", "saved", "settings"]);
+
 /**
  * The app frame from the design: a bottom tab bar on phones, a left sidebar
  * from tablet up. Server component; only the nav itself is client code.
  */
-export function AppShell({ current, children, variant = "page", flush = false, footer = true }: AppShellProps) {
+export function AppShell({ current, children, variant = "page", flush = false, footer }: AppShellProps) {
   const isReader = variant === "reader";
+  const showFooter = footer ?? (!isReader && (!current || !NO_FOOTER_TABS.has(current)));
 
   return (
     <div className="flex min-h-dvh flex-1">
@@ -31,7 +34,7 @@ export function AppShell({ current, children, variant = "page", flush = false, f
       {/* Room for the fixed tab bar on phones. */}
       <div className="flex min-w-0 flex-1 flex-col pb-(--tab-bar-h)">
         <div className={cn("flex flex-1 flex-col", !isReader && !flush && "pt-6 tablet:pt-8")}>{children}</div>
-        {!isReader && footer && <SiteFooter />}
+        {showFooter && <SiteFooter />}
       </div>
 
       <TabBar current={current} className="tablet:hidden" />

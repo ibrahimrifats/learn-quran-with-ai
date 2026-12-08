@@ -130,6 +130,9 @@ export function locateMovableElements(
  * Applies fractional text offsets directly onto the rendered card's DOM nodes
  * using CSS `translate` (which composes cleanly with any template `transform`
  * and is captured identically by html-to-image).
+ *
+ * Clamps each element's translation so it stays inside its own parent panel
+ * (e.g. glass card or ticket frame) and never escapes its container bounds.
  */
 export function applyOffsetsToDom(
   root: HTMLElement,
@@ -139,12 +142,36 @@ export function applyOffsetsToDom(
   height: number,
 ): Record<MovablePart, HTMLElement | null> {
   const elements = locateMovableElements(root, verse);
+  const rootRect = root.getBoundingClientRect();
+  const scale = rootRect.width > 0 && width > 0 ? rootRect.width / width : 1;
+
   for (const part of MOVABLE_PARTS) {
     const el = elements[part];
     if (!el) continue;
-    const { dx, dy } = offsetToPixels(offsets[part], width, height);
     el.dataset.movablePart = part;
-    el.style.translate = dx === 0 && dy === 0 ? "" : `${dx}px ${dy}px`;
+    const { dx, dy } = offsetToPixels(offsets[part], width, height);
+    if (dx === 0 && dy === 0) {
+      el.style.translate = "";
+      continue;
+    }
+
+    // Measure natural position first so we can clamp inside the element's container.
+    el.style.translate = "";
+    const container = el.parentElement ?? root;
+    const elRect = el.getBoundingClientRect();
+    const boxRect = container.getBoundingClientRect();
+    let clampedDx = dx;
+    let clampedDy = dy;
+    if (elRect.width > 0 && elRect.height > 0 && boxRect.width > 0 && boxRect.height > 0) {
+      const pad = 8;
+      const minDx = Math.min(0, (boxRect.left - elRect.left) / scale + pad);
+      const maxDx = Math.max(0, (boxRect.right - elRect.right) / scale - pad);
+      const minDy = Math.min(0, (boxRect.top - elRect.top) / scale + pad);
+      const maxDy = Math.max(0, (boxRect.bottom - elRect.bottom) / scale - pad);
+      clampedDx = Math.round(Math.min(maxDx, Math.max(minDx, dx)));
+      clampedDy = Math.round(Math.min(maxDy, Math.max(minDy, dy)));
+    }
+    el.style.translate = clampedDx === 0 && clampedDy === 0 ? "" : `${clampedDx}px ${clampedDy}px`;
   }
   return elements;
 }

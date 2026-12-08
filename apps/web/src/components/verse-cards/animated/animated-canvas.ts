@@ -1,8 +1,6 @@
-import type { WordTiming } from "@/types/recitation-timing";
 import {
   translationRevealAlpha,
   wordRevealAlphas,
-  type AnimatedLook,
   type AnimatedMotion,
   type AnimatedTimeline,
 } from "@/lib/verse-cards/animated-timing";
@@ -16,6 +14,9 @@ import {
 } from "@/lib/verse-cards/card-types";
 import { countArabicLetters, fitSize, roomFactor, toArabicDigits } from "@/lib/verse-cards/fit";
 import { offsetToPixels } from "@/lib/verse-cards/text-positions";
+import type { WordTiming } from "@/types/recitation-timing";
+
+import { resolveLookTheme } from "./animated-themes";
 
 export interface AnimatedSceneData {
   surah: number;
@@ -27,78 +28,6 @@ export interface AnimatedSceneData {
   surahAr: string;
   wordTimings: readonly WordTiming[] | null;
 }
-
-interface LookTheme {
-  bg: string;
-  bgImage?: string;
-  overlayGradient?: [string, string];
-  meshStops?: { x: number; y: number; r: number; color: string }[];
-  arabicColor: string;
-  translationColor: string;
-  accentColor: string;
-  mutedColor: string;
-  pillBg: string;
-  pillBorder: string;
-  logoPath: string;
-  progressTrack: string;
-}
-
-export const LOOK_THEMES: Record<AnimatedLook, LookTheme> = {
-  night: {
-    bg: "#0B0F17",
-    bgImage: "/cards/night-portrait.webp",
-    overlayGradient: ["rgba(8,11,18,0.62)", "rgba(8,11,18,0.82)"],
-    arabicColor: "#F7EFE0",
-    translationColor: "#E9E0CC",
-    accentColor: "#E9A066",
-    mutedColor: "rgba(247,239,224,0.82)",
-    pillBg: "rgba(255,255,255,0.10)",
-    pillBorder: "rgba(255,255,255,0.22)",
-    logoPath: "/cards/noor-logo-white.png",
-    progressTrack: "rgba(255,255,255,0.22)",
-  },
-  paper: {
-    bg: "#F6EFE2",
-    bgImage: "/cards/paper-cream.webp",
-    overlayGradient: ["rgba(246,239,226,0.20)", "rgba(246,239,226,0.35)"],
-    arabicColor: "#1D1B18",
-    translationColor: "#463F35",
-    accentColor: "#A67C37",
-    mutedColor: "#6B5E4B",
-    pillBg: "rgba(166,124,55,0.10)",
-    pillBorder: "rgba(166,124,55,0.30)",
-    logoPath: "/cards/noor-logo-color.png",
-    progressTrack: "rgba(29,27,24,0.16)",
-  },
-  ink: {
-    bg: "#0B0B0D",
-    arabicColor: "#FFFFFF",
-    translationColor: "rgba(255,255,255,0.78)",
-    accentColor: "#D6B26E",
-    mutedColor: "rgba(255,255,255,0.68)",
-    pillBg: "rgba(255,255,255,0.08)",
-    pillBorder: "rgba(255,255,255,0.18)",
-    logoPath: "/cards/noor-logo-white.png",
-    progressTrack: "rgba(255,255,255,0.20)",
-  },
-  mint: {
-    bg: "#EEF5F2",
-    meshStops: [
-      { x: 0, y: 0, r: 0.72, color: "rgba(166,235,205,0.72)" },
-      { x: 1, y: 0.1, r: 0.65, color: "rgba(180,218,250,0.65)" },
-      { x: 1, y: 1, r: 0.72, color: "rgba(251,210,172,0.62)" },
-      { x: 0, y: 1, r: 0.68, color: "rgba(220,208,248,0.62)" },
-    ],
-    arabicColor: "#0D3B46",
-    translationColor: "#334C52",
-    accentColor: "#0A5767",
-    mutedColor: "#3F5D63",
-    pillBg: "rgba(255,255,255,0.60)",
-    pillBorder: "rgba(10,87,103,0.22)",
-    logoPath: "/cards/noor-logo-color.png",
-    progressTrack: "rgba(10,87,103,0.18)",
-  },
-};
 
 export interface LoadedAnimatedAssets {
   bgImage: HTMLImageElement | null;
@@ -122,8 +51,8 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   return req;
 }
 
-export async function preloadAnimatedAssets(look: AnimatedLook): Promise<LoadedAnimatedAssets> {
-  const theme = LOOK_THEMES[look];
+export async function preloadAnimatedAssets(lookId: string): Promise<LoadedAnimatedAssets> {
+  const theme = resolveLookTheme(lookId);
   const [bgImage, logo] = await Promise.all([
     theme.bgImage ? loadImage(theme.bgImage) : Promise.resolve(null),
     loadImage(theme.logoPath),
@@ -167,7 +96,7 @@ export interface DrawFrameParams {
   timeline: AnimatedTimeline;
   localTimeMs: number;
   fadeOutAlpha: number;
-  look: AnimatedLook;
+  look: string;
   motion: AnimatedMotion;
   options: CardOptions;
   followRecitation: boolean;
@@ -178,7 +107,7 @@ export interface DrawFrameParams {
 export function drawAnimatedFrame(ctx: CanvasRenderingContext2D, params: DrawFrameParams) {
   const { scene, sceneIndex, timeline, localTimeMs, fadeOutAlpha, look, motion, options, followRecitation, reciterCredit, assets } =
     params;
-  const theme = LOOK_THEMES[look];
+  const theme = resolveLookTheme(look);
   const width = NOOR_WIDTH;
   const height = NOOR_HEIGHTS[options.ratio];
 
@@ -186,7 +115,14 @@ export function drawAnimatedFrame(ctx: CanvasRenderingContext2D, params: DrawFra
   ctx.clearRect(0, 0, width, height);
 
   // 1. Background
-  ctx.fillStyle = theme.bg;
+  if (theme.bgGradient) {
+    const grad = ctx.createLinearGradient(0, 0, width * 0.4, height);
+    grad.addColorStop(0, theme.bgGradient[0]);
+    grad.addColorStop(1, theme.bgGradient[1]);
+    ctx.fillStyle = grad;
+  } else {
+    ctx.fillStyle = theme.bg;
+  }
   ctx.fillRect(0, 0, width, height);
 
   if (assets.bgImage && assets.bgImage.naturalWidth > 0) {

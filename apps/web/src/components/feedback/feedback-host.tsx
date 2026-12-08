@@ -1,12 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import {
   OPEN_FEEDBACK_EVENT,
   PROGRESS_EVENT,
   isEligibleForPrompt,
+  isReadingPath,
   loadEngagement,
   markShownThisSession,
   recordVisitToday,
@@ -24,9 +26,11 @@ type Reason = "automatic" | "requested";
 
 /**
  * Owns when the feedback card shows. Mounted once in the locale layout.
- * Renders nothing until it is time.
+ * Renders nothing until it is time, and stays quiet inside surah reading pages.
  */
 export function FeedbackHost() {
+  const pathname = usePathname();
+  const inSurah = isReadingPath(pathname ?? "");
   const [reason, setReason] = useState<Reason | null>(null);
 
   const close = useCallback(() => {
@@ -37,11 +41,13 @@ export function FeedbackHost() {
 
   useEffect(() => {
     recordVisitToday();
+  }, []);
 
+  useEffect(() => {
     let timer: number | undefined;
     const evaluate = () => {
       window.clearTimeout(timer);
-      if (wasShownThisSession() || !isEligibleForPrompt(loadEngagement())) return;
+      if (inSurah || wasShownThisSession() || !isEligibleForPrompt(loadEngagement())) return;
       timer = window.setTimeout(() => setReason((current) => current ?? "automatic"), SHOW_DELAY_MS);
     };
 
@@ -55,8 +61,8 @@ export function FeedbackHost() {
       window.removeEventListener(PROGRESS_EVENT, evaluate);
       window.removeEventListener(OPEN_FEEDBACK_EVENT, open);
     };
-  }, []);
+  }, [inSurah]);
 
-  if (!reason) return null;
+  if (!reason || (inSurah && reason === "automatic")) return null;
   return <FeedbackCard onClose={close} />;
 }

@@ -1,27 +1,42 @@
 "use client";
 
-import { Download, LoaderCircle, Move, Pause, Play, Plus, RotateCcw, Sparkles, Volume2, X } from "lucide-react";
+import {
+  ArrowLeft,
+  BookOpen,
+  Download,
+  Frame,
+  LoaderCircle,
+  Move,
+  Palette,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  Wand2,
+  X,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useCurrentLocale } from "@/components/navigation/locale-link";
+import { LocaleLink, useCurrentLocale } from "@/components/navigation/locale-link";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
-import { translationForLocale } from "@/lib/reader/reader-settings";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ayahAudioSources } from "@/config/recitation";
+import { routes } from "@/config/site-navigation";
 import { clientServices } from "@/data/client-services";
 import type { SurahTimings } from "@/data/ports/recitation-ports";
 import { useUiText } from "@/i18n/ui-text/client";
 import { loadPublicJson } from "@/lib/quran-data/public-json";
 import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import { translationForLocale } from "@/lib/reader/reader-settings";
 import {
-  ANIMATED_LOOKS,
   ANIMATED_MOTIONS,
   ANIMATED_PACES,
   buildTimeline,
   MAX_ANIMATED_SCENES,
   sceneAtTime,
-  type AnimatedLook,
   type AnimatedMotion,
   type AnimatedPaceId,
 } from "@/lib/verse-cards/animated-timing";
@@ -44,9 +59,21 @@ import { cn } from "@/lib/utils";
 import type { SurahSummary } from "@/types/quran";
 import type { ArabicSurahFile, TranslationManifest, TranslationSurahFile } from "@/types/translation";
 
+import { CARD_GROUPS, type CardGroup } from "../card-registry";
 import { VersePicker } from "../verse-picker";
 import { drawAnimatedFrame, preloadAnimatedAssets, type AnimatedSceneData, type LoadedAnimatedAssets } from "./animated-canvas";
+import { ANIMATED_LOOK_ITEMS, DEFAULT_ANIMATED_LOOK_ID } from "./animated-themes";
 import { exportAnimatedVideo, supportsWebCodecsMp4, videoFileName } from "./export-video";
+
+type ToolTab = "look" | "motion" | "verse" | "audio" | "format";
+
+function formatTimecode(ms: number): string {
+  const totalSec = Math.max(0, ms / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = Math.floor(totalSec % 60);
+  const tenths = Math.floor((totalSec - Math.floor(totalSec)) * 10);
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${tenths}`;
+}
 
 interface AnimatedVerseStudioProps {
   surahs: SurahSummary[];
@@ -72,17 +99,19 @@ export function AnimatedVerseStudio({
   const locale = useCurrentLocale();
   const translationId = translationForLocale(useReaderSettings().settings, locale) ?? defaultTranslationId;
 
+  const [activeTool, setActiveTool] = useState<ToolTab>("look");
+  const [lookGroup, setLookGroup] = useState<CardGroup | "all">("all");
   const [sceneCount, setSceneCount] = useState(1);
-  const [look, setLook] = useState<AnimatedLook>("night");
+  const [lookId, setLookId] = useState<string>(DEFAULT_ANIMATED_LOOK_ID);
   const [motion, setMotion] = useState<AnimatedMotion>("word");
   const [pace, setPace] = useState<AnimatedPaceId>("balanced");
   const [ratio, setRatio] = useState<CardRatio>("9:16");
-  const [includeAudio, setIncludeAudio] = useState(false);
+  const [includeAudio, setIncludeAudio] = useState(true);
   const [followRecitation, setFollowRecitation] = useState(true);
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [playheadMs, setPlayheadMs] = useState(0);
-  const [activePart, setActivePart] = useState<MovablePart>("arabic");
+  const [selectedPart, setSelectedPart] = useState<MovablePart | null>(null);
   const [snapGuides, setSnapGuides] = useState({ x: false, y: false });
 
   const [exportProgress, setExportProgress] = useState<number | null>(null);
@@ -110,7 +139,6 @@ export function AnimatedVerseStudio({
 
   const effectiveOptions: CardOptions = useMemo(() => ({ ...options, ratio }), [options, ratio]);
 
-  // Load Arabic, translation, and word timings for the selected ayah range.
   useEffect(() => {
     let isCurrent = true;
     const endAyah = Math.min(surah.ayahCount, initialAyah + sceneCount - 1);
@@ -155,13 +183,13 @@ export function AnimatedVerseStudio({
 
   useEffect(() => {
     let isCurrent = true;
-    void preloadAnimatedAssets(look).then((loaded) => {
+    void preloadAnimatedAssets(lookId).then((loaded) => {
       if (isCurrent) setAssets(loaded);
     });
     return () => {
       isCurrent = false;
     };
-  }, [look]);
+  }, [lookId]);
 
   const timeline = useMemo(
     () =>
@@ -173,7 +201,6 @@ export function AnimatedVerseStudio({
     [scenes, pace, includeAudio, followRecitation, effectiveOptions.showTranslation],
   );
 
-  // Playback loop (60 fps) + live preview recitation audio when Audio is on.
   useEffect(() => {
     if (!isPlaying || timeline.totalDurationMs <= 0) {
       audioRef.current?.pause();
@@ -183,7 +210,6 @@ export function AnimatedVerseStudio({
 
     let frameId = 0;
     let lastNow = performance.now();
-
     const tick = (now: number) => {
       const dt = Math.min(100, now - lastNow);
       lastNow = now;
@@ -191,13 +217,11 @@ export function AnimatedVerseStudio({
       frameId = requestAnimationFrame(tick);
     };
     frameId = requestAnimationFrame(tick);
-
     return () => cancelAnimationFrame(frameId);
   }, [isPlaying, timeline.totalDurationMs]);
 
   const activeFrame = useMemo(() => sceneAtTime(timeline, playheadMs), [timeline, playheadMs]);
 
-  // Sync live preview audio when playing with audio enabled.
   useEffect(() => {
     if (!includeAudio || !isPlaying || !activeFrame || !scenes[activeFrame.sceneIndex]) {
       audioRef.current?.pause();
@@ -218,7 +242,6 @@ export function AnimatedVerseStudio({
 
   useEffect(() => () => audioRef.current?.pause(), []);
 
-  // Draw the current frame onto the preview canvas.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !activeFrame || !scenes[activeFrame.sceneIndex]) return;
@@ -237,16 +260,15 @@ export function AnimatedVerseStudio({
       timeline,
       localTimeMs: activeFrame.localTimeMs,
       fadeOutAlpha: activeFrame.fadeOutAlpha,
-      look,
+      look: lookId,
       motion,
       options: effectiveOptions,
       followRecitation: includeAudio && followRecitation,
       reciterCredit: includeAudio ? a.reciterCredit : null,
       assets,
     });
-  }, [activeFrame, scenes, timeline, look, motion, effectiveOptions, ratio, includeAudio, followRecitation, a.reciterCredit, assets]);
+  }, [activeFrame, scenes, timeline, lookId, motion, effectiveOptions, ratio, includeAudio, followRecitation, a.reciterCredit, assets]);
 
-  // Dragging & keyboard nudging on the animated stage (shares fractional offsets with Still cards).
   const updateOffset = useCallback(
     (part: MovablePart, nextOffset: { x: number; y: number }, withSnap: boolean) => {
       if (withSnap) {
@@ -266,12 +288,17 @@ export function AnimatedVerseStudio({
     const rect = stage.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
+    const relY = (event.clientY - rect.top) / rect.height;
+    const part: MovablePart =
+      selectedPart ?? (relY < 0.2 ? "reference" : relY > 0.62 && effectiveOptions.showTranslation ? "translation" : "arabic");
+    setSelectedPart(part);
+
     dragRef.current = {
-      part: activePart,
+      part,
       startX: event.clientX,
       startY: event.clientY,
-      originX: options.offsets[activePart].x,
-      originY: options.offsets[activePart].y,
+      originX: options.offsets[part].x,
+      originY: options.offsets[part].y,
       width: rect.width,
       height: rect.height,
     };
@@ -292,10 +319,16 @@ export function AnimatedVerseStudio({
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const nudged = nudgeOffset(options.offsets[activePart], event.key, event.shiftKey);
+    if (event.key === "Escape") {
+      setSelectedPart(null);
+      return;
+    }
+    const part = selectedPart ?? "arabic";
+    const nudged = nudgeOffset(options.offsets[part], event.key, event.shiftKey);
     if (!nudged) return;
     event.preventDefault();
-    updateOffset(activePart, nudged, false);
+    if (!selectedPart) setSelectedPart(part);
+    updateOffset(part, nudged, false);
   };
 
   const handleSmart = () => {
@@ -303,6 +336,14 @@ export function AnimatedVerseStudio({
     setPace("balanced");
     setIsPlaying(true);
     setPlayheadMs(0);
+  };
+
+  const handleScrub = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (timeline.totalDurationMs <= 0) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (event.clientX - rect.left) / Math.max(1, rect.width)));
+    setIsPlaying(false);
+    setPlayheadMs(Math.round(frac * timeline.totalDurationMs));
   };
 
   const handleExport = async () => {
@@ -318,7 +359,7 @@ export function AnimatedVerseStudio({
       const exported = await exportAnimatedVideo({
         scenes,
         timeline,
-        look,
+        look: lookId,
         motion,
         options: effectiveOptions,
         includeAudio,
@@ -349,147 +390,124 @@ export function AnimatedVerseStudio({
   const webCodecsReady = supportsWebCodecsMp4();
   const canAddNext = initialAyah + sceneCount - 1 < surah.ayahCount && sceneCount < MAX_ANIMATED_SCENES;
   const isCustomOffset = hasCustomOffsets(options.offsets);
+  const playheadPercent =
+    timeline.totalDurationMs > 0 ? Math.min(100, Math.max(0, (playheadMs / timeline.totalDurationMs) * 100)) : 0;
+  const rangeTitle =
+    scenes.length > 1
+      ? `${surah.nameTransliterated} ${scenes[0].ayah}–${scenes[scenes.length - 1].ayah}`
+      : `${surah.nameTransliterated} ${surah.number}:${initialAyah}`;
 
-  return (
-    <div className="grid gap-6 desktop:grid-cols-[minmax(0,1fr)_360px] desktop:items-start">
-      {/* Preview stage & timeline */}
-      <section className="flex flex-col gap-4 rounded-3xl bg-surface p-5">
-        {isLoading ? (
-          <p role="status" className="animate-pulse py-16 text-center text-sm text-muted">
-            {t.loading}
-          </p>
-        ) : (
-          <>
-            <div
-              ref={stageRef}
-              tabIndex={0}
-              role="application"
-              aria-label={t.moveTextHint}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              onKeyDown={handleKeyDown}
-              className="relative mx-auto w-full max-w-[340px] cursor-grab touch-none overflow-hidden rounded-2xl bg-black ring-1 ring-line-2 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              style={{ aspectRatio: `${NOOR_WIDTH} / ${NOOR_HEIGHTS[ratio]}` }}
-            >
-              <canvas ref={canvasRef} className="block size-full" />
-              {snapGuides.x && (
-                <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 border-s border-dashed border-accent/90" />
-              )}
-              {snapGuides.y && (
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-accent/90" />
-              )}
-            </div>
+  const visibleLooks = useMemo(
+    () => (lookGroup === "all" ? ANIMATED_LOOK_ITEMS : ANIMATED_LOOK_ITEMS.filter((item) => item.group === lookGroup)),
+    [lookGroup],
+  );
 
-            {/* Playback & drag part selector */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Button variant="fill" onClick={() => setIsPlaying((p) => !p)} aria-label={isPlaying ? a.pause : a.play}>
-                  {isPlaying ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
-                  {isPlaying ? a.pause : a.play}
-                </Button>
-                <Button variant="quiet" onClick={handleSmart} title={a.smartHint}>
-                  <Sparkles aria-hidden="true" className="size-4 text-accent" />
-                  {a.smart}
-                </Button>
-              </div>
-              <span className="text-xs font-medium text-muted tabular-nums">
-                {a.totalDuration((timeline.totalDurationMs / 1000).toFixed(1))}
-              </span>
-            </div>
+  const tools: { id: ToolTab; label: string; icon: typeof Palette }[] = [
+    { id: "look", label: a.look, icon: Palette },
+    { id: "motion", label: a.motion, icon: Wand2 },
+    { id: "verse", label: t.pickVerse, icon: BookOpen },
+    { id: "audio", label: a.audio, icon: Volume2 },
+    { id: "format", label: t.size, icon: Frame },
+  ];
 
-            {/* Movable text controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-              <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={t.movePartLabel}>
-                <Move aria-hidden="true" className="me-1 size-4 text-muted" />
-                {MOVABLE_PARTS.map((part) => (
-                  <button
-                    key={part}
-                    type="button"
-                    role="radio"
-                    aria-checked={activePart === part}
-                    onClick={() => setActivePart(part)}
-                    className={cn(
-                      "min-h-9 rounded-full px-3 text-xs font-medium transition-colors",
-                      activePart === part ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
-                    )}
-                  >
-                    {t.movableParts[part]}
-                  </button>
-                ))}
-              </div>
-              {isCustomOffset && (
-                <button
-                  type="button"
-                  onClick={() => onOptionsChange({ offsets: DEFAULT_TEXT_OFFSETS })}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-xs font-medium text-text hover:bg-line"
-                >
-                  <RotateCcw aria-hidden="true" className="size-3.5" />
-                  {t.resetPosition}
-                </button>
-              )}
-            </div>
-
-            {/* Scene timeline chips */}
-            <div className="flex flex-col gap-2 border-t border-line pt-3">
-              <span className="text-xs font-semibold text-muted">{a.timeline}</span>
-              <div className="flex flex-wrap items-center gap-2">
-                {timeline.scenes.map((scene) => {
-                  const isCurrent = activeFrame?.sceneIndex === scene.index;
-                  const refLabel = `${scene.surah}:${scene.ayah}`;
-                  return (
-                    <div
-                      key={refLabel}
-                      className={cn(
-                        "inline-flex min-h-11 items-center gap-1 rounded-full border ps-3 pe-1.5 text-sm",
-                        isCurrent ? "border-accent bg-accent/10 text-text" : "border-line bg-surface-2 text-muted",
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsPlaying(false);
-                          setPlayheadMs(scene.startMs + Math.round(scene.arabicEndMs * 0.85));
-                        }}
-                        className="flex items-center gap-1.5 py-1.5 font-medium tabular-nums"
-                      >
-                        <span>{refLabel}</span>
-                        <span className="text-xs opacity-75">{a.sceneDuration((scene.durationMs / 1000).toFixed(1))}</span>
-                      </button>
-                      {timeline.scenes.length > 1 && scene.index === timeline.scenes.length - 1 && (
-                        <button
-                          type="button"
-                          aria-label={a.removeScene(refLabel)}
-                          onClick={() => setSceneCount((c) => Math.max(1, c - 1))}
-                          className="grid size-8 place-items-center rounded-full hover:bg-surface"
-                        >
-                          <X aria-hidden="true" className="size-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-                {canAddNext && (
-                  <button
-                    type="button"
-                    onClick={() => setSceneCount((c) => Math.min(MAX_ANIMATED_SCENES, c + 1))}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-line px-3.5 text-sm font-medium text-accent hover:bg-surface-2"
-                  >
-                    <Plus aria-hidden="true" className="size-4" />
-                    {a.addNextAyah}
-                  </button>
+  const inspector = (
+    <div className="flex flex-col gap-3 p-4">
+      {activeTool === "look" && (
+        <>
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-wide text-muted uppercase">{a.look}</span>
+            <span className="text-xs text-muted tabular-nums">{t.cardCount(visibleLooks.length)}</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {(["all", ...CARD_GROUPS] as const).map((group) => (
+              <button
+                key={group}
+                type="button"
+                aria-pressed={lookGroup === group}
+                onClick={() => setLookGroup(group)}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors",
+                  lookGroup === group ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
                 )}
-              </div>
-            </div>
-          </>
-        )}
-      </section>
+              >
+                {t.groups[group]}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {visibleLooks.map((item) => {
+              const isChosen = lookId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={isChosen}
+                  onClick={() => setLookId(item.id)}
+                  className={cn(
+                    "flex flex-col overflow-hidden rounded-2xl border text-start transition-all",
+                    isChosen ? "border-accent ring-2 ring-accent/40" : "border-line hover:border-line-2",
+                  )}
+                >
+                  <span
+                    className="grid h-16 w-full place-items-center px-2 font-quran text-base"
+                    style={{
+                      background: item.theme.bgImage ? `${item.theme.bg} url(${item.theme.bgImage}) center/cover` : item.swatchCss,
+                      color: item.theme.arabicColor,
+                    }}
+                  >
+                    بِسْمِ اللَّهِ
+                  </span>
+                  <span className="truncate bg-surface px-2.5 py-1.5 text-[11px] font-semibold">{item.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
 
-      {/* Controls panel */}
-      <aside className="flex flex-col gap-5 rounded-3xl bg-surface p-5">
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-muted">{t.pickVerse}</span>
+      {activeTool === "motion" && (
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-2 gap-2">
+            {ANIMATED_MOTIONS.map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={motion === value}
+                onClick={() => setMotion(value)}
+                className={cn(
+                  "min-h-11 rounded-2xl border px-3 text-sm font-medium transition-colors",
+                  motion === value ? "border-accent bg-accent/15 text-text" : "border-line bg-surface-2/60 text-muted hover:text-text",
+                )}
+              >
+                {a.motions[value]}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-semibold tracking-wide text-muted uppercase">{a.pace}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {ANIMATED_PACES.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  aria-pressed={pace === entry.id}
+                  onClick={() => setPace(entry.id)}
+                  className={cn(
+                    "min-h-9 rounded-full px-3 text-xs font-medium transition-colors",
+                    pace === entry.id ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
+                  )}
+                >
+                  {a.paces[entry.id]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTool === "verse" && (
+        <div className="flex flex-col gap-4">
           <VersePicker
             surahs={surahs}
             surah={surah}
@@ -499,115 +517,389 @@ export function AnimatedVerseStudio({
               onChooseVerse(s, ay);
             }}
           />
-        </div>
 
+          <div className="flex flex-col gap-2 border-t border-line pt-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
+              <Move aria-hidden="true" className="size-3.5" />
+              {t.movePartLabel}
+            </span>
+            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t.movePartLabel}>
+              {MOVABLE_PARTS.map((part) => (
+                <button
+                  key={part}
+                  type="button"
+                  role="radio"
+                  aria-checked={selectedPart === part}
+                  onClick={() => setSelectedPart((current) => (current === part ? null : part))}
+                  className={cn(
+                    "min-h-9 rounded-full px-3 text-xs font-medium transition-colors",
+                    selectedPart === part ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
+                  )}
+                >
+                  {t.movableParts[part]}
+                </button>
+              ))}
+              {isCustomOffset && (
+                <button
+                  type="button"
+                  onClick={() => onOptionsChange({ offsets: DEFAULT_TEXT_OFFSETS })}
+                  className="inline-flex min-h-9 items-center gap-1 rounded-full bg-surface-2 px-3 text-xs font-medium text-text hover:bg-line"
+                >
+                  <RotateCcw aria-hidden="true" className="size-3.5" />
+                  {t.resetPosition}
+                </button>
+              )}
+            </div>
+            <p className="text-xs text-muted">{t.moveTextHint}</p>
+          </div>
+        </div>
+      )}
+
+      {activeTool === "audio" && (
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-muted">{a.look}</span>
-          <SegmentedControl
-            label={a.look}
-            stretch
-            value={look}
-            onChange={setLook}
-            options={ANIMATED_LOOKS.map((value) => ({ value, label: a.looks[value] }))}
-          />
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-muted">{a.motion}</span>
-          <SegmentedControl
-            label={a.motion}
-            stretch
-            value={motion}
-            onChange={setMotion}
-            options={ANIMATED_MOTIONS.map((value) => ({ value, label: a.motions[value] }))}
-          />
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-muted">{a.pace}</span>
-          <SegmentedControl
-            label={a.pace}
-            stretch
-            value={pace}
-            onChange={setPace}
-            options={ANIMATED_PACES.map((entry) => ({ value: entry.id, label: a.paces[entry.id] }))}
-          />
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-muted">{t.size}</span>
-          <SegmentedControl
-            label={t.size}
-            stretch
-            value={ratio}
-            onChange={setRatio}
-            options={CARD_RATIOS.map((value) => ({ value, label: `${t.ratios[value]} (${value})` }))}
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl bg-surface-2/60 px-3.5">
             <input
               type="checkbox"
               checked={includeAudio}
               onChange={(event) => setIncludeAudio(event.target.checked)}
               className="size-5 accent-(--color-accent)"
             />
-            <Volume2 aria-hidden="true" className="size-4 text-muted" />
-            <span className="text-[15px]">{a.audio}</span>
+            <span className="text-sm font-medium">{a.audio}</span>
           </label>
           {includeAudio && (
-            <label className="ms-8 flex min-h-11 cursor-pointer items-center gap-3">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl bg-surface-2/40 px-3.5">
               <input
                 type="checkbox"
                 checked={followRecitation}
                 onChange={(event) => setFollowRecitation(event.target.checked)}
                 className="size-5 accent-(--color-accent)"
               />
-              <span className="text-sm text-muted">{a.followRecitation}</span>
+              <span className="text-xs text-muted">{a.followRecitation}</span>
             </label>
           )}
+          <p className="px-1 text-xs text-muted">{a.reciterCredit}</p>
+        </div>
+      )}
+
+      {activeTool === "format" && (
+        <div className="flex flex-col gap-2">
+          {CARD_RATIOS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={ratio === value}
+              onClick={() => setRatio(value)}
+              className={cn(
+                "flex min-h-12 items-center justify-between rounded-2xl border px-4 text-sm font-medium transition-colors",
+                ratio === value ? "border-accent bg-accent/15 text-text" : "border-line bg-surface-2/60 text-muted hover:text-text",
+              )}
+            >
+              <span>{t.ratios[value]}</span>
+              <span className="text-xs tabular-nums opacity-75">
+                {value} · {NOOR_WIDTH}×{NOOR_HEIGHTS[value]}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-dvh w-full flex-col bg-surface desktop:h-dvh desktop:overflow-hidden">
+      {/* Full-app top bar */}
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 tablet:px-4">
+        <div className="flex items-center gap-2">
+          <LocaleLink
+            href={routes.verseCard(surah.number, initialAyah)}
+            aria-label={t.title}
+            className="grid size-9 place-items-center rounded-full bg-surface-2 text-text transition-colors hover:bg-line"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
+          </LocaleLink>
+          <button
+            type="button"
+            onClick={() => setActiveTool("verse")}
+            className="inline-flex min-h-9 items-center gap-2 rounded-full bg-surface-2 px-3.5 text-sm font-semibold hover:bg-line"
+          >
+            <BookOpen aria-hidden="true" className="size-4 text-accent" />
+            <span>{rangeTitle}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleSmart}
+            title={a.smartHint}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-xs font-medium text-text hover:bg-line"
+          >
+            <Sparkles aria-hidden="true" className="size-3.5 text-accent" />
+            <span className="hidden tablet:inline">{a.smart}</span>
+          </button>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line pt-4">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTool("format")}
+            className="hidden min-h-9 items-center rounded-full border border-line px-3 text-xs font-medium text-muted tabular-nums hover:text-text tablet:inline-flex"
+          >
+            1080p · {ratio}
+          </button>
+
           {exportProgress !== null ? (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-                  {a.exportingVideo(exportProgress)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => abortRef.current?.abort()}
-                  className="min-h-9 rounded-full px-3 text-sm font-medium text-bad hover:bg-surface-2"
-                >
-                  {a.cancelExport}
-                </button>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-surface-2">
-                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${exportProgress}%` }} />
-              </div>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums">
+                <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-accent" />
+                {a.exportingVideo(exportProgress)}
+              </span>
+              <button
+                type="button"
+                onClick={() => abortRef.current?.abort()}
+                className="min-h-9 rounded-full bg-surface-2 px-3 text-xs font-medium text-bad hover:bg-line"
+              >
+                {a.cancelExport}
+              </button>
             </div>
           ) : (
-            <Button variant="gradient" disabled={scenes.length === 0} onClick={handleExport}>
-              <Download aria-hidden="true" className="size-4" />
+            <Button variant="gradient" disabled={scenes.length === 0} onClick={handleExport} className="h-9 rounded-full px-4 text-xs">
+              <Download aria-hidden="true" className="size-3.5" />
               {a.exportVideo}
             </Button>
           )}
-
-          <p className="text-center text-xs text-muted tabular-nums">
-            {a.exportMeta(webCodecsReady ? "MP4" : "WebM", NOOR_WIDTH, NOOR_HEIGHTS[ratio])}
-          </p>
-          {!webCodecsReady && <p className="text-center text-xs text-muted">{a.webmFallbackNote}</p>}
-          {audioCorsNote && <p className="text-center text-xs text-muted">{a.audioCorsFallback}</p>}
-          {exportError && (
-            <p role="alert" className="text-center text-sm text-bad">
-              {a.exportFailed}
-            </p>
-          )}
         </div>
-      </aside>
+      </header>
+
+      {exportProgress !== null && (
+        <div className="h-1 w-full shrink-0 bg-surface-2">
+          <div className="h-full bg-accent transition-all" style={{ width: `${exportProgress}%` }} />
+        </div>
+      )}
+
+      {/* Full-height studio workspace: no outer gap */}
+      <div className="grid min-h-0 flex-1 desktop:grid-cols-[72px_300px_minmax(0,1fr)]">
+        {/* Desktop left icon rail */}
+        <nav
+          aria-label={t.options}
+          className="hidden flex-col items-center gap-1.5 border-e border-line bg-surface-2/40 py-3 desktop:flex"
+        >
+          {tools.map((tool) => {
+            const Icon = tool.icon;
+            const active = activeTool === tool.id;
+            return (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => setActiveTool(tool.id)}
+                className={cn(
+                  "flex w-14 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-semibold transition-colors",
+                  active ? "bg-accent text-on-accent" : "text-muted hover:bg-surface-2 hover:text-text",
+                )}
+              >
+                <Icon aria-hidden="true" className="size-4" />
+                <span className="max-w-full truncate px-1">{tool.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Desktop scrollable inspector (all 70 looks!) */}
+        <div className="hidden min-h-0 overflow-y-auto border-e border-line desktop:block">{inspector}</div>
+
+        {/* Preview canvas + transport + timeline */}
+        <div className="flex min-h-0 min-w-0 flex-col">
+          {/* Preview stage fills available vertical height */}
+          <div className="flex min-h-0 flex-1 items-center justify-center bg-surface-2/50 px-4 py-4">
+            {isLoading ? (
+              <p role="status" className="animate-pulse py-16 text-sm text-muted">
+                {t.loading}
+              </p>
+            ) : (
+              <div
+                ref={stageRef}
+                tabIndex={0}
+                role="application"
+                aria-label={t.moveTextHint}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                onKeyDown={handleKeyDown}
+                className="relative h-full max-h-[54dvh] max-w-full cursor-grab touch-none overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-line-2 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent desktop:max-h-[60dvh]"
+                style={{ aspectRatio: `${NOOR_WIDTH} / ${NOOR_HEIGHTS[ratio]}` }}
+              >
+                <canvas ref={canvasRef} className="block size-full" />
+                {selectedPart && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute rounded-lg border-2 border-dashed border-accent bg-accent/10"
+                    style={{
+                      left: `${(selectedPart === "reference" ? 20 : 8) + options.offsets[selectedPart].x * 100}%`,
+                      top: `${(selectedPart === "reference" ? 8 : selectedPart === "arabic" ? 36 : 58) + options.offsets[selectedPart].y * 100}%`,
+                      width: selectedPart === "reference" ? "60%" : "84%",
+                      height: selectedPart === "reference" ? "8%" : selectedPart === "arabic" ? "20%" : "16%",
+                    }}
+                  >
+                    <span className="absolute -start-1.5 -top-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+                    <span className="absolute -end-1.5 -top-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+                    <span className="absolute -start-1.5 -bottom-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+                    <span className="absolute -end-1.5 -bottom-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+                    <span className="absolute -top-6 start-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-on-accent shadow">
+                      {t.movableParts[selectedPart]}
+                    </span>
+                  </div>
+                )}
+                {snapGuides.x && (
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 border-s border-dashed border-accent/90" />
+                )}
+                {snapGuides.y && (
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-accent/90" />
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Transport bar */}
+          <div className="flex shrink-0 items-center justify-between border-y border-line px-4 py-2">
+            <span className="text-xs font-medium text-muted tabular-nums">
+              {formatTimecode(playheadMs)} / {formatTimecode(timeline.totalDurationMs)}
+            </span>
+
+            <button
+              type="button"
+              aria-label={isPlaying ? a.pause : a.play}
+              onClick={() => setIsPlaying((p) => !p)}
+              className="grid size-10 place-items-center rounded-full bg-surface-2 text-text transition-colors hover:bg-line"
+            >
+              {isPlaying ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
+            </button>
+
+            <button
+              type="button"
+              aria-label={a.audio}
+              aria-pressed={includeAudio}
+              onClick={() => setIncludeAudio((on) => !on)}
+              className={cn(
+                "grid size-10 place-items-center rounded-full transition-colors",
+                includeAudio ? "bg-accent/15 text-accent" : "bg-surface-2 text-muted hover:text-text",
+              )}
+            >
+              {includeAudio ? <Volume2 aria-hidden="true" className="size-4" /> : <VolumeX aria-hidden="true" className="size-4" />}
+            </button>
+          </div>
+
+          {/* Visual multi-track timeline */}
+          <div className="flex shrink-0 flex-col gap-2 px-4 py-3">
+            <div
+              onClick={handleScrub}
+              className="relative flex min-h-12 cursor-pointer items-center gap-1.5 overflow-x-auto rounded-2xl bg-surface-2/70 p-2"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-accent"
+                style={{ left: `${playheadPercent}%` }}
+              >
+                <span className="absolute -top-0.5 -left-1.5 size-3.5 rounded-full bg-accent shadow" />
+              </div>
+
+              {timeline.scenes.map((scene) => {
+                const isCurrent = activeFrame?.sceneIndex === scene.index;
+                const refLabel = `${scene.surah}:${scene.ayah}`;
+                const weight = Math.max(1, Math.round(scene.durationMs / 1000));
+                return (
+                  <div
+                    key={refLabel}
+                    style={{ flexGrow: weight }}
+                    className={cn(
+                      "flex min-h-10 min-w-24 items-center justify-between gap-1 rounded-xl border ps-3 pe-1.5 text-xs font-semibold transition-colors",
+                      isCurrent ? "border-accent bg-accent/15 text-text" : "border-line bg-surface text-muted",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setIsPlaying(false);
+                        setPlayheadMs(scene.startMs + Math.round(scene.arabicEndMs * 0.85));
+                      }}
+                      className="flex items-center gap-1.5 py-1 tabular-nums"
+                    >
+                      <span>{refLabel}</span>
+                      <span className="opacity-70">{a.sceneDuration((scene.durationMs / 1000).toFixed(1))}</span>
+                    </button>
+                    {timeline.scenes.length > 1 && scene.index === timeline.scenes.length - 1 && (
+                      <button
+                        type="button"
+                        aria-label={a.removeScene(refLabel)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSceneCount((c) => Math.max(1, c - 1));
+                        }}
+                        className="grid size-7 place-items-center rounded-full hover:bg-surface-2"
+                      >
+                        <X aria-hidden="true" className="size-3.5" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+
+              {canAddNext && (
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setSceneCount((c) => Math.min(MAX_ANIMATED_SCENES, c + 1));
+                  }}
+                  aria-label={a.addNextAyah}
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl border border-dashed border-line px-3 text-xs font-semibold text-accent hover:bg-surface"
+                >
+                  <Plus aria-hidden="true" className="size-4" />
+                  <span className="hidden tablet:inline">{a.addNextAyah}</span>
+                </button>
+              )}
+            </div>
+
+            {includeAudio && (
+              <div className="flex items-center gap-2 rounded-xl bg-accent/10 px-3 py-1.5 text-xs text-text">
+                <Volume2 aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                <span className="truncate font-medium">{a.reciterCredit}</span>
+              </div>
+            )}
+
+            {!webCodecsReady && <p className="text-center text-xs text-muted">{a.webmFallbackNote}</p>}
+            {audioCorsNote && <p className="text-center text-xs text-muted">{a.audioCorsFallback}</p>}
+            {exportError && (
+              <p role="alert" className="text-center text-xs text-bad">
+                {a.exportFailed}
+              </p>
+            )}
+          </div>
+
+          {/* Mobile/tablet bottom tool dock + scrollable tool panel */}
+          <div className="border-t border-line desktop:hidden">
+            <nav aria-label={t.options} className="grid grid-cols-5 gap-1 border-b border-line bg-surface-2/40 px-2 py-2">
+              {tools.map((tool) => {
+                const Icon = tool.icon;
+                const active = activeTool === tool.id;
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    onClick={() => setActiveTool(tool.id)}
+                    className={cn(
+                      "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-semibold transition-colors",
+                      active ? "bg-accent text-on-accent" : "text-muted hover:text-text",
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                    <span className="max-w-full truncate">{tool.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="max-h-72 overflow-y-auto">{inspector}</div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

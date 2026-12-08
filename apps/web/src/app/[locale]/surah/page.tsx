@@ -33,7 +33,7 @@ export default async function SurahListPage() {
   const counts = countByRevelation(surahs);
 
   return (
-    <AppShell current="home">
+    <AppShell current="home" footer={false}>
       <main className={cn(layoutClasses.listPage, "flex flex-col gap-4 pb-10")}>
         <PageHeader
           title={text.footer.allSurahs}

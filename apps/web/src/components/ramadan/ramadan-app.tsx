@@ -2,16 +2,20 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 
+import { useAuthUser } from "@/components/auth/use-auth-user";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
 import { translationForLocale } from "@/lib/reader/reader-settings";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useUiText } from "@/i18n/ui-text/client";
+import { trackEvent } from "@/lib/analytics/google-analytics";
 import { catchUpOptions, isLastTen, lastTenOptions, missedYesterday, needsCatchUp } from "@/lib/ramadan/plan-options";
 import { ramadanPlanStore, ramadanPromptStore, readingEventStore, recordReading } from "@/lib/ramadan/plan-store";
+import { deleteRemoteRamadanPlan } from "@/lib/ramadan/ramadan-sync";
 import type { RamadanPlan } from "@/lib/ramadan/plan-types";
 import { bookmarkStore } from "@/lib/reader/bookmarks";
+import { loadBrowserSupabase } from "@/lib/supabase/browser";
 
 import { RamadanSaved } from "./ramadan-saved";
 import { RamadanSchedule } from "./ramadan-schedule";
@@ -43,6 +47,7 @@ interface RamadanAppProps {
  */
 export function RamadanApp({ surahs, defaultTranslationId }: RamadanAppProps) {
   const t = useUiText().ramadan;
+  const user = useAuthUser();
   const { plan, events, mushaf, today, snapshot, isReady } = useRamadan();
   const prompts = useSyncExternalStore(ramadanPromptStore.subscribe, ramadanPromptStore.read, () => ramadanPromptStore.empty);
   const bookmarks = useSyncExternalStore(bookmarkStore.subscribe, bookmarkStore.read, () => bookmarkStore.empty);
@@ -52,10 +57,18 @@ export function RamadanApp({ surahs, defaultTranslationId }: RamadanAppProps) {
   const [showLastTen, setShowLastTen] = useState(false);
 
   const savePlan = (next: RamadanPlan, previousPages = 0) => {
+    const isNew = !plan;
     ramadanPlanStore.write(next);
     if (previousPages > 0) {
       recordReading(next.id, 1, previousPages, "previous");
     }
+    trackEvent(isNew ? "ramadan_plan_created" : "ramadan_plan_updated", {
+      khatms: next.khatms,
+      days: next.days,
+      has_sessions: next.sessions.length > 0,
+      has_skip_days: (next.skipDates?.length ?? 0) + (next.skipWeekdays?.length ?? 0) > 0,
+      has_previous_reading: previousPages > 0,
+    });
     setTab("today");
   };
 
@@ -86,6 +99,12 @@ export function RamadanApp({ surahs, defaultTranslationId }: RamadanAppProps) {
     if (!window.confirm(t.resetConfirm)) return;
     readingEventStore.write(readingEventStore.read().filter((event) => event.planId !== plan.id));
     ramadanPlanStore.write(null);
+    trackEvent("ramadan_plan_deleted");
+    if (user) {
+      void loadBrowserSupabase()
+        .then((supabase) => supabase && deleteRemoteRamadanPlan(supabase, user.id))
+        .catch(() => {});
+    }
   };
 
   return (
@@ -93,7 +112,17 @@ export function RamadanApp({ surahs, defaultTranslationId }: RamadanAppProps) {
       <SegmentedControl label={t.title} stretch value={tab} onChange={setTab} options={TABS.map((value) => ({ value, label: t.tabs[value] }))} />
 
       {tab === "today" && (
-        <RamadanToday plan={plan} events={events} snapshot={snapshot} mushaf={mushaf} today={today} surahs={surahs} savedSummary={savedSummary} onOpenSaved={() => setTab("saved")} />
+        <RamadanToday
+          plan={plan}
+          events={events}
+          snapshot={snapshot}
+          mushaf={mushaf}
+          today={today}
+          surahs={surahs}
+          savedSummary={savedSummary}
+          onOpenSaved={() => setTab("saved")}
+          onOpenSchedule={() => setTab("schedule")}
+        />
       )}
       {tab === "schedule" && (
         <RamadanSchedule plan={plan} snapshot={snapshot} mushaf={mushaf} showLastTenBanner={isLastTen(plan, today)} onReviewPlan={() => setShowLastTen(true)} />

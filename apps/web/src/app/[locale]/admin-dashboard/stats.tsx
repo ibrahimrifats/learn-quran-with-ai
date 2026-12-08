@@ -1,8 +1,11 @@
-export function StatCard({ label, value }: { label: string; value: number }) {
+export function StatCard({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-5">
       <p className="text-sm text-muted">{label}</p>
-      <p className="mt-2 font-heading text-3xl font-semibold tabular-nums">{value.toLocaleString("en")}</p>
+      <p className="mt-2 font-heading text-3xl font-semibold tabular-nums">
+        {typeof value === "number" ? value.toLocaleString("en") : value}
+      </p>
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 }

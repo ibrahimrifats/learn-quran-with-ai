@@ -1,5 +1,20 @@
 export type GenderBucket = "male" | "female" | "other" | "unset";
 
+export type FeedbackTypeBucket = "idea" | "bug" | "content" | "praise" | "unset";
+
+export interface FeedbackStats {
+  total: number;
+  ratedCount: number;
+  averageRating: number | null;
+  withMessageCount: number;
+  signedInCount: number;
+  guestCount: number;
+  last7Days: number;
+  byType: Record<FeedbackTypeBucket, number>;
+  byArea: { area: string; count: number }[];
+  byRating: Record<"1" | "2" | "3" | "4" | "5", number>;
+}
+
 export interface AudienceStats {
   totalSignIns: number;
   /** Always has all four keys, so the UI never checks for missing ones. */
@@ -10,6 +25,8 @@ export interface AudienceStats {
   dailyActive: { day: string; count: number }[];
   monthlyActive: number;
   feedbackCount: number;
+  ramadanPlanCount?: number;
+  feedbackStats: FeedbackStats;
 }
 
 export interface AdminUserRow {
@@ -25,10 +42,15 @@ export interface AdminUserRow {
 
 export interface AdminFeedbackRow {
   id: string;
+  feedbackType: "bug" | "idea" | "content" | "praise" | null;
+  area: string | null;
+  ayahRef: string | null;
+  translationName: string | null;
   rating: number | null;
   message: string | null;
   locale: string | null;
   pagePath: string | null;
+  deviceInfo: Record<string, unknown> | null;
   createdAt: string;
   /** Null for guests. */
   userId: string | null;

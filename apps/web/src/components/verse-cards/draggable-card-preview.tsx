@@ -1,7 +1,7 @@
 "use client";
 
 import { Move, RotateCcw } from "lucide-react";
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 
 import { useUiText } from "@/i18n/ui-text/client";
 import type { CardOptions, CardVerse } from "@/lib/verse-cards/card-types";
@@ -27,10 +27,19 @@ interface DraggableCardPreviewProps {
   className?: string;
 }
 
+interface SelectionBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 /**
- * Interactive preview of the selected card where the reader can drag the
- * Arabic text, translation, or reference directly on the card (with centre
- * snap guides), or move the active part with keyboard arrow keys.
+ * Interactive preview of the selected card where the reader can click or drag
+ * the Arabic text, translation, or reference directly on the card.
+ *
+ * Clicking a movable block shows a crisp selection border (with corner handles)
+ * rendered as an overlay outside the card DOM so it never appears in exported PNGs.
  */
 export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPreviewProps>(function DraggableCardPreview(
   { template, verse, options, onOffsetsChange, className },
@@ -41,7 +50,8 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
   const stageRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => cardRef.current as HTMLDivElement);
 
-  const [activePart, setActivePart] = useState<MovablePart>("arabic");
+  const [selectedPart, setSelectedPart] = useState<MovablePart | null>(null);
+  const [selectionBox, setSelectionBox] = useState<SelectionBox | null>(null);
   const [snapGuides, setSnapGuides] = useState<{ x: boolean; y: boolean }>({ x: false, y: false });
   const dragRef = useRef<{
     part: MovablePart;
@@ -52,6 +62,45 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
     width: number;
     height: number;
   } | null>(null);
+
+  const measureSelection = useCallback(() => {
+    const stage = stageRef.current;
+    const card = cardRef.current;
+    if (!stage || !card || !selectedPart) {
+      setSelectionBox(null);
+      return;
+    }
+    const target = card.querySelector<HTMLElement>(`[data-movable-part="${selectedPart}"]`);
+    if (!target) {
+      setSelectionBox(null);
+      return;
+    }
+    const stageRect = stage.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    if (targetRect.width <= 0 || targetRect.height <= 0) {
+      setSelectionBox(null);
+      return;
+    }
+    const pad = 6;
+    setSelectionBox({
+      left: Math.max(2, targetRect.left - stageRect.left - pad),
+      top: Math.max(2, targetRect.top - stageRect.top - pad),
+      width: Math.min(stageRect.width - 4, targetRect.width + pad * 2),
+      height: Math.min(stageRect.height - 4, targetRect.height + pad * 2),
+    });
+  }, [selectedPart]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(measureSelection);
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === "undefined") return () => cancelAnimationFrame(id);
+    const observer = new ResizeObserver(measureSelection);
+    observer.observe(stage);
+    return () => {
+      cancelAnimationFrame(id);
+      observer.disconnect();
+    };
+  }, [measureSelection, template, verse, options]);
 
   const updatePart = useCallback(
     (part: MovablePart, nextOffset: { x: number; y: number }, withSnap: boolean) => {
@@ -71,18 +120,24 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
     if (!stage) return;
     const target = event.target as HTMLElement | null;
     const hit = target?.closest<HTMLElement>("[data-movable-part]");
-    const part = (hit?.dataset.movablePart as MovablePart | undefined) ?? activePart;
-    setActivePart(part);
+    const hitPart = hit?.dataset.movablePart as MovablePart | undefined;
 
+    // Clicking empty card background clears the selection border.
+    if (!hitPart) {
+      setSelectedPart(null);
+      return;
+    }
+
+    setSelectedPart(hitPart);
     const rect = stage.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
 
     dragRef.current = {
-      part,
+      part: hitPart,
       startX: event.clientX,
       startY: event.clientY,
-      originX: options.offsets[part].x,
-      originY: options.offsets[part].y,
+      originX: options.offsets[hitPart].x,
+      originY: options.offsets[hitPart].y,
       width: rect.width,
       height: rect.height,
     };
@@ -103,10 +158,16 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const nudged = nudgeOffset(options.offsets[activePart], event.key, event.shiftKey);
+    if (event.key === "Escape") {
+      setSelectedPart(null);
+      return;
+    }
+    const part = selectedPart ?? "arabic";
+    const nudged = nudgeOffset(options.offsets[part], event.key, event.shiftKey);
     if (!nudged) return;
     event.preventDefault();
-    updatePart(activePart, nudged, false);
+    if (!selectedPart) setSelectedPart(part);
+    updatePart(part, nudged, false);
   };
 
   const isCustom = hasCustomOffsets(options.offsets);
@@ -126,6 +187,28 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
         className="relative mx-auto w-full max-w-[360px] cursor-grab touch-none overflow-hidden rounded-2xl ring-1 ring-line-2 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <FittedCardFrame ref={cardRef} template={template} verse={verse} options={options} />
+
+        {/* Selection border overlay (outside cardRef so it never appears in exported PNGs). */}
+        {selectedPart && selectionBox && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute rounded-lg border-2 border-dashed border-accent bg-accent/5 transition-[left,top,width,height] duration-75"
+            style={{
+              left: selectionBox.left,
+              top: selectionBox.top,
+              width: selectionBox.width,
+              height: selectionBox.height,
+            }}
+          >
+            <span className="absolute -start-1.5 -top-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+            <span className="absolute -end-1.5 -top-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+            <span className="absolute -start-1.5 -bottom-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+            <span className="absolute -end-1.5 -bottom-1.5 size-2.5 rounded-full border-2 border-accent bg-surface" />
+            <span className="absolute -top-6 start-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-on-accent shadow">
+              {t.movableParts[selectedPart]}
+            </span>
+          </div>
+        )}
 
         {/* Centre snap guide lines shown while dragging near the horizontal or vertical centre. */}
         {snapGuides.x && (
@@ -150,11 +233,11 @@ export const DraggableCardPreview = forwardRef<HTMLDivElement, DraggableCardPrev
               key={part}
               type="button"
               role="radio"
-              aria-checked={activePart === part}
-              onClick={() => setActivePart(part)}
+              aria-checked={selectedPart === part}
+              onClick={() => setSelectedPart((current) => (current === part ? null : part))}
               className={cn(
                 "min-h-9 rounded-full px-3 text-xs font-medium transition-colors",
-                activePart === part ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
+                selectedPart === part ? "bg-accent text-on-accent" : "bg-surface-2 text-muted hover:text-text",
               )}
             >
               {t.movableParts[part]}
