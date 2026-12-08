@@ -111,6 +111,7 @@ service-account*.json
 *.db
 docker-data/
 pgdata/
+**/supabase/.temp/
 
 # ------------------------------------------------------------
 # Editors and OS
