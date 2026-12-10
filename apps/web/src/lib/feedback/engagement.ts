@@ -4,13 +4,16 @@
  *
  * Rules: count each session visit once; once the reader has visited at least
  * 2 times (`REQUIRED_VISITS = 2`), show the feedback popup (at most once per
- * session) until they submit feedback once (`doneAt !== null`).
+ * session) until they submit feedback once (`doneAt !== null`). Closing it
+ * without sending waits 2 days (`DISMISS_COOLDOWN_MS`) before it asks again.
  */
 
 export const REQUIRED_VISITS = 2;
 export const REQUIRED_CHECKS = 2;
 export const REQUIRED_DAYS = 5;
 export const WINDOW_DAYS = 30;
+/** After "close" without sending, the popup rests this long before it asks again. */
+export const DISMISS_COOLDOWN_MS = 2 * 86_400_000;
 
 export interface EngagementState {
   /** Number of distinct visits (counted once per session). */
@@ -23,6 +26,8 @@ export interface EngagementState {
   windowStart: string | null;
   /** Set when feedback was sent. Never ask again automatically. */
   doneAt: string | null;
+  /** When the automatic popup was last closed without sending (ms since epoch). */
+  dismissedAt: number | null;
 }
 
 export const EMPTY_ENGAGEMENT: EngagementState = {
@@ -31,6 +36,7 @@ export const EMPTY_ENGAGEMENT: EngagementState = {
   days: [],
   windowStart: null,
   doneAt: null,
+  dismissedAt: null,
 };
 
 const DAY_MS = 86_400_000;
@@ -65,9 +71,17 @@ export function markFeedbackDone(state: EngagementState, today: string): Engagem
   return { ...state, doneAt: today };
 }
 
-/** Eligible once the user has visited at least 2 times and hasn't submitted feedback yet. */
-export function isEligibleForPrompt(state: EngagementState): boolean {
-  return state.doneAt === null && state.visits >= REQUIRED_VISITS;
+export function markFeedbackDismissed(state: EngagementState, now: number): EngagementState {
+  return { ...state, dismissedAt: now };
+}
+
+/**
+ * Eligible once the user has visited at least 2 times, hasn't submitted
+ * feedback yet, and didn't close the popup in the last 2 days.
+ */
+export function isEligibleForPrompt(state: EngagementState, now = Date.now()): boolean {
+  const isResting = state.dismissedAt !== null && now - state.dismissedAt < DISMISS_COOLDOWN_MS;
+  return state.doneAt === null && state.visits >= REQUIRED_VISITS && !isResting;
 }
 
 /**
@@ -94,7 +108,8 @@ function parseState(value: unknown): EngagementState {
   const checks = typeof raw.checks === "number" && Number.isFinite(raw.checks) ? raw.checks : 0;
   const windowStart = typeof raw.windowStart === "string" ? raw.windowStart : null;
   const doneAt = typeof raw.doneAt === "string" ? raw.doneAt : null;
-  return { visits, checks, days, windowStart, doneAt };
+  const dismissedAt = typeof raw.dismissedAt === "number" && Number.isFinite(raw.dismissedAt) ? raw.dismissedAt : null;
+  return { visits, checks, days, windowStart, doneAt, dismissedAt };
 }
 
 export function loadEngagement(): EngagementState {
@@ -125,6 +140,11 @@ export function recordVisitToday() {
 
 export function recordRecitationCheck() {
   saveEngagement(registerCheck(loadEngagement()));
+}
+
+/** "Not now" on the automatic popup: rest for 2 days. */
+export function recordFeedbackDismissed() {
+  saveEngagement(markFeedbackDismissed(loadEngagement(), Date.now()));
 }
 
 export function recordFeedbackSent() {

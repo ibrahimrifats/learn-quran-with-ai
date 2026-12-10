@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   EMPTY_ENGAGEMENT,
   daysBetween,
+  DISMISS_COOLDOWN_MS,
   isEligibleForPrompt,
+  markFeedbackDismissed,
   isReadingPath,
   markFeedbackDone,
   registerVisit,
@@ -28,6 +30,17 @@ describe("feedback engagement rules", () => {
     const done = markFeedbackDone(state, "2026-12-09");
     expect(isEligibleForPrompt(done)).toBe(false);
     expect(isEligibleForPrompt(registerVisit(done, "2026-12-10"))).toBe(false);
+  });
+
+  it("rests for 2 days after the popup is closed without sending", () => {
+    let state = registerVisit(EMPTY_ENGAGEMENT, "2026-12-08");
+    state = registerVisit(state, "2026-12-09");
+    const closedAt = Date.parse("2026-12-09T10:00:00Z");
+    const dismissed = markFeedbackDismissed(state, closedAt);
+
+    expect(isEligibleForPrompt(dismissed, closedAt + DISMISS_COOLDOWN_MS - 60_000)).toBe(false);
+    expect(isEligibleForPrompt(dismissed, closedAt + DISMISS_COOLDOWN_MS)).toBe(true);
+    expect(isEligibleForPrompt(markFeedbackDone(dismissed, "2026-12-12"), closedAt + 5 * DISMISS_COOLDOWN_MS)).toBe(false);
   });
 
   it("computes whole days between local YYYY-MM-DD strings across DST", () => {

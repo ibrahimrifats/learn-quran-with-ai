@@ -11,6 +11,7 @@ import {
   isReadingPath,
   loadEngagement,
   markShownThisSession,
+  recordFeedbackDismissed,
   recordVisitToday,
   wasShownThisSession,
 } from "@/lib/feedback/engagement";
@@ -34,10 +35,13 @@ export function FeedbackHost() {
   const [reason, setReason] = useState<Reason | null>(null);
 
   const close = useCallback(() => {
-    // Closing counts as "not now" for the rest of this session.
+    // Closing counts as "not now" for the rest of this session. Closing the
+    // automatic popup also rests it for 2 days (after sending, doneAt keeps
+    // it away for good); one opened from a button starts no wait.
     markShownThisSession();
+    if (reason === "automatic") recordFeedbackDismissed();
     setReason(null);
-  }, []);
+  }, [reason]);
 
   useEffect(() => {
     recordVisitToday();
