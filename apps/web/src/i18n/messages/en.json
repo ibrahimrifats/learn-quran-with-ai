@@ -842,17 +842,19 @@
   },
   "profile": {
     "title": "Support Noor in 10 seconds",
-    "body": "Noor is free, and we want to make it better for you. Telling us your country and gender helps us choose the translations, reciters and features people like you need. Both are optional, asked only once, and we never sell your data.",
-    "gender": "Gender",
-    "genderUnset": "Prefer not to say",
+    "body": "Noor is free, and we want to make it better for you. Telling us how to address you and where you read from helps us choose the translations, reciters and features you need. Both are optional, each answer saves as you choose it, and we never sell your data.",
+    "gender": "How should we address you?",
     "genders": {
-      "male": "Male",
-      "female": "Female",
+      "male": "Akhi (brother)",
+      "female": "Ukhti (sister)",
       "other": "Other"
     },
-    "country": "Country",
-    "countryUnset": "Choose a country",
-    "save": "Save",
+    "country": "Where are you reading from?",
+    "countryUnset": "Choose your country",
+    "countryHint": "Helps us bring the right translations and reciters to readers in your country.",
+    "saved": "Saved",
+    "saveFailed": "Couldn't save. Choose again to retry.",
+    "done": "Done",
     "dismiss": "Not now",
     "dialogLabel": "Optional profile details"
   },
