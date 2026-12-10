@@ -100,8 +100,9 @@ export function buildUiText(messages: Messages, locale: string) {
 
     mic: {
       ...m.mic,
-      /** A finished take keeps its statistics until Start over, which the mic button no longer does. */
+      /** A finished take keeps its statistics: the mic bar repeats the last ayah, the report starts over. */
       finishedTapReload: (accuracy: number) => format(m.mic.finishedTapReload, { accuracy }),
+      readAgainLabel: (reference: string) => format(m.mic.readAgainLabel, { reference }),
       /** The title while the model downloads: `step` rotates through the waiting messages. */
       preparingTitle: (step = 0) => m.mic.preparingTips[step % m.mic.preparingTips.length] ?? m.mic.preparing,
       /** The line under it: what the download is for, and how far it has got. */

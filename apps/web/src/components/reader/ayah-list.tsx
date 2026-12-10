@@ -1,5 +1,8 @@
+import { useCallback } from "react";
+
 import { layoutClasses } from "@/config/layout-classes";
 import type { ArabicScript } from "@/lib/reader/arabic-script";
+import { unlockSharedAudioContext } from "@/lib/reader/shared-audio-context";
 import { cn } from "@/lib/utils";
 import type { SurahDetail } from "@/types/quran";
 
@@ -25,6 +28,17 @@ interface AyahListProps {
 
 export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords, wordData, session, onOpenTafseer, className }: AyahListProps) {
   const isFlow = session.view === "flow";
+  const { retryAyah } = session;
+  const canReadAgain = session.mode !== "read" && !session.isListening;
+
+  const readAgain = useCallback(
+    (ayahIndex: number) => {
+      // Inside the tap, before any await: phones only start audio from a gesture.
+      unlockSharedAudioContext();
+      void retryAyah(ayahIndex);
+    },
+    [retryAyah],
+  );
 
   return (
     <section aria-label={surah.nameTransliterated} data-script={script} className={cn(layoutClasses.reader.page, className)}>
@@ -56,6 +70,8 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
             isRevealed={session.isPeekingAll || session.peekedAyat.has(ayahIndex)}
             isPeeked={session.peekedAyat.has(ayahIndex)}
             onTogglePeek={session.togglePeek}
+            canReadAgain={canReadAgain}
+            onReadAgain={readAgain}
             onOpenTafseer={onOpenTafseer}
           />
         ))}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { saveLastRead } from "@/hooks/use-on-device-reading";
 import { recordRecitationCheck } from "@/lib/feedback/engagement";
 import { toPronunciationEngineError } from "@/lib/pronunciation/engine-error";
 import type { PermissionDialog, ReaderMode, ReaderView } from "@/lib/reader/reader-types";
@@ -9,6 +10,8 @@ import { readStartAyahInView } from "@/lib/reader/visible-ayah";
 import {
   computeSessionStats,
   globalWordIndex,
+  nextAyahIndexAfter,
+  rewindToAyah,
   statusLinesByAyah,
   wordsBeforeAyah,
 } from "@/lib/reader/session-stats";
@@ -66,11 +69,25 @@ export function useReaderSession({
    */
   const takeRef = useRef(0);
   const preparingRef = useRef<Promise<boolean> | null>(null);
+  /** "Read again" waiting on the mic permission dialog: that take begins at the rewound ayah, not at the ayah in view. */
+  const isRetryPendingRef = useRef(false);
+  /**
+   * The take's position, read by retryAyah through a ref so that callback
+   * stays the same while words arrive: every memoised ayah row receives it,
+   * and a new function per word would re-render the whole surah.
+   */
+  const positionRef = useRef({ startOffset, resultCount: results.length });
+  useEffect(() => {
+    positionRef.current = { startOffset, resultCount: results.length };
+  }, [startOffset, results.length]);
 
   const stats = useMemo(() => computeSessionStats(ayatWords, results, startOffset), [ayatWords, results, startOffset]);
   const statusLines = useMemo(() => statusLinesByAyah(results), [results]);
 
   const currentWord = isListening ? globalWordIndex(ayatWords, startOffset + results.length) : null;
+  /** The ayah of the last word heard: what "Repeat this ayah" reads again. */
+  const currentAyahIndex =
+    results.length > 0 ? (globalWordIndex(ayatWords, startOffset + results.length - 1)?.ayahIndex ?? null) : null;
 
   useEffect(() => () => engine.cancel(), [engine]);
 
@@ -145,9 +162,14 @@ export function useReaderSession({
     setIsListening(false);
   }, [engine]);
 
-  const startListening = useCallback(async () => {
+  /**
+   * `rewound` comes from "Read again", which calls this in the same tap that
+   * cut the results back, before React has re-rendered: it carries the new
+   * position so the take doesn't read the old one from this closure.
+   */
+  const startListening = useCallback(async (rewound?: { startOffset: number; resultCount: number }) => {
     // Also reached from the permission dialog, not only the mic button.
-    if (stats.isFinished) return;
+    if (!rewound && stats.isFinished) return;
     const take = ++takeRef.current;
 
     const isReady = await prepareEngine();
@@ -155,11 +177,16 @@ export function useReaderSession({
 
     // Where to begin. The statistics belong to the reader until they tap Start
     // over (reset), so a take with results always continues where it stopped
-    // and adds to them. Only a fresh session starts at the ayah in view, so a
-    // reader who scrolled to ayah 70 is not judged against ayah 1.
-    const isContinuing = results.length > 0;
+    // and adds to them, and "Read again" continues from the ayah it rewound
+    // to. Only a fresh session starts at the ayah in view, so a reader who
+    // scrolled to ayah 70 is not judged against ayah 1.
+    const offset = rewound?.startOffset ?? startOffset;
+    const heardCount = rewound?.resultCount ?? results.length;
+    const isRetry = rewound !== undefined || isRetryPendingRef.current;
+    isRetryPendingRef.current = false;
+    const isContinuing = heardCount > 0 || isRetry;
     const startPosition = isContinuing
-      ? startOffset + results.length
+      ? offset + heardCount
       : wordsBeforeAyah(ayatWords, readStartAyahInView(null) ?? 0);
     const startAt = globalWordIndex(ayatWords, startPosition) ?? { ayahIndex: 0, wordIndex: 0 };
 
@@ -171,6 +198,8 @@ export function useReaderSession({
 
     const isCurrentTake = () => take === takeRef.current;
     let wordsInTake = 0;
+    const takeStartOffset = isContinuing ? offset : startPosition;
+    const resultsBeforeTake = isContinuing ? heardCount : 0;
 
     engine.start(
       { surahNumber, ayahNumbers, ayatWords, startAt },
@@ -187,8 +216,14 @@ export function useReaderSession({
           if (!isCurrentTake()) return;
           setIsListening(false);
           setIsCatchingUp(false);
+          if (wordsInTake === 0) return;
           // Counts toward the (local-only) feedback prompt: a real check, not an empty take.
-          if (wordsInTake > 0) recordRecitationCheck();
+          recordRecitationCheck();
+          // Remembered on this device, so "Continue reading" and Read with AI
+          // open at this ayah next time (read 1-10 today, start at 11 tomorrow).
+          const resumeIndex = nextAyahIndexAfter(ayatWords, takeStartOffset, resultsBeforeTake + wordsInTake);
+          const resumeAyah = resumeIndex === null ? undefined : ayahNumbers[resumeIndex];
+          if (resumeAyah !== undefined) saveLastRead(surahNumber, resumeAyah);
         },
         onError: (reason) => {
           if (isCurrentTake()) handleEngineError(reason);
@@ -237,6 +272,7 @@ export function useReaderSession({
 
   const reset = useCallback(() => {
     takeRef.current += 1;
+    isRetryPendingRef.current = false;
     engine.cancel();
 
     setIsListening(false);
@@ -246,6 +282,45 @@ export function useReaderSession({
     setIsPeekingAll(false);
     setPeekedAyat(new Set());
   }, [engine]);
+
+  /**
+   * "Read again": throws away what was heard from the start of `ayahIndex`
+   * on and starts listening there, so a reader who stumbled can correct the
+   * ayah without losing the ayat before it.
+   */
+  // The latest startListening, for retryAyah, which must stay the same function (see positionRef).
+  const startListeningRef = useRef(startListening);
+  useEffect(() => {
+    startListeningRef.current = startListening;
+  }, [startListening]);
+
+  const retryAyah = useCallback(
+    async (ayahIndex: number) => {
+      takeRef.current += 1;
+      engine.cancel();
+
+      const { startOffset: offset, resultCount } = positionRef.current;
+      const rewind = rewindToAyah(ayatWords, offset, resultCount, ayahIndex);
+      setIsListening(false);
+      setIsCatchingUp(false);
+      setStartOffset(rewind.startOffset);
+      setResults((previous) => previous.slice(0, rewind.keep));
+
+      const permission = await engine.getPermission();
+      if (permission === "granted") {
+        void startListeningRef.current({ startOffset: rewind.startOffset, resultCount: rewind.keep });
+        return;
+      }
+      // The dialog's Allow starts the take after React has re-rendered, from the rewound state.
+      isRetryPendingRef.current = true;
+      setPermissionDialog(permission === "denied" ? "denied" : "ask");
+    },
+    [ayatWords, engine],
+  );
+
+  const retryCurrentAyah = useCallback(() => {
+    if (currentAyahIndex !== null) void retryAyah(currentAyahIndex);
+  }, [currentAyahIndex, retryAyah]);
 
   const setMode = useCallback(
     (nextMode: ReaderMode) => {
@@ -279,6 +354,7 @@ export function useReaderSession({
     results,
     statusLines,
     currentWord,
+    currentAyahIndex,
     isPeekingAll,
     peekedAyat,
     permissionDialog,
@@ -289,6 +365,8 @@ export function useReaderSession({
     allowMicrophone,
     dismissPermissionDialog,
     reset,
+    retryAyah,
+    retryCurrentAyah,
     togglePeek,
     togglePeekAll,
   };

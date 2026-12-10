@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { saveLastRead } from "@/hooks/use-on-device-reading";
 import { recordAyatSeen } from "@/lib/activity/activity-store";
@@ -22,7 +22,15 @@ export function useLastReadTracker(
   renderedCount: number,
   ayahWordCounts?: readonly number[],
   arabicFontSizePx?: number | null,
+  /** Off in the mic modes, where the recitation saves the position instead. */
+  savesPosition = true,
 ) {
+  // A ref, so switching mode doesn't rebuild the observer and lose dwell time.
+  const savesPositionRef = useRef(savesPosition);
+  useEffect(() => {
+    savesPositionRef.current = savesPosition;
+  }, [savesPosition]);
+
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
 
@@ -37,7 +45,7 @@ export function useLastReadTracker(
       checkTimer = window.setTimeout(() => {
         const newlyCounted = tracker.flush(Date.now());
         if (newlyCounted.length > 0) {
-          saveLastRead(surahNumber, tracker.furthest());
+          if (savesPositionRef.current) saveLastRead(surahNumber, tracker.furthest());
           recordAyatSeen(surahNumber, newlyCounted);
           void recordRamadanAyat(surahNumber, newlyCounted, "reader");
         }

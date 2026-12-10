@@ -144,5 +144,7 @@ export const layoutClasses = {
     bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
     // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
     ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",
+    // "Read again" after a mistake: the same pill, tinted so it reads as the next step.
+    readAgain: "bg-accent/10 font-semibold text-accent hover:bg-accent/15 hover:text-accent",
   },
 } as const;

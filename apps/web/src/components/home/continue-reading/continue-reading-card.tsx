@@ -29,7 +29,8 @@ export function ContinueReadingCard({ surahs }: { surahs: SurahSummary[] }) {
 
   // Clamped: a stored position from an older data set can't overflow the bar.
   const ayah = lastRead && surah.number === lastRead.surah ? Math.min(lastRead.ayah, surah.ayahCount) : 1;
-  const resumeHref = ayah > 1 ? `${routes.surah(surah.slug)}#ayah-${ayah}` : routes.surah(surah.slug);
+  const ayahHash = ayah > 1 ? `#ayah-${ayah}` : "";
+  const resumeHref = `${routes.surah(surah.slug)}${ayahHash}`;
   const place = surah.revelationPlace === "medinan" ? text.surahs.filters.medinan : text.surahs.filters.meccan;
   const c = layoutClasses.continueReading;
 
@@ -84,7 +85,8 @@ export function ContinueReadingCard({ surahs }: { surahs: SurahSummary[] }) {
         </Button>
 
         <LocaleLink
-          href={routes.surahWithAi(surah.slug)}
+          // Opens at the same ayah: a take starts at the ayah in view (read 1-10 today, 11 tomorrow).
+          href={`${routes.surahWithAi(surah.slug)}${ayahHash}`}
           className="pastel-chip inline-flex h-11 items-center justify-center gap-2 rounded-full px-[18px] text-[15px] font-semibold whitespace-nowrap text-accent no-underline transition-colors duration-200 hover:bg-(--pastel-chip-edge)"
         >
           <Mic aria-hidden="true" className="size-[17px]" strokeWidth={1.9} />

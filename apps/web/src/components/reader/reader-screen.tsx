@@ -161,7 +161,9 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
   const { setMode } = session;
 
   const renderedCount = useProgressiveAyat(surah.ayat.length);
-  useLastReadTracker(surah.number, renderedCount, ayahWordCounts, settings.arabicFontSize);
+  // In the mic modes the recitation saves the position (use-reader-session),
+  // so dwell time on screen doesn't move it back.
+  useLastReadTracker(surah.number, renderedCount, ayahWordCounts, settings.arabicFontSize, session.mode === "read");
 
   // Quiet "Continue from X:Y?" banner when reopening a surah past ayah 1 without a hash.
   const readerText = useUiText().reader;
@@ -251,6 +253,7 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
     isLocked: isChecking && session.isListening,
     playback,
     recording: { fullSegments, clips, isUnavailable: recorder.isUnavailable },
+    onStartOver: session.reset,
   };
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -33,6 +34,8 @@ interface SessionReportProps {
     clips: Map<number, PlaybackSegment>;
     isUnavailable: boolean;
   };
+  /** Clears the whole session (every ayah); the mic bar's button only repeats one ayah. */
+  onStartOver: () => void;
   className?: string;
 }
 
@@ -43,6 +46,7 @@ export function SessionReport({
   isLocked,
   playback,
   recording,
+  onStartOver,
   className,
 }: SessionReportProps) {
   const text = useUiText();
@@ -130,6 +134,17 @@ export function SessionReport({
           />
         )}
       </div>
+
+      {isChecking && stats.processedWords > 0 && (
+        <button
+          type="button"
+          onClick={onStartOver}
+          className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-full px-4 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-text"
+        >
+          <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
+          {text.mic.startOverSurah}
+        </button>
+      )}
       </div>
     </aside>
   );

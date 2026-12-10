@@ -1,4 +1,4 @@
-import { BookOpen, Bookmark, Eye } from "lucide-react";
+import { BookOpen, Bookmark, Eye, RotateCcw } from "lucide-react";
 import { memo, type MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
@@ -37,8 +37,14 @@ interface AyahItemProps {
   isRevealed: boolean;
   isPeeked: boolean;
   onTogglePeek: (ayahIndex: number) => void;
+  /** A mic mode with no take running: an ayah with a mistake offers "Read again". */
+  canReadAgain: boolean;
+  onReadAgain: (ayahIndex: number) => void;
   onOpenTafseer: (ayahIndex: number) => void;
 }
+
+/** A wrong or skipped word in the ayah's status line (see statusLinesByAyah). */
+const HAS_MISTAKE = /[ws]/;
 
 /**
  * One ayah. Memoised, and every prop is either a primitive or kept stable by
@@ -61,6 +67,8 @@ export const AyahItem = memo(function AyahItem({
   isRevealed,
   isPeeked,
   onTogglePeek,
+  canReadAgain,
+  onReadAgain,
   onOpenTafseer,
 }: AyahItemProps) {
   const text = useUiText();
@@ -75,6 +83,7 @@ export const AyahItem = memo(function AyahItem({
   const isWordHelpHidden = isFlow || (mode === "memorize" && !isRevealed);
   const wordGlosses = isWordHelpHidden ? undefined : glosses;
   const transliterationLine = isWordHelpHidden || !transliteration ? "" : joinTransliteration(transliteration);
+  const showReadAgain = canReadAgain && statusLine !== undefined && HAS_MISTAKE.test(statusLine);
 
   // Tafseer opens only from its own controls: the Arabic text stays free for
   // reading and for tapping words in Read with AI.
@@ -171,6 +180,19 @@ export const AyahItem = memo(function AyahItem({
       {/* Actions sit right after the translation, as in the design. */}
       {!isFlow && (
         <div className="-ms-2.5 mt-2 flex flex-wrap items-center gap-1">
+          {/* First in the row: after a mistake, reading the ayah again is the next step. */}
+          {showReadAgain && (
+            <button
+              type="button"
+              aria-label={text.mic.readAgainLabel(reference)}
+              onClick={() => onReadAgain(ayahIndex)}
+              className={cn(layoutClasses.reader.ayahAction, layoutClasses.reader.readAgain)}
+            >
+              <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />
+              <span aria-hidden="true">{text.mic.readAgain}</span>
+            </button>
+          )}
+
           <AyahPlayButton surah={surahNumber} ayah={ayah.number} reference={reference} />
 
           <LocaleLink

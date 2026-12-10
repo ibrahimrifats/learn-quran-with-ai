@@ -141,3 +141,30 @@ export function globalWordIndex(ayatWords: string[][], position: number) {
 
   return null;
 }
+
+/**
+ * Rewinds a take to the first word of `ayahIndex`, so the reader can recite
+ * that ayah again. Results map one to one onto word positions from
+ * `startOffset`, so a rewind keeps the first `keep` results and drops the
+ * rest. Rewinding to before where the take began moves the start there.
+ * O(ayahIndex) time, O(1) space.
+ */
+export function rewindToAyah(ayatWords: string[][], startOffset: number, resultCount: number, ayahIndex: number) {
+  const position = wordsBeforeAyah(ayatWords, ayahIndex);
+  if (position <= startOffset) return { startOffset: position, keep: 0 };
+  return { startOffset, keep: Math.min(resultCount, position - startOffset) };
+}
+
+/**
+ * Where to resume Read with AI on another day (0-based ayah index): the ayah
+ * the take stopped in, which is the next ayah when it stopped at an ayah's
+ * end, or the last ayah once the surah is done. Null when nothing was read.
+ */
+export function nextAyahIndexAfter(ayatWords: string[][], startOffset: number, resultCount: number): number | null {
+  const position = startOffset + resultCount;
+  const next = globalWordIndex(ayatWords, position);
+  // Past the last word: the whole surah was read.
+  if (next === null) return position > 0 ? ayatWords.length - 1 : null;
+  // Mid-ayah: the ayah in progress is the one to read again.
+  return position > startOffset ? next.ayahIndex : null;
+}
