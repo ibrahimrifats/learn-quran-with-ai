@@ -534,5 +534,165 @@
     "back": "Volver",
     "home": "Inicio",
     "browseSurahs": "Ver suras"
+  },
+  "onboarding": {
+    "back": "Atrás",
+    "continue": "Continuar",
+    "skip": "Omitir",
+    "progress": "Paso {current} de {total}",
+    "welcome": {
+      "aiTitle": "Practica con IA en tu dispositivo",
+      "aiBody": "Comentarios palabra por palabra mientras recitas",
+      "translationsTitle": "77 traducciones",
+      "translationsBody": "Significados palabra por palabra y tafsir",
+      "privateTitle": "Gratis y privado",
+      "privateBody": "Sin anuncios, sin pagos, sin necesidad de cuenta",
+      "start": "Empezar",
+      "legal": "Al continuar aceptas nuestros [Términos](https://learnquranwithai.org/terms) y la [Política de privacidad](https://learnquranwithai.org/privacy)."
+    },
+    "language": {
+      "title": "Elige tu idioma",
+      "subtitle": "Define el idioma de la app. Puedes cambiarlo cuando quieras en Perfil."
+    },
+    "country": {
+      "title": "¿Dónde vives?",
+      "subtitle": "Lo usamos para sugerirte traducciones y planes de lectura adecuados a tu región.",
+      "search": "Buscar países",
+      "detected": "Detectado en tu dispositivo",
+      "all": "Todos los países"
+    },
+    "about": {
+      "title": "¿Cómo debemos saludarte?",
+      "name": "Nombre",
+      "optional": "(opcional)",
+      "namePlaceholder": "p. ej., Abdullah",
+      "iAm": "Soy",
+      "brother": "Hermano",
+      "sister": "Hermana",
+      "preferNot": "Prefiero no decirlo",
+      "note": "Solo se usa para saludarte correctamente en idiomas con género gramatical, como el árabe. Se queda en tu iPhone."
+    },
+    "goals": {
+      "title": "¿Qué te acerca al Corán?",
+      "subtitle": "Elige todo lo que corresponda.",
+      "daily": {
+        "title": "Leer cada día",
+        "body": "Crear un hábito diario constante"
+      },
+      "meaning": {
+        "title": "Entender el significado",
+        "body": "Traducciones, palabra por palabra y tafsir"
+      },
+      "recite": {
+        "title": "Mejorar mi recitación",
+        "body": "Comentarios de IA al instante en cada palabra"
+      },
+      "memorize": {
+        "title": "Memorizar suras",
+        "body": "El modo memorizar oculta las palabras hasta que las recitas"
+      },
+      "khatm": {
+        "title": "Completar un jatm",
+        "body": "Un plan para Ramadán o cualquier mes"
+      }
+    },
+    "level": {
+      "title": "¿Con qué soltura lees árabe?",
+      "subtitle": "No hay respuesta incorrecta. Solo cambia lo que te mostramos.",
+      "starting": {
+        "title": "Estoy empezando",
+        "body": "Aún aprendo las letras árabes"
+      },
+      "slow": {
+        "title": "Leo despacio",
+        "body": "Puedo leer con algo de esfuerzo"
+      },
+      "fluent": {
+        "title": "Leo con fluidez",
+        "body": "Me siento cómodo con la mayoría de las aleyas"
+      },
+      "hafiz": {
+        "title": "He memorizado mucho",
+        "body": "Trabajo en el repaso y la precisión"
+      },
+      "helpNote": "Activaremos los significados palabra por palabra y la transliteración para ayudarte. Puedes desactivarlos después."
+    },
+    "style": {
+      "title": "Configura tu vista de lectura",
+      "subtitle": "Elige una escritura y una traducción. Todo se puede cambiar después.",
+      "uthmani": "Uthmani",
+      "indopak": "IndoPak",
+      "preview": "Vista previa · 1:1",
+      "translation": "Traducción",
+      "wordByWord": "Significados palabra por palabra",
+      "transliteration": "Transliteración"
+    },
+    "daily": {
+      "title": "Fija una meta diaria",
+      "subtitle": "Poco y constante vale más que mucho y de vez en cuando. Tu racha crece cada día que la cumples.",
+      "minutes": "{minutes} min",
+      "easy": "Inicio suave",
+      "steady": "Constante",
+      "focused": "Concentrado",
+      "serious": "Serio",
+      "reminder": "Recordatorio diario",
+      "reminderHint": "Después del Fajr va bien para la mayoría",
+      "reminderTime": "Hora",
+      "verse": "Aleya del día",
+      "verseHint": "Una aleya nueva cada mañana",
+      "cta": "Fijar mi meta"
+    },
+    "notify": {
+      "title": "Mantén el rumbo, con calma",
+      "subtitle": "Recibe tu aleya diaria y un recordatorio a la hora que elegiste.",
+      "now": "ahora",
+      "note": "Solo tu aleya diaria y el recordatorio que fijaste. Nunca anuncios ni spam. Desactívalos cuando quieras.",
+      "allow": "Permitir notificaciones",
+      "notNow": "Ahora no",
+      "reminderTitle": "Mantén tu racha",
+      "reminderBody": "{minutes} minutos con el Corán hoy.",
+      "verseBody": "La aleya de hoy está lista. Dedica un minuto a {surah} {ref}."
+    },
+    "mic": {
+      "title": "Recita en voz alta y recibe comentarios al instante",
+      "subtitle": "Noor escucha mientras lees y marca cada palabra: correcta, incorrecta u omitida.",
+      "onDevice": "Funciona por completo en tu iPhone",
+      "private": "Tu voz nunca se sube ni se guarda en línea",
+      "offline": "Funciona sin conexión una vez configurado",
+      "whenAsked": "Te pediremos el micrófono la primera vez que practiques."
+    },
+    "model": {
+      "title": "Obtén la IA de recitación",
+      "subtitle": "Una sola descarga para que la práctica con IA funcione en tu iPhone, incluso sin conexión.",
+      "name": "Modelo de IA de recitación",
+      "by": "TajweedFormer de Quran Lab",
+      "size": "55 MB",
+      "oneTime": "Descarga única",
+      "offline": "Funciona sin conexión",
+      "private": "Privado",
+      "when": "Se descarga la primera vez que practicas. Puedes borrarlo cuando quieras en Perfil."
+    },
+    "sync": {
+      "title": "Guarda tu progreso",
+      "subtitle": "Opcional. Noor funciona por completo sin cuenta.",
+      "point1": "Conserva tu progreso en tu cuenta",
+      "point2": "Tu voz y tus grabaciones nunca salen de este iPhone",
+      "apple": "Continuar con Apple",
+      "google": "Continuar con Google",
+      "without": "Continuar sin cuenta",
+      "error": "No se completó el inicio de sesión. Inténtalo de nuevo."
+    },
+    "done": {
+      "title": "Todo listo",
+      "subtitle": "Tu espacio con el Corán está listo. Empieza con Al-Fatiha, las siete aleyas que abren cada oración.",
+      "language": "Idioma",
+      "translation": "Traducción",
+      "script": "Escritura",
+      "goal": "Meta diaria",
+      "goalWithTime": "{minutes} min · {time}",
+      "focus": "Enfoque",
+      "start": "Empezar con Al-Fatiha",
+      "home": "Ir al inicio"
+    }
   }
 }

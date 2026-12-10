@@ -534,5 +534,165 @@
     "back": "Kembali",
     "home": "Beranda",
     "browseSurahs": "Lihat daftar surah"
+  },
+  "onboarding": {
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "skip": "Lewati",
+    "progress": "Langkah {current} dari {total}",
+    "welcome": {
+      "aiTitle": "Berlatih dengan AI di perangkat",
+      "aiBody": "Masukan kata per kata saat kamu membaca",
+      "translationsTitle": "77 terjemahan",
+      "translationsBody": "Arti kata per kata dan tafsir",
+      "privateTitle": "Gratis dan privat",
+      "privateBody": "Tanpa iklan, tanpa biaya, tanpa perlu akun",
+      "start": "Mulai",
+      "legal": "Dengan melanjutkan, kamu menyetujui [Ketentuan](https://learnquranwithai.org/terms) dan [Kebijakan Privasi](https://learnquranwithai.org/privacy) kami."
+    },
+    "language": {
+      "title": "Pilih bahasamu",
+      "subtitle": "Ini mengatur bahasa aplikasi. Kamu bisa mengubahnya kapan saja di Profil."
+    },
+    "country": {
+      "title": "Di mana kamu tinggal?",
+      "subtitle": "Kami memakainya untuk menyarankan terjemahan dan rencana membaca yang sesuai dengan wilayahmu.",
+      "search": "Cari negara",
+      "detected": "Terdeteksi dari perangkatmu",
+      "all": "Semua negara"
+    },
+    "about": {
+      "title": "Bagaimana kami menyapamu?",
+      "name": "Nama depan",
+      "optional": "(opsional)",
+      "namePlaceholder": "mis. Abdullah",
+      "iAm": "Saya seorang",
+      "brother": "Saudara (laki-laki)",
+      "sister": "Saudari (perempuan)",
+      "preferNot": "Memilih tidak menyebutkan",
+      "note": "Hanya dipakai untuk menyapamu dengan benar dalam bahasa yang membedakan gender, seperti bahasa Arab. Tetap di iPhone-mu."
+    },
+    "goals": {
+      "title": "Apa yang membawamu kepada Al-Qur'an?",
+      "subtitle": "Pilih semua yang sesuai.",
+      "daily": {
+        "title": "Membaca setiap hari",
+        "body": "Membangun kebiasaan harian yang konsisten"
+      },
+      "meaning": {
+        "title": "Memahami makna",
+        "body": "Terjemahan, kata per kata, dan tafsir"
+      },
+      "recite": {
+        "title": "Memperbaiki bacaan",
+        "body": "Masukan AI langsung di setiap kata"
+      },
+      "memorize": {
+        "title": "Menghafal surah",
+        "body": "Mode hafalan menyembunyikan kata sampai kamu membacanya"
+      },
+      "khatm": {
+        "title": "Menyelesaikan khatam",
+        "body": "Rencana untuk Ramadan atau bulan apa pun"
+      }
+    },
+    "level": {
+      "title": "Seberapa nyaman kamu membaca huruf Arab?",
+      "subtitle": "Tidak ada jawaban yang salah. Ini hanya mengubah apa yang kami tampilkan.",
+      "starting": {
+        "title": "Baru mulai",
+        "body": "Masih belajar huruf hijaiyah"
+      },
+      "slow": {
+        "title": "Membaca pelan",
+        "body": "Bisa membaca dengan sedikit usaha"
+      },
+      "fluent": {
+        "title": "Membaca lancar",
+        "body": "Nyaman dengan sebagian besar ayat"
+      },
+      "hafiz": {
+        "title": "Sudah hafal banyak",
+        "body": "Sedang memurajaah dan menjaga ketepatan"
+      },
+      "helpNote": "Kami akan menyalakan arti kata per kata dan transliterasi untuk membantumu. Kamu bisa mematikannya nanti."
+    },
+    "style": {
+      "title": "Atur tampilan bacaan",
+      "subtitle": "Pilih jenis tulisan dan terjemahan. Semua ini bisa diubah nanti.",
+      "uthmani": "Utsmani",
+      "indopak": "IndoPak",
+      "preview": "Pratinjau · 1:1",
+      "translation": "Terjemahan",
+      "wordByWord": "Arti kata per kata",
+      "transliteration": "Transliterasi"
+    },
+    "daily": {
+      "title": "Tetapkan target harian",
+      "subtitle": "Sedikit tapi rutin lebih baik daripada banyak tapi jarang. Rentetanmu bertambah setiap hari target tercapai.",
+      "minutes": "{minutes} mnt",
+      "easy": "Awal ringan",
+      "steady": "Rutin",
+      "focused": "Fokus",
+      "serious": "Serius",
+      "reminder": "Pengingat harian",
+      "reminderHint": "Setelah Subuh cocok untuk kebanyakan orang",
+      "reminderTime": "Waktu",
+      "verse": "Ayat Hari Ini",
+      "verseHint": "Satu ayat baru setiap pagi",
+      "cta": "Tetapkan target"
+    },
+    "notify": {
+      "title": "Tetap di jalur, dengan lembut",
+      "subtitle": "Dapatkan ayat harianmu dan pengingat pada waktu yang kamu pilih.",
+      "now": "sekarang",
+      "note": "Hanya ayat harianmu dan pengingat yang kamu atur. Tanpa iklan, tanpa spam. Matikan kapan saja.",
+      "allow": "Izinkan notifikasi",
+      "notNow": "Nanti saja",
+      "reminderTitle": "Jaga rentetanmu",
+      "reminderBody": "{minutes} menit bersama Al-Qur'an hari ini.",
+      "verseBody": "Ayat hari ini sudah siap. Luangkan semenit bersama {surah} {ref}."
+    },
+    "mic": {
+      "title": "Baca dengan suara, dapatkan masukan langsung",
+      "subtitle": "Noor mendengarkan saat kamu membaca dan menandai setiap kata: benar, salah, atau terlewat.",
+      "onDevice": "Berjalan sepenuhnya di iPhone-mu",
+      "private": "Suaramu tidak pernah diunggah atau disimpan daring",
+      "offline": "Bisa luring setelah disiapkan",
+      "whenAsked": "Kami akan meminta izin mikrofon saat pertama kali kamu berlatih."
+    },
+    "model": {
+      "title": "Dapatkan AI bacaan",
+      "subtitle": "Unduhan sekali saja, agar latihan AI berjalan di iPhone-mu, bahkan secara luring.",
+      "name": "Model AI bacaan",
+      "by": "TajweedFormer dari Quran Lab",
+      "size": "55 MB",
+      "oneTime": "Unduhan sekali saja",
+      "offline": "Bisa luring",
+      "private": "Privat",
+      "when": "Diunduh saat pertama kali kamu berlatih. Kamu bisa menghapusnya kapan saja di Profil."
+    },
+    "sync": {
+      "title": "Simpan progresmu",
+      "subtitle": "Opsional. Noor berfungsi penuh tanpa akun.",
+      "point1": "Simpan progres di akunmu",
+      "point2": "Suara dan rekamanmu tidak pernah keluar dari iPhone ini",
+      "apple": "Lanjutkan dengan Apple",
+      "google": "Lanjutkan dengan Google",
+      "without": "Lanjutkan tanpa akun",
+      "error": "Masuk belum selesai. Silakan coba lagi."
+    },
+    "done": {
+      "title": "Semua siap",
+      "subtitle": "Ruang Al-Qur'an-mu sudah siap. Mulailah dengan Al-Fatihah, tujuh ayat pembuka setiap salat.",
+      "language": "Bahasa",
+      "translation": "Terjemahan",
+      "script": "Tulisan",
+      "goal": "Target harian",
+      "goalWithTime": "{minutes} mnt · {time}",
+      "focus": "Fokus",
+      "start": "Mulai dengan Al-Fatihah",
+      "home": "Ke Beranda"
+    }
   }
 }

@@ -1041,9 +1041,17 @@
         ]
       },
       {
-        "heading": "If you sign in with Google",
+        "heading": "In the iPhone app",
         "paragraphs": [
-          "We receive your name, email address and profile photo from Google. You can also tell us your gender and country; both are optional and asked once.",
+          "When you first open the app, it asks a few optional questions: your first name, how to greet you (brother, sister or prefer not to say), why you read, how comfortable you are reading Arabic, your daily goal and a reminder time. Your answers are kept only on your iPhone and are never sent to us. They only change what the app shows you, and deleting the app removes them.",
+          "Reminders (a daily reminder and the Verse of the Day) are scheduled on your iPhone by iOS. No server sends them, and the app asks for notification permission only if you turn one on. The Verse of the Day is chosen by a fixed rule from the date, so it is the same for everyone and nothing about you is used to pick it.",
+          "The app asks for the microphone only when you start practising, and downloads the recitation model from Quran Lab the first time you practise. Your voice is analysed on your iPhone and is never uploaded."
+        ]
+      },
+      {
+        "heading": "If you sign in with Apple or Google",
+        "paragraphs": [
+          "We receive your name, email address and profile photo from Google, or your name and email address from Apple. If you choose Hide My Email, Apple gives us a private relay address instead of your real one, and Apple shares your name only the first time you sign in. You can also tell us your gender and country; both are optional and asked once.",
           "We record when you first signed in, when you last used Noor, and which days you were active (one entry per day, without any page or activity detail), to count daily and monthly users."
         ]
       },
@@ -1078,7 +1086,7 @@
       {
         "heading": "Services we use",
         "paragraphs": [
-          "Supabase stores accounts and Quran data. Google provides sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Microsoft Clarity and Google Analytics show us how the site is used. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
+          "Supabase stores accounts and Quran data. Apple and Google provide sign-in. Quran Lab provides the recitation model. Sentry receives error reports. Microsoft Clarity and Google Analytics show us how the site is used. Recitation audio is loaded from EveryAyah.com, which sees your IP address like any website. Donations are handled by Stripe; we never see your card details."
         ]
       },
       {
@@ -1116,5 +1124,165 @@
     "surahTitle": "Surah {name} ({meaning})",
     "surahDescription": "Read Surah {name} ({meaning}): {count} ayat, {place}. Arabic text with translation, audio and recitation practice. Free for everyone.",
     "surahListDescription": "All 114 surahs of the Quran in Arabic with translation. Search, read, listen and practise recitation. Free for everyone."
+  },
+  "onboarding": {
+    "back": "Back",
+    "continue": "Continue",
+    "skip": "Skip",
+    "progress": "Step {current} of {total}",
+    "welcome": {
+      "aiTitle": "Practice with on-device AI",
+      "aiBody": "Word-by-word feedback as you recite",
+      "translationsTitle": "77 translations",
+      "translationsBody": "Word-by-word meanings and tafseer",
+      "privateTitle": "Free and private",
+      "privateBody": "No ads, no paywalls, no account needed",
+      "start": "Get started",
+      "legal": "By continuing you agree to our [Terms](https://learnquranwithai.org/terms) and [Privacy Policy](https://learnquranwithai.org/privacy)."
+    },
+    "language": {
+      "title": "Choose your language",
+      "subtitle": "This sets the app's language. You can change it anytime in Profile."
+    },
+    "country": {
+      "title": "Where are you based?",
+      "subtitle": "We use this to suggest translations and reading plans that suit your region.",
+      "search": "Search countries",
+      "detected": "Detected from your device",
+      "all": "All countries"
+    },
+    "about": {
+      "title": "How should we greet you?",
+      "name": "First name",
+      "optional": "(optional)",
+      "namePlaceholder": "e.g. Abdullah",
+      "iAm": "I am a",
+      "brother": "Brother",
+      "sister": "Sister",
+      "preferNot": "Prefer not to say",
+      "note": "Only used to greet you correctly in languages with gendered grammar, like Arabic. It stays on your iPhone."
+    },
+    "goals": {
+      "title": "What brings you to the Quran?",
+      "subtitle": "Pick all that apply.",
+      "daily": {
+        "title": "Read every day",
+        "body": "Build a steady daily habit"
+      },
+      "meaning": {
+        "title": "Understand the meaning",
+        "body": "Translations, word-by-word and tafseer"
+      },
+      "recite": {
+        "title": "Improve my recitation",
+        "body": "Get instant AI feedback on every word"
+      },
+      "memorize": {
+        "title": "Memorize surahs",
+        "body": "Memorize mode hides words until you recite"
+      },
+      "khatm": {
+        "title": "Complete a Khatm",
+        "body": "A plan that fits Ramadan or any month"
+      }
+    },
+    "level": {
+      "title": "How comfortable are you reading Arabic?",
+      "subtitle": "There's no wrong answer. This only changes what we show you.",
+      "starting": {
+        "title": "I'm just starting",
+        "body": "Still learning the Arabic letters"
+      },
+      "slow": {
+        "title": "I read slowly",
+        "body": "I can read with some effort"
+      },
+      "fluent": {
+        "title": "I read fluently",
+        "body": "Comfortable with most ayat"
+      },
+      "hafiz": {
+        "title": "I've memorized a lot",
+        "body": "Working on revision and accuracy"
+      },
+      "helpNote": "We'll turn on word-by-word meanings and transliteration to help you along. You can switch them off later."
+    },
+    "style": {
+      "title": "Set up your reading view",
+      "subtitle": "Choose a script and translation. Everything here can be changed later.",
+      "uthmani": "Uthmani",
+      "indopak": "IndoPak",
+      "preview": "Preview · 1:1",
+      "translation": "Translation",
+      "wordByWord": "Word-by-word meanings",
+      "transliteration": "Transliteration"
+    },
+    "daily": {
+      "title": "Set a daily goal",
+      "subtitle": "Small and steady beats big and rare. Your streak grows each day you reach it.",
+      "minutes": "{minutes} min",
+      "easy": "Easy start",
+      "steady": "Steady",
+      "focused": "Focused",
+      "serious": "Serious",
+      "reminder": "Daily reminder",
+      "reminderHint": "After Fajr works well for most people",
+      "reminderTime": "Time",
+      "verse": "Verse of the Day",
+      "verseHint": "One new ayah each morning",
+      "cta": "Set my goal"
+    },
+    "notify": {
+      "title": "Stay on track, gently",
+      "subtitle": "Get your daily verse and a reminder at the time you chose.",
+      "now": "now",
+      "note": "Only your daily verse and the reminder you set. Never ads, never spam. Turn them off anytime.",
+      "allow": "Allow notifications",
+      "notNow": "Not now",
+      "reminderTitle": "Keep your streak",
+      "reminderBody": "{minutes} minutes with the Quran today.",
+      "verseBody": "Today's ayah is ready. Take a minute with {surah} {ref}."
+    },
+    "mic": {
+      "title": "Recite out loud, get instant feedback",
+      "subtitle": "Noor listens as you read and marks every word: correct, wrong or skipped.",
+      "onDevice": "Runs entirely on your iPhone",
+      "private": "Your voice is never uploaded or stored online",
+      "offline": "Works offline once set up",
+      "whenAsked": "We'll ask for the microphone the first time you practice."
+    },
+    "model": {
+      "title": "Get the recitation AI",
+      "subtitle": "A one-time download, so AI practice works on your iPhone, even offline.",
+      "name": "Recitation AI model",
+      "by": "TajweedFormer by Quran Lab",
+      "size": "55 MB",
+      "oneTime": "One-time download",
+      "offline": "Works offline",
+      "private": "Private",
+      "when": "It downloads the first time you practice. You can delete it anytime in Profile."
+    },
+    "sync": {
+      "title": "Save your progress",
+      "subtitle": "Optional. Noor works fully without an account.",
+      "point1": "Keep your progress with your account",
+      "point2": "Your voice and recordings never leave this iPhone",
+      "apple": "Continue with Apple",
+      "google": "Continue with Google",
+      "without": "Continue without an account",
+      "error": "Sign-in didn't finish. Please try again."
+    },
+    "done": {
+      "title": "You're all set",
+      "subtitle": "Your Quran space is ready. Begin with Al-Fatihah, the seven ayat that open every prayer.",
+      "language": "Language",
+      "translation": "Translation",
+      "script": "Script",
+      "goal": "Daily goal",
+      "goalWithTime": "{minutes} min · {time}",
+      "focus": "Focus",
+      "start": "Start with Al-Fatihah",
+      "home": "Go to Home"
+    }
   }
 }

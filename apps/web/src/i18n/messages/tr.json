@@ -534,5 +534,165 @@
     "back": "Geri dön",
     "home": "Ana sayfa",
     "browseSurahs": "Surelere göz at"
+  },
+  "onboarding": {
+    "back": "Geri",
+    "continue": "Devam",
+    "skip": "Atla",
+    "progress": "Adım {current} / {total}",
+    "welcome": {
+      "aiTitle": "Cihaz içi yapay zekâ ile pratik yap",
+      "aiBody": "Okurken kelime kelime geri bildirim",
+      "translationsTitle": "77 meal",
+      "translationsBody": "Kelime anlamları ve tefsir",
+      "privateTitle": "Ücretsiz ve gizli",
+      "privateBody": "Reklam yok, ücretli duvar yok, hesap gerekmez",
+      "start": "Başla",
+      "legal": "Devam ederek [Koşullar](https://learnquranwithai.org/terms)ı ve [Gizlilik Politikası](https://learnquranwithai.org/privacy)nı kabul etmiş olursunuz."
+    },
+    "language": {
+      "title": "Dilini seç",
+      "subtitle": "Uygulamanın dilini belirler. İstediğin zaman Profil'den değiştirebilirsin."
+    },
+    "country": {
+      "title": "Nerede yaşıyorsun?",
+      "subtitle": "Bölgene uygun mealler ve okuma planları önermek için kullanırız.",
+      "search": "Ülke ara",
+      "detected": "Cihazından algılandı",
+      "all": "Tüm ülkeler"
+    },
+    "about": {
+      "title": "Sana nasıl hitap edelim?",
+      "name": "Adın",
+      "optional": "(isteğe bağlı)",
+      "namePlaceholder": "örn. Abdullah",
+      "iAm": "Ben bir",
+      "brother": "Kardeş (erkek)",
+      "sister": "Kardeş (kadın)",
+      "preferNot": "Belirtmek istemiyorum",
+      "note": "Yalnızca Arapça gibi cinsiyete göre değişen dillerde sana doğru hitap etmek için kullanılır. iPhone'unda kalır."
+    },
+    "goals": {
+      "title": "Seni Kur'an'a ne getiriyor?",
+      "subtitle": "Uyanların hepsini seç.",
+      "daily": {
+        "title": "Her gün okumak",
+        "body": "Düzenli bir günlük alışkanlık edin"
+      },
+      "meaning": {
+        "title": "Anlamını anlamak",
+        "body": "Mealler, kelime anlamları ve tefsir"
+      },
+      "recite": {
+        "title": "Tilavetimi geliştirmek",
+        "body": "Her kelimede anında yapay zekâ geri bildirimi"
+      },
+      "memorize": {
+        "title": "Sure ezberlemek",
+        "body": "Ezber modu, sen okuyana kadar kelimeleri gizler"
+      },
+      "khatm": {
+        "title": "Hatim yapmak",
+        "body": "Ramazan'a ya da herhangi bir aya uyan bir plan"
+      }
+    },
+    "level": {
+      "title": "Arapça okumada ne kadar rahatsın?",
+      "subtitle": "Yanlış cevap yok. Bu yalnızca sana gösterdiklerimizi değiştirir.",
+      "starting": {
+        "title": "Yeni başlıyorum",
+        "body": "Hâlâ Arap harflerini öğreniyorum"
+      },
+      "slow": {
+        "title": "Yavaş okuyorum",
+        "body": "Biraz çabayla okuyabiliyorum"
+      },
+      "fluent": {
+        "title": "Akıcı okuyorum",
+        "body": "Çoğu ayette rahatım"
+      },
+      "hafiz": {
+        "title": "Çok ezberledim",
+        "body": "Tekrar ve doğruluk üzerinde çalışıyorum"
+      },
+      "helpNote": "Sana yardımcı olmak için kelime anlamlarını ve Latin harfli okunuşu açacağız. Sonra kapatabilirsin."
+    },
+    "style": {
+      "title": "Okuma görünümünü ayarla",
+      "subtitle": "Bir yazı ve meal seç. Buradaki her şey sonra değiştirilebilir.",
+      "uthmani": "Osmani",
+      "indopak": "IndoPak",
+      "preview": "Önizleme · 1:1",
+      "translation": "Meal",
+      "wordByWord": "Kelime anlamları",
+      "transliteration": "Latin harfli okunuş"
+    },
+    "daily": {
+      "title": "Günlük hedef belirle",
+      "subtitle": "Az ama düzenli, çok ama seyrekten iyidir. Hedefine ulaştığın her gün serin büyür.",
+      "minutes": "{minutes} dk",
+      "easy": "Kolay başlangıç",
+      "steady": "Düzenli",
+      "focused": "Odaklı",
+      "serious": "Ciddi",
+      "reminder": "Günlük hatırlatma",
+      "reminderHint": "Sabah namazından sonrası çoğu kişiye uyar",
+      "reminderTime": "Saat",
+      "verse": "Günün Ayeti",
+      "verseHint": "Her sabah yeni bir ayet",
+      "cta": "Hedefimi belirle"
+    },
+    "notify": {
+      "title": "Nazikçe yolda kal",
+      "subtitle": "Günün ayetini ve seçtiğin saatte bir hatırlatma al.",
+      "now": "şimdi",
+      "note": "Yalnızca günün ayeti ve kurduğun hatırlatma. Asla reklam, asla spam. İstediğin zaman kapat.",
+      "allow": "Bildirimlere izin ver",
+      "notNow": "Şimdi değil",
+      "reminderTitle": "Serini koru",
+      "reminderBody": "Bugün Kur'an ile {minutes} dakika.",
+      "verseBody": "Günün ayeti hazır. {surah} {ref} ile bir dakika geçir."
+    },
+    "mic": {
+      "title": "Sesli oku, anında geri bildirim al",
+      "subtitle": "Noor sen okurken dinler ve her kelimeyi işaretler: doğru, yanlış ya da atlanmış.",
+      "onDevice": "Tamamen iPhone'unda çalışır",
+      "private": "Sesin asla yüklenmez ya da çevrim içi saklanmaz",
+      "offline": "Kurulduktan sonra çevrim dışı çalışır",
+      "whenAsked": "Mikrofon iznini ilk pratik yaptığında isteyeceğiz."
+    },
+    "model": {
+      "title": "Tilavet yapay zekâsını edin",
+      "subtitle": "Tek seferlik bir indirme; böylece yapay zekâ pratiği iPhone'unda, çevrim dışı bile çalışır.",
+      "name": "Tilavet yapay zekâ modeli",
+      "by": "Quran Lab'den TajweedFormer",
+      "size": "55 MB",
+      "oneTime": "Tek seferlik indirme",
+      "offline": "Çevrim dışı çalışır",
+      "private": "Gizli",
+      "when": "İlk pratik yaptığında indirilir. İstediğin zaman Profil'den silebilirsin."
+    },
+    "sync": {
+      "title": "İlerlemeni kaydet",
+      "subtitle": "İsteğe bağlı. Noor hesap olmadan da tamamen çalışır.",
+      "point1": "İlerlemeni hesabınla sakla",
+      "point2": "Sesin ve kayıtların bu iPhone'dan asla çıkmaz",
+      "apple": "Apple ile devam et",
+      "google": "Google ile devam et",
+      "without": "Hesap olmadan devam et",
+      "error": "Giriş tamamlanmadı. Lütfen tekrar dene."
+    },
+    "done": {
+      "title": "Her şey hazır",
+      "subtitle": "Kur'an alanın hazır. Her namazın açılışı olan yedi ayetlik Fâtiha ile başla.",
+      "language": "Dil",
+      "translation": "Meal",
+      "script": "Yazı",
+      "goal": "Günlük hedef",
+      "goalWithTime": "{minutes} dk · {time}",
+      "focus": "Odak",
+      "start": "Fâtiha ile başla",
+      "home": "Ana sayfaya git"
+    }
   }
 }
