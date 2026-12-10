@@ -92,6 +92,11 @@ export const layoutClasses = {
     card: "inset-x-4 mx-auto max-w-[400px] tablet:inset-x-auto tablet:end-6 tablet:mx-0 tablet:w-[380px]",
   },
 
+  // TEMPORARY (Dec 2026): the one-time refresh popup (force-refresh-prompt.tsx).
+  forceRefresh: {
+    card: "w-full max-w-[340px] tablet:max-w-[380px]",
+  },
+
   profilePrompt: {
     card: "tablet:w-[360px]",
   },

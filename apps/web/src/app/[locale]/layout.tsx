@@ -13,6 +13,7 @@ import { ProfileDetailsPrompt } from "@/components/profile/profile-details-promp
 import { RamadanSyncStarter } from "@/components/ramadan/ramadan-sync-starter";
 import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { LanguageProvider } from "@/components/providers/language-provider";
+import { ForceRefreshStarter } from "@/components/pwa/force-refresh-starter";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
@@ -100,6 +101,8 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
               <FeedbackHost />
               <ServiceWorkerRegister />
             </Suspense>
+            {/* TEMPORARY (Dec 2026): one-time refresh for readers stuck on old cached code. */}
+            <ForceRefreshStarter />
           </UiTextProvider>
         </LocaleProvider>
         <ClarityScript />

@@ -13,7 +13,11 @@
   "update": {
     "ready": "A new version of Noor is ready.",
     "refresh": "Refresh",
-    "dismiss": "Later"
+    "dismiss": "Later",
+    "forceTitle": "A new update is ready",
+    "forceBody": "Refresh once to get the latest version of Noor. Your saved ayat, settings and offline downloads stay.",
+    "forceFeaturesTitle": "New features",
+    "forceFeatures": ["Ramadan Plan", "Word by word translation", "Transliteration", "Dashboard"]
   },
   "nav": {
     "home": "Home",
