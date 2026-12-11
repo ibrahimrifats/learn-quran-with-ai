@@ -25,11 +25,13 @@
     "mainLabel": "Ana"
   },
   "tabs": {
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "reels": "Reels"
   },
   "dashboard": {
     "savedTitle": "Kaydedilen ayetler",
-    "savedEmpty": "Burada bulmak için okurken ayetleri kaydet."
+    "savedEmpty": "Burada bulmak için okurken ayetleri kaydet.",
+    "minutesShort": "{minutes} dk"
   },
   "install": {
     "title": "Noor'u yükle",
@@ -489,7 +491,9 @@
     "homeTodayBody": "Bugün {target} sayfadan {read}",
     "readerBar": "Bugün: {target} sayfadan {read}",
     "resetPlan": "Bu planı sil",
-    "resetConfirm": "Bu cihazdaki Ramazan planın ve okuma ilerlemen silinsin mi? Kaydedilen ayetler korunur."
+    "resetConfirm": "Bu cihazdaki Ramazan planın ve okuma ilerlemen silinsin mi? Kaydedilen ayetler korunur.",
+    "timesValue": "{count}x",
+    "dismiss": "Kapat"
   },
   "tafseer": {
     "title": "Tefsir",
@@ -694,5 +698,61 @@
       "start": "Fâtiha ile başla",
       "home": "Ana sayfaya git"
     }
+  },
+  "tajweedChecks": {
+    "settingTitle": "Tecvid kontrollerini göster (beta)",
+    "settingBody": "Bir ayeti okuduktan sonra yapay zekânın farklı duyduğu yerleri görün: harfler, harekeler, ünlü uzunluğu, med, kalkale ve şedde. Bu kontroller henüz doğrulanmamıştır ve yanılabilir.",
+    "focusHint": "Çalışmak için bir ayete dokunun",
+    "checking": "Kontrol ediliyor…",
+    "seeDetails": "Ayrıntıları gör ({count})",
+    "nothingFlagged": "Bu ayette işaretlenen kontrol yok",
+    "nextAyah": "Sonraki ayet",
+    "sheetTitle": "Yapay zekânın duyduğu",
+    "word": "Kelime {number}",
+    "notValidated": "Henüz doğrulanmadı",
+    "heardInstead": "Ayette {expected} varken {heard} duyuldu",
+    "notHeard": "{expected} duyulmadı",
+    "maddHeld": "{allowed} beklenirken yaklaşık {count} ölçü uzatıldı",
+    "qalqalahNotHeard": "{letter} üzerinde kalkale duyulmadı",
+    "shaddaNotHeard": "{letter} üzerinde şedde duyulmadı",
+    "citationTitle": "Kitaplar bu kuralı nerede belirtir",
+    "categories": {
+      "letters": "Harfler",
+      "harakat": "Harekeler",
+      "vowelLength": "Uzun / kısa ünlüler",
+      "tajweed": "Tecvid kuralları"
+    },
+    "sounds": {
+      "a": "fetha",
+      "i": "kesra",
+      "u": "damme",
+      "aa": "uzun fetha (ā)",
+      "ii": "uzun kesra (ī)",
+      "uu": "uzun damme (ū)",
+      "nasal": "ihfa geniz sesi"
+    },
+    "citationStatus": {
+      "quoted": "Alıntılanan sözler bu sayfada yer alır",
+      "bayt": "Alıntılanan beyit bu sayfada yer alır",
+      "onCitedPage": "Bu sayfa kuralın terimlerini içerir",
+      "located": "Bu eserde kuralın terimleriyle bulundu"
+    }
+  },
+  "reminders": {
+    "title": "Hatırlatıcılar",
+    "daily": "Günlük hatırlatıcı",
+    "time": "Saat",
+    "verseOfDay": "Günün Ayeti",
+    "night": "Saat 21:00'de gece sureleri",
+    "nightBody": "Saat 21:00'de iki hatırlatıcı: Mülk Suresi ile İhlas, Felak ve Nas sureleri.",
+    "denied": "Noor için bildirimler kapalı. iOS Ayarlar uygulamasından açabilirsiniz.",
+    "nightMulkTitle": "Mülk Suresi",
+    "nightMulkBody": "Uyumadan önce Mülk Suresi ile birkaç dakika.",
+    "nightQulsTitle": "İhlas, Felak ve Nas",
+    "nightQulsBody": "Gününü Kur'an'ın son üç suresiyle bitir."
+  },
+  "usageData": {
+    "title": "Anonim kullanım verilerini paylaş",
+    "body": "Hangi özelliklerin kullanıldığını Google Analytics ile görmemize yardımcı olur. Adınız, e-postanız, tilavetiniz veya konumunuz asla gönderilmez."
   }
 }

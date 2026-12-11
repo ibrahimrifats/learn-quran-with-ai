@@ -384,5 +384,71 @@
       "start": "開端章から始める",
       "home": "ホームへ"
     }
+  },
+  "tajweedChecks": {
+    "settingTitle": "タジュウィードの確認を表示（ベータ）",
+    "settingBody": "1節を朗誦したあと、AIが異なる音として聞き取った箇所を表示します（文字、ハラカート、母音の長さ、マッド、カルカラ、シャッダ）。これらの確認はまだ検証されておらず、誤判定する場合があります。",
+    "focusHint": "練習する節をタップしてください",
+    "checking": "確認中…",
+    "seeDetails": "詳細を見る（{count}）",
+    "nothingFlagged": "この節では確認項目はありません",
+    "nextAyah": "次の節",
+    "sheetTitle": "AIが聞き取った内容",
+    "word": "語 {number}",
+    "notValidated": "未検証",
+    "heardInstead": "節の {expected} に対して {heard} と聞こえました",
+    "notHeard": "{expected} が聞こえませんでした",
+    "maddHeld": "{allowed} 拍のところ約 {count} 拍伸ばされました",
+    "qalqalahNotHeard": "{letter} のカルカラが聞こえませんでした",
+    "shaddaNotHeard": "{letter} のシャッダが聞こえませんでした",
+    "citationTitle": "この規則が記されている文献",
+    "categories": {
+      "letters": "文字",
+      "harakat": "ハラカート",
+      "vowelLength": "長母音・短母音",
+      "tajweed": "タジュウィードの規則"
+    },
+    "sounds": {
+      "a": "ファトハ",
+      "i": "カスラ",
+      "u": "ダンマ",
+      "aa": "長ファトハ (ā)",
+      "ii": "長カスラ (ī)",
+      "uu": "長ダンマ (ū)",
+      "nasal": "イフファーの鼻音"
+    },
+    "citationStatus": {
+      "quoted": "引用文はこのページにあります",
+      "bayt": "引用された詩句はこのページにあります",
+      "onCitedPage": "このページに規則の用語が載っています",
+      "located": "規則の用語からこの文献内で見つかりました"
+    }
+  },
+  "reminders": {
+    "title": "リマインダー",
+    "daily": "毎日のリマインダー",
+    "time": "時刻",
+    "verseOfDay": "今日のアーヤ",
+    "night": "夜のスーラ（午後9時）",
+    "nightBody": "午後9時に2つのリマインダー：ムルク章と、イフラース章・ファラク章・ナース章。",
+    "denied": "Noorの通知はオフになっています。iOSの設定アプリでオンにできます。",
+    "nightMulkTitle": "ムルク章",
+    "nightMulkBody": "寝る前に、ムルク章と数分を。",
+    "nightQulsTitle": "イフラース章・ファラク章・ナース章",
+    "nightQulsBody": "一日の終わりに、クルアーンの最後の3つのスーラを。"
+  },
+  "usageData": {
+    "title": "匿名の利用データを共有",
+    "body": "Google Analyticsで、どの機能が使われているかを知るのに役立ちます。名前、メール、読誦、位置情報は送信しません。"
+  },
+  "dashboard": {
+    "minutesShort": "{minutes}分"
+  },
+  "ramadan": {
+    "timesValue": "{count}回",
+    "dismiss": "閉じる"
+  },
+  "tabs": {
+    "reels": "リール"
   }
 }

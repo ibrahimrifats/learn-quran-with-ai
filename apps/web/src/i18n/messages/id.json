@@ -25,11 +25,13 @@
     "mainLabel": "Utama"
   },
   "tabs": {
-    "dashboard": "Dasbor"
+    "dashboard": "Dasbor",
+    "reels": "Reels"
   },
   "dashboard": {
     "savedTitle": "Ayat tersimpan",
-    "savedEmpty": "Simpan ayat saat membaca untuk menemukannya di sini."
+    "savedEmpty": "Simpan ayat saat membaca untuk menemukannya di sini.",
+    "minutesShort": "{minutes} mnt"
   },
   "install": {
     "title": "Pasang Noor",
@@ -489,7 +491,9 @@
     "homeTodayBody": "{read} dari {target} halaman hari ini",
     "readerBar": "Hari ini: {read} dari {target} halaman",
     "resetPlan": "Hapus rencana ini",
-    "resetConfirm": "Hapus rencana Ramadan dan progres membacanya di perangkat ini? Ayat tersimpan tetap dipertahankan."
+    "resetConfirm": "Hapus rencana Ramadan dan progres membacanya di perangkat ini? Ayat tersimpan tetap dipertahankan.",
+    "timesValue": "{count}x",
+    "dismiss": "Tutup"
   },
   "tafseer": {
     "title": "Tafsir",
@@ -694,5 +698,61 @@
       "start": "Mulai dengan Al-Fatihah",
       "home": "Ke Beranda"
     }
+  },
+  "tajweedChecks": {
+    "settingTitle": "Tampilkan pemeriksaan tajwid (beta)",
+    "settingBody": "Setelah membaca satu ayat, lihat bagian yang didengar berbeda oleh AI: huruf, harakat, panjang vokal, mad, qalqalah, dan tasydid. Pemeriksaan ini belum divalidasi dan bisa keliru.",
+    "focusHint": "Ketuk satu ayat untuk melatihnya",
+    "checking": "Memeriksa…",
+    "seeDetails": "Lihat detail ({count})",
+    "nothingFlagged": "Tidak ada pemeriksaan yang ditandai pada ayat ini",
+    "nextAyah": "Ayat berikutnya",
+    "sheetTitle": "Yang didengar AI",
+    "word": "Kata {number}",
+    "notValidated": "Belum divalidasi",
+    "heardInstead": "Terdengar {heard} pada bagian ayat {expected}",
+    "notHeard": "{expected} tidak terdengar",
+    "maddHeld": "Dipanjangkan sekitar {count} harakat dari {allowed} yang diharapkan",
+    "qalqalahNotHeard": "Qalqalah tidak terdengar pada {letter}",
+    "shaddaNotHeard": "Tasydid tidak terdengar pada {letter}",
+    "citationTitle": "Sumber kitab untuk kaidah ini",
+    "categories": {
+      "letters": "Huruf",
+      "harakat": "Harakat",
+      "vowelLength": "Vokal panjang / pendek",
+      "tajweed": "Kaidah tajwid"
+    },
+    "sounds": {
+      "a": "fathah",
+      "i": "kasrah",
+      "u": "dammah",
+      "aa": "fathah panjang (ā)",
+      "ii": "kasrah panjang (ī)",
+      "uu": "dammah panjang (ū)",
+      "nasal": "dengung ikhfa"
+    },
+    "citationStatus": {
+      "quoted": "Kutipan teks terdapat di halaman ini",
+      "bayt": "Bait yang dikutip terdapat di halaman ini",
+      "onCitedPage": "Halaman ini memuat istilah kaidah tersebut",
+      "located": "Ditemukan dalam kitab ini melalui istilah kaidahnya"
+    }
+  },
+  "reminders": {
+    "title": "Pengingat",
+    "daily": "Pengingat harian",
+    "time": "Waktu",
+    "verseOfDay": "Ayat Hari Ini",
+    "night": "Surah malam pukul 21.00",
+    "nightBody": "Dua pengingat pukul 21.00: Surah Al-Mulk, serta Al-Ikhlas, Al-Falaq, dan An-Nas.",
+    "denied": "Notifikasi untuk Noor dimatikan. Anda dapat menyalakannya di aplikasi Pengaturan iOS.",
+    "nightMulkTitle": "Surah Al-Mulk",
+    "nightMulkBody": "Beberapa menit bersama Surah Al-Mulk sebelum tidur.",
+    "nightQulsTitle": "Al-Ikhlas, Al-Falaq, dan An-Nas",
+    "nightQulsBody": "Akhiri harimu dengan tiga surah terakhir Al-Qur'an."
+  },
+  "usageData": {
+    "title": "Bagikan data penggunaan anonim",
+    "body": "Membantu kami melihat fitur yang digunakan, melalui Google Analytics. Tidak pernah nama, email, bacaan, atau lokasi Anda."
   }
 }

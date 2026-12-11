@@ -25,11 +25,13 @@
     "mainLabel": "主导航"
   },
   "tabs": {
-    "dashboard": "仪表盘"
+    "dashboard": "仪表盘",
+    "reels": "Reels"
   },
   "dashboard": {
     "savedTitle": "已保存的经文",
-    "savedEmpty": "阅读时保存经文，即可在此处查看。"
+    "savedEmpty": "阅读时保存经文，即可在此处查看。",
+    "minutesShort": "{minutes}分钟"
   },
   "install": {
     "title": "安装 Noor",
@@ -504,7 +506,9 @@
     "homeTodayBody": "今日已读 {read} / {target} 页",
     "readerBar": "今日：已读 {read} / {target} 页",
     "resetPlan": "删除此计划",
-    "resetConfirm": "要删除此设备上的斋月计划及其阅读进度吗？已保存的经文将会保留。"
+    "resetConfirm": "要删除此设备上的斋月计划及其阅读进度吗？已保存的经文将会保留。",
+    "timesValue": "{count}次",
+    "dismiss": "关闭"
   },
   "settings": {
     "transliteration": "音译",
@@ -694,5 +698,61 @@
       "start": "从开端章开始",
       "home": "前往首页"
     }
+  },
+  "tajweedChecks": {
+    "settingTitle": "显示泰吉威德检查（测试版）",
+    "settingBody": "诵读一节经文后，查看 AI 听出差异的地方：字母、动符、长短元音、长音（麦德）、弹音（盖勒盖莱）和叠音（舍德）。这些检查尚未经过验证，可能存在偏差。",
+    "focusHint": "轻点一节经文进行练习",
+    "checking": "正在检查…",
+    "seeDetails": "查看详情（{count}）",
+    "nothingFlagged": "本节经文没有标记的检查项",
+    "nextAyah": "下一节经文",
+    "sheetTitle": "AI 听到的内容",
+    "word": "第 {number} 词",
+    "notValidated": "尚未验证",
+    "heardInstead": "经文为 {expected}，听成了 {heard}",
+    "notHeard": "未听到 {expected}",
+    "maddHeld": "延长约 {count} 拍，应为 {allowed} 拍",
+    "qalqalahNotHeard": "{letter} 上未听到弹音",
+    "shaddaNotHeard": "{letter} 上未听到叠音",
+    "citationTitle": "典籍中关于此规则的出处",
+    "categories": {
+      "letters": "字母",
+      "harakat": "动符",
+      "vowelLength": "长短元音",
+      "tajweed": "泰吉威德规则"
+    },
+    "sounds": {
+      "a": "开口符",
+      "i": "齐齿符",
+      "u": "合口符",
+      "aa": "长开口符 (ā)",
+      "ii": "长齐齿符 (ī)",
+      "uu": "长合口符 (ū)",
+      "nasal": "隐藏鼻音"
+    },
+    "citationStatus": {
+      "quoted": "所引文字位于本页",
+      "bayt": "所引诗句位于本页",
+      "onCitedPage": "本页载有该规则的术语",
+      "located": "按规则术语在此典籍中找到"
+    }
+  },
+  "reminders": {
+    "title": "提醒",
+    "daily": "每日提醒",
+    "time": "时间",
+    "verseOfDay": "每日一节",
+    "night": "晚间章节（晚上9点）",
+    "nightBody": "晚上9点两条提醒：国权章，以及忠诚章、曙光章和世人章。",
+    "denied": "Noor 的通知已关闭。你可以在 iOS 的“设置”应用中开启。",
+    "nightMulkTitle": "国权章",
+    "nightMulkBody": "睡前与国权章相伴几分钟。",
+    "nightQulsTitle": "忠诚章、曙光章和世人章",
+    "nightQulsBody": "以《古兰经》最后三章结束这一天。"
+  },
+  "usageData": {
+    "title": "分享匿名使用数据",
+    "body": "通过 Google Analytics 帮助我们了解哪些功能被使用。绝不包括你的姓名、邮箱、诵读或位置。"
   }
 }

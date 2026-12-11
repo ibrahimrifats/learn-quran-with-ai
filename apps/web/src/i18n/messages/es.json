@@ -25,11 +25,13 @@
     "mainLabel": "Principal"
   },
   "tabs": {
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "reels": "Reels"
   },
   "dashboard": {
     "savedTitle": "Aleyas guardadas",
-    "savedEmpty": "Guarda aleyas mientras lees para encontrarlas aquí."
+    "savedEmpty": "Guarda aleyas mientras lees para encontrarlas aquí.",
+    "minutesShort": "{minutes} min"
   },
   "install": {
     "title": "Instala Noor",
@@ -489,7 +491,9 @@
     "homeTodayBody": "{read} de {target} páginas hoy",
     "readerBar": "Hoy: {read} de {target} páginas",
     "resetPlan": "Eliminar este plan",
-    "resetConfirm": "¿Eliminar tu plan de Ramadán y su progreso de lectura en este dispositivo? Las aleyas guardadas se conservan."
+    "resetConfirm": "¿Eliminar tu plan de Ramadán y su progreso de lectura en este dispositivo? Las aleyas guardadas se conservan.",
+    "timesValue": "{count}x",
+    "dismiss": "Descartar"
   },
   "tafseer": {
     "title": "Tafsir",
@@ -694,5 +698,61 @@
       "start": "Empezar con Al-Fatiha",
       "home": "Ir al inicio"
     }
+  },
+  "tajweedChecks": {
+    "settingTitle": "Mostrar comprobaciones de taywid (beta)",
+    "settingBody": "Después de recitar una aleya, ve dónde la IA escuchó algo distinto: letras, harakat, duración de vocales, madd, qalqalah y shadda. Estas comprobaciones aún no están validadas y pueden fallar.",
+    "focusHint": "Toca una aleya para practicarla",
+    "checking": "Comprobando…",
+    "seeDetails": "Ver detalles ({count})",
+    "nothingFlagged": "No se señalaron comprobaciones en esta aleya",
+    "nextAyah": "Siguiente aleya",
+    "sheetTitle": "Lo que escuchó la IA",
+    "word": "Palabra {number}",
+    "notValidated": "Aún no validado",
+    "heardInstead": "Se escuchó {heard} donde la aleya tiene {expected}",
+    "notHeard": "No se escuchó {expected}",
+    "maddHeld": "Se sostuvo unos {count} tiempos donde se esperan {allowed}",
+    "qalqalahNotHeard": "No se escuchó qalqalah en {letter}",
+    "shaddaNotHeard": "No se escuchó shadda en {letter}",
+    "citationTitle": "Dónde exponen esta regla los libros",
+    "categories": {
+      "letters": "Letras",
+      "harakat": "Harakat",
+      "vowelLength": "Vocales largas / cortas",
+      "tajweed": "Reglas de taywid"
+    },
+    "sounds": {
+      "a": "fatha",
+      "i": "kasra",
+      "u": "damma",
+      "aa": "fatha larga (ā)",
+      "ii": "kasra larga (ī)",
+      "uu": "damma larga (ū)",
+      "nasal": "nasal de ijfa"
+    },
+    "citationStatus": {
+      "quoted": "Las palabras citadas están en esta página",
+      "bayt": "El verso citado está en esta página",
+      "onCitedPage": "Esta página contiene los términos de la regla",
+      "located": "Hallado en esta obra por los términos de la regla"
+    }
+  },
+  "reminders": {
+    "title": "Recordatorios",
+    "daily": "Recordatorio diario",
+    "time": "Hora",
+    "verseOfDay": "Aleya del día",
+    "night": "Suras de la noche a las 21:00",
+    "nightBody": "Dos recordatorios a las 21:00: la sura Al-Mulk, y Al-Ijlas, Al-Falaq y An-Nas.",
+    "denied": "Las notificaciones de Noor están desactivadas. Puedes activarlas en la app Ajustes de iOS.",
+    "nightMulkTitle": "Sura Al-Mulk",
+    "nightMulkBody": "Unos minutos con la sura Al-Mulk antes de dormir.",
+    "nightQulsTitle": "Al-Ijlas, Al-Falaq y An-Nas",
+    "nightQulsBody": "Termina el día con las tres últimas suras del Corán."
+  },
+  "usageData": {
+    "title": "Compartir datos de uso anónimos",
+    "body": "Nos ayuda a ver qué funciones se usan, mediante Google Analytics. Nunca tu nombre, correo, recitación ni ubicación."
   }
 }
