@@ -1,0 +1,10 @@
+{
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "goals": ["daily", "recite"],
+  "arabic_level": "slow",
+  "daily_minutes": 15,
+  "ui_language": "bn",
+  "arabic_script": "indopak",
+  "completed_at": "2026-12-11T08:00:00Z",
+  "client_updated_at": "2026-12-11T08:00:00Z"
+}

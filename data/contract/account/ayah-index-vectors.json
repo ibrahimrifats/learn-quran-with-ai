@@ -1,0 +1,18 @@
+{
+  "formula": "index = offset[surah] + ayah - 1, where offset[s] = sum of ayahCount of surahs 1..s-1 in surahs.json",
+  "total": 6236,
+  "vectors": [
+    { "surah": 1, "ayah": 1, "index": 0 },
+    { "surah": 1, "ayah": 7, "index": 6 },
+    { "surah": 2, "ayah": 1, "index": 7 },
+    { "surah": 2, "ayah": 255, "index": 261 },
+    { "surah": 36, "ayah": 1, "index": 3705 },
+    { "surah": 114, "ayah": 6, "index": 6235 }
+  ],
+  "invalid": [
+    { "surah": 1, "ayah": 8 },
+    { "surah": 114, "ayah": 7 },
+    { "surah": 0, "ayah": 1 },
+    { "surah": 115, "ayah": 1 }
+  ]
+}

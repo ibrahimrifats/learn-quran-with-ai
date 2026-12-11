@@ -1,0 +1,7 @@
+{
+  "p_days": [
+    { "day": "2026-12-10", "readSec": 540, "practiceSec": 0, "ayatCount": 12 },
+    { "day": "2026-12-11", "readSec": 900, "practiceSec": 300, "ayatCount": 3, "ayah": [0, 1, 261] }
+  ],
+  "p_goal_min": 15
+}

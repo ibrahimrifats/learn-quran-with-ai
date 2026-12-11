@@ -142,11 +142,18 @@ them as HTML.
 | `ramadan_plans` | select / upsert / delete own row | Sync rules as in `apps/web/src/lib/ramadan/ramadan-sync.ts`: push at most once a day when the hash changed, merge `completed_ranges` by union. |
 | `feedback` | insert only (anon or signed in) | Rate-limited by a trigger. Columns: `rating`, `message` (≤ 1000), `locale`, `page_path`, `feedback_type`, `area`, `ayah_ref`, `translation_name`, `device_info`. |
 | `surahs`, `surah_names`, `translations`, `languages`, `ui_messages` | read | Mirrors of the static files. Prefer the static files. |
+| `user_onboarding`, `rpc sync_reading`, `rpc get_dashboard`, invite RPCs | see §9 | Onboarding answers, My dashboard and invite points. |
 
-**Stays on the device and is never uploaded:** bookmarks, last read
-position, reading activity, settings and recitation audio (INVARIANTS #4).
-Syncing any of these first needs a new migration here and an update to the
-privacy page.
+**Stays on the device and is never uploaded:**
+- bookmarks
+- last read position
+- settings
+- recitation audio
+- the onboarding first name and greeting
+- reading activity of a reader who is **not** signed in
+
+This follows INVARIANTS #4. Syncing anything else first needs a new
+migration here and an update to the privacy page.
 
 ## 7. On-device recitation AI
 
@@ -163,3 +170,112 @@ Apple `TajweedFormer`.
 3. Update this page, `openapi.yaml` and the schema.
 4. Run `make check`. `scripts/mobile-contract.test.ts` fails if the fixtures are stale.
 5. In each app repo, run `make contract` to copy the fixtures. A breaking change then shows up as a failing decoder test.
+
+
+## 9. Sync and invites (signed-in readers)
+
+Migration `apps/web/supabase/migrations/20261211000000_account_sync_and_referrals.sql`.
+It is tested against Postgres in `apps/web/supabase/tests/`. The fixtures
+are in `data/contract/account/`. Every RPC below is
+`supabase.rpc(name, args)` with the publishable key and the reader's session.
+
+### 9.1 Onboarding answers: table `user_onboarding`
+
+- Upsert your own row on `user_id`: `goals[]`, `arabic_level`, `daily_minutes`, `ui_language`, `arabic_script` (`uthmani`|`indopak`), `completed_at` and `client_updated_at`. Fixture: `onboarding.row.json`.
+- **Never send the first name or greeting.** They stay on the device.
+- Country stays in `profiles.country_code` (§6).
+- **Newest `client_updated_at` wins.** A trigger skips older writes, so send the time the reader changed the answer, not the time of the request.
+- On sign-in, select the row. If it exists, skip the onboarding questions it already answers.
+
+### 9.2 My dashboard: `sync_reading` and `get_dashboard`
+
+**Ayah index.** `index = offset[surah] + ayah - 1`, so `0..6235`.
+- Build `offset` from `surahs.json` (`ayahCount` in order).
+- Fixture: `ayah-index-vectors.json`. Both apps must pass these vectors.
+
+**`sync_reading(p_days, p_goal_min)`.** Fixtures: `sync-reading.request.json` and `.response.json`.
+- **Send STATE, not deltas:** the day's total seconds and every ayah seen that day so far. The server merges with maximum and set union, so a retry or a second device never counts twice.
+- **Which days:** at most 3 (today and the 2 days before), each a *local* calendar day.
+  - The server ignores days outside `[UTC today − 2, UTC today + 1]`.
+  - Send `ayah` only for days the device still knows the ids. Other days send counts only.
+- **`p_goal_min`:** one of 5, 10, 15 or 30, or null to keep the current goal.
+- **When to send:** at most every 5 minutes while something changed, and when the app goes to the background.
+  - The server answers `throttled` (and writes nothing) to calls less than 20 s apart. Nothing is lost: send the same state later.
+- **Points:** 10 per distinct ayah per local day, up to 1,000 ayat a day. `newlyRewarded` is how many were new in this call.
+- **Errors:**
+  - `42501`: not signed in.
+  - `22023`: bad input, such as an index outside `0..6235` or more than 3 days.
+  - Don't retry these.
+
+**`get_dashboard()`.** Fixture: `dashboard.response.json`. One call returns:
+- the last 371 days
+- lifetime totals
+- the goal
+- `points {own, invites, total}`
+- `invite {code, clicks, installs, joined, friendsAyat}`
+
+Call it after sign-in on a new device and merge each day by maximum, so local numbers never shrink.
+
+### 9.3 Invites
+
+The link is `{api.baseUrl}/i/{code}`. The code is 8 characters from
+`abcdefghjkmnpqrstuvwxyz23456789`. Lower-case it and accept a pasted full link.
+
+| RPC | Who | Returns | Notes |
+| --- | --- | --- | --- |
+| `get_or_create_invite_code()` | signed in | `{code}` | The same code forever. Build the link yourself. |
+| `claim_invite(p_code, p_platform)` | signed in | `{status}` | Statuses: `claimed`, `already`, `invalid`, `own_code`, `too_late`. Call it right after the **first** sign-in. Only accounts ≤ 7 days old can claim. Every status is final: forget the stored code after any answer. Fixture: `claim-invite.response.json`. |
+| `get_invited_friends(p_limit, p_before)` | signed in | `[{firstName, joinedAt, ayat, points}]` | Newest first, ≤ 50. Pass the last `joinedAt` as `p_before` for the next page. Fixture: `invited-friends.response.json`. |
+| `get_invite(p_code)` | anyone | `{valid, inviterFirstName?}` | For an "X invited you" screen. Fixture: `invite-info.response.json`. |
+| `record_invite_click(p_code, p_platform)` | anyone | nothing | The web invite page calls this. Apps don't need it. |
+| `record_invite_install(p_code, p_install_id)` | anyone | nothing | Android only: see below. |
+
+Points: 100 to the inviter when a friend joins. After that, 10 to the friend
+**and** 10 to the inviter for each ayah the friend is rewarded for. Clicks and
+installs earn nothing.
+
+**How the code reaches the app.** No fingerprinting and no IP matching (INVARIANTS #4).
+
+- **Android:**
+  1. On first launch, read the Play Install Referrer (`com.android.installreferrer`). The invite page sends `referrer=code=<code>`.
+  2. Store the code.
+  3. Call `record_invite_install(code, installId)` once, with a random UUID kept for this install.
+  4. Claim at the first sign-in.
+  5. An App Link to `/i/{code}` opens the app directly when it is already installed. This needs `assetlinks.json`: still to do.
+- **iOS:** the App Store passes nothing through.
+  - If the app is installed, the Universal Link `/i/{code}` opens it with the code. This needs `apple-app-site-association`: still to do.
+  - If not, onboarding asks "Have an invite code?" with a **Paste** button. iOS shows its own paste prompt. The invite page shows the code with a Copy button.
+- **Claim screen text:** before the sign-in that claims, show the UI string `invite.consent`/`invite.consentNamed`. The friend must know the inviter will see their first name and ayat count.
+- **Wording:** call them "points", never "hasanat" or a reward from Allah. They can't be bought, sold or exchanged.
+
+## 10. Media for verse cards and reels
+
+Everything an app needs to make a verse card or a reel, by language.
+Nothing here needs an account.
+
+| What | Where | Per language |
+| --- | --- | --- |
+| Images (backgrounds, grain overlay, logos) | `media.json` (§2 bases), then `{api.baseUrl}{path}` | no |
+| Arabic text (exact, never edited) | `arabic/{n}.json`, `arabic-indopak/{n}.json` | no |
+| Translation under the ayah | `translations/{id}/{n}.json`. Choose `id` from `manifest.json` by `languageCode`, and show `sourceUrl` as credit. | yes, 77 |
+| Word-by-word meaning | `words/gloss/{lang}/{n}.json` | yes |
+| Tafseer | `GET /api/tafseer/{lang}/{slug}[/{ayah}]` (§3) | yes |
+| Ayah audio | `audio.sources[]` + `/{SSS}{AAA}.mp3` (§4) | no |
+| Word timings, for word-by-word highlight in a reel | `timings/{n}.json` (§2) | no |
+| UI text (buttons, captions) | §5 export | yes, 56 |
+
+**`media.json`.** Fixture: `fixtures/media.json`.
+- It is `{version: 1, images: [{id, path, use, tone, width, height, bytes}]}`.
+- **`use`:**
+  - `background`: 1440 × 2560, crop to 9:16, 4:5 or 1:1.
+  - `overlay`: tile the 256 px grain with blend mode overlay, about 18% opacity.
+  - `logo`
+- **`tone`:** `light` or `dark`. Put dark text on light images, and the reverse.
+- **Paths:** resolve each `path` against `api.baseUrl`.
+- **Caching:** cache images by `id`, and download again only when `bytes` changes.
+- **New images:** a new entry is additive (rule 2). Removing one needs `version: 2`.
+
+**Rules for reels** (as for the web's verse cards):
+- The Arabic comes from the files above, never typed (INVARIANTS #1).
+- Show the translation credit and the reciter credit (`reciterCredit`).
+- Render on the device. No upload is needed.

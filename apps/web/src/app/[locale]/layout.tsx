@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { locale as getLocale } from "next/root-params";
 import { Suspense } from "react";
 
+import { AccountSyncStarter } from "@/components/account/account-sync-starter";
 import { ClarityScript } from "@/components/analytics/clarity-script";
 import { GoogleAnalyticsScript } from "@/components/analytics/google-analytics-script";
 import { FeedbackHost } from "@/components/feedback/feedback-host";
@@ -95,6 +96,7 @@ export default async function LocaleRootLayout({ children }: LayoutProps<"/[loca
             {/* Signed-in extras: render nothing for visitors, never shift the layout. */}
             <LastSeenTracker />
             <RamadanSyncStarter />
+            <AccountSyncStarter />
             <ProfileDetailsPrompt />
             {/* Inside the text provider: both read pathname, unknown while a page's shell is prerendered. */}
             <Suspense fallback={null}>

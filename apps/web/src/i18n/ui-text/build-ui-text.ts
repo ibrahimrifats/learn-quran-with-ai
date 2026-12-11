@@ -55,6 +55,16 @@ export function buildUiText(messages: Messages, locale: string) {
       calendarSummary: (count: number, weeks: number) => formatPlural(locale, m.dashboard.calendarSummary, count, { weeks }),
     },
 
+    invite: {
+      ...m.invite,
+      cardBody: (joinPoints: number, ayahPoints: number) => format(m.invite.cardBody, { joinPoints, ayahPoints }),
+      signInBody: (ayahPoints: number) => format(m.invite.signInBody, { ayahPoints }),
+      points: (count: number) => plural(m.invite.points, count),
+      friendAyat: (count: number) => plural(m.invite.friendAyat, count),
+      pageTitleNamed: (name: string) => format(m.invite.pageTitleNamed, { name }),
+      consentNamed: (name: string) => format(m.invite.consentNamed, { name }),
+    },
+
     search: {
       ...m.search,
       removeRecent: (query: string) => format(m.search.removeRecent, { query }),

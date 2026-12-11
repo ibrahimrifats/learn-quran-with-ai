@@ -1,0 +1,10 @@
+{
+  "days": [
+    { "day": "2026-12-10", "readSec": 540, "practiceSec": 0, "ayat": 12 },
+    { "day": "2026-12-11", "readSec": 900, "practiceSec": 300, "ayat": 3 }
+  ],
+  "totals": { "readSec": 1440, "practiceSec": 300, "rewardedAyat": 15 },
+  "goalMin": 15,
+  "points": { "own": 150, "invites": 230, "total": 380 },
+  "invite": { "code": "k7mq2xpa", "clicks": 14, "installs": 3, "joined": 2, "friendsAyat": 3 }
+}

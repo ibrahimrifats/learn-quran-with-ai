@@ -32,6 +32,16 @@ edited.
 3. `20261203000000_tafseer.sql`: tafseer sources and entries, public read.
 4. `20261204000000_tafseer_description.sql`: an optional description per
    tafseer source, shown under its text.
+5. `20261205000000_activity_and_feedback.sql`, `20261208000000_ramadan_plans.sql`
+   and `20261208010000_feedback_v2.sql`: active days, feedback, Ramadan plans.
+6. `20261211000000_account_sync_and_referrals.sql`: onboarding answers, My
+   dashboard sync (`sync_reading`, `get_dashboard`) and invite links with
+   points. The API is in `docs/api/mobile-contract.md` §9. To prune days
+   older than a year each month, turn on **pg_cron** (Database → Extensions)
+   *before* running this file. It schedules itself only when pg_cron exists.
+
+The migrations are tested against a real Postgres (PGlite, in `pnpm test`):
+see `supabase/tests/`. A new migration with logic gets a test there.
 
 ### What is stored about a user
 
@@ -41,6 +51,9 @@ edited.
 | Gender, country | Optional; asked once in a small card, either answer can be skipped |
 | First login | Set by the database on the first sign-in |
 | Last seen | Set by the database, at most once every 5 minutes |
+| Onboarding answers | From the apps, except first name and greeting (never sent) |
+| Reading per day, points | `sync_reading`: minutes, ayat counts; ayah ids for 2 days only |
+| Invite code, who invited whom | `get_or_create_invite_code`, `claim_invite` |
 
 Users can only read their own row. Through the API they can only change
 gender and country, and the database rejects any other value.

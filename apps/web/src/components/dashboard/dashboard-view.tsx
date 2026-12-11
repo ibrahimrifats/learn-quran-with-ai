@@ -15,13 +15,15 @@ import { toLocalDay } from "@/lib/feedback/engagement";
 
 import { ActivityCalendar } from "./activity-calendar";
 import { DashboardSettings } from "./dashboard-settings";
+import { InviteCard } from "./invite-card";
 import { RecentActivity, type DashboardSurah } from "./recent-activity";
 import { StatTiles } from "./stat-tiles";
 import { TodayCard } from "./today-card";
 import { WeekBars } from "./week-bars";
 
 /**
- * My dashboard: reading time, streaks and recent activity from this device.
+ * My dashboard: reading time, streaks and recent activity from this device
+ * (synced with the account when signed in), then invites and points.
  * The server sends a placeholder; everything appears in the browser, from
  * localStorage and today's local date, so the page HTML is the same for
  * everyone (cacheable) and there is no hydration mismatch.
@@ -36,6 +38,7 @@ export function DashboardView({ surahs }: { surahs: DashboardSurah[] }) {
   return (
     <div className="flex flex-col gap-6">
       {hasHistory ? <DashboardContent log={log} surahs={surahs} /> : <EmptyDashboard />}
+      <InviteCard />
       <DashboardSettings goalMin={log.goalMin} hasHistory={hasHistory} />
     </div>
   );

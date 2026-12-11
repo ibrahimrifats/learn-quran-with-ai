@@ -1,0 +1,4 @@
+[
+  { "firstName": "Amina", "joinedAt": "2026-12-11T08:15:02.123456+00:00", "ayat": 3, "points": 130 },
+  { "firstName": null, "joinedAt": "2026-12-09T19:40:00+00:00", "ayat": 0, "points": 100 }
+]

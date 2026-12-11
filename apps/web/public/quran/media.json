@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "images": [
+    { "id": "paper-cream", "path": "/cards/paper-cream.webp", "use": "background", "tone": "light", "width": 1440, "height": 2560, "bytes": 337280 },
+    { "id": "paper-cool", "path": "/cards/paper-cool.webp", "use": "background", "tone": "light", "width": 1440, "height": 2560, "bytes": 331114 },
+    { "id": "paper-navy", "path": "/cards/paper-navy.webp", "use": "background", "tone": "dark", "width": 1440, "height": 2560, "bytes": 372714 },
+    { "id": "night-portrait", "path": "/cards/night-portrait.webp", "use": "background", "tone": "dark", "width": 1440, "height": 2560, "bytes": 94528 },
+    { "id": "grain", "path": "/cards/grain.png", "use": "overlay", "tone": "any", "width": 256, "height": 256, "bytes": 125217 },
+    { "id": "logo-color", "path": "/cards/noor-logo-color.png", "use": "logo", "tone": "light", "width": 153, "height": 200, "bytes": 18146 },
+    { "id": "logo-white", "path": "/cards/noor-logo-white.png", "use": "logo", "tone": "dark", "width": 153, "height": 200, "bytes": 5714 }
+  ]
+}
