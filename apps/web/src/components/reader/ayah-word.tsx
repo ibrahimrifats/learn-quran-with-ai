@@ -24,6 +24,8 @@ export function AyahWord({ word, status, showStatus, isHidden, isCurrent, isReci
   const hasGloss = gloss !== null && !isHidden;
   return (
     <span
+      // Found by the recitation auto-scroll (use-follow-recitation.ts).
+      data-current-word={isCurrent || undefined}
       className={cn(
         "ms-[0.3em] inline-block rounded-md px-[0.05em]",
         hasGloss && "inline-flex flex-col items-center align-top",

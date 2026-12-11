@@ -1,10 +1,12 @@
 "use client";
 
-import { Check, Lock, X } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { Check, Lock } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { useAuthUser } from "@/components/auth/use-auth-user";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
+import { PopupSheet } from "@/components/ui/popup-sheet";
+import { layoutClasses } from "@/config/layout-classes";
 import { useUiText } from "@/i18n/ui-text/client";
 import { recordFeedbackSent } from "@/lib/feedback/engagement";
 import {
@@ -14,7 +16,6 @@ import {
   submitFeedback,
   validateFeedback,
   type FeedbackDeviceInfo,
-  type FeedbackError,
   type FeedbackType,
 } from "@/lib/feedback/feedback-api";
 import { loadBrowserSupabase } from "@/lib/supabase/browser";
@@ -46,10 +47,11 @@ function collectDeviceInfo(locale: string): FeedbackDeviceInfo {
 }
 
 /**
- * Feedback popup matching `Noor Quran Home.html` ("Popups · Feedback"):
- * soft mint-sky-cream gradient surface with type chips, optional area chips,
- * conditional ayah/translation fields for Quran content reports, emoji rating,
- * optional reply email, and device info toggle.
+ * Feedback popup: a fixed-height card with a photo header, type chips,
+ * optional area chips, ayah/translation fields for Quran content reports,
+ * emoji rating, optional reply email and a device info switch. The fields
+ * scroll; Submit is pinned below them and always pressable, and a missing
+ * answer is shown with a red border on the field instead of a disabled button.
  */
 export function FeedbackCard({ onClose }: { onClose: () => void }) {
   const text = useUiText();
@@ -67,7 +69,12 @@ export function FeedbackCard({ onClose }: { onClose: () => void }) {
   const [includeDevice, setIncludeDevice] = useState(true);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>("editing");
-  const [error, setError] = useState<FeedbackError | "tooFast" | "failed" | null>(null);
+  /** A send that failed after validation passed (network, spam brake). */
+  const [sendError, setSendError] = useState<"tooFast" | "failed" | null>(null);
+  const [triedSubmit, setTriedSubmit] = useState(false);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const formId = useId();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -81,6 +88,27 @@ export function FeedbackCard({ onClose }: { onClose: () => void }) {
     return () => window.clearTimeout(timer);
   }, [status, onClose]);
 
+  const buildInput = (deviceInfo: FeedbackDeviceInfo | null) => ({
+    type,
+    area,
+    ayahRef: type === "content" ? ayahRef : "",
+    translationName: type === "content" ? translationName : "",
+    rating,
+    message,
+    email,
+    locale,
+    pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+    deviceInfo,
+  });
+
+  // After the first Submit, fields are re-checked on every change, so the red
+  // border goes away the moment the reader fixes it.
+  const fieldError = triedSubmit ? validateFeedback(buildInput(null)) : null;
+  const messageInvalid = fieldError === "contentRequired" || fieldError === "messageTooLong";
+  const ratingInvalid = fieldError === "contentRequired";
+  const emailInvalid = fieldError === "emailInvalid" || fieldError === "emailRequired";
+  const shownError = fieldError ?? sendError;
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status === "sending") return;
@@ -90,31 +118,22 @@ export function FeedbackCard({ onClose }: { onClose: () => void }) {
       return;
     }
 
-    const input = {
-      type,
-      area,
-      ayahRef: type === "content" ? ayahRef : "",
-      translationName: type === "content" ? translationName : "",
-      rating,
-      message,
-      email,
-      locale,
-      pagePath: window.location.pathname,
-      deviceInfo: includeDevice ? collectDeviceInfo(locale) : null,
-    };
-
+    const input = buildInput(includeDevice ? collectDeviceInfo(locale) : null);
     const problem = validateFeedback(input);
     if (problem) {
-      setError(problem);
+      setTriedSubmit(true);
+      // Focusing also scrolls the field into view inside the card.
+      if (problem === "emailInvalid" || problem === "emailRequired") emailRef.current?.focus();
+      else messageRef.current?.focus();
       return;
     }
 
-    setError(null);
+    setSendError(null);
     setStatus("sending");
 
     const supabase = await loadBrowserSupabase().catch(() => null);
     if (!supabase) {
-      setError("failed");
+      setSendError("failed");
       setStatus("editing");
       return;
     }
@@ -125,262 +144,255 @@ export function FeedbackCard({ onClose }: { onClose: () => void }) {
       setStatus("sent");
       return;
     }
-    setError(result);
+    setSendError(result);
     setStatus("editing");
   };
 
   const doneMsg =
     type === "content" ? f.thanksContent : email.trim() ? f.thanksReply : f.thanksBody;
-  const canSend = (rating !== null || message.trim().length > 0) && status !== "sending";
 
-  return (
-    <section
-      role="dialog"
-      aria-label={f.dialogLabel}
-      className="fixed inset-x-3 bottom-3 z-50 max-h-[88dvh] overflow-y-auto rounded-[24px] border border-[#0A1812]/12 p-5 text-[#0B1210] shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_2px_0_rgba(255,255,255,0.7)] tablet:inset-x-auto tablet:end-6 tablet:bottom-6 tablet:w-[440px] tablet:p-6 [background:radial-gradient(120%_140%_at_0%_0%,#C9F3E1_0%,rgba(201,243,225,0)_60%),radial-gradient(120%_140%_at_100%_0%,#C4E4FA_0%,rgba(196,228,250,0)_62%),radial-gradient(100%_120%_at_60%_130%,#FFF1D6_0%,rgba(255,241,214,0)_65%),#F6FAF8]"
-    >
-      {/* Mobile sheet grab handle */}
-      <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#0B1210]/15 tablet:hidden" />
+  const hero = (
+    <>
+      <h2 className="font-heading text-2xl leading-tight font-bold drop-shadow-sm">{f.heroTitle}</h2>
+      <p className="mt-1 text-sm font-medium text-white/90">{f.heroSubtitle}</p>
+    </>
+  );
 
-      {status === "sent" ? (
-        <div role="status" className="py-5 text-center">
-          <div className="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-linear-to-br from-[#34D399] to-[#38BDF8] text-[#04130D] shadow-[0_12px_30px_rgba(52,211,153,0.4)]">
-            <Check aria-hidden="true" className="size-8" strokeWidth={3} />
-          </div>
-          <h2 className="font-heading text-2xl font-semibold text-[#0B1210]">{f.thanksTitle}</h2>
-          <p className="mt-1.5 text-sm text-[#4B5A54]">{doneMsg}</p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-5 inline-flex h-11 items-center justify-center rounded-full border border-[#0A1812]/20 bg-white/75 px-7 text-sm font-semibold text-[#0B1210] hover:bg-white"
-          >
+  if (status === "sent") {
+    return (
+      <PopupSheet
+        label={f.dialogLabel}
+        closeLabel={f.close}
+        onClose={onClose}
+        heroSrc="/popups/feedback-prayer.webp"
+        heroStyle="title"
+        heroContent={hero}
+        className={layoutClasses.feedbackPopup.card}
+        footer={
+          <button type="button" onClick={onClose} className={PRIMARY_BUTTON}>
             {f.done}
           </button>
-        </div>
-      ) : (
-        <>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="font-heading text-xl font-semibold text-[#0B1210]">{f.dialogLabel}</h2>
-              <p className="mt-0.5 text-sm text-[#4B5A54]">{f.intro}</p>
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={f.close}
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-white/60 text-[#0B1210] hover:bg-white"
-            >
-              <X aria-hidden="true" className="size-4" />
-            </button>
+        }
+      >
+        <div role="status" className="py-6 text-center">
+          <div className="mx-auto mb-4 grid size-16 place-items-center rounded-full bg-accent text-on-accent">
+            <Check aria-hidden="true" className="size-8" strokeWidth={3} />
           </div>
+          <p className="font-heading text-2xl font-semibold">{f.thanksTitle}</p>
+          <p className="mt-1.5 text-sm text-muted">{doneMsg}</p>
+        </div>
+      </PopupSheet>
+    );
+  }
 
-          <form onSubmit={handleSubmit} noValidate className="mt-4 flex flex-col gap-3.5">
-            {/* 1. Type chips */}
-            <div>
-              <span className="mb-1.5 block text-xs font-semibold text-[#0B1210]">{f.typeLabel}</span>
-              <div className="flex flex-wrap gap-1.5">
-                {FEEDBACK_TYPES.map((k) => {
-                  const active = type === k;
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setType(k)}
-                      className={cn(
-                        "min-h-9 rounded-full border px-3.5 text-xs font-semibold transition-all active:scale-[0.97]",
-                        active
-                          ? "border-[#0B1210] bg-[#0B1210] text-white"
-                          : "border-[#0A1812]/15 bg-white/70 text-[#0B1210] hover:bg-white",
-                      )}
-                    >
-                      {f.types[k]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 2. Optional area chips */}
-            <div>
-              <span className="mb-1.5 block text-xs font-semibold text-[#0B1210]">
-                {f.areaLabel} <i className="font-normal text-[#4B5A54]">{f.optional}</i>
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {FEEDBACK_AREAS.map((item) => {
-                  const active = area === item;
-                  return (
-                    <button
-                      key={item}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setArea((curr) => (curr === item ? null : item))}
-                      className={cn(
-                        "min-h-8 rounded-full border px-3 text-xs font-medium transition-all active:scale-[0.97]",
-                        active
-                          ? "border-[#0B1210] bg-[#0B1210] text-white"
-                          : "border-[#0A1812]/15 bg-white/65 text-[#0B1210] hover:bg-white",
-                      )}
-                    >
-                      {item}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 3. Conditional Quran / translation error fields */}
-            {type === "content" && (
-              <div>
-                <span className="mb-1.5 block text-xs font-semibold text-[#0B1210]">
-                  {f.ayahLabel} <i className="font-normal text-[#4B5A54]">{f.ayahHint}</i>
-                </span>
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="text"
-                    value={ayahRef}
-                    onChange={(e) => setAyahRef(e.target.value)}
-                    maxLength={32}
-                    placeholder={f.ayahPlaceholder}
-                    className="h-10 min-w-0 rounded-xl border border-[#0A1812]/15 bg-white/80 px-3 text-sm text-[#0B1210] placeholder:text-[#4B5A54]/70"
-                  />
-                  <input
-                    type="text"
-                    value={translationName}
-                    onChange={(e) => setTranslationName(e.target.value)}
-                    maxLength={120}
-                    placeholder={f.translationPlaceholder}
-                    className="h-10 min-w-0 rounded-xl border border-[#0A1812]/15 bg-white/80 px-3 text-sm text-[#0B1210] placeholder:text-[#4B5A54]/70"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* 4. Message */}
-            <label className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-[#0B1210]">{f.messageLabels[type]}</span>
-              <textarea
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
-                maxLength={MESSAGE_MAX_LENGTH}
-                rows={3}
-                placeholder={f.messagePlaceholders[type]}
-                className="min-w-0 resize-none rounded-xl border border-[#0A1812]/15 bg-white/80 px-3 py-2 text-sm text-[#0B1210] placeholder:text-[#4B5A54]/70"
-              />
-              <span className="self-end text-[11px] text-[#4B5A54] tabular-nums">
-                {f.characters(message.length, MESSAGE_MAX_LENGTH)}
-              </span>
-            </label>
-
-            {/* 5. Emoji face rating */}
-            <div>
-              <span className="mb-1.5 block text-xs font-semibold text-[#0B1210]">
-                {f.title} <i className="font-normal text-[#4B5A54]">{f.optional}</i>
-              </span>
-              <div role="group" aria-label={f.ratingLabel} className="grid grid-cols-5 gap-1.5">
-                {FACES.map((face) => {
-                  const active = rating === face.value;
-                  return (
-                    <button
-                      key={face.value}
-                      type="button"
-                      aria-pressed={active}
-                      aria-label={f.starLabel(face.value)}
-                      onClick={() => setRating((curr) => (curr === face.value ? null : face.value))}
-                      className={cn(
-                        "grid h-11 place-items-center rounded-xl border text-xl transition-transform active:scale-95",
-                        active
-                          ? "border-[#0B1210] bg-[#0B1210]/10 ring-1 ring-[#0B1210]"
-                          : "border-[#0A1812]/12 bg-white/70 hover:bg-white",
-                      )}
-                    >
-                      {face.emoji}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 6. Optional reply email (for guests) */}
-            {!user && (
-              <label className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-[#0B1210]">
-                  {f.replyLabel} <i className="font-normal text-[#4B5A54]">{f.optional}</i>
-                </span>
-                <input
-                  type="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  maxLength={254}
-                  placeholder={f.replyPlaceholder}
-                  className="h-10 min-w-0 rounded-xl border border-[#0A1812]/15 bg-white/80 px-3 text-sm text-[#0B1210] placeholder:text-[#4B5A54]/70"
-                />
-              </label>
-            )}
-
-            {/* 7. Include device info switch */}
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-white/55 px-3 py-2.5">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#0B1210]">{f.deviceInfoTitle}</p>
-                <p className="text-[11px] leading-snug text-[#4B5A54]">
-                  {includeDevice ? f.deviceInfoOn : f.deviceInfoOff}
-                </p>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={includeDevice}
-                aria-label={f.deviceInfoTitle}
-                onClick={() => setIncludeDevice((on) => !on)}
-                className={cn(
-                  "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-                  includeDevice ? "bg-[#0B1210]" : "bg-[#0B1210]/20",
-                )}
-              >
-                <span
-                  className={cn(
-                    "block size-5 rounded-full bg-white shadow transition-transform",
-                    includeDevice ? "translate-x-5.5 rtl:-translate-x-5.5" : "translate-x-0.5 rtl:-translate-x-0.5",
-                  )}
-                />
-              </button>
-            </div>
-
-            {/* Honeypot */}
-            <input
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={honeypot}
-              onChange={(event) => setHoneypot(event.target.value)}
-              className="absolute -start-[9999px] size-0 opacity-0"
-              name="website"
-            />
-
-            {error && (
-              <p role="alert" className="text-xs font-medium text-red-700">
-                {f.errors[error]}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={!canSend}
-              className="h-12 w-full rounded-2xl bg-[#0B1210] text-sm font-semibold text-white transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-35"
-            >
-              {status === "sending" ? f.sending : f.send}
-            </button>
-
-            <p className="flex items-start gap-2 text-[11px] leading-snug text-[#4B5A54]">
-              <Lock aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-              <span>{f.privacyNote}</span>
+  return (
+    <PopupSheet
+      label={f.dialogLabel}
+      closeLabel={f.close}
+      onClose={onClose}
+      heroSrc="/popups/feedback-prayer.webp"
+      heroStyle="title"
+      heroContent={hero}
+      className={layoutClasses.feedbackPopup.card}
+      footer={
+        <div className="flex flex-col gap-2.5">
+          {shownError && (
+            <p role="alert" className="text-xs font-medium text-bad">
+              {f.errors[shownError]}
             </p>
-          </form>
-        </>
+          )}
+          {/* Always pressable: an incomplete form answers with red borders, not a greyed-out button. */}
+          <button type="submit" form={formId} aria-busy={status === "sending"} className={PRIMARY_BUTTON}>
+            {status === "sending" ? f.sending : f.send}
+          </button>
+          <p className="flex items-start gap-2 text-[11px] leading-snug text-muted">
+            <Lock aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+            <span>{f.privacyNote}</span>
+          </p>
+        </div>
+      }
+    >
+      <form id={formId} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <Field label={f.typeLabel}>
+          <div className="flex flex-wrap gap-2">
+            {FEEDBACK_TYPES.map((k) => (
+              <Chip key={k} active={type === k} onClick={() => setType(k)}>
+                {f.types[k]}
+              </Chip>
+            ))}
+          </div>
+        </Field>
+
+        <Field label={f.areaLabel} hint={f.optional}>
+          <div className="flex flex-wrap gap-2">
+            {FEEDBACK_AREAS.map((item) => (
+              <Chip key={item} active={area === item} onClick={() => setArea((curr) => (curr === item ? null : item))}>
+                {item}
+              </Chip>
+            ))}
+          </div>
+        </Field>
+
+        {type === "content" && (
+          <Field label={f.ayahLabel} hint={f.ayahHint}>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                value={ayahRef}
+                onChange={(e) => setAyahRef(e.target.value)}
+                maxLength={32}
+                placeholder={f.ayahPlaceholder}
+                aria-label={f.ayahLabel}
+                className={cn(TEXT_INPUT, "h-11")}
+              />
+              <input
+                type="text"
+                value={translationName}
+                onChange={(e) => setTranslationName(e.target.value)}
+                maxLength={120}
+                placeholder={f.translationPlaceholder}
+                aria-label={f.translationPlaceholder}
+                className={cn(TEXT_INPUT, "h-11")}
+              />
+            </div>
+          </Field>
+        )}
+
+        <label className="flex flex-col gap-2">
+          <span className="text-sm font-semibold">{f.messageLabels[type]}</span>
+          <textarea
+            ref={messageRef}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            maxLength={MESSAGE_MAX_LENGTH}
+            rows={4}
+            placeholder={f.messagePlaceholders[type]}
+            aria-invalid={messageInvalid || undefined}
+            className={cn(TEXT_INPUT, "resize-none py-2.5")}
+          />
+          <span className="self-end text-[11px] text-muted tabular-nums">
+            {f.characters(message.length, MESSAGE_MAX_LENGTH)}
+          </span>
+        </label>
+
+        <Field label={f.title} hint={f.optional}>
+          <div
+            role="group"
+            aria-label={f.ratingLabel}
+            className={cn("grid grid-cols-5 gap-2 rounded-2xl", ratingInvalid && "ring-2 ring-bad ring-offset-2 ring-offset-surface")}
+          >
+            {FACES.map((face) => {
+              const active = rating === face.value;
+              return (
+                <button
+                  key={face.value}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={f.starLabel(face.value)}
+                  onClick={() => setRating((curr) => (curr === face.value ? null : face.value))}
+                  className={cn(
+                    "grid h-12 place-items-center rounded-xl border text-2xl transition-transform active:scale-95",
+                    active ? "border-accent bg-accent/10 ring-1 ring-accent" : "border-line-2 bg-surface hover:bg-surface-2",
+                  )}
+                >
+                  {face.emoji}
+                </button>
+              );
+            })}
+          </div>
+        </Field>
+
+        {!user && (
+          <label className="flex flex-col gap-2">
+            <span className="text-sm font-semibold">
+              {f.replyLabel} <i className="font-normal text-muted">({f.optional})</i>
+            </span>
+            <input
+              ref={emailRef}
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              maxLength={254}
+              placeholder={f.replyPlaceholder}
+              aria-invalid={emailInvalid || undefined}
+              className={cn(TEXT_INPUT, "h-11")}
+            />
+          </label>
+        )}
+
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2/60 px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold">{f.deviceInfoTitle}</p>
+            <p className="text-xs leading-snug text-muted">{includeDevice ? f.deviceInfoOn : f.deviceInfoOff}</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={includeDevice}
+            aria-label={f.deviceInfoTitle}
+            onClick={() => setIncludeDevice((on) => !on)}
+            className={cn(
+              "relative h-7 w-12 shrink-0 rounded-full transition-colors",
+              includeDevice ? "bg-accent" : "bg-line-2",
+            )}
+          >
+            <span
+              className={cn(
+                "block size-6 rounded-full bg-white shadow transition-transform",
+                includeDevice ? "translate-x-5.5 rtl:-translate-x-5.5" : "translate-x-0.5 rtl:-translate-x-0.5",
+              )}
+            />
+          </button>
+        </div>
+
+        {/* Honeypot: hidden from people, filled in by bots. */}
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+          className="absolute -start-[9999px] size-0 opacity-0"
+          name="website"
+        />
+      </form>
+    </PopupSheet>
+  );
+}
+
+const PRIMARY_BUTTON =
+  "h-12 w-full rounded-2xl bg-accent text-[15px] font-semibold text-on-accent transition-transform active:scale-[0.98] aria-busy:opacity-70";
+
+/** Red border via aria-invalid, so the same attribute tells screen readers the field needs fixing. */
+const TEXT_INPUT =
+  "min-w-0 rounded-xl border border-line-2 bg-surface-2/50 px-3 text-sm text-text outline-none placeholder:text-muted focus:border-accent aria-invalid:border-bad aria-invalid:ring-1 aria-invalid:ring-bad";
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-sm font-semibold">
+        {label} {hint && <i className="font-normal text-muted">({hint})</i>}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "min-h-9 rounded-full border px-4 text-[13px] font-medium transition-all active:scale-[0.97]",
+        active ? "border-accent bg-accent text-on-accent" : "border-line-2 bg-surface text-text hover:bg-surface-2",
       )}
-    </section>
+    >
+      {children}
+    </button>
   );
 }

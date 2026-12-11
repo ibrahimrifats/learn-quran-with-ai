@@ -20,6 +20,7 @@ import type { SurahDetail } from "@/types/quran";
 import { AyahAudioProvider, useAyahAudio } from "./audio/ayah-audio-context";
 import { AyahList } from "./ayah-list";
 import { useActivityTracker } from "./hooks/use-activity-tracker";
+import { useFollowRecitation } from "./hooks/use-follow-recitation";
 import { useReaderSession } from "./hooks/use-reader-session";
 import { useRecordingPlayback, type PlaybackTarget } from "./hooks/use-recording-playback";
 import { useTakeRecorder } from "./hooks/use-take-recorder";
@@ -180,6 +181,8 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
   const ayahAudio = useAyahAudio();
   const isListening = session.isListening;
   useActivityTracker(surah.number, session.mode, () => isListening || ayahAudio.playback.get().status === "playing");
+  // The page follows the recitation line by line; a manual scroll pauses it briefly.
+  useFollowRecitation(isListening, session.currentWord);
 
   // Phones: in Read with AI and Memorize the mic bar takes the tab bar's place (globals.css).
   const isPractising = session.mode !== "read";

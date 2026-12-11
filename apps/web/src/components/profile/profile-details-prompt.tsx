@@ -1,11 +1,12 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useAuthUser } from "@/components/auth/use-auth-user";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { NativeSelect } from "@/components/ui/native-select";
+import { PopupSheet } from "@/components/ui/popup-sheet";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { getCountryOptions, type CountryCode } from "@/config/countries";
 import { layoutClasses } from "@/config/layout-classes";
@@ -43,6 +44,7 @@ export function ProfileDetailsPrompt() {
   const [gender, setGender] = useState<Gender | "">("");
   const [countryCode, setCountryCode] = useState<CountryCode | "">("");
   const [saveState, setSaveState] = useState<SaveState>("idle");
+  const [triedEmptyContinue, setTriedEmptyContinue] = useState(false);
   /** Numbers each save, so a slow earlier reply can't overwrite the status of a later one. */
   const saveRequestRef = useRef(0);
 
@@ -105,46 +107,70 @@ export function ProfileDetailsPrompt() {
   };
 
   const hasAnswer = gender !== "" || countryCode !== "";
+  // Both answers are optional, but "Continue" with neither chosen is a mistake: mark both fields.
+  const showRequired = triedEmptyContinue && !hasAnswer;
   const genderOptions = OFFERED_GENDERS.map((value) => ({ value, label: text.profile.genders[value] }));
 
+  // Answers are already saved as they are chosen, so Continue only has to close.
+  const continueOn = () => {
+    if (!hasAnswer) {
+      setTriedEmptyContinue(true);
+      return;
+    }
+    setIsOpen(false);
+  };
+
   return (
-    <section
-      role="dialog"
-      aria-label={text.profile.dialogLabel}
-      className={cn(
-        "glass fixed inset-x-4 bottom-4 z-50 rounded-[20px] p-5 shadow-elevation tablet:inset-x-auto tablet:end-6 tablet:bottom-6",
-        layoutClasses.profilePrompt.card,
-      )}
+    <PopupSheet
+      label={text.profile.dialogLabel}
+      closeLabel={text.profile.close}
+      onClose={close}
+      heroSrc="/popups/profile-camel.webp"
+      heroStyle="fade"
+      className={layoutClasses.profilePrompt.card}
+      footer={
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={continueOn}
+            className="h-12 w-full rounded-2xl bg-accent text-[15px] font-semibold text-on-accent transition-transform active:scale-[0.98]"
+          >
+            {text.profile.continue}
+          </button>
+          <button
+            type="button"
+            onClick={close}
+            className="h-10 w-full rounded-2xl text-sm font-semibold text-accent hover:bg-surface-2"
+          >
+            {text.profile.dismiss}
+          </button>
+        </div>
+      }
     >
-      <button
-        type="button"
-        onClick={close}
-        aria-label={hasAnswer ? text.profile.done : text.profile.dismiss}
-        className="absolute end-3 top-3 grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
-      >
-        <X aria-hidden="true" className="size-4" />
-      </button>
+      <h2 className="font-heading text-xl font-semibold">{text.profile.title}</h2>
+      <p className="mt-1.5 mb-5 text-sm leading-relaxed text-muted">{text.profile.body}</p>
 
-      <h2 className="pe-8 font-heading text-lg font-semibold">{text.profile.title}</h2>
-      <p className="mt-1 mb-4 text-sm leading-relaxed text-muted">{text.profile.body}</p>
-
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium">
-            {text.profile.gender}
-          </span>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-semibold">{text.profile.gender}</span>
           <SegmentedControl
             label={text.profile.gender}
             options={genderOptions}
             value={gender}
             onChange={(value) => chooseGender(value as Gender)}
             stretch
+            className={cn("[&>button]:h-10", showRequired && "ring-2 ring-bad")}
           />
         </div>
 
-        <label className="flex flex-col gap-1.5 text-sm font-medium">
+        <label className="flex flex-col gap-2 text-sm font-semibold">
           {text.profile.country}
-          <NativeSelect value={countryCode} onChange={(event) => chooseCountry(event.target.value as CountryCode | "")}>
+          <NativeSelect
+            value={countryCode}
+            aria-invalid={showRequired || undefined}
+            icon={<Globe className="size-[18px]" />}
+            onChange={(event) => chooseCountry(event.target.value as CountryCode | "")}
+          >
             <option value="">{text.profile.countryUnset}</option>
             {countries.map((country) => (
               <option key={country.code} value={country.code}>
@@ -155,27 +181,24 @@ export function ProfileDetailsPrompt() {
           <span className="text-xs font-normal leading-snug text-muted">{text.profile.countryHint}</span>
         </label>
 
-        <div className="flex min-h-9 items-center justify-between gap-2">
-          {/* Said once per change by screen readers; the tick shows it in place. */}
-          <p
-            aria-live="polite"
-            className={cn(
-              "flex items-center gap-1.5 text-sm font-medium",
-              saveState === "failed" ? "text-bad" : "text-muted",
-            )}
-          >
-            {saveState === "saved" && <Check aria-hidden="true" className="size-4 text-accent" strokeWidth={2.5} />}
-            {saveState === "saved" ? text.profile.saved : saveState === "failed" ? text.profile.saveFailed : ""}
-          </p>
-          <button
-            type="button"
-            onClick={close}
-            className="min-h-9 rounded-full px-3.5 text-sm font-semibold text-accent hover:bg-surface-2"
-          >
-            {hasAnswer ? text.profile.done : text.profile.dismiss}
-          </button>
-        </div>
+        {/* Said once per change by screen readers; the tick shows it in place. */}
+        <p
+          aria-live="polite"
+          className={cn(
+            "flex min-h-5 items-center gap-1.5 text-sm font-medium",
+            showRequired || saveState === "failed" ? "text-bad" : "text-muted",
+          )}
+        >
+          {saveState === "saved" && <Check aria-hidden="true" className="size-4 text-accent" strokeWidth={2.5} />}
+          {showRequired
+            ? text.profile.required
+            : saveState === "saved"
+              ? text.profile.saved
+              : saveState === "failed"
+                ? text.profile.saveFailed
+                : ""}
+        </p>
       </div>
-    </section>
+    </PopupSheet>
   );
 }

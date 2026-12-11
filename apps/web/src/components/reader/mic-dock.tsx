@@ -80,8 +80,8 @@ function getDockCopy(
 }
 
 /**
- * Floating voice bar (design): statistics, what is happening, Repeat this
- * ayah and the mic button. Start over (the whole surah) is in the report. While the learner recites, live level bars replace the subtitle so
+ * Floating voice bar (design): statistics, what is happening, Start over
+ * (the whole surah) and the mic button. While the learner recites, live level bars replace the subtitle so
  * they can see the microphone hears them. A thin line along the bottom shows
  * the model download, then the progress through the surah.
  */
@@ -176,17 +176,18 @@ export function MicDock({ session, liveStream, onOpenStats, className }: MicDock
         </Button>
       )}
 
-      {/* Re-reads the ayah of the last word heard. While reciting, a tap
-          restarts that ayah at once: what a reader who just stumbled wants. */}
+      {/* Start over: clears the whole take and goes back to ayah 1 (while
+          reciting, listening goes on from there). Each ayah keeps its own
+          Read again button for repeating just that ayah. */}
       <Button
         variant="fill"
         size="iconSmall"
-        title={text.mic.repeatAyah}
-        aria-label={text.mic.repeatAyah}
-        disabled={isPreparing || session.currentAyahIndex === null}
+        title={text.mic.startOverSurah}
+        aria-label={text.mic.startOverSurah}
+        disabled={isPreparing || (!isListening && stats.processedWords === 0)}
         onClick={() => {
           unlockSharedAudioContext();
-          session.retryCurrentAyah();
+          session.startOver();
         }}
       >
         <RotateCcw aria-hidden="true" className="size-4" strokeWidth={2} />

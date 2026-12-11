@@ -318,9 +318,17 @@ export function useReaderSession({
     [ayatWords, engine],
   );
 
-  const retryCurrentAyah = useCallback(() => {
-    if (currentAyahIndex !== null) void retryAyah(currentAyahIndex);
-  }, [currentAyahIndex, retryAyah]);
+  /**
+   * The dock's Start over: clears the whole take and goes back to ayah 1.
+   * reset() alone would let the next take start at the ayah in view, so the
+   * first ayah is brought on screen; a take that was running goes on from it.
+   */
+  const startOver = useCallback(() => {
+    const wasListening = isListening;
+    reset();
+    scrollAyahIntoView(ayahNumbers[0]);
+    if (wasListening) void startListeningRef.current({ startOffset: 0, resultCount: 0 });
+  }, [ayahNumbers, isListening, reset]);
 
   const setMode = useCallback(
     (nextMode: ReaderMode) => {
@@ -365,8 +373,8 @@ export function useReaderSession({
     allowMicrophone,
     dismissPermissionDialog,
     reset,
+    startOver,
     retryAyah,
-    retryCurrentAyah,
     togglePeek,
     togglePeekAll,
   };

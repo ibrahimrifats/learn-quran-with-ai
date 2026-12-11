@@ -83,8 +83,10 @@ export const layoutClasses = {
   },
 
   // Centred on phones, bottom-right (bottom-left in RTL) from tablet up.
+  // Fixed height, never taller than the screen: the fields scroll inside,
+  // the submit button stays pinned at the bottom.
   feedbackPopup: {
-    card: "inset-x-4 mx-auto max-w-[400px] tablet:inset-x-auto tablet:end-6 tablet:mx-0 tablet:w-[380px]",
+    card: "inset-x-3 bottom-3 mx-auto h-[min(720px,calc(100dvh-1.5rem))] max-w-[440px] tablet:inset-x-auto tablet:end-6 tablet:bottom-6 tablet:mx-0 tablet:h-[min(720px,calc(100dvh-3rem))] tablet:w-[420px]",
   },
 
   // Same corner as the feedback card: centred on phones, bottom-end from tablet up.
@@ -97,8 +99,9 @@ export const layoutClasses = {
     card: "w-full max-w-[340px] tablet:max-w-[380px]",
   },
 
+  // Same corner and fixed-height rule as the feedback popup.
   profilePrompt: {
-    card: "tablet:w-[360px]",
+    card: "inset-x-3 bottom-3 mx-auto h-[min(620px,calc(100dvh-1.5rem))] max-w-[420px] tablet:inset-x-auto tablet:end-6 tablet:bottom-6 tablet:mx-0 tablet:h-[min(620px,calc(100dvh-3rem))] tablet:w-[380px]",
   },
 
   // Phones: one grouped list. Tablet: a 2-column grid of cards (iPad design).
