@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { useAuthUser } from "@/components/auth/use-auth-user";
+import { scheduleIdleTask } from "@/lib/offline/idle-task";
 import { touchLastSeen } from "@/lib/profile/profile-api";
 import { loadBrowserSupabase } from "@/lib/supabase/browser";
 
@@ -33,9 +34,14 @@ export function LastSeenTracker() {
         .catch(() => {});
     };
 
-    ping();
+    // Defer the initial ping until the browser is idle so loading Supabase
+    // never competes with first paint or first taps right after navigation.
+    const cancelIdle = scheduleIdleTask(ping, 4000);
     document.addEventListener("visibilitychange", ping);
-    return () => document.removeEventListener("visibilitychange", ping);
+    return () => {
+      cancelIdle();
+      document.removeEventListener("visibilitychange", ping);
+    };
   }, [user]);
 
   return null;

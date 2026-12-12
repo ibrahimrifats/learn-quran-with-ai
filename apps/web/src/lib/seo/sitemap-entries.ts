@@ -8,18 +8,27 @@ import { absoluteUrl } from "./site-config";
 
 /** Pages that exist in every language. Planned routes (juz, blog…) join when they are built. */
 export function corePaths(surahs: Pick<SurahSummary, "slug">[]) {
-  return [routes.home, routes.surahList, routes.faq, routes.privacy, ...surahs.map((s) => routes.surah(s.slug))];
+  return [routes.home, routes.surahList, routes.about, routes.faq, routes.privacy, ...surahs.map((s) => routes.surah(s.slug))];
 }
+
+/** Pages that exist in English only, indexed at their unprefixed canonical URL. */
+export const ENGLISH_ONLY_SITEMAP_PATHS = [routes.leaderboard, routes.whoBuiltIt, routes.privacyPolicy] as const;
 
 export function coreSitemap(surahs: Pick<SurahSummary, "slug">[], locales: readonly string[]): MetadataRoute.Sitemap {
   const paths = corePaths(surahs);
-  return locales.flatMap((locale) =>
+  const localized = locales.flatMap((locale) =>
     paths.map((path) => ({
       url: absoluteUrl(withLocale(locale, path)),
       changeFrequency: "monthly" as const,
       priority: path === routes.home ? 1 : 0.7,
     })),
   );
+  const englishOnly = ENGLISH_ONLY_SITEMAP_PATHS.map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
+  return [...localized, ...englishOnly];
 }
 
 /**

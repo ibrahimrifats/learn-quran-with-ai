@@ -6,6 +6,8 @@ import { DEFAULT_LOCALE, LOCALE_COOKIE, withLocale } from "@/lib/locale-path";
 import { checkApiRequest } from "@/lib/security/api-guard";
 
 const LOCALES = SUPPORTED_LOCALE_CODES;
+/** Pages kept in English only (indexed at their unprefixed canonical URLs). */
+const ENGLISH_ONLY_PATHS = new Set(["/leaderboard", "/who-built-it", "/privacy-policy"]);
 
 /** Only our own pages may call /api. Everything else gets a bare 403. */
 function guardApi(request: NextRequest) {
@@ -37,7 +39,22 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (LOCALES.includes(firstSegment)) return NextResponse.next();
+  if (LOCALES.includes(firstSegment)) {
+    const restPath = pathname.slice(firstSegment.length + 1) || "/";
+    if (ENGLISH_ONLY_PATHS.has(restPath)) {
+      const url = request.nextUrl.clone();
+      url.pathname = restPath;
+      return NextResponse.redirect(url, 308);
+    }
+    return NextResponse.next();
+  }
+
+  // English-only pages stay at their unprefixed URL regardless of the reader's locale cookie.
+  if (ENGLISH_ONLY_PATHS.has(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${DEFAULT_LOCALE}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
 
   // A reader who picked a language (the switcher sets the cookie) opens the
   // installed app at "/" and must land in that language, not English. Only

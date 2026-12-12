@@ -13,6 +13,7 @@ import {
   getTranslationManifest,
 } from "@/lib/quran-data/translation-loader";
 
+import { HybridLeaderboardReader } from "./adapters/hybrid-leaderboard-reader";
 import { SupabaseAdminReader } from "./adapters/supabase-admin-reader";
 import { QuranScriptureReader } from "./adapters/quran-scripture-reader";
 import { QuranSurahCatalog } from "./adapters/quran-surah-catalog";
@@ -20,6 +21,7 @@ import { StaticLanguageCatalog } from "./adapters/static-catalogs";
 import { NoTafseerReader, SourcedTafseerReader } from "./adapters/tafseer-readers";
 import { MOCK_LANGUAGES } from "./mock/languages";
 import type { AdminStatsReader } from "./ports/admin-ports";
+import type { LeaderboardReader } from "./ports/leaderboard-ports";
 import type { LanguageCatalog, ScriptureReader, SurahCatalog, TafseerReader, TranslationSource } from "./ports/quran-ports";
 
 /**
@@ -37,6 +39,7 @@ export interface Services {
   scripture: ScriptureReader;
   tafseer: TafseerReader;
   translations: TranslationSource;
+  leaderboard: LeaderboardReader;
   /** Null without a secret key. Only use after requireAdmin(). */
   admin: AdminStatsReader | null;
   // Planned: wordByWord: WordByWordReader; dictionary: Dictionary; verbs: VerbConjugator;
@@ -61,6 +64,8 @@ function createServices(): Services {
     // Tafseer from the database; none until rows are added ("coming soon").
     tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer, loadTafseerLanguages) : new NoTafseerReader(),
     translations,
+    // Temporary: keep /leaderboard on local preview data without querying Supabase.
+    leaderboard: new HybridLeaderboardReader({ loadLiveAudience: async () => null }),
     admin: createAdminReader(),
   };
 }

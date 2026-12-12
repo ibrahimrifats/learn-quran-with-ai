@@ -26,6 +26,7 @@ export const routes = {
   // There is no contact page: "Contact" opens an email to CONTACT_EMAIL.
   contact: `mailto:${CONTACT_EMAIL}`,
   privacy: "/privacy",
+  privacyPolicy: "/privacy-policy",
   faq: "/faq",
   terms: "/terms",
   surah: (slug: string) => `/surah/${slug}`,
@@ -35,6 +36,8 @@ export const routes = {
   surahListen: (slug: string, ayah: number) => `/surah/${slug}?listen=${ayah}#ayah-${ayah}`,
   ayah: (slug: string, ayahNumber: number) => `/surah/${slug}/${ayahNumber}`,
   ramadan: "/ramadan",
+  leaderboard: "/leaderboard",
+  whoBuiltIt: "/who-built-it",
   verseCards: "/verse-cards",
   /** The card editor with this ayah already chosen (read in the browser, so the page stays static). */
   verseCard: (surah: number, ayah: number) => `/verse-cards?ref=${surah}:${ayah}`,
@@ -71,6 +74,7 @@ export const getFooterGroups = (text: UiText): NavigationGroup[] => [
       { label: text.nav.home, href: routes.home },
       { label: text.nav.blog, href: routes.blog },
       { label: text.footer.allSurahs, href: routes.surahList },
+      { label: text.footer.leaderboard, href: routes.leaderboard },
     ],
   },
   {
@@ -85,6 +89,7 @@ export const getFooterGroups = (text: UiText): NavigationGroup[] => [
     title: text.footer.company,
     links: [
       { label: text.footer.about, href: routes.about },
+      { label: text.footer.whoBuiltIt, href: routes.whoBuiltIt },
       { label: text.footer.faq, href: routes.faq },
       { label: text.footer.contact, href: routes.contact },
       { label: text.footer.privacy, href: routes.privacy },

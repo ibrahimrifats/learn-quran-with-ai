@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { LocaleLink } from "@/components/navigation/locale-link";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
@@ -9,7 +11,7 @@ import type { SurahSummary } from "@/types/quran";
  * One surah (design): number, name, "meaning · N ayat · place", Arabic name.
  * The whole row is one link; Read with AI is in the reader's mode switch.
  */
-export function SurahRow({ surah }: { surah: SurahSummary }) {
+export const SurahRow = memo(function SurahRow({ surah }: { surah: SurahSummary }) {
   const text = useUiText();
   const place = surah.revelationPlace === "medinan" ? text.surahs.filters.medinan : text.surahs.filters.meccan;
 
@@ -18,7 +20,7 @@ export function SurahRow({ surah }: { surah: SurahSummary }) {
       href={routes.surah(surah.slug)}
       aria-label={text.surahs.startReadingLabel(surah.nameTransliterated)}
       className={cn(
-        "flex items-center gap-3 px-4 text-text no-underline transition-colors hover:bg-surface-2",
+        "flex items-center gap-3 px-4 text-text no-underline transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_68px] hover:bg-surface-2",
         layoutClasses.surahList.row,
       )}
     >
@@ -36,4 +38,4 @@ export function SurahRow({ surah }: { surah: SurahSummary }) {
       </span>
     </LocaleLink>
   );
-}
+});

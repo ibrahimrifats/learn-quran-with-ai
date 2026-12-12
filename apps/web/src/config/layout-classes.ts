@@ -57,6 +57,13 @@ export const layoutClasses = {
     card: "rounded-2xl bg-surface p-4",
   },
 
+  // Community leaderboard: single centred column across all devices.
+  leaderboard: {
+    container: "mx-auto w-full max-w-[720px] px-4 py-8 tablet:px-6 tablet:py-12",
+    grid: "flex flex-col gap-10",
+    card: "p-0",
+  },
+
   // App screens (design): 16px phone margins; a centred 720px column from tablet up.
   appPage: "mx-auto w-full max-w-[720px] px-4 tablet:px-7",
   // Surah list pages: wider on desktop so the 3 desktop columns have room.

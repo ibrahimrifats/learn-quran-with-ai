@@ -234,6 +234,20 @@ export function buildUiText(messages: Messages, locale: string) {
       surahDescription: (name: string, meaning: string, count: number, place: string) =>
         format(m.seo.surahDescription, { name, meaning, count, place }),
     },
+
+    leaderboard: {
+      ...m.leaderboard,
+      countryShareLabel: (country: string, percent: string | number) =>
+        format(m.leaderboard.countryShareLabel, { country, percent }),
+      brothersSummary: (percent: number) => format(m.leaderboard.brothersSummary, { percent }),
+      sistersSummary: (percent: number) => format(m.leaderboard.sistersSummary, { percent }),
+      referralJoined: (brothers: number, sisters: number) =>
+        format(m.leaderboard.referralJoined, { brothers, sisters }),
+      referralBrothersBadge: (count: number) => format(m.leaderboard.referralBrothersBadge, { count }),
+      referralSistersBadge: (count: number) => format(m.leaderboard.referralSistersBadge, { count }),
+      openSurahLabel: (name: string) => format(m.leaderboard.openSurahLabel, { name }),
+      surahReads: (count: string) => format(m.leaderboard.surahReads, { count }),
+    },
   };
 }
 

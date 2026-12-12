@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(node -e \"const f=require\\('fs'\\);const a=f.readFileSync\\('apps/web/public/quran/audio-sizes.json','utf8'\\),b=f.readFileSync\\('data/contract/fixtures/audio-sizes.json','utf8'\\);console.log\\('crlf served',a.includes\\('\\\\r\\\\n'\\),'crlf fixture',b.includes\\('\\\\r\\\\n'\\),'equal ignoring CR',a.replace\\(/\\\\r/g,''\\)===b.replace\\(/\\\\r/g,''\\)\\)\")",
+      "Bash(gh auth *)"
+    ]
+  }
+}

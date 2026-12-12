@@ -6,16 +6,33 @@ import { scheduleIdleTask } from "@/lib/offline/idle-task";
 
 interface LoopingVideoProps {
   src: string;
-  /** Leave out to paint the poster as a CSS background instead (see HeroSection). */
+  /** Leave out to paint the poster separately (see HeroSection). */
   poster?: string;
   className?: string;
 }
 
+interface NetworkInformation {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+/** Skip decorative 1.7 MB video on phones or constrained connections; the crisp WebP poster stays visible. */
+function shouldSkipVideo(): boolean {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  if (window.matchMedia("(max-width: 640.98px)").matches) return true;
+  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  if (connection?.saveData) return true;
+  if (/2g|3g/.test(connection?.effectiveType ?? "")) return true;
+  return false;
+}
+
 /**
- * Muted, looping, decorative background video. It never autoplays for
- * people who ask for reduced motion; they see the poster image instead.
- * It plays only while visible, so a copy hidden by CSS (e.g. the other
- * theme's hero video) downloads nothing, and only after the page has loaded.
+ * Muted, looping, decorative background video.
+ *
+ * Starts only after the user's first interaction (scroll, pointer or key) plus
+ * an idle window, on tablet/desktop with a fast connection. Waiting for first
+ * interaction ensures Chrome finalises LCP on the fast WebP poster image
+ * rather than recording a late first video frame as an 8s+ LCP.
  */
 export function LoopingVideo({ src, poster, className }: LoopingVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -25,30 +42,37 @@ export function LoopingVideo({ src, poster, className }: LoopingVideoProps) {
     if (!video) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let hasInteracted = false;
+    let cancelIdle = () => {};
 
     const syncPlayback = () => {
       video.muted = true;
 
-      // Hidden by CSS (installed app on phones, or the other theme): playing
-      // would download the whole video for nothing.
-      if (reducedMotion.matches || video.getClientRects().length === 0) {
+      if (!hasInteracted || shouldSkipVideo() || video.getClientRects().length === 0) {
         video.pause();
         return;
       }
 
-      // Autoplay can be refused (e.g. iOS Low Power Mode); the poster stays visible then.
+      // Autoplay can be refused (e.g. Low Power Mode); the poster stays visible then.
       video.play().catch(() => {});
     };
 
-    // The video starts after the page has loaded and gone idle: its ~1.7 MB
-    // would otherwise share the network with the poster (the LCP), fonts and
-    // scripts. The poster shows until then, so nothing looks different.
-    let cancelIdle = () => {};
-    const startWhenIdle = () => {
-      cancelIdle = scheduleIdleTask(syncPlayback, 3000);
+    const onFirstInteraction = () => {
+      if (hasInteracted) return;
+      hasInteracted = true;
+      removeInteractionListeners();
+      cancelIdle = scheduleIdleTask(syncPlayback, 1500);
     };
-    if (document.readyState === "complete") startWhenIdle();
-    else window.addEventListener("load", startWhenIdle, { once: true });
+
+    const removeInteractionListeners = () => {
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+      window.removeEventListener("scroll", onFirstInteraction);
+    };
+
+    window.addEventListener("pointerdown", onFirstInteraction, { passive: true, once: true });
+    window.addEventListener("keydown", onFirstInteraction, { passive: true, once: true });
+    window.addEventListener("scroll", onFirstInteraction, { passive: true, once: true });
 
     reducedMotion.addEventListener("change", syncPlayback);
     // A theme toggle can show or hide this video without a re-render.
@@ -56,7 +80,7 @@ export function LoopingVideo({ src, poster, className }: LoopingVideoProps) {
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     return () => {
-      window.removeEventListener("load", startWhenIdle);
+      removeInteractionListeners();
       cancelIdle();
       reducedMotion.removeEventListener("change", syncPlayback);
       themeObserver.disconnect();
@@ -70,7 +94,7 @@ export function LoopingVideo({ src, poster, className }: LoopingVideoProps) {
       muted
       loop
       playsInline
-      // "none": play() above starts the download, only for a visible video.
+      // "none": play() above starts the download only after interaction on a visible desktop video.
       preload="none"
       aria-hidden="true"
       tabIndex={-1}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
 
 import { QuranSearch } from "@/components/search/quran-search";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -26,6 +26,7 @@ export function SurahBrowser({ surahs, defaultTranslationId, variant = "home" }:
   const isHome = variant === "home";
 
   const [revelation, setRevelation] = useState<RevelationFilter>("all");
+  const [, startTransition] = useTransition();
   const counts = useMemo(() => countByRevelation(surahs), [surahs]);
 
   // Search has its own results panel now, so the list below only filters by place.
@@ -57,7 +58,7 @@ export function SurahBrowser({ surahs, defaultTranslationId, variant = "home" }:
         label={text.surahs.filterLabel}
         options={filterOptions}
         value={revelation}
-        onChange={setRevelation}
+        onChange={(next) => startTransition(() => setRevelation(next))}
         stretch
       />
 

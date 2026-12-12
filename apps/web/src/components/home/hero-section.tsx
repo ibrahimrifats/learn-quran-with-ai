@@ -21,11 +21,9 @@ const LIGHT_POSTER = { phone: "/quran-hero-light-poster-640.webp", wide: "/quran
 const PHONE_MEDIA = "(display-mode: browser) and (max-width: 640.98px)";
 const WIDE_MEDIA = "(min-width: 641px)";
 
-// The poster is a CSS background, not the poster attribute: the browser skips
-// backgrounds of display:none elements, so only the current theme's poster
-// downloads. Positioned like the video's object-fit / object-position.
+// Positioned identically for both the immediate LCP poster <img> and the decorative video above it.
 const VIDEO_FRAME_CLASS =
-  "absolute inset-0 size-full bg-contain bg-top bg-no-repeat object-contain object-top tablet:bg-cover tablet:bg-position-[50%_40%] tablet:object-cover tablet:object-[50%_40%]";
+  "absolute inset-0 size-full object-contain object-top tablet:object-cover tablet:object-[50%_40%]";
 
 /** The id of the surah list below the hero, for "Browse surahs". */
 export const SURAH_LIST_ANCHOR_ID = "surahs";
@@ -56,13 +54,39 @@ export async function HeroSection({ children }: { children?: React.ReactNode }) 
     // onto it, so white becomes the tint and nothing glares (isolate keeps the
     // blend inside the header). Night: black, as before.
     <header className="relative isolate overflow-hidden bg-(--hero-tint) text-text dark:bg-black">
+      {/* Immediate LCP poster images: discovered in initial HTML with high priority for default day mode. */}
+      <picture className="block dark:hidden" aria-hidden="true">
+        <source media={WIDE_MEDIA} srcSet={LIGHT_POSTER.wide} type="image/webp" />
+        <img
+          src={LIGHT_POSTER.phone}
+          alt=""
+          width={640}
+          height={360}
+          fetchPriority="high"
+          decoding="async"
+          className={cn(VIDEO_FRAME_CLASS, "mix-blend-multiply")}
+        />
+      </picture>
+      <picture className="hidden dark:block" aria-hidden="true">
+        <source media={WIDE_MEDIA} srcSet="/quran-hero-poster.webp" type="image/webp" />
+        <img
+          src="/quran-hero-poster-640.webp"
+          alt=""
+          width={640}
+          height={360}
+          fetchPriority="low"
+          decoding="async"
+          className={VIDEO_FRAME_CLASS}
+        />
+      </picture>
+
       <LoopingVideo
         src={HERO_VIDEO_SRC.light}
-        className={cn(VIDEO_FRAME_CLASS, "block bg-[url(/quran-hero-light-poster-640.webp)] mix-blend-multiply tablet:bg-[url(/quran-hero-light-poster.webp)] dark:hidden")}
+        className={cn(VIDEO_FRAME_CLASS, "block mix-blend-multiply dark:hidden")}
       />
       <LoopingVideo
         src={HERO_VIDEO_SRC.dark}
-        className={cn(VIDEO_FRAME_CLASS, "hidden bg-[url(/quran-hero-poster-640.webp)] tablet:bg-[url(/quran-hero-poster.webp)] dark:block")}
+        className={cn(VIDEO_FRAME_CLASS, "hidden dark:block")}
       />
 
       <div aria-hidden="true" className="hero-veil pointer-events-none absolute inset-0" />
