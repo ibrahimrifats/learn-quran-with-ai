@@ -38,7 +38,16 @@ describe("checkApiRequest", () => {
     expect(run({ pathname: "/api/auth/callback", secFetchSite: "cross-site" })).toBe(true);
   });
 
+  it("exempts /api/mobile/v1/* from the browser Origin check", () => {
+    expect(run({ method: "POST", pathname: "/api/mobile/v1/attest/register", origin: null, secFetchSite: null })).toBe(true);
+    expect(run({ method: "PUT", pathname: "/api/mobile/v1/me/profile", origin: null, secFetchSite: "none" })).toBe(true);
+  });
+
   it("does not exempt look-alike paths", () => {
     expect(run({ method: "POST", pathname: "/api/stripe/webhooks-evil", origin: null })).toBe(false);
+    expect(run({ method: "POST", pathname: "/api/mobile", origin: null })).toBe(false);
+    expect(run({ method: "POST", pathname: "/api/mobile/v2/me/profile", origin: null })).toBe(false);
+    expect(run({ method: "POST", pathname: "/api/mobile/v10/me/profile", origin: null })).toBe(false);
+    expect(run({ method: "POST", pathname: "/api/mobile-evil/v1/test", origin: null })).toBe(false);
   });
 });

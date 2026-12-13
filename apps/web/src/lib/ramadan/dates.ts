@@ -24,4 +24,8 @@ export function startOfLocalDay(date: string): number {
   return new Date(year, month - 1, day).getTime();
 }
 
-export const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(utcNoon(value));
+export const isDate = (value: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const ms = utcNoon(value);
+  return !Number.isNaN(ms) && new Date(ms).toISOString().slice(0, 10) === value;
+};

@@ -15,6 +15,7 @@ const SAFE_METHODS = new Set(["GET", "HEAD"]);
 /** Server-to-server or provider redirects that never carry our site's Origin. */
 const EXEMPT_PREFIXES = [
   "/api/stripe/webhook", // Stripe calls us; the route verifies Stripe's signature.
+  "/api/mobile/v1", // Native mobile apps send no browser Origin; mobile-guard verifies app tokens.
 ];
 
 /** Browser navigations from another site are expected here (OAuth redirect back to us). */

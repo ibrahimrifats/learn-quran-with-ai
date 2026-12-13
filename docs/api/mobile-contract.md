@@ -279,3 +279,134 @@ Nothing here needs an account.
 - The Arabic comes from the files above, never typed (INVARIANTS #1).
 - Show the translation credit and the reciter credit (`reciterCredit`).
 - Render on the device. No upload is needed.
+
+---
+
+## 11. Attested Mobile API (`/api/mobile/v1`)
+
+Every endpoint, header, error code, rate limit, pack format, and sync merge rule
+shared by Noor's iOS (`com.learnquranwithai.noor`) and Android
+(`com.learnquranwithai.noor`) apps.
+
+Static Quran data (Arabic text, translations, word glosses, tafseer packs, audio)
+remains public on the CDN / Supabase Storage (`quran` bucket). Only dynamic
+writes, sync, config, and pack discovery go through `/api/mobile/v1/*`.
+
+### 11.1 Headers & Authentication
+
+Two separate tokens answer two separate questions:
+
+| Header | Purpose | Required on |
+| --- | --- | --- |
+| `X-Noor-App-Token` | Short-lived HS256 JWT (1 hour) proving the request comes from an attested Noor installation (`iss: "noor-mobile"`). | All `/api/mobile/v1/*` routes except `attest/challenge`, `attest/register`, `attest/refresh`. |
+| `Authorization: Bearer <jwt>` | Supabase user access token identifying the signed-in reader. | Required on `me/*`; optional on `feedback`. |
+
+- Every response includes `Cache-Control: private, no-store`.
+- JSON request bodies are capped at **64 KB** (`413 Payload Too Large` above that).
+- `/api/mobile/v1/*` is exempt from the browser `Origin` check in `api-guard.ts`;
+  `mobile-guard.ts` authenticates and rate-limits every request instead.
+- In non-production environments only, `MOBILE_DEBUG_TOKENS` allows simulator/CI
+  testing. Debug tokens are always rejected when `NODE_ENV=production`.
+
+### 11.2 Endpoints
+
+#### Attestation
+
+- **`GET /api/mobile/v1/attest/challenge?clientId=noor-ios&purpose=register|refresh`**
+  - Returns `200 { "nonce": "<base64url>", "expiresAt": "<ISO-8601>" }`.
+  - Nonce is single-use and valid for 5 minutes.
+- **`POST /api/mobile/v1/attest/register`**
+  - iOS body: `{ "clientId": "noor-ios", "keyId": "<base64>", "attestation": "<base64>", "challenge": "<nonce>", "appVersion"?: "1.0.0" }`
+  - Dev-only debug body: `{ "clientId": "noor-ios", "debugToken": "<token>", "appVersion"?: "1.0.0" }`
+  - Verifies Apple App Attest certificate chain, `rpIdHash = sha256(teamId + "." + bundleId)`, and challenge nonce.
+  - Returns `200 { "installationId": "<uuid>", "appToken": "<jwt>", "expiresAt": "<ISO>", "expiresIn": 3600 }`.
+- **`POST /api/mobile/v1/attest/refresh`**
+  - iOS body: `{ "clientId": "noor-ios", "installationId": "<uuid>", "challenge": "<nonce>", "assertion": "<base64>", "appVersion"?: "1.0.0" }`
+  - Verifies ECDSA assertion over `challenge` and enforces monotonic `sign_count > stored`.
+  - Returns `200 { "installationId": "<uuid>", "appToken": "<jwt>", "expiresAt": "<ISO>", "expiresIn": 3600 }`.
+
+#### Public App Metadata & Feedback (App Token Required)
+
+- **`GET /api/mobile/v1/config`**
+  - Returns `{ "minVersion": string | null, "dataBaseUrl": string, "audioBaseUrl": string, "audioFallbackUrl": string | null, "syncIntervalSeconds": 900, "maxActivityBatchSize": 100 }`.
+- **`GET /api/mobile/v1/packs`**
+  - Returns `{ "dataBaseUrl": string, "audioBaseUrl": string, "packs": MobilePack[] }` (or `503 packs_unavailable` if all manifests fail).
+  - Each `MobilePack`:
+    ```json
+    {
+      "id": "tafseer:bn_ibn_kathir",
+      "kind": "translation | gloss | tafseer | audio",
+      "language": "bn",
+      "name": "Tafsir Ibn Kathir",
+      "author": null,
+      "version": "2026-12-13",
+      "bytes": 12345678,
+      "fileCount": 114,
+      "urlTemplate": "https://.../tafseer/bn_ibn_kathir/{surah}.json",
+      "surahBytes": [748360]
+    }
+    ```
+  - URL templates:
+    - `translation`: `{dataBaseUrl}/translations/{id}/{surah}.json` (1..114)
+    - `gloss`: `{dataBaseUrl}/words/gloss/{lang}/{surah}.json` (1..114)
+    - `tafseer`: `{dataBaseUrl}/tafseer/{source}/{surah}.json` (1..114)
+    - `audio`: `{audioBaseUrl}/{surah3}{ayah3}.mp3` (zero-padded 3-digit surah & ayah)
+- **`POST /api/mobile/v1/feedback`** (optional user Bearer token)
+  - Body: `{ "type"?: "bug"|"idea"|"content"|"praise", "area"?: string, "ayahRef"?: string, "translationName"?: string, "rating": 1..5 | null, "message": string, "email": string, "locale": string, "pagePath": string, "deviceInfo"?: object }`
+  - Returns `201 { "ok": true }`.
+
+#### Signed-In Sync & Account (`X-Noor-App-Token` + `Authorization: Bearer`)
+
+Bookmarks, likes, and reel saves stay local on the device and are never sent to the server.
+
+- **`GET /api/mobile/v1/me/profile`** → `200 { "profile": ProfileSnapshot }`
+- **`PUT /api/mobile/v1/me/profile`**
+  - Body: onboarding fields (`first_name`, `gender`, `country_code`, `app_language`, `goals`, `arabic_level`, `daily_minutes`, `reading_style`, `onboarding_completed_at`, `details_prompted_at`) + required `updated_at` (ISO-8601).
+  - Returns `200 { "profile": ProfileSnapshot, "updated": boolean }`.
+- **`GET /api/mobile/v1/me/activity?since=YYYY-MM-DD`** → `200 { "days": ActivityDay[] }` (capped at 366 rows)
+- **`POST /api/mobile/v1/me/activity`**
+  - Body: `{ "days": [{ "day": "YYYY-MM-DD", "minutes": 0..1440, "ayat_read": 0..10000, "practice_sessions": 0..1000, "updated_at"?: "<ISO>" }] }` (1..100 items).
+  - Returns `200 { "days": ActivityDay[] }`.
+- **`GET /api/mobile/v1/me/ramadan`** → `200 { "plan": RamadanPlanRow | null }`
+- **`PUT /api/mobile/v1/me/ramadan`**
+  - Body: full Ramadan plan payload with `completed_ranges` and `plan_updated_at`.
+  - Returns `200 { "plan": RamadanPlanRow }`.
+- **`POST /api/mobile/v1/me/delete`**
+  - Calls `public.delete_my_account()` under the user's own JWT, deleting profile, activity days, Ramadan plan, and auth user.
+  - Returns `200 { "deleted": true }`.
+
+### 11.3 Merge Rules (Deterministic & Idempotent)
+
+| Resource | Rule |
+| --- | --- |
+| Profile | Last-write-wins on `updated_at` (future skew clamped to +5 min) with optimistic concurrency check. Equal or older timestamps leave the server unchanged. |
+| Activity day | Atomic Postgres `GREATEST(server, incoming)` for `minutes`, `ayat_read`, and `practice_sessions` keyed by `(user_id, day)`. |
+| Ramadan plan | Reuses `lib/ramadan/ramadan-sync.ts`: newest `plan_updated_at` (future skew clamped to +5 min) wins plan settings; `completed_ranges` merge by interval union with optimistic concurrency check. |
+
+### 11.4 Rate Limits
+
+Enforced in three layers:
+1. **Cloudflare** WAF / volumetric protection on `/api/mobile/v1/attest/*`.
+2. **nginx** `limit_req zone=mobile` at `5 r/s`, `burst=20` per IP on `/api/mobile/`.
+3. **App layer** (`consume_rate_limit` RPC in Postgres, keyed by hashed IP, installation ID, and user ID; scaled by `app_clients.rate_tier`: `strict` = 0.5×, `standard` = 1×, `relaxed` = 2×):
+
+| Group | Window | Per IP | Per Installation | Per User |
+| --- | --- | --- | --- | --- |
+| `attest` | 15 min | 20 | — | — |
+| `read` (`config`, `packs`) | 1 min | 120 | 60 | 60 |
+| `sync` (`me/profile`, `me/activity`, `me/ramadan`) | 1 min | 60 | 30 | 30 |
+| `feedback` | 1 hour | 10 | 5 | 5 |
+| `delete` (`me/delete`) | 1 hour | 5 | 3 | 3 |
+
+### 11.5 Error Codes
+
+All errors return `{ "error": "<code>" }` with `Cache-Control: private, no-store`:
+
+- `400`: `invalid_json`, `validation_error`, `invalid_purpose`, `unknown_client`, `invalid_since_date`, feedback validation errors
+- `401`: `missing_app_token`, `invalid_app_token`, `installation_revoked`, `missing_user_token`, `invalid_user_token`, `invalid_or_expired_challenge`, `attestation_failed`, `assertion_failed`, `assertion_replay`
+- `403`: `client_disabled`, `play_integrity_not_enabled`
+- `404`: `profile_not_found`
+- `409`: `installation_already_registered`, `profile_conflict`, `ramadan_conflict`
+- `413`: `payload_too_large`
+- `429`: `rate_limited` (always includes `Retry-After` in seconds, capped at `3600`)
+- `503`: `mobile_api_not_configured`, `mobile_token_not_configured`, `apple_team_id_not_configured`, `rate_limit_unavailable`, `packs_unavailable`
