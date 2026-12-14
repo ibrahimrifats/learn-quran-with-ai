@@ -1,3 +1,4 @@
+import { isValidClarityProjectId } from "@/lib/analytics/clarity";
 import { isValidMeasurementId } from "@/lib/analytics/google-analytics";
 
 /**
@@ -7,8 +8,8 @@ import { isValidMeasurementId } from "@/lib/analytics/google-analytics";
  */
 export const CLARITY_PROJECT_ID = "zo5lnbsx6c";
 
-/** Production only: local and preview sessions would pollute the data. */
-export const isClarityEnabled = process.env.NODE_ENV === "production" && CLARITY_PROJECT_ID.length > 0;
+/** Production only (local sessions would pollute the data), and only with a well-formed id (it is written into a script). */
+export const isClarityEnabled = process.env.NODE_ENV === "production" && isValidClarityProjectId(CLARITY_PROJECT_ID);
 
 /**
  * Google Analytics 4 web stream "Quran AI" (www.learnquranwithai.org). Public
