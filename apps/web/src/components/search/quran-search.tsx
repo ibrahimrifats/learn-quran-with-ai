@@ -152,7 +152,7 @@ export function QuranSearch({ surahs, defaultTranslationId }: QuranSearchProps) 
             onFocus={() => setOpen(true)}
             onKeyDown={onInputKeyDown}
             aria-label={text.hero.searchLabel}
-            aria-controls={panelId}
+            aria-controls={open ? panelId : undefined}
             placeholder={text.hero.searchPlaceholder}
             autoComplete="off"
             spellCheck={false}
