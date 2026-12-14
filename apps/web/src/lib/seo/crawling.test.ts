@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Tafseer } from "@/types/quran";
 
 import { robotsRules } from "./robots-rules";
-import { coreSitemap, tafseerSitemap } from "./sitemap-entries";
+import { coreSitemap, ENGLISH_ONLY_SITEMAP_PATHS, tafseerSitemap } from "./sitemap-entries";
 import { SITE_URL } from "./site-config";
 
 type Rule = {
@@ -43,7 +43,9 @@ describe("core sitemap", () => {
 
     expect(urls).toContain(SITE_URL);
     expect(urls).toContain(`${SITE_URL}/bn/surah/al-fatihah`);
-    expect(urls).toHaveLength(2 * 5);
+    expect(urls).toContain(`${SITE_URL}/leaderboard`);
+    // 5 core pages + 1 surah per locale, plus the English-only pages once.
+    expect(urls).toHaveLength(2 * 6 + ENGLISH_ONLY_SITEMAP_PATHS.length);
   });
 });
 
