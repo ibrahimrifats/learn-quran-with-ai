@@ -67,6 +67,12 @@ const nextConfig: NextConfig = {
     "/*": ["public/quran/**/*"],
   },
   async headers() {
+    // Static public images have no content hash in their URL, so a changed
+    // image must get a new file name to bypass the 30-day browser cache.
+    const staticImageHeaders = [
+      { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" },
+    ];
+
     return [
       {
         // Static headers (not set in proxy.ts) so pages stay cacheable.
@@ -85,6 +91,11 @@ const nextConfig: NextConfig = {
           { key: "X-Noor-Build", value: buildId },
         ],
       },
+      { source: "/quran-hero-:name.webp", headers: staticImageHeaders },
+      { source: "/brand/:path*", headers: staticImageHeaders },
+      { source: "/flags/:path*", headers: staticImageHeaders },
+      { source: "/icons/:path*", headers: staticImageHeaders },
+      { source: "/og/:path*", headers: staticImageHeaders },
       {
         // Quran JSON (translations, Arabic, names) is read-only between
         // deploys: browsers keep it a day and CDNs serve it a week while

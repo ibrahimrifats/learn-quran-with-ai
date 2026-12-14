@@ -7,6 +7,7 @@ import { useUiText } from "@/i18n/ui-text/client";
 import { cn } from "@/lib/utils";
 
 const LOGO_SOURCES = {
+  compact: "/brand/logo-80.webp",
   small: "/brand/logo-128.png",
   large: "/brand/logo-256.png",
 } as const;
@@ -17,14 +18,14 @@ interface NoorLogoImageProps {
 }
 
 /**
- * The PNGs are already resized for their display size, so the image
+ * The logo files are already resized for their display size, so the image
  * optimizer is skipped (it also needs `sharp`, which this project doesn't build).
  * Eager but low priority, which also stops React from adding a preload
  * for it: that preload competed with the page's real LCP (the hero poster,
  * the Quran font) for a 32 px icon.
  */
 export function NoorLogoImage({ size, className }: NoorLogoImageProps) {
-  const source = size <= 64 ? LOGO_SOURCES.small : LOGO_SOURCES.large;
+  const source = size <= 40 ? LOGO_SOURCES.compact : size <= 64 ? LOGO_SOURCES.small : LOGO_SOURCES.large;
 
   return (
     <Image

@@ -38,6 +38,7 @@ const PRECACHE_URLS = [
   "/manifest.webmanifest",
   // Day mode is the default; other posters are cached on first use (CACHE_FIRST_PATTERNS).
   "/quran-hero-light-poster-640.webp",
+  "/brand/logo-80.webp",
   "/brand/logo-128.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
