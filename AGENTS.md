@@ -35,9 +35,8 @@ Read `INVARIANTS.md` before changing anything. Those rules are hard limits.
   propose → approval → apply → archive).
 - **New data feature** (dictionary, word-by-word, bookmarks…) → `add-data-feature`.
 - **New UI text or language** → `add-ui-language`.
-- **Speed, Core Web Vitals, scale** → `perf-scale-audit`.
-- **QA a file, PR or feature: find edge cases, races, failures and try to break it** → `adversarial-qa-engineer`.
-- **Taste audit, or building/refactoring with replaceable code and high-craft UX** → `taste-audit`.
+- **Speed, Core Web Vitals, scale, a slow loop or memory layout** → `performance` (modes: `audit`, `review`, `hot-path`, `data-layout`).
+- **Review or QA code, a PR or the codebase: design, try to break it, or taste** → `quality-review` (modes: `design`, `qa`, `taste`, `all`).
 
 Every non-trivial change starts from a GitHub issue. Plan before you edit,
 and wait for approval when the skill says so.

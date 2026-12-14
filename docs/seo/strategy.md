@@ -465,7 +465,7 @@ audio, recitation results tied to a person, notes, or personal questions.
 - **Performance (Core Web Vitals, p75 field data):** LCP ≤ 2.5 s,
   INP ≤ 200 ms, CLS ≤ 0.1 (Google "good"). Stretch goals on low-end Android
   (Gemini): LCP ≤ 1.8 s, INP ≤ 120 ms, CLS ≤ 0.02. TTFB ≤ 800 ms is a
-  diagnostic, not a Core Web Vital. See the `perf-scale-audit` skill.
+  diagnostic, not a Core Web Vital. See the `performance` skill (`audit` mode).
 
 
 ## 13. Backlink and outreach pillars

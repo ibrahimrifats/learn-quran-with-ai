@@ -59,7 +59,7 @@ Every agent reads these files automatically or on request:
 | --- | --- |
 | `AGENTS.md` | Map of the project, commands, which workflow to use, rules |
 | `INVARIANTS.md` | Hard limits (privacy, caching, Quran text unchanged…) |
-| `.agents/skills/` | Step-by-step workflows: `incident-response`, `feature-design`, `add-data-feature`, `add-ui-language`, `perf-scale-audit`, and OpenSpec's `openspec-*` |
+| `.agents/skills/` | Step-by-step workflows: `incident-response`, `feature-design`, `add-data-feature`, `add-ui-language`, `performance`, `quality-review`, and OpenSpec's `openspec-*` |
 | `docs/architecture.md`, `docs/adr/` | How the code is organised and why |
 
 Claude Code also finds the skills through `.claude/skills` (a link to
