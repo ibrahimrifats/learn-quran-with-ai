@@ -754,5 +754,38 @@
   "usageData": {
     "title": "Bagikan data penggunaan anonim",
     "body": "Membantu kami melihat fitur yang digunakan, melalui Google Analytics. Tidak pernah nama, email, bacaan, atau lokasi Anda."
+  },
+  "support": {
+    "title": "Dukung kami",
+    "profileSubtitle": "Bantu jaga Noor tetap gratis untuk semua orang",
+    "zeroTitle": "Ingin menjadi bagian dari tim?",
+    "zeroSubtitle": "Satu ketukan, $10, dan hati ini utuh.",
+    "tenTitle": "Anda bagian dari kami sekarang",
+    "tenSubtitle": "Resmi menjadi pendukung. Terima kasih!",
+    "midTitle": "Anda meneranginya",
+    "midSubtitle": "Setiap $10 membuatnya bersinar lebih terang.",
+    "highTitle": "Anda alasan kami terus membangun",
+    "highSubtitle": "Sungguh, terima kasih.",
+    "bigTitle": "Anda layak mendapat ucapan terima kasih pribadi",
+    "bigSubtitle": "Hubungi kami — kami senang terhubung dengan Anda.",
+    "donateButton": "Donasi {amount}",
+    "donateButtonEmpty": "Donasi",
+    "contactTitle": "Donasi di atas $100",
+    "contactBody": "Untuk donasi di atas $100, silakan hubungi kami langsung di {email}.",
+    "contactAction": "Hubungi kami",
+    "freeNote": "Noor gratis untuk semua orang — tanpa iklan dan tanpa paywall. Setiap kontribusi bersifat opsional dan membantu Noor tetap berjalan.",
+    "unitBreakdown": "{count} × $10 melalui App Store",
+    "thankYouTitle": "JazakAllahu Khairan!",
+    "thankYouBody": "Terima kasih telah mendukung Noor sebesar {amount}.",
+    "pendingMessage": "Donasi Anda menunggu persetujuan App Store.",
+    "unavailableMessage": "Donasi App Store tidak tersedia saat ini. Silakan coba lagi nanti.",
+    "failedMessage": "Tidak dapat menyelesaikan donasi Anda. Silakan coba lagi.",
+    "decreaseAmount": "Kurangi jumlah",
+    "increaseAmount": "Tambah jumlah",
+    "brokenHeartLabel": "Hati patah",
+    "glowingHeartLabel": "Hati bersinar",
+    "playBreakdown": "{amount} melalui Google Play",
+    "playPending": "Donasi Anda menunggu persetujuan Google Play.",
+    "playUnavailable": "Donasi Google Play tidak tersedia saat ini. Silakan coba lagi nanti."
   }
 }

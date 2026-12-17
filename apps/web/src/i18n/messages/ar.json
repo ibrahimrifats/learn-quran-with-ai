@@ -803,5 +803,38 @@
   "usageData": {
     "title": "مشاركة بيانات استخدام مجهولة",
     "body": "تساعدنا على معرفة الميزات المستخدمة عبر Google Analytics. لا نرسل أبدًا اسمك أو بريدك أو تلاوتك أو موقعك."
+  },
+  "support": {
+    "title": "ادعمنا",
+    "profileSubtitle": "ساعد في إبقاء Noor مجانيًا للجميع",
+    "zeroTitle": "هل تريد أن تكون جزءًا من الفريق؟",
+    "zeroSubtitle": "نقرة واحدة، $10، ويكتمل هذا القلب.",
+    "tenTitle": "أصبحت واحدًا منا الآن",
+    "tenSubtitle": "داعم رسمي. شكرًا لك!",
+    "midTitle": "أنت تضيء الطريق",
+    "midSubtitle": "كل $10 تجعله يشرق أكثر.",
+    "highTitle": "أنت السبب في استمرارنا بالبناء",
+    "highSubtitle": "بصدق، شكرًا لك.",
+    "bigTitle": "تستحق شكرًا شخصيًا",
+    "bigSubtitle": "تواصل معنا — يسعدنا التعرف عليك.",
+    "donateButton": "تبرع بـ {amount}",
+    "donateButtonEmpty": "تبرع",
+    "contactTitle": "التبرعات فوق $100",
+    "contactBody": "للتبرعات التي تتجاوز $100، يرجى التواصل معنا مباشرة عبر {email}.",
+    "contactAction": "تواصل معنا",
+    "freeNote": "Noor مجاني للجميع — بلا إعلانات وبلا اشتراكات مدفوعة. كل مساهمة اختيارية وتساعد في استمرار Noor.",
+    "unitBreakdown": "{count} × $10 عبر App Store",
+    "thankYouTitle": "جزاك الله خيرًا!",
+    "thankYouBody": "شكرًا لدعمك Noor بمبلغ {amount}.",
+    "pendingMessage": "تبرعك بانتظار موافقة App Store.",
+    "unavailableMessage": "التبرعات عبر App Store غير متاحة الآن. يرجى المحاولة لاحقًا.",
+    "failedMessage": "تعذّر إكمال تبرعك. يرجى المحاولة مرة أخرى.",
+    "decreaseAmount": "إنقاص المبلغ",
+    "increaseAmount": "زيادة المبلغ",
+    "brokenHeartLabel": "قلب مكسور",
+    "glowingHeartLabel": "قلب متوهج",
+    "playBreakdown": "{amount} عبر Google Play",
+    "playPending": "تبرعك بانتظار موافقة Google Play.",
+    "playUnavailable": "التبرعات عبر Google Play غير متاحة الآن. يرجى المحاولة لاحقًا."
   }
 }

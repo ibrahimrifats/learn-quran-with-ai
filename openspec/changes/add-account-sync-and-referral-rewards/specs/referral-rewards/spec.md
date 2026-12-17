@@ -7,8 +7,12 @@ A signed-in reader SHALL get one permanent 8-character invite code from `get_or_
 - **WHEN** a reader calls `get_or_create_invite_code()` twice
 - **THEN** both calls return the same code and URL
 
-### Requirement: Joining through an invite earns the inviter 100 points
-`claim_invite(code, platform)` SHALL create one referral when the caller's account is at most 7 days old, has no referral yet and does not own the code. Each joined, non-voided referral SHALL add 100 points to the inviter.
+### Requirement: Joining through an invite earns 100 points at every level above
+`claim_invite(code, platform)` SHALL create one referral when the caller's account is at most 7 days old, has no referral yet, does not own the code, and is not already an ancestor of the code owner. Each joined, non-voided referral SHALL add 100 points to every non-voided inviter above them in the chain.
+
+#### Scenario: Cycle refused
+- **WHEN** A invites B and B invites C, and A tries to claim B's or C's code
+- **THEN** the status is `invalid` and nothing changes
 
 #### Scenario: New account claims
 - **WHEN** an account created today claims a valid code
@@ -42,11 +46,11 @@ Each distinct ayah a signed-in reader reads SHALL earn 10 points for the reader,
 - **THEN** no points are given for that day
 
 ### Requirement: Inviter dashboard
-The inviter SHALL see link clicks, Android installs, joined friends, total ayat read by invited friends, points from invites and own points. Friends are listed by first name with their ayat, 50 per page.
+The inviter SHALL see link clicks, Android installs, direct joined friends, direct friends' ayat, total network joined people (`networkJoined`), total network ayat (`networkAyat`), points from invites (`networkJoined * 100 + networkAyat * 10`) and own points. Direct friends are listed by first name with their ayat, 50 per page; people further down the chain are totals only and never expose names or ids.
 
 #### Scenario: Voided referral
 - **WHEN** an admin voids a referral
-- **THEN** its 100 points and its ayah points no longer count for the inviter
+- **THEN** its 100 points, its ayah points, and the entire branch below it no longer count for any inviter above
 
 ### Requirement: Link clicks are counted but earn nothing
 Opening `/i/{code}` SHALL count at most one click per browser per 24 h, ignore known bots and SHALL NOT award points.

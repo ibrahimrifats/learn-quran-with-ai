@@ -212,7 +212,7 @@ are in `data/contract/account/`. Every RPC below is
 - lifetime totals
 - the goal
 - `points {own, invites, total}`
-- `invite {code, clicks, installs, joined, friendsAyat}`
+- `invite {code, clicks, installs, joined, friendsAyat, networkJoined, networkAyat}` (`joined` and `friendsAyat` are direct friends only; `networkJoined` and `networkAyat` cover the full non-voided chain below the reader as counts only — never names or ids)
 
 Call it after sign-in on a new device and merge each day by maximum, so local numbers never shrink.
 
@@ -230,9 +230,11 @@ The link is `{api.baseUrl}/i/{code}`. The code is 8 characters from
 | `record_invite_click(p_code, p_platform)` | anyone | nothing | The web invite page calls this. Apps don't need it. |
 | `record_invite_install(p_code, p_install_id)` | anyone | nothing | Android only: see below. |
 
-Points: 100 to the inviter when a friend joins. After that, 10 to the friend
-**and** 10 to the inviter for each ayah the friend is rewarded for. Clicks and
-installs earn nothing.
+Points: 100 to every non-voided inviter above a reader when they join, and 10
+to the reader **and** to every non-voided inviter above them for each ayah the
+reader is rewarded for (same rates at every level, with no depth limit; people
+further down the chain are counts only, never names or ids). `claim_invite`
+refuses cycles with `invalid`. Clicks and installs earn nothing.
 
 **How the code reaches the app.** No fingerprinting and no IP matching (INVARIANTS #4).
 

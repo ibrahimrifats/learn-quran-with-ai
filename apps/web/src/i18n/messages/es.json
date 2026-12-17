@@ -754,5 +754,38 @@
   "usageData": {
     "title": "Compartir datos de uso anónimos",
     "body": "Nos ayuda a ver qué funciones se usan, mediante Google Analytics. Nunca tu nombre, correo, recitación ni ubicación."
+  },
+  "support": {
+    "title": "Apóyanos",
+    "profileSubtitle": "Ayuda a mantener Noor gratis para todos",
+    "zeroTitle": "¿Quieres ser parte del equipo?",
+    "zeroSubtitle": "Un toque, $10, y este corazón está completo.",
+    "tenTitle": "Ya eres uno de los nuestros",
+    "tenSubtitle": "Oficialmente colaborador. ¡Gracias!",
+    "midTitle": "Lo estás iluminando",
+    "midSubtitle": "Cada $10 lo hace brillar más.",
+    "highTitle": "Eres la razón por la que seguimos construyendo",
+    "highSubtitle": "De verdad, gracias.",
+    "bigTitle": "Mereces un agradecimiento personal",
+    "bigSubtitle": "Escríbenos — nos encantaría conocerte.",
+    "donateButton": "Donar {amount}",
+    "donateButtonEmpty": "Donar",
+    "contactTitle": "Donaciones de más de $100",
+    "contactBody": "Para donaciones superiores a $100, contáctanos directamente en {email}.",
+    "contactAction": "Contáctanos",
+    "freeNote": "Noor es gratis para todos — sin anuncios ni suscripciones. Cada aporte es opcional y ayuda a mantener Noor en marcha.",
+    "unitBreakdown": "{count} × $10 mediante App Store",
+    "thankYouTitle": "¡YazakAllahu Jairán!",
+    "thankYouBody": "Gracias por apoyar a Noor con {amount}.",
+    "pendingMessage": "Tu donación está pendiente de aprobación del App Store.",
+    "unavailableMessage": "Las donaciones del App Store no están disponibles ahora mismo. Inténtalo más tarde.",
+    "failedMessage": "No se pudo completar tu donación. Inténtalo de nuevo.",
+    "decreaseAmount": "Disminuir monto",
+    "increaseAmount": "Aumentar monto",
+    "brokenHeartLabel": "Corazón roto",
+    "glowingHeartLabel": "Corazón brillante",
+    "playBreakdown": "{amount} mediante Google Play",
+    "playPending": "Tu donación está pendiente de aprobación de Google Play.",
+    "playUnavailable": "Las donaciones de Google Play no están disponibles ahora mismo. Inténtalo más tarde."
   }
 }

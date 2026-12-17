@@ -754,5 +754,38 @@
   "usageData": {
     "title": "分享匿名使用数据",
     "body": "通过 Google Analytics 帮助我们了解哪些功能被使用。绝不包括你的姓名、邮箱、诵读或位置。"
+  },
+  "support": {
+    "title": "支持我们",
+    "profileSubtitle": "帮助 Noor 对所有人保持免费",
+    "zeroTitle": "想成为团队的一员吗？",
+    "zeroSubtitle": "轻点一下，$10，让这颗心完整。",
+    "tenTitle": "你现在是我们的一员了",
+    "tenSubtitle": "正式成为支持者。谢谢你！",
+    "midTitle": "你正在点亮它",
+    "midSubtitle": "每 $10 都让它更加闪耀。",
+    "highTitle": "你是我们持续开发的动力",
+    "highSubtitle": "衷心感谢你。",
+    "bigTitle": "你值得一份亲自的感谢",
+    "bigSubtitle": "欢迎联系我们 — 我们很希望能与你交流。",
+    "donateButton": "捐赠 {amount}",
+    "donateButtonEmpty": "捐赠",
+    "contactTitle": "超过 $100 的捐赠",
+    "contactBody": "对于超过 $100 的捐赠，请直接联系我们：{email}。",
+    "contactAction": "联系我们",
+    "freeNote": "Noor 对所有人免费 — 无广告，无付费墙。每一笔捐赠都是自愿的，用于支持 Noor 持续运行。",
+    "unitBreakdown": "通过 App Store 支付 {count} × $10",
+    "thankYouTitle": "愿真主回赐你！",
+    "thankYouBody": "感谢你向 Noor 捐赠 {amount}。",
+    "pendingMessage": "您的捐赠正在等待 App Store 批准。",
+    "unavailableMessage": "目前无法使用 App Store 捐赠，请稍后再试。",
+    "failedMessage": "无法完成您的捐赠，请重试。",
+    "decreaseAmount": "减少金额",
+    "increaseAmount": "增加金额",
+    "brokenHeartLabel": "破碎的心",
+    "glowingHeartLabel": "闪耀的心",
+    "playBreakdown": "通过 Google Play 支付 {amount}",
+    "playPending": "您的捐赠正在等待 Google Play 批准。",
+    "playUnavailable": "目前无法使用 Google Play 捐赠，请稍后再试。"
   }
 }

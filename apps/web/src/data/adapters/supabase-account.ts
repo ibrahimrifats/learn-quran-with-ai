@@ -34,7 +34,15 @@ const dashboardSchema = z.object({
   totals: z.object({ readSec: count, practiceSec: count, rewardedAyat: count }),
   goalMin: count,
   points: z.object({ own: count, invites: count, total: count }),
-  invite: z.object({ code: z.string().nullable(), clicks: count, installs: count, joined: count, friendsAyat: count }),
+  invite: z.object({
+    code: z.string().nullable(),
+    clicks: count,
+    installs: count,
+    joined: count,
+    friendsAyat: count,
+    networkJoined: count,
+    networkAyat: count,
+  }),
 });
 
 const friendsSchema = z.array(

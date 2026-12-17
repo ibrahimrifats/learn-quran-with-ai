@@ -227,8 +227,9 @@ export default function PrivacyPolicyPage() {
             <p className="text-base leading-relaxed text-muted">
               If you share an invite link, we count link opens and (on Android) installs via the Play Install Referrer
               API without identifying visitors. If someone signs up through your link, they are informed beforehand that
-              their first name and reading progress count toward shared reading points. Points have no monetary value
-              and cannot be bought, sold, or exchanged.
+              their first name and reading progress count toward shared reading points. People higher in an invite chain
+              see only total counts for people further down, never names. Points have no monetary value and cannot be
+              bought, sold, or exchanged.
             </p>
           </section>
 
