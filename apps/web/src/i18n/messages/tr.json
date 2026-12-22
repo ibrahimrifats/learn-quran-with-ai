@@ -754,5 +754,38 @@
   "usageData": {
     "title": "Anonim kullanım verilerini paylaş",
     "body": "Hangi özelliklerin kullanıldığını Google Analytics ile görmemize yardımcı olur. Adınız, e-postanız, tilavetiniz veya konumunuz asla gönderilmez."
+  },
+  "support": {
+    "title": "Bizi destekle",
+    "profileSubtitle": "Noor'un herkes için ücretsiz kalmasına yardım et",
+    "zeroTitle": "Ekibin bir parçası olmak ister misin?",
+    "zeroSubtitle": "Tek dokunuş, $10 ve bu kalp tamamlanır.",
+    "tenTitle": "Artık bizden birisin",
+    "tenSubtitle": "Resmen destekçisin. Teşekkürler!",
+    "midTitle": "Işık saçıyorsun",
+    "midSubtitle": "Her $10 onu daha da parlak yapar.",
+    "highTitle": "Geliştirmeye devam etmemizin sebebi sensin",
+    "highSubtitle": "Gerçekten teşekkürler.",
+    "bigTitle": "Kişisel bir teşekkürü hak ediyorsun",
+    "bigSubtitle": "Bize ulaş — seninle tanışmak isteriz.",
+    "donateButton": "{amount} bağışla",
+    "donateButtonEmpty": "Bağışla",
+    "contactTitle": "$100 üzeri bağışlar",
+    "contactBody": "$100 üzerindeki bağışlar için lütfen bizimle doğrudan {email} adresinden iletişime geçin.",
+    "contactAction": "Bize ulaş",
+    "freeNote": "Noor herkes için ücretsizdir — reklam yok, ödeme duvarı yok. Her katkı isteğe bağlıdır ve Noor'un çalışmasına yardımcı olur.",
+    "unitBreakdown": "App Store üzerinden {count} × $10",
+    "thankYouTitle": "Cezakallahu Hayran!",
+    "thankYouBody": "Noor'u {amount} ile desteklediğin için teşekkürler.",
+    "pendingMessage": "Bağışın App Store onayı bekliyor.",
+    "unavailableMessage": "App Store bağışları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "failedMessage": "Bağışın tamamlanamadı. Lütfen tekrar deneyin.",
+    "decreaseAmount": "Tutarı azalt",
+    "increaseAmount": "Tutarı artır",
+    "brokenHeartLabel": "Kırık kalp",
+    "glowingHeartLabel": "Parlayan kalp",
+    "playBreakdown": "Google Play üzerinden {amount}",
+    "playPending": "Bağışın Google Play onayı bekliyor.",
+    "playUnavailable": "Google Play bağışları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
   }
 }

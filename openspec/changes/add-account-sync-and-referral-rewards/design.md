@@ -13,9 +13,11 @@ day), C1 (points derived from facts).
   - A reader's sync writes only their own `reading_days` and `user_stats` rows, plus their own `referrals` row (where they are the *invited* one).
   - An inviter's points are summed from many rows on read, never written into one shared row.
 - **Facts are stored. Points are computed.**
-  - `points = 10 × rewarded ayat + 100 × joined invites + 10 × invited friends' rewarded ayat`.
+  - `points = 10 × rewarded ayat + 100 × network joined invites + 10 × network rewarded ayat`.
+  - Multi-level invite totals are computed on read via an internal recursive CTE (`public.referral_network_totals`, `UNION` to stop cycles, skipping voided branches); inviter rows are never mutated on sync.
+  - People further down the chain are counts only (`networkJoined`, `networkAyat`) — never names or ids.
   - Rates live in one SQL function, `reward_rates()`.
-  - Voiding a referral removes its points with no ledger fix-up.
+  - Voiding a referral removes its points and the entire branch below it with no ledger fix-up.
 - **The server never trusts the client** for identity, time or totals.
   - The user is always `auth.uid()`.
   - The day must be close to server time.
@@ -125,10 +127,10 @@ All functions are `security definer`, `set search_path = ''`, and
 | RPC | In | Out | Rules |
 | --- | --- | --- | --- |
 | `sync_reading(p_days jsonb)` | `[{day, readSec, practiceSec, ayatCount, ayah?: int[]}]`, ≤ 3 days | `{status, newlyRewarded, points}` | `day` in `[utc_today-2, utc_today+1]`. `ayah` (≤ 1,000 per day, each `0..6235`) only for those days. Merge: `bits = bits OR new`, seconds `greatest()`, `rewarded = least(1000, bit_count(bits))`, `delta = rewarded − old`. Adds `delta` to `user_stats` and to the caller's own `referrals` row if one exists. Nulls `ayat_bits` older than 2 days. If the last sync was < 20 s ago it returns `throttled` and writes nothing. Nothing is lost, because the next call carries the same state. |
-| `get_dashboard(p_days int default 371)` | | `{days:[{day, readSec, practiceSec, ayat}], totals, goalMin, points:{own, invites, total}, invite:{code, clicks, installs, joined, friendsAyat}}` | One round trip restores a new device. |
-| `get_invited_friends(p_limit int, p_before timestamptz)` | | `[{firstName, joinedAt, ayat, points}]` | Keyset pages of ≤ 50. Shows the first name only. |
+| `get_dashboard(p_days int default 371)` | | `{days:[{day, readSec, practiceSec, ayat}], totals, goalMin, points:{own, invites, total}, invite:{code, clicks, installs, joined, friendsAyat, networkJoined, networkAyat}}` | One round trip restores a new device. `joined`/`friendsAyat` stay direct friends only; `networkJoined`/`networkAyat` sum the full non-voided chain below the reader. |
+| `get_invited_friends(p_limit int, p_before timestamptz)` | | `[{firstName, joinedAt, ayat, points}]` | Keyset pages of ≤ 50. Direct friends only, first name only. |
 | `get_or_create_invite_code()` | | `{code, url}` | Idempotent. Retries on a unique clash. |
-| `claim_invite(p_code text, p_platform text)` | | `{status: claimed\|already\|invalid\|own_code\|too_late}` | The caller's account must be ≤ 7 days old, must have no referral yet, and must not own the code. Idempotent. |
+| `claim_invite(p_code text, p_platform text)` | | `{status: claimed\|already\|invalid\|own_code\|too_late}` | The caller's account must be ≤ 7 days old, must have no referral yet, must not own the code, and must not be an ancestor of the code owner (serialized via `pg_advisory_xact_lock`). Idempotent. |
 | `user_onboarding` table | upsert own row | | Last write wins on `client_updated_at`. A trigger rejects older writes. |
 
 The inviter's points use `sum()` over `referrals` (index-only scan), and

@@ -450,5 +450,38 @@
   },
   "tabs": {
     "reels": "リール"
+  },
+  "support": {
+    "title": "支援する",
+    "profileSubtitle": "Noorを誰もが無料で使えるよう支えてください",
+    "zeroTitle": "チームの一員になりませんか？",
+    "zeroSubtitle": "ワンタップ、$10で、このハートが満たされます。",
+    "tenTitle": "仲間に加わりました",
+    "tenSubtitle": "公式サポーターです。ありがとうございます！",
+    "midTitle": "光を灯しています",
+    "midSubtitle": "$10ごとにさらに輝きます。",
+    "highTitle": "私たちが作り続ける理由です",
+    "highSubtitle": "本当にありがとうございます。",
+    "bigTitle": "直接お礼をお伝えしたいです",
+    "bigSubtitle": "ぜひご連絡ください — つながれるのを楽しみにしています。",
+    "donateButton": "{amount} を寄付",
+    "donateButtonEmpty": "寄付する",
+    "contactTitle": "$100以上の寄付",
+    "contactBody": "$100を超えるご寄付は {email} まで直接ご連絡ください。",
+    "contactAction": "お問い合わせ",
+    "freeNote": "Noorはどなたでも無料です — 広告も課金壁もありません。ご支援は任意で、Noorの運営に役立ちます。",
+    "unitBreakdown": "App Store 経由 {count} × $10",
+    "thankYouTitle": "ジャザーカッラーフ・ハイラン！",
+    "thankYouBody": "{amount} でNoorを支援していただきありがとうございます。",
+    "pendingMessage": "寄付はApp Storeの承認待ちです。",
+    "unavailableMessage": "現在App Storeでの寄付は利用できません。しばらくしてからもう一度お試しください。",
+    "failedMessage": "寄付を完了できませんでした。もう一度お試しください。",
+    "decreaseAmount": "金額を減らす",
+    "increaseAmount": "金額を増やす",
+    "brokenHeartLabel": "割れたハート",
+    "glowingHeartLabel": "輝くハート",
+    "playBreakdown": "Google Play 経由 {amount}",
+    "playPending": "寄付はGoogle Playの承認待ちです。",
+    "playUnavailable": "現在Google Playでの寄付は利用できません。しばらくしてからもう一度お試しください。"
   }
 }

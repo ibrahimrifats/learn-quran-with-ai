@@ -1113,7 +1113,7 @@
         "heading": "Reading progress and invite points",
         "paragraphs": [
           "If you are signed in on the web, iPhone or Android, My dashboard is also saved to your account: the minutes you read and practised each day, how many ayat you read, which ayat you read today and the two days before (to count each ayah once a day; after that only the count is kept), your daily goal and your points. Days older than a year are deleted. Without an account, this stays on your device only.",
-          "You can share an invite link. We count how often it is opened and, on Android, how often the app is installed through it, with no information about the person who opened it. If someone creates an account through your link, we store that they joined through you. You then see their first name, how many ayat they read and the points you earned together. They are told this before they sign in.",
+          "You can share an invite link. We count how often it is opened and, on Android, how often the app is installed through it, with no information about the person who opened it. If someone creates an account through your link, we store that they joined through you. You then see their first name, how many ayat they read and the points you earned together. They are told this before they sign in. People higher in an invite chain see only total counts for people further down, never names.",
           "Points are only a counter of reading. They can't be bought, sold or exchanged. Deleting your account deletes all of this, including your invite code and who you invited."
         ]
       },
@@ -1475,5 +1475,38 @@
     "privacy": "Privacy Policy",
     "faq": "Frequently Asked Questions",
     "contact": "Email us"
+  },
+  "support": {
+    "title": "Support us",
+    "profileSubtitle": "Help keep Noor free for everyone",
+    "zeroTitle": "Want to be part of the team?",
+    "zeroSubtitle": "One tap, $10, and this heart is whole.",
+    "tenTitle": "You're one of us now",
+    "tenSubtitle": "Officially a supporter. Thank you!",
+    "midTitle": "You're lighting it up",
+    "midSubtitle": "Every $10 makes it shine brighter.",
+    "highTitle": "You're the reason we keep building",
+    "highSubtitle": "Honestly, thank you.",
+    "bigTitle": "You deserve a personal thank-you",
+    "bigSubtitle": "Reach out to us — we'd love to connect with you.",
+    "donateButton": "Donate {amount}",
+    "donateButtonEmpty": "Donate",
+    "contactTitle": "Donations over $100",
+    "contactBody": "For donations above $100, please contact us directly at {email}.",
+    "contactAction": "Contact us",
+    "freeNote": "Noor is free for everyone — no ads and no paywall. Every contribution is optional and helps keep Noor running.",
+    "unitBreakdown": "{count} × $10 via App Store",
+    "thankYouTitle": "JazakAllahu Khayran!",
+    "thankYouBody": "Thank you for supporting Noor with {amount}.",
+    "pendingMessage": "Your donation is pending App Store approval.",
+    "unavailableMessage": "App Store donations are not available right now. Please try again later.",
+    "failedMessage": "Could not complete your donation. Please try again.",
+    "decreaseAmount": "Decrease amount",
+    "increaseAmount": "Increase amount",
+    "brokenHeartLabel": "Broken heart",
+    "glowingHeartLabel": "Glowing heart",
+    "playBreakdown": "{amount} via Google Play",
+    "playPending": "Your donation is pending Google Play approval.",
+    "playUnavailable": "Google Play donations are not available right now. Please try again later."
   }
 }

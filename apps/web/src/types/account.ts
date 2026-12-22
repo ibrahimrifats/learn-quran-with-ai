@@ -35,6 +35,10 @@ export interface InviteSummary {
   installs: number;
   joined: number;
   friendsAyat: number;
+  /** Total non-voided people across every level below this reader (counts only, never names/ids). */
+  networkJoined: number;
+  /** Total rewarded ayat across every level below this reader. */
+  networkAyat: number;
 }
 
 export interface Points {

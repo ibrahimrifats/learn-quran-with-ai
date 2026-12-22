@@ -48,12 +48,21 @@ CREATE TABLE IF NOT EXISTS activity_days (
   minutes INTEGER NOT NULL DEFAULT 0 CHECK (minutes >= 0 AND minutes <= 1440),
   ayat_read INTEGER NOT NULL DEFAULT 0 CHECK (ayat_read >= 0 AND ayat_read <= 10000),
   practice_sessions INTEGER NOT NULL DEFAULT 0 CHECK (practice_sessions >= 0 AND practice_sessions <= 1000),
+  read_sec INTEGER NOT NULL DEFAULT 0 CHECK (read_sec >= 0 AND read_sec <= 86400),       -- added in v2
+  rewarded_ayat INTEGER NOT NULL DEFAULT 0 CHECK (rewarded_ayat >= 0 AND rewarded_ayat <= 1000), -- added in v2
   updated_at TEXT NOT NULL,
   dirty INTEGER NOT NULL DEFAULT 1 CHECK (dirty IN (0, 1))
 );
 
 CREATE INDEX IF NOT EXISTS activity_days_dirty_idx
   ON activity_days (dirty) WHERE dirty = 1;
+
+-- Added in v2: distinct global ayah indices (0..6235) read per local day; pruned after 3 days.
+CREATE TABLE IF NOT EXISTS activity_ayat (
+  day TEXT NOT NULL,
+  ayah INTEGER NOT NULL CHECK (ayah BETWEEN 0 AND 6235),
+  PRIMARY KEY (day, ayah)
+);
 
 
 -- ===========================================================================

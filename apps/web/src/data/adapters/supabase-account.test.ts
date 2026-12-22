@@ -12,7 +12,7 @@ const dashboard = {
   totals: { readSec: 60, practiceSec: 0, rewardedAyat: 3 },
   goalMin: 10,
   points: { own: 30, invites: 100, total: 130 },
-  invite: { code: "abcd2345", clicks: 4, installs: 1, joined: 1, friendsAyat: 0 },
+  invite: { code: "abcd2345", clicks: 4, installs: 1, joined: 1, friendsAyat: 0, networkJoined: 1, networkAyat: 0 },
 };
 
 describe("SupabaseAccount", () => {

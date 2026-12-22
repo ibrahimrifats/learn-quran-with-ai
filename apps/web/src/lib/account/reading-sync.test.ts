@@ -21,7 +21,7 @@ const remote = (patch: Partial<RemoteDashboard>): RemoteDashboard => ({
   totals: { readSec: 0, practiceSec: 0, rewardedAyat: 0 },
   goalMin: 10,
   points: { own: 0, invites: 0, total: 0 },
-  invite: { code: null, clicks: 0, installs: 0, joined: 0, friendsAyat: 0 },
+  invite: { code: null, clicks: 0, installs: 0, joined: 0, friendsAyat: 0, networkJoined: 0, networkAyat: 0 },
   ...patch,
 });
 
