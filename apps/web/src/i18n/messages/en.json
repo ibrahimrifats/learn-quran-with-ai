@@ -439,7 +439,8 @@
     "hide": "Hide",
     "peekLabel": "Peek at ayah {ref}",
     "ayahOptions": "Ayah {ref} options",
-    "translationCredit": "Translation: {source}",
+    "translationCredit": "Source: {source}",
+    "notes": "Notes",
     "hideSurahList": "Hide surah list",
     "showSurahList": "Show surah list",
     "hidePanel": "Hide practice panel",
@@ -680,7 +681,6 @@
     "exporting": "Making the image…",
     "exportFailed": "Couldn't make the image. Please try again.",
     "tooLong": "This ayah is long for this size: try Story (9:16) for larger text.",
-    "translationCredit": "Translation: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Move text block",
     "movableParts": {

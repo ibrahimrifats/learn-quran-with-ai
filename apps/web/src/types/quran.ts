@@ -14,7 +14,10 @@ export interface SurahSummary {
 export interface Ayah {
   number: number;
   textArabic: string;
+  /** As published, with its footnote markers. */
   translation: string;
+  /** The translator's notes the markers point to; absent when there are none. */
+  footnotes?: string;
 }
 
 export interface Tafseer {

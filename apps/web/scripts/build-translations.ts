@@ -1,186 +1,130 @@
 /**
- * Converts QuranEnc CSV exports into small per-surah JSON files that the
- * server can load on demand.
+ * Brings the translations up to date with QuranEnc.com:
  *
- *   pnpm data:translations <path-to-csv-folder>
+ *   pnpm data:translations                 download the latest files, then convert
+ *   pnpm data:translations <csv-folder>    convert files downloaded before
  *
- * Output (default `public/quran/`):
- *   manifest.json                     which translations exist
- *   arabic/{surah}.json               Arabic text, stored once
+ * Run it before each release: QuranEnc lets us use the texts as long as we
+ * show the latest version, unchanged, with its source and version.
+ *
+ * Output in public/quran:
+ *   manifest.json                     which translations exist, who made them, which version
  *   translations/{id}/{surah}.json    one translation of one surah
  *
- * The Arabic column is identical in every CSV, so it is written once
- * instead of 77 times. The output folder is deleted and rebuilt on every
- * run, so running the script twice gives the same result (idempotent).
+ * Only these are written. The Arabic text and every other file stay as they
+ * are. Every file is checked before the first one is written, so a broken
+ * download changes nothing, and running twice gives the same result.
  */
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { SUPPORTED_LOCALE_CODES } from "../src/config/languages.ts";
-import type {
-  ArabicSurahFile,
-  TranslatedAyah,
-  TranslationInfo,
-  TranslationManifest,
-  TranslationSurahFile,
-} from "../src/types/translation.ts";
+import type { TranslationInfo, TranslationManifest, TranslationSurahFile } from "../src/types/translation.ts";
 import { LANGUAGE_CODE_BY_FILE_PREFIX } from "./translations/language-codes.ts";
-import { csvToRecords } from "./translations/parse-csv.ts";
+import { parsePublishedTranslation, type PublishedTranslation } from "./translations/parse-published-translation.ts";
+import { publisherFromTitle } from "./translations/publisher.ts";
 
-const SURAH_COUNT = 114;
-const AYAH_COUNT = 6236;
+const LIST_URL = "https://quranenc.com/api/v1/translations/list";
+const DOWNLOAD_HOST = "https://quranenc.com/";
+const DOWNLOAD_CONCURRENCY = 4;
+const OUT_DIR = path.resolve("public/quran");
 
-// The Arabic text is taken from this file; the others are checked against it.
-const ARABIC_REFERENCE_ID = "english_saheeh";
+// First in the manifest, so it is the default and the fallback for English.
+const FIRST_ID = "english_saheeh";
 
-interface ParsedAyah {
-  surah: number;
-  ayah: number;
-  arabic: string;
-  translation: string;
-  footnotes: string;
+interface ListedTranslation {
+  key: string;
+  title: string;
+  version: string;
+  csv_url: string;
 }
 
-function parseAyat(csvText: string, fileName: string): ParsedAyah[] {
-  return csvToRecords(csvText).map((record, row) => {
-    const surah = Number(record.sura);
-    const ayah = Number(record.aya);
+async function fetchOk(url: string): Promise<Response> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  return response;
+}
 
-    // Reject bad rows here so a broken export can never reach the site.
-    if (!Number.isInteger(surah) || surah < 1 || surah > SURAH_COUNT || !Number.isInteger(ayah) || ayah < 1) {
-      throw new Error(`${fileName}: invalid sura/aya on data row ${row + 1}`);
+async function readCsv(item: ListedTranslation, folder: string | undefined): Promise<string> {
+  if (folder) return readFile(path.join(folder, `${item.key}.csv`), "utf8");
+  if (!item.csv_url.startsWith(DOWNLOAD_HOST)) throw new Error(`${item.key}: unexpected address ${item.csv_url}`);
+  return (await fetchOk(item.csv_url)).text();
+}
+
+/** Runs `work` over the items, a few at a time, keeping their order. */
+async function mapPooled<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await work(items[index]);
     }
-
-    return {
-      surah,
-      ayah,
-      arabic: record.arabic.trim(),
-      translation: record.translation.trim(),
-      footnotes: record.footnotes.trim(),
-    };
-  });
+  };
+  await Promise.all(Array.from({ length: limit }, worker));
+  return results;
 }
 
-/** Map from surah number to its ayat, in order. */
-function groupBySurah(ayat: ParsedAyah[]): Map<number, ParsedAyah[]> {
-  const bySurah = new Map<number, ParsedAyah[]>();
-  for (const ayah of ayat) {
-    const list = bySurah.get(ayah.surah) ?? [];
-    list.push(ayah);
-    bySurah.set(ayah.surah, list);
-  }
-  for (const list of bySurah.values()) list.sort((a, b) => a.ayah - b.ayah);
-  return bySurah;
-}
-
-async function writeJson(filePath: string, data: unknown) {
-  await mkdir(path.dirname(filePath), { recursive: true });
-  // No pretty-printing: these files are for machines and must stay small.
-  await writeFile(filePath, JSON.stringify(data));
-}
-
-// Some translations (french_montada, spanish_garcia, …) start each ayah with
-// its own number: "2. Voici le Livre". The UI already shows the number.
-const LEADING_AYAH_NUMBER = /^(\d+)\.\s+/;
-
-function stripLeadingAyahNumber(text: string, ayahNumber: number) {
-  const match = LEADING_AYAH_NUMBER.exec(text);
-  // Only strip when it is this ayah's number, never a number that is content.
-  return match && Number(match[1]) === ayahNumber ? text.slice(match[0].length) : text;
-}
-
-function toTranslatedAyah(ayah: ParsedAyah): TranslatedAyah {
-  const text = stripLeadingAyahNumber(ayah.translation, ayah.ayah);
-  return ayah.footnotes ? { ayah: ayah.ayah, text, footnotes: ayah.footnotes } : { ayah: ayah.ayah, text };
-}
-
-async function writeTranslation(outDir: string, id: string, bySurah: Map<number, ParsedAyah[]>) {
+async function writeTranslation(id: string, publisher: string, published: PublishedTranslation) {
+  const folder = path.join(OUT_DIR, "translations", id);
+  await rm(folder, { recursive: true, force: true });
+  await mkdir(folder, { recursive: true });
   await Promise.all(
-    [...bySurah].map(([surah, ayat]) => {
-      const file: TranslationSurahFile = { translationId: id, surah, ayat: ayat.map(toTranslatedAyah) };
-      return writeJson(path.join(outDir, "translations", id, `${surah}.json`), file);
+    published.surahs.map((ayat, index) => {
+      const file: TranslationSurahFile = {
+        translationId: id,
+        publisher,
+        version: published.version,
+        surah: index + 1,
+        ayat,
+      };
+      // No pretty-printing: these files are for machines and must stay small.
+      return writeFile(path.join(folder, `${index + 1}.json`), JSON.stringify(file));
     }),
   );
-}
-
-async function writeArabic(outDir: string, bySurah: Map<number, ParsedAyah[]>) {
-  await Promise.all(
-    [...bySurah].map(([surah, ayat]) => {
-      const file: ArabicSurahFile = { surah, ayat: ayat.map((a) => ({ ayah: a.ayah, text: a.arabic })) };
-      return writeJson(path.join(outDir, "arabic", `${surah}.json`), file);
-    }),
-  );
-}
-
-function countArabicMismatches(reference: ParsedAyah[], other: ParsedAyah[]) {
-  const referenceText = new Map(reference.map((a) => [`${a.surah}:${a.ayah}`, a.arabic]));
-  return other.filter((a) => referenceText.get(`${a.surah}:${a.ayah}`) !== a.arabic).length;
 }
 
 async function main() {
-  const sourceDir = process.argv[2] ?? process.env.TRANSLATIONS_SOURCE_DIR;
-  if (!sourceDir) {
-    console.error("Usage: pnpm data:translations <path-to-csv-folder>");
-    process.exit(1);
-  }
+  const folder = process.argv[2];
+  const listed = ((await (await fetchOk(LIST_URL)).json()) as { translations: ListedTranslation[] }).translations;
 
-  const outDir = path.resolve(process.argv[3] ?? "public/quran");
-  const referenceFile = `${ARABIC_REFERENCE_ID}.csv`;
-  const fileNames = (await readdir(sourceDir))
-    .filter((name) => name.endsWith(".csv"))
-    .sort((a, b) => Number(b === referenceFile) - Number(a === referenceFile) || a.localeCompare(b));
+  const known = listed.filter((item) => {
+    // The key becomes a folder name, so anything unusual is refused.
+    if (!/^[a-z0-9_]+$/.test(item.key)) throw new Error(`Unexpected translation key "${item.key}"`);
+    const isKnown = item.key.split("_")[0] in LANGUAGE_CODE_BY_FILE_PREFIX;
+    if (!isKnown) console.warn(`⚠ ${item.key}: new language, add it to scripts/translations/language-codes.ts`);
+    return isKnown;
+  });
+  known.sort((a, b) => Number(b.key === FIRST_ID) - Number(a.key === FIRST_ID) || a.key.localeCompare(b.key));
 
-  if (fileNames[0] !== referenceFile) throw new Error(`${referenceFile} is required for the Arabic text`);
+  const parsed = await mapPooled(known, DOWNLOAD_CONCURRENCY, async (item) =>
+    parsePublishedTranslation(await readCsv(item, folder), item.key),
+  );
 
-  const warnings: string[] = [];
-
-  await rm(outDir, { recursive: true, force: true });
+  // A translation QuranEnc no longer lists needs a person's decision, not a silent removal.
+  const before = JSON.parse(await readFile(path.join(OUT_DIR, "manifest.json"), "utf8")) as TranslationManifest;
+  const missing = before.translations.filter((old) => !known.some((item) => item.key === old.id)).map((old) => old.id);
+  if (missing.length > 0) throw new Error(`No longer listed by QuranEnc: ${missing.join(", ")}`);
 
   const translations: TranslationInfo[] = [];
-  let arabicReference: ParsedAyah[] | null = null;
-  const unsupportedCodes = new Set<string>();
-
-  for (const fileName of fileNames) {
-    const id = path.basename(fileName, ".csv");
-    const prefix = id.split("_")[0];
-    const languageCode = LANGUAGE_CODE_BY_FILE_PREFIX[prefix];
-
-    if (!languageCode) {
-      throw new Error(`${fileName}: unknown language "${prefix}". Add it to scripts/translations/language-codes.ts`);
-    }
-    if (!SUPPORTED_LOCALE_CODES.includes(languageCode)) unsupportedCodes.add(languageCode);
-
-    const ayat = parseAyat(await readFile(path.join(sourceDir, fileName), "utf8"), fileName);
-    const bySurah = groupBySurah(ayat);
-
-    if (ayat.length !== AYAH_COUNT || bySurah.size !== SURAH_COUNT) {
-      warnings.push(`${id}: ${ayat.length} ayat in ${bySurah.size} surahs (expected ${AYAH_COUNT} in ${SURAH_COUNT})`);
-    }
-
-    if (!arabicReference) {
-      // The reference file is sorted first, so this branch runs exactly once.
-      arabicReference = ayat;
-      await writeArabic(outDir, bySurah);
-    } else {
-      const mismatches = countArabicMismatches(arabicReference, ayat);
-      if (mismatches > 0) warnings.push(`${id}: Arabic differs from ${ARABIC_REFERENCE_ID} in ${mismatches} ayat`);
-    }
-
-    await writeTranslation(outDir, id, bySurah);
-    translations.push({ id, languageCode, sourceUrl: `https://quranenc.com/en/browse/${id}`, ayahCount: ayat.length });
-    console.log(`✓ ${id} (${languageCode})`);
+  for (const [index, item] of known.entries()) {
+    const publisher = publisherFromTitle(item.title);
+    const { version, ayahCount } = parsed[index];
+    await writeTranslation(item.key, publisher, parsed[index]);
+    translations.push({
+      id: item.key,
+      languageCode: LANGUAGE_CODE_BY_FILE_PREFIX[item.key.split("_")[0]],
+      publisher,
+      version,
+      sourceUrl: `https://quranenc.com/en/browse/${item.key}`,
+      ayahCount,
+    });
+    const old = before.translations.find((entry) => entry.id === item.key)?.version;
+    if (old !== version) console.log(`✓ ${item.key} ${old ?? "?"} → ${version}`);
   }
 
-  // No timestamp: the manifest is committed, and an unchanged rerun must not
-  // produce a git diff.
-  const manifest: TranslationManifest = { surahCount: SURAH_COUNT, translations };
-  await writeJson(path.join(outDir, "manifest.json"), manifest);
-
-  console.log(`\nWrote ${translations.length} translations to ${outDir}`);
-  if (unsupportedCodes.size > 0) {
-    console.log(`Not in SUPPORTED_LANGUAGES yet (converted, but no locale): ${[...unsupportedCodes].join(", ")}`);
-  }
-  for (const warning of warnings) console.warn(`⚠ ${warning}`);
+  const manifest: TranslationManifest = { surahCount: 114, translations };
+  await writeFile(path.join(OUT_DIR, "manifest.json"), JSON.stringify(manifest));
+  console.log(`\nWrote ${translations.length} translations. Next: pnpm data:mobile-contract, pnpm data:sync, pnpm data:packs.`);
 }
 
 main().catch((error: unknown) => {

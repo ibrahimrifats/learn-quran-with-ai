@@ -111,7 +111,8 @@
     "hide": "Masquer",
     "peekLabel": "Aperçu du verset {ref}",
     "ayahOptions": "Options du verset {ref}",
-    "translationCredit": "Traduction : {source}",
+    "translationCredit": "Source : {source}",
+    "notes": "Notes",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (méditation) sur le verset {ref}"
   },
@@ -293,7 +294,6 @@
     "exporting": "Création de l'image…",
     "exportFailed": "Impossible de créer l'image. Veuillez réessayer.",
     "tooLong": "Ce verset est long pour ce format : essayez Story (9:16) pour un texte plus grand.",
-    "translationCredit": "Traduction : {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Déplacer le bloc de texte",
     "movableParts": {

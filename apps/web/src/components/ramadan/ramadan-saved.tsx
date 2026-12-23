@@ -9,7 +9,7 @@ import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { useUiText } from "@/i18n/ui-text/client";
 import { loadPublicJson } from "@/lib/quran-data/public-json";
-import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import { stripFootnoteMarkers, translationCredit } from "@/lib/quran-data/translation-format";
 import { localDate } from "@/lib/ramadan/dates";
 import { ramadanDay } from "@/lib/ramadan/plan-math";
 import type { RamadanPlan } from "@/lib/ramadan/plan-types";
@@ -27,7 +27,7 @@ interface RamadanSavedProps {
   translationId: string;
 }
 
-type Texts = Map<string, { arabic: string; translation: string }>;
+type Texts = Map<string, { arabic: string; translation: string; credit: string }>;
 
 /** The Arabic and translation of the saved ayat, from the Quran data (never a stored copy). */
 function useVerseTexts(items: Bookmark[], translationId: string): Texts {
@@ -52,7 +52,7 @@ function useVerseTexts(items: Bookmark[], translationId: string): Texts {
         for (const { surah, arabic, translation } of files) {
           for (const ayah of arabic?.ayat ?? []) {
             const translated = translation?.ayat.find((entry) => entry.ayah === ayah.ayah)?.text ?? "";
-            map.set(`${surah}:${ayah.ayah}`, { arabic: ayah.text, translation: stripFootnoteMarkers(translated) });
+            map.set(`${surah}:${ayah.ayah}`, { arabic: ayah.text, translation: stripFootnoteMarkers(translated), credit: translation ? translationCredit(translation) : "" });
           }
         }
         setTexts(map);
@@ -68,7 +68,8 @@ function useVerseTexts(items: Bookmark[], translationId: string): Texts {
 
 /** Ramadan Saved Verses (design: mobile 5): a filtered view of the bookmarks, with search and tags. */
 export function RamadanSaved({ plan, surahs, translationId }: RamadanSavedProps) {
-  const t = useUiText().ramadan;
+  const ui = useUiText();
+  const t = ui.ramadan;
   const data = useSyncExternalStore(bookmarkStore.subscribe, bookmarkStore.read, () => bookmarkStore.empty);
   const items = useMemo(() => data.items.filter((item) => item.collection === ramadanCollection(plan.year)), [data, plan.year]);
   const texts = useVerseTexts(items, translationId);
@@ -159,6 +160,7 @@ export function RamadanSaved({ plan, surahs, translationId }: RamadanSavedProps)
                   <p dir="auto" className="text-muted">
                     {text.translation}
                   </p>
+                  {text.credit && <p className="text-xs text-muted">{ui.reader.translationCredit(text.credit)}</p>}
                 </>
               )}
               {item.note && (

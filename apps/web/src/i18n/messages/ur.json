@@ -111,7 +111,8 @@
     "hide": "چھپائیں",
     "peekLabel": "آیت {ref} پر جھانکیں",
     "ayahOptions": "آیت {ref} کے اختیارات",
-    "translationCredit": "ترجمہ: {source}",
+    "translationCredit": "ماخذ: {source}",
+    "notes": "حواشی",
     "tadabbur": "تدبر",
     "tadabburLabel": "آیت {ref} پر تدبر (غور و فکر)"
   },
@@ -293,7 +294,6 @@
     "exporting": "تصویر تیار کی جا رہی ہے…",
     "exportFailed": "تصویر نہیں بن سکی۔ براہ کرم دوبارہ کوشش کریں۔",
     "tooLong": "یہ آیت اس سائز کے لیے طویل ہے: بڑے متن کے لیے اسٹوری (9:16) آزمائیں۔",
-    "translationCredit": "ترجمہ: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref})، learnquranwithai.org",
     "movePartLabel": "متن کا حصہ منتقل کریں",
     "movableParts": {

@@ -111,7 +111,8 @@
     "hide": "Ausblenden",
     "peekLabel": "Vers {ref} kurz anzeigen",
     "ayahOptions": "Optionen für Vers {ref}",
-    "translationCredit": "Übersetzung: {source}",
+    "translationCredit": "Quelle: {source}",
+    "notes": "Anmerkungen",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (Nachdenken) zu Vers {ref}"
   },
@@ -293,7 +294,6 @@
     "exporting": "Bild wird erstellt…",
     "exportFailed": "Das Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
     "tooLong": "Dieser Vers ist für dieses Format lang: Probiere Story (9:16) für größeren Text.",
-    "translationCredit": "Übersetzung: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Textblock verschieben",
     "movableParts": {

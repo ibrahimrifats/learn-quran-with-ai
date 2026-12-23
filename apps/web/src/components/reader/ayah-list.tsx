@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 
+import { TranslationSource } from "@/components/quran/translation-source";
 import { layoutClasses } from "@/config/layout-classes";
 import type { ArabicScript } from "@/lib/reader/arabic-script";
 import { unlockSharedAudioContext } from "@/lib/reader/shared-audio-context";
@@ -43,6 +44,12 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
   return (
     <section aria-label={surah.nameTransliterated} data-script={script} className={cn(layoutClasses.reader.page, className)}>
       <SurahTitleBanner titleArabic={surah.titleArabic} />
+      {!isFlow && (
+        // One line for the whole surah, hidden with the translation itself.
+        <p className="reader-translation text-center">
+          <TranslationSource translationId={surah.translationId} credit={surah.translationSource} />
+        </p>
+      )}
 
       <div
         dir={isFlow ? "rtl" : undefined}
@@ -63,6 +70,8 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
             surahNumber={surah.number}
             surahSlug={surah.slug}
             surahName={surah.nameTransliterated}
+            translationId={surah.translationId}
+            translationSource={surah.translationSource}
             mode={session.mode}
             view={session.view}
             statusLine={session.statusLines.get(ayahIndex)}

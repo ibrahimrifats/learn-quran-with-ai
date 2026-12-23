@@ -13,6 +13,7 @@ import { saveLastRead, toggleSavedAyah, useIsAyahSaved } from "@/hooks/use-on-de
 import { useUiText } from "@/i18n/ui-text/client";
 import { recordAyatSeen } from "@/lib/activity/activity-store";
 import { withLocale } from "@/lib/locale-path";
+import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
 import { recordRamadanAyat } from "@/lib/ramadan/ramadan-tracking";
 import { cn } from "@/lib/utils";
 import type { Ayah } from "@/types/quran";
@@ -32,6 +33,8 @@ interface ShareLink {
 
 interface AyahActionsMenuProps {
   ayah: Ayah;
+  /** The translation's credit line: it goes with every copied or shared text. */
+  translationSource: string;
   surahNumber: number;
   reference: string;
   surahName: string;
@@ -43,7 +46,7 @@ const itemClass =
   "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-[15px] text-text no-underline hover:bg-surface-2";
 
 /** The ayah "⋯" menu: renders every action in AYAH_ACTIONS, plus Share. */
-export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surahSlug, onOpenTafseer }: AyahActionsMenuProps) {
+export function AyahActionsMenu({ ayah, translationSource, surahNumber, reference, surahName, surahSlug, onOpenTafseer }: AyahActionsMenuProps) {
   const text = useUiText();
   const locale = useCurrentLocale();
   const isSaved = useIsAyahSaved(surahNumber, ayah.number);
@@ -57,11 +60,15 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
     result: AyahActionResult;
   } | null>(null);
 
+  const credit = text.reader.translationCredit(translationSource);
+  const quote = stripFootnoteMarkers(ayah.translation);
+
   // Built at click time: window.location is only read in the browser.
   const buildContext = (): AyahActionContext => ({
     ayah,
     reference,
     surahName,
+    credit,
     url: new URL(withLocale(locale, routes.ayah(surahSlug, ayah.number)), window.location.origin).toString(),
     openTafseer: onOpenTafseer,
   });
@@ -93,7 +100,7 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
       try {
         await navigator.share({
           title: shareText,
-          text: `${ayah.translation}\n\n— ${shareText}`,
+          text: `${quote}\n\n— ${shareText}\n${credit}`,
           url: context.url,
         });
       } catch {
@@ -103,7 +110,7 @@ export function AyahActionsMenu({ ayah, surahNumber, reference, surahName, surah
     }
     if (shareLinks) return setShareLinks(null);
 
-    const message = `${ayah.translation} — ${shareText}`;
+    const message = `${quote} — ${shareText} (${credit})`;
     setShareLinks([
       ...SHARE_TARGETS.map((target) => ({
         id: target.id,

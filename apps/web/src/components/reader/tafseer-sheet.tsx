@@ -74,7 +74,7 @@ export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafse
             </div>
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-              <AyahTextBlock ayah={ayah} reference={reference} className="mb-6 border-b border-line pb-6" />
+              <AyahTextBlock ayah={ayah} source={surah} reference={reference} className="mb-6 border-b border-line pb-6" />
 
               <TafseerBody status={status} onRetry={onRetry}>
                 <TafseerContent

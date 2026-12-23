@@ -120,7 +120,8 @@
     "hide": "Sembunyikan",
     "peekLabel": "Intip ayat {ref}",
     "ayahOptions": "Opsi ayat {ref}",
-    "translationCredit": "Terjemahan: {source}",
+    "translationCredit": "Sumber: {source}",
+    "notes": "Catatan",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (perenungan) ayat {ref}",
     "pageNumber": "Halaman {page}",
@@ -311,7 +312,6 @@
     "exporting": "Membuat gambar…",
     "exportFailed": "Tidak dapat membuat gambar. Silakan coba lagi.",
     "tooLong": "Ayat ini terlalu panjang untuk ukuran ini: coba Story (9:16) agar teks lebih besar.",
-    "translationCredit": "Terjemahan: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Pindahkan blok teks",
     "movableParts": {

@@ -83,7 +83,7 @@ export async function AyahTafseerScreen({ surah, ayah, tafseer, otherTafseerLang
         </header>
 
         <section className="rounded-[18px] bg-surface p-5 tablet:p-8">
-          <AyahTextBlock ayah={ayah} reference={reference} size="large" />
+          <AyahTextBlock ayah={ayah} source={surah} reference={reference} size="large" />
         </section>
 
         <section aria-labelledby="tafseer-heading" className="mt-8">

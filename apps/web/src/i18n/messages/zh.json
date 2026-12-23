@@ -120,7 +120,8 @@
     "hide": "隐藏",
     "peekLabel": "偷看第 {ref} 节",
     "ayahOptions": "第 {ref} 节选项",
-    "translationCredit": "译文：{source}",
+    "translationCredit": "来源：{source}",
+    "notes": "注释",
     "tadabbur": "参悟",
     "tadabburLabel": "参悟（Tadabbur）第 {ref} 节",
     "pageNumber": "第 {page} 页",
@@ -328,7 +329,6 @@
     "exporting": "正在生成图片…",
     "exportFailed": "无法生成图片，请重试。",
     "tooLong": "这节经文在此尺寸下较长：请尝试竖屏 (9:16) 以获得更大的文字空间。",
-    "translationCredit": "译文：{name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation}（{surah} {ref}），learnquranwithai.org",
     "movePartLabel": "移动文字块",
     "movableParts": {

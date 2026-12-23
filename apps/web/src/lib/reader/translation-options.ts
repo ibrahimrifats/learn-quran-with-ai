@@ -38,7 +38,7 @@ export function buildTranslationOptions(
   return translations
     .map((translation) => ({
       id: translation.id,
-      label: formatTranslationName(translation.id),
+      label: translation.publisher ?? formatTranslationName(translation.id),
       languageCode: translation.languageCode,
       languageName: languageNameFor(translation.languageCode, uiLocale, languages),
     }))

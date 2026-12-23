@@ -61,10 +61,10 @@ below.
 | --- | --- | --- |
 | `surahs.json` | `{version:1, surahs:[{number, slug, nameTransliterated, nameTranslated, nameArabic, ayahCount, juz, revelationPlace}]}` | Schema `surah-index.schema.json`. Bundle it in the app. |
 | `surah-names/{lang}.json` | `{"1":"…", …}` | Translated surah names. 13 languages. A missing file or key means use `nameTranslated`. |
-| `manifest.json` | `{surahCount, translations:[{id, languageCode, sourceUrl, ayahCount}]}` | The 77 translations. `sourceUrl` is the credit link (show it). |
+| `manifest.json` | `{surahCount, translations:[{id, languageCode, publisher?, version?, sourceUrl, ayahCount}]}` | The 77 translations. `sourceUrl` is the credit link (show it). |
 | `arabic/{n}.json` | `{surah, ayat:[{ayah, text}]}` | Uthmani text. Always used for recitation and search. |
 | `arabic-indopak/{n}.json` | `{surah, ayat:[{ayah, words:[…]}]}` | IndoPak script. Words line up index for index with the Uthmani words. Display only. |
-| `translations/{id}/{n}.json` | `{translationId, surah, ayat:[{ayah, text, footnotes?}]}` | `footnotes` is omitted when empty. |
+| `translations/{id}/{n}.json` | `{translationId, publisher?, version?, surah, ayat:[{ayah, text, footnotes?}]}` | `footnotes` is omitted when empty. Crediting it is a condition of use: see "Crediting a translation". |
 | `words/manifest.json` | `{source, transliteration, glosses:[{languageCode,…}]}` | Word-by-word sources and their credit. |
 | `words/transliteration/{n}.json` | `{surah, ayat:[{ayah, words:[…]}]}` | |
 | `words/gloss/{lang}/{n}.json` | same | Only the languages in `words/manifest.json`. |
@@ -79,6 +79,20 @@ below.
 
 `{n}` is the surah number, 1–114, with no padding. `{lang}` is a code from
 `apps/web/src/config/languages.ts`.
+
+### Crediting a translation
+
+QuranEnc.com lets us show its translations on conditions. Every screen that
+shows one follows them (all sources: `docs/content-sources.md`):
+
+- One line where the text is, linked to `sourceUrl`:
+  `Source: QuranEnc.com · {publisher} · v{version}` (`reader.translationCredit`).
+  Files downloaded before this have no `publisher` or `version`: show the
+  translation's name from its id, and no version.
+- The text in full and unchanged. Where an ayah has `footnotes`, keep its
+  `[1]` markers and offer the notes under it.
+- Copied, shared, searched or card text may leave out the notes, and then the
+  markers too. It keeps the credit line.
 
 ### Drawing the Arabic
 

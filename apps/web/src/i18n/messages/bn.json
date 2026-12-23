@@ -122,7 +122,8 @@
     "hide": "লুকান",
     "peekLabel": "আয়াত {ref} এক নজর দেখুন",
     "ayahOptions": "আয়াত {ref}-এর অপশন",
-    "translationCredit": "অনুবাদ: {source}",
+    "translationCredit": "সূত্র: {source}",
+    "notes": "টীকা",
     "tadabbur": "তাদাব্বুর",
     "tadabburLabel": "আয়াত {ref} নিয়ে তাদাব্বুর (চিন্তাভাবনা)",
     "continueFromPrompt": "{ref} থেকে চালিয়ে যাবেন?",
@@ -306,7 +307,6 @@
     "exporting": "ছবি তৈরি হচ্ছে…",
     "exportFailed": "ছবি তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "tooLong": "এই আয়াতটি এই মাপের জন্য বড়: বড় লেখার জন্য স্টোরি (9:16) চেষ্টা করুন।",
-    "translationCredit": "অনুবাদ: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "লেখার অংশ সরান",
     "movableParts": {

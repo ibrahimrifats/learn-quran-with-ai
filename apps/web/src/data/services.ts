@@ -5,7 +5,6 @@ import { loadSurahTafseer, loadTafseerCoverage, loadTafseerLanguages } from "@/l
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
-  formatTranslationName,
   getDefaultTranslationId,
   getIndopakWords,
   getSurahAyat,
@@ -53,7 +52,6 @@ function createServices(): Services {
   const translations: TranslationSource = {
     defaultTranslationId: getDefaultTranslationId,
     loadAyat: getSurahAyat,
-    credit: (translationId) => `${formatTranslationName(translationId)} · QuranEnc.com`,
     list: async () => (await getTranslationManifest()).translations,
   };
 

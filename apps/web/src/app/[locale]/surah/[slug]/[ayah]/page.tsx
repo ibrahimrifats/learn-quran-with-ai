@@ -8,6 +8,7 @@ import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
 import { withLocale } from "@/lib/locale-path";
+import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
 import { breadcrumbs, graph } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site-config";
@@ -56,7 +57,7 @@ export async function generateMetadata({
 
   const { surah, ayah, tafseer } = data;
   const reference = `${surah.number}:${ayah.number}`;
-  const description = [ayah.translation, tafseer?.paragraphs[0]].filter(Boolean).join(" ");
+  const description = [stripFootnoteMarkers(ayah.translation), tafseer?.paragraphs[0]].filter(Boolean).join(" ");
 
   return buildPageMetadata({
     locale,

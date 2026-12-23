@@ -31,13 +31,13 @@ export class QuranScriptureReader implements ScriptureReader {
     const requestedId = isPreferredAvailable
       ? (preferredTranslationId as string)
       : await this.translations.defaultTranslationId(languageCode);
-    const { ayat, translationId } = await this.translations.loadAyat(summary.number, requestedId);
+    const { ayat, translationId, credit } = await this.translations.loadAyat(summary.number, requestedId);
 
     return {
       ...summary,
       titleArabic: `سورة ${summary.nameArabic}`,
       translationId,
-      translationSource: this.translations.credit(translationId),
+      translationSource: credit,
       ayat,
     };
   }

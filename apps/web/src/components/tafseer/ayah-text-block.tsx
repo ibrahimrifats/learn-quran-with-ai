@@ -1,15 +1,19 @@
+import { AyahNotes } from "@/components/quran/ayah-notes";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
+import { TranslationSource } from "@/components/quran/translation-source";
 import { cn } from "@/lib/utils";
 import type { Ayah } from "@/types/quran";
 
 interface AyahTextBlockProps {
   ayah: Ayah;
+  /** Which translation the ayah is in, and its credit line. */
+  source: { translationId: string; translationSource: string };
   reference: string;
   size?: "default" | "large";
   className?: string;
 }
 
-export function AyahTextBlock({ ayah, reference, size = "default", className }: AyahTextBlockProps) {
+export function AyahTextBlock({ ayah, source, reference, size = "default", className }: AyahTextBlockProps) {
   return (
     <div className={className}>
       <p
@@ -27,6 +31,8 @@ export function AyahTextBlock({ ayah, reference, size = "default", className }: 
       <p dir="auto" className="mt-3 text-start text-[15px] leading-relaxed text-muted tablet:text-base">
         {ayah.translation}
       </p>
+      <AyahNotes footnotes={ayah.footnotes} />
+      <TranslationSource translationId={source.translationId} credit={source.translationSource} className="mt-2" />
     </div>
   );
 }

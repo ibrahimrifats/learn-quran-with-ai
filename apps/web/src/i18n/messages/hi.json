@@ -111,7 +111,8 @@
     "hide": "छिपाएँ",
     "peekLabel": "आयत {ref} में झाँकें",
     "ayahOptions": "आयत {ref} के विकल्प",
-    "translationCredit": "अनुवाद: {source}",
+    "translationCredit": "स्रोत: {source}",
+    "notes": "टिप्पणियाँ",
     "tadabbur": "तदब्बुर",
     "tadabburLabel": "आयत {ref} पर तदब्बुर (चिंतन)"
   },
@@ -308,7 +309,6 @@
     "exporting": "तस्वीर बनाई जा रही है…",
     "exportFailed": "तस्वीर नहीं बन सकी। कृपया फिर से कोशिश करें।",
     "tooLong": "यह आयत इस आकार के लिए लंबी है: बड़े टेक्स्ट के लिए स्टोरी (9:16) आज़माएँ।",
-    "translationCredit": "अनुवाद: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "टेक्स्ट ब्लॉक खिसकाएँ",
     "movableParts": {

@@ -7,7 +7,7 @@
 77 translations (about 150 MB) that never change between releases. Reads vastly outnumber writes.
 
 ## Decision
-- `pnpm data:translations` converts the source CSVs into per-surah JSON: Arabic stored once, plus one file per translation per surah.
+- `pnpm data:translations` downloads QuranEnc's current CSVs and writes one JSON file per translation per surah, each with its publisher and version. The Arabic is stored once and this script never touches it.
 - The files are served from `public/quran` or a CDN (`NEXT_PUBLIC_QURAN_DATA_BASE_URL`) with long cache headers.
 - Supabase holds only the index tables.
 - Only Arabic and English Saheeh are committed to git.

@@ -61,7 +61,7 @@ gender and country, and the database rejects any other value.
 ## 3. Upload the data
 
 ```bash
-pnpm data:translations <path-to-quranenc-csv-folder>   # builds public/quran
+pnpm data:translations                                 # downloads QuranEnc's current translations
 pnpm data:surah-names                                  # surah names (already committed)
 pnpm data:sync                                         # tables + ~8,900 files to Storage
 ```

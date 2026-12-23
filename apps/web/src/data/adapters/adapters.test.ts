@@ -52,9 +52,9 @@ describe("QuranScriptureReader", () => {
     defaultTranslationId: async (code) => (code === "bn" ? "bengali_rwwad" : "english_saheeh"),
     loadAyat: async (_surah, translationId) => ({
       translationId,
+      credit: `credit:${translationId}`,
       ayat: [{ number: 1, textArabic: "بِسۡمِ ٱللَّهِ", translation: `text from ${translationId}` }],
     }),
-    credit: (translationId) => `credit:${translationId}`,
     list: async () => [
       { id: "english_saheeh", languageCode: "en", sourceUrl: "", ayahCount: 6236 },
       { id: "english_rwwad", languageCode: "en", sourceUrl: "", ayahCount: 6236 },

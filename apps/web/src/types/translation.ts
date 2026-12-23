@@ -9,6 +9,10 @@ export interface TranslationInfo {
   id: string;
   /** Site locale code from `src/config/languages.ts`, e.g. "bn". */
   languageCode: string;
+  /** Who made it, as QuranEnc names them. */
+  publisher?: string;
+  /** QuranEnc's version of the text we show, e.g. "1.1.4". */
+  version?: string;
   sourceUrl: string;
   ayahCount: number;
 }
@@ -40,6 +44,9 @@ export type SurahNamesFile = Record<number, string>;
 
 export interface TranslationSurahFile {
   translationId: string;
+  /** In every file, so the credit always names the text on screen. Missing in files from before 2026-12-23. */
+  publisher?: string;
+  version?: string;
   surah: number;
   ayat: TranslatedAyah[];
 }

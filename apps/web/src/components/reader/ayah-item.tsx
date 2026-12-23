@@ -2,6 +2,7 @@ import { BookOpen, Bookmark, Eye, RotateCcw } from "lucide-react";
 import { memo, type MouseEvent } from "react";
 
 import { LocaleLink } from "@/components/navigation/locale-link";
+import { AyahNotes } from "@/components/quran/ayah-notes";
 import { AyahNumberMark } from "@/components/quran/ayah-number-mark";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
@@ -29,6 +30,9 @@ interface AyahItemProps {
   surahNumber: number;
   surahSlug: string;
   surahName: string;
+  translationId: string;
+  /** The translation's credit line. */
+  translationSource: string;
   mode: ReaderMode;
   view: ReaderView;
   /** This ayah's word statuses in the current take (see statusLinesByAyah); undefined before any is heard. */
@@ -60,6 +64,8 @@ export const AyahItem = memo(function AyahItem({
   surahNumber,
   surahSlug,
   surahName,
+  translationId,
+  translationSource,
   mode,
   view,
   statusLine,
@@ -176,6 +182,11 @@ export const AyahItem = memo(function AyahItem({
           {ayah.translation}
         </p>
       )}
+      {!isFlow && ayah.footnotes && (
+        <div className="reader-translation">
+          <AyahNotes footnotes={ayah.footnotes} />
+        </div>
+      )}
 
       {/* Actions sit right after the translation, as in the design. */}
       {!isFlow && (
@@ -208,7 +219,13 @@ export const AyahItem = memo(function AyahItem({
 
           <AyahGrammarButton ayah={ayah} surahNumber={surahNumber} surahName={surahName} />
 
-          <AyahTadabburButton ayah={ayah} surahNumber={surahNumber} surahName={surahName} />
+          <AyahTadabburButton
+            ayah={ayah}
+            surahNumber={surahNumber}
+            surahName={surahName}
+            translationId={translationId}
+            translationSource={translationSource}
+          />
 
           {mode === "memorize" && (
             <button
@@ -225,6 +242,7 @@ export const AyahItem = memo(function AyahItem({
 
           <AyahActionsMenu
             ayah={ayah}
+            translationSource={translationSource}
             surahNumber={surahNumber}
             reference={reference}
             surahName={surahName}

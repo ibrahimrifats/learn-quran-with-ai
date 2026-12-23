@@ -3,6 +3,8 @@ export interface AyahPreview {
   arabic: string;
   /** Null when the translation file couldn't be loaded; the Arabic still shows. */
   translation: string | null;
+  /** Names the translation; null without one. */
+  credit: string | null;
 }
 
 /**

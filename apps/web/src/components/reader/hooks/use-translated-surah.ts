@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { QURAN_DATA_PUBLIC_URL } from "@/config/quran-data";
-import { formatTranslationName, stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import { translationCredit } from "@/lib/quran-data/translation-format";
 import type { SurahDetail } from "@/types/quran";
 import type { TranslationSurahFile } from "@/types/translation";
 
@@ -61,15 +61,15 @@ export function useTranslatedSurah(surah: SurahDetail, preferredId: string | nul
   return useMemo(() => {
     if (!file || !preferredId) return surah;
 
-    const textByAyah = new Map(file.ayat.map((ayah) => [ayah.ayah, ayah.text]));
+    const translatedByAyah = new Map(file.ayat.map((ayah) => [ayah.ayah, ayah]));
     return {
       ...surah,
       translationId: preferredId,
-      translationSource: `${formatTranslationName(preferredId)} · QuranEnc.com`,
-      ayat: surah.ayat.map((ayah) => ({
-        ...ayah,
-        translation: stripFootnoteMarkers(textByAyah.get(ayah.number) ?? ayah.translation),
-      })),
+      translationSource: translationCredit(file),
+      ayat: surah.ayat.map((ayah) => {
+        const translated = translatedByAyah.get(ayah.number);
+        return translated ? { ...ayah, translation: translated.text, footnotes: translated.footnotes } : ayah;
+      }),
     };
   }, [file, preferredId, surah]);
 }

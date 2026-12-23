@@ -14,7 +14,9 @@ const { getSurahAyat, getTranslationSurah } = await import("./translation-loader
 
 const translationFile = (translationId: string, text: string) => ({
   translationId,
-  ayat: [{ ayah: 1, text }],
+  publisher: "Rowwad Translation Center",
+  version: "1.1.4",
+  ayat: [{ ayah: 1, text, footnotes: "[1] A note." }],
 });
 
 beforeEach(() => {
@@ -48,6 +50,8 @@ describe("getSurahAyat", () => {
     const result = await getSurahAyat(112, "bengali_rwwad");
 
     expect(result.translationId).toBe("bengali_rwwad");
+    expect(result.credit).toBe("QuranEnc.com · Rowwad Translation Center · v1.1.4");
+    expect(result.ayat[0].footnotes).toBe("[1] A note.");
     expect(result.ayat[0].translation).toBe("বলুন, তিনি আল্লাহ");
     expect(Sentry.captureMessage).not.toHaveBeenCalled();
   });

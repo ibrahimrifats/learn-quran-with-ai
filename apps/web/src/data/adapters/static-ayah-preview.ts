@@ -1,5 +1,5 @@
 import type { AyahPreview, AyahPreviewReader } from "@/data/ports/search-ports";
-import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import { stripFootnoteMarkers, translationCredit } from "@/lib/quran-data/translation-format";
 import type { ArabicSurahFile, TranslationSurahFile } from "@/types/translation";
 
 // Translation ids are folder names like "english_saheeh". Anything else (an
@@ -28,7 +28,8 @@ export class StaticAyahPreviewReader implements AyahPreviewReader {
     if (!arabicText) throw new Error(`Ayah ${surah}:${ayah} not found`);
 
     const translated = translation?.ayat.find((item) => item.ayah === ayah)?.text;
-    return { arabic: arabicText, translation: translated ? stripFootnoteMarkers(translated) : null };
+    if (!translation || !translated) return { arabic: arabicText, translation: null, credit: null };
+    return { arabic: arabicText, translation: stripFootnoteMarkers(translated), credit: translationCredit(translation) };
   }
 
   private json<T>(url: string): Promise<T> {

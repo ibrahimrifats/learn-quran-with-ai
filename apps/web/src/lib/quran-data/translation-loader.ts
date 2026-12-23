@@ -39,7 +39,7 @@ export async function getTranslationManifest(): Promise<TranslationManifest> {
   cacheLife("max");
 
   const manifest = await quranDataSource.readJson<TranslationManifest>("manifest.json");
-  if (!manifest) throw new Error("Quran data missing: run `pnpm data:translations <csv-folder>`");
+  if (!manifest) throw new Error("Quran data missing: run `pnpm data:translations`");
   return manifest;
 }
 
@@ -141,7 +141,7 @@ export async function getSurahNames(languageCode: string): Promise<SurahNamesFil
   return quranDataSource.readJson<SurahNamesFile>(`surah-names/${languageCode}.json`);
 }
 
-import { stripFootnoteMarkers } from "./translation-format";
+import { translationCredit } from "./translation-format";
 
 export { formatTranslationName } from "./translation-format";
 
@@ -150,6 +150,8 @@ export interface SurahAyatResult {
   ayat: Ayah[];
   /** The translation actually used: the requested one, or the fallback. */
   translationId: string;
+  /** Names that translation, its publisher and its version. */
+  credit: string;
 }
 
 /**
@@ -166,14 +168,19 @@ export async function getSurahAyat(surah: number, translationId: string): Promis
   const translation = requested ?? (await readTranslationOrReport(FALLBACK_TRANSLATION_ID, surah));
 
   // Map lookup keeps the merge O(n) instead of O(n²) for long surahs (286 ayat).
-  const translationByAyah = new Map(translation?.ayat.map((ayah) => [ayah.ayah, ayah.text]));
+  const translationByAyah = new Map(translation?.ayat.map((ayah) => [ayah.ayah, ayah]));
 
   return {
     translationId: translation?.translationId ?? FALLBACK_TRANSLATION_ID,
-    ayat: arabic.ayat.map((ayah) => ({
-      number: ayah.ayah,
-      textArabic: ayah.text,
-      translation: stripFootnoteMarkers(translationByAyah.get(ayah.ayah) ?? ""),
-    })),
+    credit: translationCredit(translation ?? { translationId: FALLBACK_TRANSLATION_ID }),
+    ayat: arabic.ayat.map((ayah) => {
+      const translated = translationByAyah.get(ayah.ayah);
+      return {
+        number: ayah.ayah,
+        textArabic: ayah.text,
+        translation: translated?.text ?? "",
+        ...(translated?.footnotes ? { footnotes: translated.footnotes } : {}),
+      };
+    }),
   };
 }

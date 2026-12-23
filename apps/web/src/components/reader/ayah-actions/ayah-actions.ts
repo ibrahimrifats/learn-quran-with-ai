@@ -1,6 +1,7 @@
 import { BookOpen, Copy, Link2, type LucideIcon } from "lucide-react";
 
 import type { UiText } from "@/i18n/ui-text/build-ui-text";
+import { stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
 import type { Ayah } from "@/types/quran";
 
 /** Everything an action may need about the ayah it runs on. */
@@ -9,6 +10,8 @@ export interface AyahActionContext {
   /** "2:255" */
   reference: string;
   surahName: string;
+  /** "Source: QuranEnc.com · …", so a copied translation keeps its source. */
+  credit: string;
   /** Absolute link to this ayah's page, in the visitor's language. */
   url: string;
   openTafseer: () => void;
@@ -29,8 +32,8 @@ export interface AyahAction {
 }
 
 /** Arabic, translation, reference and link: the format people paste into chats. */
-export function formatAyahForCopy({ ayah, reference, surahName, url }: AyahActionContext) {
-  return [ayah.textArabic, ayah.translation, `— ${surahName} ${reference}`, url].filter(Boolean).join("\n\n");
+export function formatAyahForCopy({ ayah, reference, surahName, credit, url }: AyahActionContext) {
+  return [ayah.textArabic, stripFootnoteMarkers(ayah.translation), `— ${surahName} ${reference}`, ayah.translation && credit, url].filter(Boolean).join("\n\n");
 }
 
 async function copy(text: string): Promise<AyahActionResult> {

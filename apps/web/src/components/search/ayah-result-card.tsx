@@ -74,6 +74,9 @@ export function AyahResultCard({ surah, ayah, translationId }: AyahResultCardPro
               {state.preview.translation && (
                 <p className="mt-2 line-clamp-3 text-sm leading-normal text-muted">{state.preview.translation}</p>
               )}
+              {state.preview.credit && (
+                <p className="mt-1.5 text-xs text-muted">{text.reader.translationCredit(state.preview.credit)}</p>
+              )}
             </>
           ) : state?.failed ? (
             <p className="text-sm text-muted">{text.search.previewError}</p>

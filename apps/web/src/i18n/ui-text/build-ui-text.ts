@@ -195,7 +195,6 @@ export function buildUiText(messages: Messages, locale: string) {
       downloadCard: (name: string) => format(m.verseCards.downloadCard, { name }),
       textSize: (percent: number) => format(m.verseCards.textSize, { percent }),
       exportSize: (width: number, height: number) => format(m.verseCards.exportSize, { width, height }),
-      translationCredit: (name: string) => format(m.verseCards.translationCredit, { name }),
       imageAlt: (arabic: string, translation: string, surah: string, ref: string) =>
         format(m.verseCards.imageAlt, { arabic, translation, surah, ref }),
       animated: {

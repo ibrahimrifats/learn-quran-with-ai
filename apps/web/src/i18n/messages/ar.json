@@ -134,7 +134,8 @@
     "hide": "إخفاء",
     "peekLabel": "إظهار الآية {ref}",
     "ayahOptions": "خيارات الآية {ref}",
-    "translationCredit": "الترجمة: {source}",
+    "translationCredit": "المصدر: {source}",
+    "notes": "الحواشي",
     "tadabbur": "تدبّر",
     "tadabburLabel": "تدبّر الآية {ref}",
     "pageNumber": "صفحة {page}",
@@ -339,7 +340,6 @@
     "exporting": "جارٍ إنشاء الصورة…",
     "exportFailed": "تعذّر إنشاء الصورة. يُرجى المحاولة مرة أخرى.",
     "tooLong": "هذه الآية طويلة لهذا المقاس: جرّب مقاس القصة (9:16) لنص أكبر.",
-    "translationCredit": "الترجمة: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref})، learnquranwithai.org",
     "movePartLabel": "تحريك كتلة النص",
     "movableParts": {

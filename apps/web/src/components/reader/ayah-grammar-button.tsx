@@ -45,7 +45,12 @@ export function AyahGrammarButton({ ayah, surahNumber, surahName }: AyahGrammarB
 }
 
 /** Opens the ayah's Tadabbur sheet (tadabbur-sheet.tsx): "coming soon" until verified introductions exist. */
-export function AyahTadabburButton({ ayah, surahNumber, surahName }: AyahGrammarButtonProps) {
+interface AyahTadabburButtonProps extends AyahGrammarButtonProps {
+  translationId: string;
+  translationSource: string;
+}
+
+export function AyahTadabburButton({ ayah, surahNumber, surahName, translationId, translationSource }: AyahTadabburButtonProps) {
   const text = useUiText();
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -65,7 +70,16 @@ export function AyahTadabburButton({ ayah, surahNumber, surahName }: AyahGrammar
         <Lightbulb aria-hidden="true" className="size-4" strokeWidth={2} />
         <span aria-hidden="true">{text.reader.tadabbur}</span>
       </button>
-      {hasOpened && <TadabburSheet open={isOpen} onOpenChange={setIsOpen} ayah={ayah} surahNumber={surahNumber} surahName={surahName} />}
+      {hasOpened && (
+        <TadabburSheet
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          ayah={ayah}
+          source={{ translationId, translationSource }}
+          surahNumber={surahNumber}
+          surahName={surahName}
+        />
+      )}
     </>
   );
 }

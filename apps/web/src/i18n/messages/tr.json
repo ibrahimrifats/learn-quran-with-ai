@@ -120,7 +120,8 @@
     "hide": "Gizle",
     "peekLabel": "{ref}. ayete göz at",
     "ayahOptions": "{ref}. ayet seçenekleri",
-    "translationCredit": "Meal: {source}",
+    "translationCredit": "Kaynak: {source}",
+    "notes": "Notlar",
     "tadabbur": "Tedebbür",
     "tadabburLabel": "{ref}. ayet üzerine tedebbür (tefekkür)",
     "pageNumber": "Sayfa {page}",
@@ -311,7 +312,6 @@
     "exporting": "Görsel hazırlanıyor…",
     "exportFailed": "Görsel oluşturulamadı. Lütfen tekrar dene.",
     "tooLong": "Bu ayet bu boyut için uzun: daha büyük metin için Hikâye (9:16) boyutunu dene.",
-    "translationCredit": "Meal: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Metin bloğunu taşı",
     "movableParts": {

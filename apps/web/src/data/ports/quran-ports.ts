@@ -67,10 +67,8 @@ export interface TafseerReader {
 export interface TranslationSource {
   /** The translation a language shows by default (its first, or English). */
   defaultTranslationId(languageCode: string): Promise<string>;
-  /** Arabic + translation, and which translation was actually used. */
-  loadAyat(surahNumber: number, translationId: string): Promise<{ ayat: Ayah[]; translationId: string }>;
-  /** Human-readable credit, e.g. "Saheeh · QuranEnc.com". */
-  credit(translationId: string): string;
+  /** Arabic + translation, which translation was actually used, and its credit line. */
+  loadAyat(surahNumber: number, translationId: string): Promise<{ ayat: Ayah[]; translationId: string; credit: string }>;
   /** Every available translation (77 today), for the settings picker. */
   list(): Promise<TranslationInfo[]>;
 }

@@ -111,7 +111,8 @@
     "hide": "پنهان",
     "peekLabel": "نگاه به آیهٔ {ref}",
     "ayahOptions": "گزینه‌های آیهٔ {ref}",
-    "translationCredit": "ترجمه: {source}",
+    "translationCredit": "منبع: {source}",
+    "notes": "پانوشت‌ها",
     "tadabbur": "تدبر",
     "tadabburLabel": "تدبر در آیهٔ {ref}"
   },
@@ -293,7 +294,6 @@
     "exporting": "در حال ساخت تصویر…",
     "exportFailed": "ساخت تصویر انجام نشد. لطفاً دوباره امتحان کنید.",
     "tooLong": "این آیه برای این اندازه بلند است: برای متن بزرگ‌تر، استوری (9:16) را امتحان کنید.",
-    "translationCredit": "ترجمه: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref})، learnquranwithai.org",
     "movePartLabel": "جابه‌جایی بخش متن",
     "movableParts": {

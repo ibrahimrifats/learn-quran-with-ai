@@ -13,6 +13,7 @@ interface TadabburSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   ayah: Ayah;
+  source: { translationId: string; translationSource: string };
   surahNumber: number;
   surahName: string;
 }
@@ -41,7 +42,7 @@ function SurahIntroduction({ info }: { info: SurahInfoFile }) {
  * as a ruling (INVARIANT 2). Until verified introductions are published
  * (data/schemas/), it says they are coming.
  */
-export function TadabburSheet({ open, onOpenChange, ayah, surahNumber, surahName }: TadabburSheetProps) {
+export function TadabburSheet({ open, onOpenChange, ayah, source, surahNumber, surahName }: TadabburSheetProps) {
   const t = useUiText().tadabbur;
   const reference = `${surahNumber}:${ayah.number}`;
   const { state, retry } = useSurahInfo(surahNumber, open);
@@ -55,7 +56,7 @@ export function TadabburSheet({ open, onOpenChange, ayah, surahNumber, surahName
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-          <AyahTextBlock ayah={ayah} reference={reference} className="mb-6 border-b border-line pb-6" />
+          <AyahTextBlock ayah={ayah} source={source} reference={reference} className="mb-6 border-b border-line pb-6" />
 
           <h3 className="font-heading text-lg font-semibold">{t.aboutSurah(surahName)}</h3>
           <p className="mt-1 mb-4 text-sm text-muted">{t.intro}</p>

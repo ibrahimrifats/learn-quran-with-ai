@@ -47,7 +47,8 @@ interface VerseCardStudioProps {
  * the browser; the page's HTML is the same for everyone (?ref= is read here).
  */
 export function VerseCardStudio({ surahs, defaultTranslationId }: VerseCardStudioProps) {
-  const t = useUiText().verseCards;
+  const text = useUiText();
+  const t = text.verseCards;
   const router = useRouter();
   const locale = useCurrentLocale();
   // Phones and tablets: options fold away so the cards are on screen at once (each has its own download).
@@ -155,8 +156,8 @@ export function VerseCardStudio({ surahs, defaultTranslationId }: VerseCardStudi
           {t.exportFailed}
         </p>
       )}
-      {state.status === "ready" && state.translationName && options.showTranslation && (
-        <p className="text-center text-xs text-muted">{t.translationCredit(state.translationName)}</p>
+      {state.status === "ready" && state.credit && options.showTranslation && (
+        <p className="text-center text-xs text-muted">{text.reader.translationCredit(state.credit)}</p>
       )}
     </div>
   );

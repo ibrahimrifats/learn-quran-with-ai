@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useCurrentLocale } from "@/components/navigation/locale-link";
 import { useReaderSettings } from "@/components/reader/settings/reader-settings-context";
 import { loadPublicJson } from "@/lib/quran-data/public-json";
-import { formatTranslationName, stripFootnoteMarkers } from "@/lib/quran-data/translation-format";
+import { stripFootnoteMarkers, translationCredit } from "@/lib/quran-data/translation-format";
 import { translationForLocale } from "@/lib/reader/reader-settings";
 import type { CardVerse } from "@/lib/verse-cards/card-types";
 import type { ArabicSurahFile, TranslationManifest, TranslationSurahFile } from "@/types/translation";
@@ -20,7 +20,7 @@ export interface CardSurah {
 export type CardVerseState =
   | { status: "loading" }
   | { status: "failed" }
-  | { status: "ready"; verse: CardVerse; translationName: string };
+  | { status: "ready"; verse: CardVerse; credit: string };
 
 interface Loaded {
   key: string;
@@ -60,7 +60,7 @@ export function useCardVerse(surah: CardSurah | null, ayah: number, defaultTrans
           key,
           state: {
             status: "ready",
-            translationName: translation ? formatTranslationName(translationId) : "",
+            credit: translation ? translationCredit(translation) : "",
             verse: {
               surah: surah.number,
               ayah,

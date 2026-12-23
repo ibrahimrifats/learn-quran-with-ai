@@ -120,7 +120,8 @@
     "hide": "Ocultar",
     "peekLabel": "Ver la aleya {ref}",
     "ayahOptions": "Opciones de la aleya {ref}",
-    "translationCredit": "Traducción: {source}",
+    "translationCredit": "Fuente: {source}",
+    "notes": "Notas",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (reflexión) sobre la aleya {ref}",
     "pageNumber": "Página {page}",
@@ -311,7 +312,6 @@
     "exporting": "Creando la imagen…",
     "exportFailed": "No se pudo crear la imagen. Inténtalo de nuevo.",
     "tooLong": "Esta aleya es larga para este tamaño: prueba Historia (9:16) para un texto más grande.",
-    "translationCredit": "Traducción: {name} · QuranEnc.com",
     "imageAlt": "{arabic} — {translation} ({surah} {ref}), learnquranwithai.org",
     "movePartLabel": "Mover bloque de texto",
     "movableParts": {
