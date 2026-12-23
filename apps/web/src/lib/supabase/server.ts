@@ -18,7 +18,12 @@ export async function createSessionSupabase(): Promise<SupabaseClient> {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (cookiesToSet) => {
-        for (const { name, value, options } of cookiesToSet) cookieStore.set(name, value, options);
+        try {
+          for (const { name, value, options } of cookiesToSet) cookieStore.set(name, value, options);
+        } catch {
+          // Next.js forbids setting cookies while a page renders. The proxy has
+          // already renewed the session for pages that need one (refreshSession).
+        }
       },
     },
   });

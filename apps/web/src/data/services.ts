@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getSurahIndex } from "@/lib/quran-data/surah-index";
-import { loadSurahTafseer, loadTafseerLanguages } from "@/lib/quran-data/tafseer-source";
+import { loadSurahTafseer, loadTafseerCoverage, loadTafseerLanguages } from "@/lib/quran-data/tafseer-source";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
@@ -62,7 +62,7 @@ function createServices(): Services {
     surahs,
     scripture: new QuranScriptureReader(surahs, translations, getIndopakWords),
     // Tafseer from the database; none until rows are added ("coming soon").
-    tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer, loadTafseerLanguages) : new NoTafseerReader(),
+    tafseer: isSupabaseConfigured ? new SourcedTafseerReader(surahs, loadSurahTafseer, loadTafseerLanguages, loadTafseerCoverage) : new NoTafseerReader(),
     translations,
     // Temporary: keep /leaderboard on local preview data without querying Supabase.
     leaderboard: new HybridLeaderboardReader({ loadLiveAudience: async () => null }),

@@ -15,7 +15,7 @@ import {
 import { getAdminSupabase } from "@/lib/supabase/admin";
 
 const PROFILE_COLUMNS =
-  "id, first_name, full_name, gender, country_code, app_language, goals, arabic_level, daily_minutes, reading_style, onboarding_completed_at, details_prompted_at, updated_at";
+  "id, first_name, full_name, gender, country_code, app_language, goals, arabic_level, daily_minutes, reading_style, onboarding_completed_at, details_prompted_at, translation_id, show_word_by_word, show_transliteration, daily_reminder_at, verse_of_day_on, night_surahs_on, updated_at";
 
 export async function GET(request: NextRequest) {
   const admin = getAdminSupabase();
@@ -88,6 +88,12 @@ export async function PUT(request: NextRequest) {
         reading_style: merged.reading_style,
         onboarding_completed_at: merged.onboarding_completed_at,
         details_prompted_at: merged.details_prompted_at,
+        translation_id: merged.translation_id,
+        show_word_by_word: merged.show_word_by_word,
+        show_transliteration: merged.show_transliteration,
+        daily_reminder_at: merged.daily_reminder_at,
+        verse_of_day_on: merged.verse_of_day_on,
+        night_surahs_on: merged.night_surahs_on,
         updated_at: merged.updated_at,
       })
       .eq("id", userId)

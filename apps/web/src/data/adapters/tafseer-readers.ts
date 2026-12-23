@@ -1,4 +1,4 @@
-import type { SurahCatalog, TafseerReader } from "@/data/ports/quran-ports";
+import type { SurahCatalog, TafseerCoverage, TafseerReader } from "@/data/ports/quran-ports";
 import type { Tafseer } from "@/types/quran";
 
 /** Raw entries for one surah and language; each may cover several ayat. */
@@ -13,6 +13,7 @@ export interface TafseerEntry {
 
 export type LoadSurahTafseer = (surahNumber: number, languageCode: string) => Promise<TafseerEntry[]>;
 export type LoadTafseerLanguages = () => Promise<string[]>;
+export type LoadTafseerCoverage = (languageCode: string) => Promise<TafseerCoverage>;
 
 const FALLBACK_LANGUAGE = "en";
 
@@ -28,10 +29,15 @@ export class SourcedTafseerReader implements TafseerReader {
     private readonly surahs: SurahCatalog,
     private readonly load: LoadSurahTafseer,
     private readonly loadLanguages: LoadTafseerLanguages,
+    private readonly loadCoverage: LoadTafseerCoverage,
   ) {}
 
   availableLanguages(): Promise<string[]> {
     return this.loadLanguages();
+  }
+
+  coverage(languageCode: string): Promise<TafseerCoverage> {
+    return this.loadCoverage(languageCode);
   }
 
   private async entriesFor(slug: string, languageCode: string): Promise<TafseerEntry[]> {
@@ -78,5 +84,8 @@ export class NoTafseerReader implements TafseerReader {
 
   async availableLanguages(): Promise<string[]> {
     return [];
+  }
+  async coverage(languageCode: string): Promise<TafseerCoverage> {
+    return { languageCode, surahs: {}, bytes: {} };
   }
 }

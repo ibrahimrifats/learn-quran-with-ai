@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import type { Tafseer } from "@/types/quran";
 
 import { robotsRules } from "./robots-rules";
 import { coreSitemap, ENGLISH_ONLY_SITEMAP_PATHS, tafseerSitemap } from "./sitemap-entries";
@@ -50,23 +49,10 @@ describe("core sitemap", () => {
 });
 
 describe("tafseer sitemap", () => {
-  const entry = (ayahNumber: number, languageCode: string): Tafseer => ({
-    ayahNumber,
-    languageCode,
-    sourceName: "Source",
-    sourceDescription: null,
-    paragraphs: ["…"],
-  });
+  it("lists each covered ayah once, in order, and no surah without the language's own tafseer", () => {
+    const coverage = { languageCode: "bn", surahs: { 1: [[2, 3], [1, 2]] as [number, number][] }, bytes: { 1: 10 } };
+    const entries = tafseerSitemap(coverage, [{ slug: "al-fatihah", number: 1 }, { slug: "al-mulk", number: 67 }]);
 
-  it("lists only ayat with the language's own tafseer, not the English fallback", async () => {
-    const load = async (slug: string) =>
-      slug === "al-fatihah" ? [entry(2, "bn"), entry(1, "bn"), entry(1, "bn")] : [entry(1, "en")];
-
-    const entries = await tafseerSitemap("bn", [{ slug: "al-fatihah" }, { slug: "al-mulk" }], load);
-
-    expect(entries.map((e) => e.url)).toEqual([
-      `${SITE_URL}/bn/surah/al-fatihah/1`,
-      `${SITE_URL}/bn/surah/al-fatihah/2`,
-    ]);
+    expect(entries.map((e) => e.url)).toEqual([1, 2, 3].map((ayah) => `${SITE_URL}/bn/surah/al-fatihah/${ayah}`));
   });
 });

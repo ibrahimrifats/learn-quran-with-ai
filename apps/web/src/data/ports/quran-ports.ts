@@ -41,12 +41,23 @@ export interface ScriptureReader {
   getIndopakWords(surahNumber: number): Promise<string[][] | null>;
 }
 
+/** What one language's own tafseer covers, without its text. No English fallback here. */
+export interface TafseerCoverage {
+  languageCode: string;
+  /** Surah number → the ayat explained, as inclusive [from, to] ranges. */
+  surahs: Record<number, [number, number][]>;
+  /** Surah number → size of its text, for a download estimate. */
+  bytes: Record<number, number>;
+}
+
 export interface TafseerReader {
   forSurah(slug: string, languageCode: string): Promise<Tafseer[]>;
   /** Null when there is no tafseer for this ayah yet. */
   forAyah(slug: string, ayahNumber: number, languageCode: string): Promise<Tafseer | null>;
   /** Language codes that have any tafseer, e.g. ["bn"]. Empty when there is none. */
   availableLanguages(): Promise<string[]>;
+  /** One cheap query for the whole Quran: use it to list or count, never `forSurah` in a loop. */
+  coverage(languageCode: string): Promise<TafseerCoverage>;
 }
 
 /**

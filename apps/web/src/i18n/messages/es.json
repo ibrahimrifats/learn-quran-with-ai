@@ -103,7 +103,14 @@
     "modeLabel": "Modo de lectura",
     "viewLabel": "Vista",
     "modes": { "read": "Leer", "ai": "Leer con IA", "memorize": "Memorizar" },
-    "views": { "list": "Árabe + traducción", "flow": "Solo árabe" },
+    "views": {
+      "list": "Árabe + traducción",
+      "flow": "Solo árabe",
+      "mushaf": "Corán",
+      "translate": "Traducción",
+      "chat": "Chat",
+      "lyric": "Letra"
+    },
     "hints": {
       "read": "Lee a tu ritmo. Activa el micrófono y la página seguirá tu voz.",
       "ai": "Lee en voz alta. La IA marca cada palabra como correcta, incorrecta u omitida.",
@@ -115,7 +122,16 @@
     "ayahOptions": "Opciones de la aleya {ref}",
     "translationCredit": "Traducción: {source}",
     "tadabbur": "Tadabbur",
-    "tadabburLabel": "Tadabbur (reflexión) sobre la aleya {ref}"
+    "tadabburLabel": "Tadabbur (reflexión) sobre la aleya {ref}",
+    "pageNumber": "Página {page}",
+    "juzNumber": "Yuz {juz}",
+    "hizbNumber": "Hizb {hizb}",
+    "goToPage": "Ir a la página",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "nextAyah": "Aleya siguiente",
+    "previousAyah": "Aleya anterior",
+    "closePlayer": "Cerrar reproductor"
   },
   "mic": {
     "dockLabel": "Práctica con voz",
@@ -493,7 +509,23 @@
     "resetPlan": "Eliminar este plan",
     "resetConfirm": "¿Eliminar tu plan de Ramadán y su progreso de lectura en este dispositivo? Las aleyas guardadas se conservan.",
     "timesValue": "{count}x",
-    "dismiss": "Descartar"
+    "dismiss": "Descartar",
+    "log": {
+      "title": "Registrar lectura",
+      "what": "¿Qué has leído?",
+      "range": "Aleyas",
+      "wholeSurah": "Sura completa",
+      "pageEnd": "Hasta el final de la página",
+      "juzEnd": "Hasta el final del yuz",
+      "from": "Desde la aleya",
+      "to": "Hasta la aleya",
+      "adds": "Páginas añadidas: {pages} · Aleyas nuevas: {ayat}",
+      "already": "{ayat} aleyas ya contadas",
+      "nothingNew": "Estas aleyas ya están contadas.",
+      "save": "Añadir a mi plan",
+      "saved": "Añadido. Páginas: {pages} · Aleyas: {ayat}",
+      "note": "Lo que lees en Noor se cuenta solo. Registra lo que leas en otro lugar: hace avanzar tu plan, pero no da puntos."
+    }
   },
   "tafseer": {
     "title": "Tafsir",
@@ -508,7 +540,9 @@
     "previousAyah": "Aleya anterior",
     "nextAyah": "Aleya siguiente",
     "ayahHeading": "{surah} · Aleya {ref}",
-    "readFullSurah": "Leer la sura completa"
+    "readFullSurah": "Leer la sura completa",
+    "downloadButton": "Descargar tafsir",
+    "downloadTitle": "Descarga el tafsir para leer sin conexión"
   },
   "auth": {
     "title": "Iniciar sesión en Noor",
@@ -520,7 +554,13 @@
     "privacy": "De Google solo conservamos tu nombre, correo y foto, para guardar tu progreso.",
     "accountLabel": "Menú de la cuenta, {name}",
     "signedInAs": "Sesión iniciada como {email}",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteAccountCancel": "Cancelar",
+    "deleteAccountConfirm": "Eliminar permanentemente",
+    "deleteAccountError": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+    "deleteAccountMessage": "Esto elimina permanentemente tu perfil, tu plan de Ramadán y tu actividad sincronizada de nuestros servidores. Los marcadores, me gusta y descargas de este dispositivo se conservarán.",
+    "deleteAccountTitle": "¿Eliminar tu cuenta?"
   },
   "settings": {
     "transliteration": "Transliteración",
@@ -528,7 +568,14 @@
     "translationSearch": "Buscar traducciones",
     "translationEmpty": "No se encontró ninguna traducción",
     "wordByWordDefault": "Idioma de la aplicación (inglés si no está disponible)",
-    "wordByWordSource": "Significados de palabras y transliteración de Quran.com"
+    "wordByWordSource": "Significados de palabras y transliteración de Quran.com",
+    "palette": "Colores de lectura",
+    "palettes": {
+      "noor": "Noor",
+      "rose": "Rosa",
+      "cream": "Crema",
+      "lavender": "Lavanda"
+    }
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -697,7 +744,8 @@
       "focus": "Enfoque",
       "start": "Empezar con Al-Fatiha",
       "home": "Ir al inicio"
-    }
+    },
+    "downloadingLanguage": "Descargando tu paquete de idioma en segundo plano…"
   },
   "tajweedChecks": {
     "settingTitle": "Mostrar comprobaciones de taywid (beta)",
@@ -787,5 +835,80 @@
     "playBreakdown": "{amount} mediante Google Play",
     "playPending": "Tu donación está pendiente de aprobación de Google Play.",
     "playUnavailable": "Las donaciones de Google Play no están disponibles ahora mismo. Inténtalo más tarde."
+  },
+  "home": {
+    "lastRead": "Última lectura"
+  },
+  "invite": {
+    "earnTitle": "Comparte y gana",
+    "howTitle": "Cómo funciona",
+    "step1Title": "Comparte tu código",
+    "step1Body": "Envía tu código o enlace a un amigo.",
+    "step2Title": "Tu amigo se une",
+    "step2Body": "Introduce tu código en Noor e inicia sesión.",
+    "step3Title": "Ganas puntos",
+    "step3Body": "{joinPoints} puntos cuando se une y {ayahPoints} por cada aleya que lea.",
+    "applyTitle": "¿Tienes un código de invitación?",
+    "applyPlaceholder": "Introduce el código",
+    "apply": "Aplicar",
+    "applied": "Código aplicado.",
+    "appliedPending": "Código guardado. Cuenta cuando inicies sesión.",
+    "applyInvalid": "Este código no es válido.",
+    "applyOwn": "Este es tu propio código.",
+    "applyAlready": "Ya has usado un código de invitación.",
+    "applyFailed": "No se pudo aplicar el código. Revisa tu conexión e inténtalo de nuevo.",
+    "guestCode": "Este código seguirá siendo tuyo cuando inicies sesión.",
+    "guestPoints": "En este dispositivo. Inicia sesión para conservar tus puntos.",
+    "yourLink": "Tu enlace de invitación",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "share": "Compartir",
+    "shareText": "Lee y comprende el Corán conmigo en Noor. Es gratis y sin anuncios.",
+    "pointsTitle": "Tus puntos",
+    "points": { "one": "{count} punto", "other": "{count} puntos" },
+    "ownPoints": "De tu lectura",
+    "invitePoints": "De tus amigos",
+    "joined": "Amigos que se unieron",
+    "friendsAyat": "Aleyas leídas por amigos",
+    "howPoints": "Cada aleya cuenta una vez al día, hasta 1000 al día. Los puntos muestran vuestro progreso juntos. No se pueden comprar, vender ni canjear.",
+    "codeLabel": "Código de invitación",
+    "copyCode": "Copiar código",
+    "codeCopied": "Código copiado",
+    "consent": "Al iniciar sesión, quien te invitó verá tu nombre y cuántas aleyas lees.",
+    "todayPoints": "+{points} hoy",
+    "streakDays": { "one": "Racha de {count} día", "other": "Racha de {count} días" },
+    "guest": "Invitado",
+    "replay": "Reproducir de nuevo",
+    "applyTooLate": "Los códigos de invitación solo funcionan durante la primera semana de la cuenta."
+  },
+  "downloads": {
+    "allAudio": "Descargar todo el audio",
+    "packDownload": "Descargar",
+    "packInstalled": "Descargado",
+    "packRemove": "Eliminar",
+    "packResume": "Reanudar",
+    "sectionAudio": "Audio",
+    "sectionTafseer": "Tafsir",
+    "sectionTranslations": "Traducciones",
+    "syncUnavailable": "La sincronización no está disponible en este dispositivo",
+    "wifiOnlyBody": "El audio completo de la recitación ocupa unos 1,7 GB. Desactívalo para permitir descargas por datos móviles.",
+    "wifiOnlyTitle": "Descargar audio solo por Wi-Fi"
+  },
+  "settingsPage": {
+    "general": "General",
+    "language": "Idioma",
+    "appearance": "Apariencia",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema",
+    "readingText": "Texto de lectura",
+    "readingTextBody": "Traducción, fuentes y tamaños",
+    "account": "Cuenta",
+    "app": "Aplicación",
+    "storageNote": "Tus marcadores, tu posición de lectura y las descargas se guardan solo en este dispositivo."
+  },
+  "profile": {
+    "country": "¿Desde dónde lees?",
+    "countryUnset": "Elige tu país"
   }
 }

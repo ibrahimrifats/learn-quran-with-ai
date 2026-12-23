@@ -51,6 +51,20 @@ export const mobileProfileSchema = z.object({
   reading_style: z.string().max(32).nullable().optional(),
   onboarding_completed_at: z.string().datetime().nullable().optional(),
   details_prompted_at: z.string().datetime().nullable().optional(),
+  translation_id: z
+    .string()
+    .regex(/^[a-z0-9_]{1,64}$/)
+    .nullable()
+    .optional(),
+  show_word_by_word: z.boolean().nullable().optional(),
+  show_transliteration: z.boolean().nullable().optional(),
+  daily_reminder_at: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+    .nullable()
+    .optional(),
+  verse_of_day_on: z.boolean().nullable().optional(),
+  night_surahs_on: z.boolean().nullable().optional(),
   updated_at: z.string().datetime(),
 });
 
@@ -69,6 +83,12 @@ export interface ProfileSnapshotRow {
   reading_style: string | null;
   onboarding_completed_at: string | null;
   details_prompted_at: string | null;
+  translation_id: string | null;
+  show_word_by_word: boolean | null;
+  show_transliteration: boolean | null;
+  daily_reminder_at: string | null;
+  verse_of_day_on: boolean | null;
+  night_surahs_on: boolean | null;
   updated_at: string;
 }
 
@@ -109,6 +129,13 @@ export function mergeProfileSnapshot(
       incoming.details_prompted_at !== undefined
         ? incoming.details_prompted_at
         : server.details_prompted_at,
+    // An older app leaves these out: keep what a newer one saved.
+    translation_id: incoming.translation_id !== undefined ? incoming.translation_id : server.translation_id,
+    show_word_by_word: incoming.show_word_by_word !== undefined ? incoming.show_word_by_word : server.show_word_by_word,
+    show_transliteration: incoming.show_transliteration !== undefined ? incoming.show_transliteration : server.show_transliteration,
+    daily_reminder_at: incoming.daily_reminder_at !== undefined ? incoming.daily_reminder_at : server.daily_reminder_at,
+    verse_of_day_on: incoming.verse_of_day_on !== undefined ? incoming.verse_of_day_on : server.verse_of_day_on,
+    night_surahs_on: incoming.night_surahs_on !== undefined ? incoming.night_surahs_on : server.night_surahs_on,
     updated_at: clamped.iso,
   };
 
@@ -185,9 +212,24 @@ export function mergeActivityDays(
     .map((day) => byDay.get(day)!);
 }
 
+/** Ten khatms of 604 pages: page 5 of the second khatm is plan page 609. */
+const MAX_PLAN_PAGE = 6040;
+const LAST_AYAH_INDEX = 6235;
+
 const pageRangeSchema = z
-  .tuple([z.number().int().min(1).max(604), z.number().int().min(1).max(604)])
+  .tuple([z.number().int().min(1).max(MAX_PLAN_PAGE), z.number().int().min(1).max(MAX_PLAN_PAGE)])
   .refine(([a, b]) => a <= b, "range start must be <= end");
+
+/** [khatm, from, to]: ayah indexes 0..6235 read in that khatm. */
+const ayahRangeSchema = z
+  .tuple([
+    z.number().int().min(1).max(10),
+    z.number().int().min(0).max(LAST_AYAH_INDEX),
+    z.number().int().min(0).max(LAST_AYAH_INDEX),
+  ])
+  .refine(([, from, to]) => from <= to, "range start must be <= end");
+
+export type KhatmAyahRange = z.infer<typeof ayahRangeSchema>;
 
 const planSessionSchema = z.object({
   prayer: z.enum(PRAYERS),
@@ -213,10 +255,26 @@ export const mobileRamadanPutSchema = z.object({
   skip_dates: z.array(z.string().refine(isDate)).max(365),
   skip_weekdays: z.array(z.number().int().min(0).max(6)).max(7),
   completed_ranges: z.array(pageRangeSchema).max(604),
+  /** Left out by clients that count whole pages only. */
+  completed_ayahs: z.array(ayahRangeSchema).max(2000).optional(),
   plan_updated_at: z.string().datetime(),
 });
 
 export type MobileRamadanInput = z.infer<typeof mobileRamadanPutSchema>;
+
+/** The database row, with the exact ayat only the apps write. */
+export interface MobileRamadanRow extends RamadanPlanRow {
+  completed_ayahs?: KhatmAyahRange[] | null;
+}
+
+/** Union per khatm, so an ayah logged on two devices counts once. */
+export function mergeAyahRanges(ranges: readonly KhatmAyahRange[]): KhatmAyahRange[] {
+  const byKhatm = new Map<number, PageRange[]>();
+  for (const [khatm, from, to] of ranges) byKhatm.set(khatm, [...(byKhatm.get(khatm) ?? []), [from, to]]);
+  return [...byKhatm]
+    .sort(([a], [b]) => a - b)
+    .flatMap(([khatm, list]) => mergeRanges(list).map(([from, to]): KhatmAyahRange => [khatm, from, to]));
+}
 
 /**
  * Merges an incoming mobile Ramadan plan with an optional existing server row
@@ -225,10 +283,10 @@ export type MobileRamadanInput = z.infer<typeof mobileRamadanPutSchema>;
  */
 export function mergeRamadanRow(
   userId: string,
-  existing: RamadanPlanRow | null,
+  existing: MobileRamadanRow | null,
   incoming: MobileRamadanInput,
   nowMs = Date.now(),
-): RamadanPlanRow {
+): MobileRamadanRow {
   const clampedUpdatedAt = clampClientTimestamp(incoming.plan_updated_at, nowMs)?.iso ?? new Date(nowMs).toISOString();
   const normalizedIncomingRanges: PageRange[] = mergeRanges(incoming.completed_ranges);
   const incomingRow: RamadanPlanRow = {
@@ -251,7 +309,11 @@ export function mergeRamadanRow(
     plan_updated_at: clampedUpdatedAt,
   };
 
-  if (!existing) return incomingRow;
+  const ayahs = mergeAyahRanges([...(existing?.completed_ayahs ?? []), ...(incoming.completed_ayahs ?? [])]);
+  // Null, not []: "no client has sent exact ayat" is different from "none read".
+  const completed_ayahs = existing?.completed_ayahs || incoming.completed_ayahs ? ayahs : null;
+
+  if (!existing) return { ...incomingRow, completed_ayahs };
 
   const incomingPlan = rowToPlan(incomingRow);
   const incomingEvents = normalizedIncomingRanges.map(([fromPage, toPage], index) => ({
@@ -264,5 +326,5 @@ export function mergeRamadanRow(
   }));
 
   const merged = mergeRemoteAndLocal(incomingPlan, incomingEvents, existing);
-  return compactSyncPayload(userId, merged.plan, merged.events);
+  return { ...compactSyncPayload(userId, merged.plan, merged.events), completed_ayahs };
 }

@@ -4,36 +4,36 @@ import type { NextRequest } from "next/server";
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
 import { services } from "@/data/services";
 import type { OfflineIndex } from "@/data/ports/offline-ports";
-import { compactTafseer } from "@/lib/quran-data/tafseer-compact";
 
-/** Supabase is asked a few surahs at a time, not 114 queries at once. */
-const BATCH_SIZE = 12;
+/** JSON around each entry's text (language, source, ayah numbers): about this many bytes. */
+const ENTRY_OVERHEAD_BYTES = 200;
+const FALLBACK_LANGUAGE = "en";
 
 /**
  * Everything the offline downloader needs to plan, in one small request:
  * the 114 surahs (for page and audio URLs) and the tafseer download size,
  * so Settings can say "≈ 9 MB" before the reader decides.
  *
- * Computed once per language and cached for days (tafseer changes rarely);
- * the size is measured exactly as /api/tafseer/{lang}/{slug} serves it.
+ * Two queries at most, cached for days (tafseer changes rarely). A surah the
+ * language lacks counts at its English size, as /api/tafseer serves it.
  */
 async function buildOfflineIndex(locale: string): Promise<OfflineIndex> {
   "use cache";
   cacheLife("days");
 
-  const surahs = await services.surahs.list(locale);
-  const encoder = new TextEncoder();
+  const [surahs, own, fallback] = await Promise.all([
+    services.surahs.list(locale),
+    services.tafseer.coverage(locale),
+    services.tafseer.coverage(FALLBACK_LANGUAGE),
+  ]);
   let tafseerBytes = 0;
   let tafseerLanguage: string | null = null;
 
-  for (let start = 0; start < surahs.length; start += BATCH_SIZE) {
-    const batch = surahs.slice(start, start + BATCH_SIZE);
-    const lists = await Promise.all(batch.map((surah) => services.tafseer.forSurah(surah.slug, locale)));
-
-    for (const list of lists) {
-      tafseerBytes += encoder.encode(JSON.stringify(compactTafseer(list))).length;
-      tafseerLanguage ??= list[0]?.languageCode ?? null;
-    }
+  for (const { number } of surahs) {
+    const source = own.surahs[number] ? own : fallback;
+    if (!source.surahs[number]) continue;
+    tafseerBytes += source.bytes[number] + source.surahs[number].length * ENTRY_OVERHEAD_BYTES;
+    tafseerLanguage ??= source.languageCode;
   }
 
   return {

@@ -225,6 +225,10 @@ export default function PrivacyPolicyPage() {
               minutes), and active days (date only) to measure aggregate active users.
             </p>
             <p className="text-base leading-relaxed text-muted">
+              In the apps you can get an invite code, or use a friend&apos;s, before you sign in. We then store only the
+              code and a random ID for that app installation. When you sign in, they move to your account.
+            </p>
+            <p className="text-base leading-relaxed text-muted">
               If you share an invite link, we count link opens and (on Android) installs via the Play Install Referrer
               API without identifying visitors. If someone signs up through your link, they are informed beforehand that
               their first name and reading progress count toward shared reading points. People higher in an invite chain

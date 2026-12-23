@@ -27,4 +27,6 @@ export const CONTRACT_FIXTURES = [
   "words/grammar/112.json",
   "audio-sizes.json",
   "media.json",
+  "mushaf/madani-604.json",
+  "mushaf/madani-604-lines.json",
 ] as const;

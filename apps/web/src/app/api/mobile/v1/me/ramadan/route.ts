@@ -7,8 +7,7 @@ import {
   mobileJson,
   readMobileJsonBody,
 } from "@/lib/mobile/mobile-guard";
-import { mergeRamadanRow, mobileRamadanPutSchema } from "@/lib/mobile/sync-merge";
-import type { RamadanPlanRow } from "@/lib/ramadan/ramadan-sync";
+import { mergeRamadanRow, mobileRamadanPutSchema, type MobileRamadanRow } from "@/lib/mobile/sync-merge";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 
 export async function GET(request: NextRequest) {
@@ -27,7 +26,7 @@ export async function GET(request: NextRequest) {
     .from("ramadan_plans")
     .select("*")
     .eq("user_id", guard.context.userId!)
-    .maybeSingle<RamadanPlanRow>();
+    .maybeSingle<MobileRamadanRow>();
 
   if (error) return mobileError(500, "ramadan_read_failed");
 
@@ -50,7 +49,7 @@ export async function PUT(request: NextRequest) {
   if (!parsed.ok) return parsed.response;
 
   const userId = guard.context.userId!;
-  type RamadanPlanDbRow = RamadanPlanRow & { synced_at?: string };
+  type RamadanPlanDbRow = MobileRamadanRow & { synced_at?: string };
   const MAX_CONCURRENCY_RETRIES = 2;
 
   for (let attempt = 0; attempt <= MAX_CONCURRENCY_RETRIES; attempt++) {
@@ -70,7 +69,7 @@ export async function PUT(request: NextRequest) {
         .from("ramadan_plans")
         .insert({ ...merged, synced_at: nextSyncedAt })
         .select("*")
-        .single<RamadanPlanRow>();
+        .single<MobileRamadanRow>();
 
       if (!insertError && inserted) {
         return mobileJson({ plan: inserted });
@@ -94,7 +93,7 @@ export async function PUT(request: NextRequest) {
 
     const { data: saved, error: updateError } = await updateQuery
       .select("*")
-      .maybeSingle<RamadanPlanRow>();
+      .maybeSingle<MobileRamadanRow>();
 
     if (updateError) return mobileError(500, "ramadan_write_failed");
     if (saved) {
@@ -103,4 +102,22 @@ export async function PUT(request: NextRequest) {
   }
 
   return mobileError(409, "ramadan_conflict");
+}
+
+/** "Start again": progress merges by union, so an old plan must be removed first. */
+export async function DELETE(request: NextRequest) {
+  const admin = getAdminSupabase();
+  if (!admin) return mobileError(503, "mobile_api_not_configured");
+
+  const guard = await guardMobileRequest(request, {
+    group: "sync",
+    requireAppToken: true,
+    userAuth: "required",
+    deps: createSupabaseMobileDeps(admin),
+  });
+  if (!guard.ok) return guard.response;
+
+  const { error } = await admin.from("ramadan_plans").delete().eq("user_id", guard.context.userId!);
+  if (error) return mobileError(500, "ramadan_delete_failed");
+  return mobileJson({ plan: null });
 }

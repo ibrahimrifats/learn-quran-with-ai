@@ -117,7 +117,14 @@
     "modeLabel": "وضع القراءة",
     "viewLabel": "العرض",
     "modes": { "read": "قراءة", "ai": "اقرأ مع الذكاء الاصطناعي", "memorize": "حفظ" },
-    "views": { "list": "العربية + الترجمة", "flow": "العربية فقط" },
+    "views": {
+      "list": "العربية + الترجمة",
+      "flow": "العربية فقط",
+      "mushaf": "المصحف",
+      "translate": "الترجمة",
+      "chat": "محادثة",
+      "lyric": "متابعة التلاوة"
+    },
     "hints": {
       "read": "اقرأ بالسرعة التي تناسبك. شغّل الميكروفون وستتبع الصفحة صوتك.",
       "ai": "اقرأ بصوت مسموع. يحدد الذكاء الاصطناعي كل كلمة: صحيحة أو خاطئة أو متروكة.",
@@ -129,7 +136,16 @@
     "ayahOptions": "خيارات الآية {ref}",
     "translationCredit": "الترجمة: {source}",
     "tadabbur": "تدبّر",
-    "tadabburLabel": "تدبّر الآية {ref}"
+    "tadabburLabel": "تدبّر الآية {ref}",
+    "pageNumber": "صفحة {page}",
+    "juzNumber": "الجزء {juz}",
+    "hizbNumber": "الحزب {hizb}",
+    "goToPage": "الانتقال إلى صفحة",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "nextAyah": "الآية التالية",
+    "previousAyah": "الآية السابقة",
+    "closePlayer": "إغلاق المشغّل"
   },
   "mic": {
     "dockLabel": "التدرّب بالصوت",
@@ -542,7 +558,23 @@
     "resetPlan": "حذف هذه الخطة",
     "resetConfirm": "هل تريد حذف خطتك الرمضانية وتقدّم قراءتها على هذا الجهاز؟ ستبقى الآيات المحفوظة.",
     "timesValue": "{count}×",
-    "dismiss": "إغلاق"
+    "dismiss": "إغلاق",
+    "log": {
+      "title": "تسجيل القراءة",
+      "what": "ماذا قرأت؟",
+      "range": "آيات",
+      "wholeSurah": "السورة كاملة",
+      "pageEnd": "إلى آخر الصفحة",
+      "juzEnd": "إلى آخر الجزء",
+      "from": "من الآية",
+      "to": "إلى الآية",
+      "adds": "الصفحات المضافة: {pages} · الآيات الجديدة: {ayat}",
+      "already": "{ayat} آية محسوبة من قبل",
+      "nothingNew": "هذه الآيات محسوبة من قبل.",
+      "save": "أضف إلى خطتي",
+      "saved": "تمت الإضافة. الصفحات: {pages} · الآيات: {ayat}",
+      "note": "ما تقرؤه في نور يُحسب تلقائيًا. سجّل ما قرأته خارج التطبيق: يتقدّم به وردك ولا يمنح نقاطًا."
+    }
   },
   "tafseer": {
     "title": "التفسير",
@@ -557,7 +589,9 @@
     "previousAyah": "الآية السابقة",
     "nextAyah": "الآية التالية",
     "ayahHeading": "{surah} · الآية {ref}",
-    "readFullSurah": "اقرأ السورة كاملة"
+    "readFullSurah": "اقرأ السورة كاملة",
+    "downloadButton": "تنزيل التفسير",
+    "downloadTitle": "نزّل التفسير للقراءة دون إنترنت"
   },
   "auth": {
     "title": "تسجيل الدخول إلى Noor",
@@ -569,7 +603,13 @@
     "privacy": "نحتفظ فقط باسمك وبريدك الإلكتروني وصورتك من Google، لحفظ تقدّمك.",
     "accountLabel": "قائمة الحساب، {name}",
     "signedInAs": "تم تسجيل الدخول باسم {email}",
-    "signOut": "تسجيل الخروج"
+    "signOut": "تسجيل الخروج",
+    "deleteAccount": "حذف الحساب",
+    "deleteAccountCancel": "إلغاء",
+    "deleteAccountConfirm": "حذف نهائي",
+    "deleteAccountError": "تعذّر حذف حسابك. يرجى المحاولة مرة أخرى.",
+    "deleteAccountMessage": "سيؤدي هذا إلى حذف ملفك الشخصي وخطة رمضان ونشاطك المتزامن نهائيًا من خوادمنا. ستبقى الإشارات المرجعية والإعجابات والتنزيلات على هذا الجهاز.",
+    "deleteAccountTitle": "حذف حسابك؟"
   },
   "settings": {
     "transliteration": "النطق بالحروف اللاتينية",
@@ -577,7 +617,14 @@
     "translationSearch": "ابحث في الترجمات",
     "translationEmpty": "لم يتم العثور على ترجمة",
     "wordByWordDefault": "لغة التطبيق (الإنجليزية إن لم تتوفر)",
-    "wordByWordSource": "معاني الكلمات والنطق اللاتيني من Quran.com"
+    "wordByWordSource": "معاني الكلمات والنطق اللاتيني من Quran.com",
+    "palette": "ألوان القراءة",
+    "palettes": {
+      "noor": "نور",
+      "rose": "وردي",
+      "cream": "كريمي",
+      "lavender": "لافندر"
+    }
   },
   "notFound": {
     "title": "الصفحة غير موجودة",
@@ -746,7 +793,8 @@
       "focus": "التركيز",
       "start": "ابدأ بالفاتحة",
       "home": "الذهاب إلى الرئيسية"
-    }
+    },
+    "downloadingLanguage": "جارٍ تنزيل حزمة لغتك في الخلفية…"
   },
   "tajweedChecks": {
     "settingTitle": "إظهار ملاحظات التجويد (تجريبي)",
@@ -836,5 +884,80 @@
     "playBreakdown": "{amount} عبر Google Play",
     "playPending": "تبرعك بانتظار موافقة Google Play.",
     "playUnavailable": "التبرعات عبر Google Play غير متاحة الآن. يرجى المحاولة لاحقًا."
+  },
+  "home": {
+    "lastRead": "آخر قراءة"
+  },
+  "invite": {
+    "earnTitle": "شارك واكسب",
+    "howTitle": "كيف يعمل",
+    "step1Title": "شارك رمزك",
+    "step1Body": "أرسل رمزك أو رابطك إلى صديق.",
+    "step2Title": "ينضم صديقك",
+    "step2Body": "يُدخل رمزك في نور ويسجّل الدخول.",
+    "step3Title": "تكسب نقاطًا",
+    "step3Body": "{joinPoints} نقطة عند انضمامه، و{ayahPoints} عن كل آية يقرؤها.",
+    "applyTitle": "لديك رمز دعوة؟",
+    "applyPlaceholder": "أدخل الرمز",
+    "apply": "تطبيق",
+    "applied": "تم تطبيق الرمز.",
+    "appliedPending": "تم حفظ الرمز. يُحسب عند تسجيل الدخول.",
+    "applyInvalid": "هذا الرمز غير صالح.",
+    "applyOwn": "هذا رمزك أنت.",
+    "applyAlready": "لقد استخدمت رمز دعوة من قبل.",
+    "applyFailed": "تعذّر تطبيق الرمز. تحقّق من الاتصال وحاول مجددًا.",
+    "guestCode": "يبقى هذا الرمز لك عند تسجيل الدخول.",
+    "guestPoints": "على هذا الجهاز. سجّل الدخول لحفظ نقاطك.",
+    "yourLink": "رابط الدعوة الخاص بك",
+    "copy": "نسخ الرابط",
+    "copied": "تم نسخ الرابط",
+    "share": "مشاركة",
+    "shareText": "اقرأ القرآن وتدبّره معي على نور. مجاني وبلا إعلانات.",
+    "pointsTitle": "نقاطك",
+    "points": { "zero": "{count} نقطة", "one": "{count} نقطة", "two": "{count} نقطة", "few": "{count} نقاط", "many": "{count} نقطة", "other": "{count} نقطة" },
+    "ownPoints": "من قراءتك",
+    "invitePoints": "من الأصدقاء",
+    "joined": "الأصدقاء المنضمّون",
+    "friendsAyat": "آيات قرأها الأصدقاء",
+    "howPoints": "تُحسب كل آية مرة واحدة في اليوم، حتى 1,000 آية يوميًا. تُظهر النقاط تقدّمكم معًا، ولا يمكن شراؤها أو بيعها أو استبدالها.",
+    "codeLabel": "رمز الدعوة",
+    "copyCode": "نسخ الرمز",
+    "codeCopied": "تم نسخ الرمز",
+    "consent": "عند تسجيل الدخول، سيرى من دعاك اسمك الأول وعدد الآيات التي تقرؤها.",
+    "todayPoints": "+{points} اليوم",
+    "streakDays": { "zero": "{count} يوم متتالٍ", "one": "{count} يوم متتالٍ", "two": "{count} يوم متتالٍ", "few": "{count} أيام متتالية", "many": "{count} يومًا متتاليًا", "other": "{count} يوم متتالٍ" },
+    "guest": "زائر",
+    "replay": "إعادة العرض",
+    "applyTooLate": "تعمل رموز الدعوة في الأسبوع الأول من إنشاء الحساب فقط."
+  },
+  "downloads": {
+    "allAudio": "تنزيل كل الصوتيات",
+    "packDownload": "تنزيل",
+    "packInstalled": "تم التنزيل",
+    "packRemove": "إزالة",
+    "packResume": "استئناف",
+    "sectionAudio": "الصوت",
+    "sectionTafseer": "التفسير",
+    "sectionTranslations": "الترجمات",
+    "syncUnavailable": "المزامنة غير متوفرة على هذا الجهاز",
+    "wifiOnlyBody": "حجم التلاوة الصوتية الكاملة حوالي 1.7 غيغابايت. أوقف هذا الخيار للسماح بالتنزيل عبر بيانات الجوال.",
+    "wifiOnlyTitle": "تنزيل الصوت عبر Wi-Fi فقط"
+  },
+  "settingsPage": {
+    "general": "عام",
+    "language": "اللغة",
+    "appearance": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام",
+    "readingText": "نص القراءة",
+    "readingTextBody": "الترجمة والخطوط والأحجام",
+    "account": "الحساب",
+    "app": "التطبيق",
+    "storageNote": "تُحفظ الإشارات المرجعية وموضع القراءة والتنزيلات على هذا الجهاز فقط."
+  },
+  "profile": {
+    "country": "من أين تقرأ؟",
+    "countryUnset": "اختر بلدك"
   }
 }

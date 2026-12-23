@@ -5,6 +5,7 @@ import type { RamadanPlanRow } from "@/lib/ramadan/ramadan-sync";
 import {
   isValidActivityDay,
   mergeActivityDays,
+  mergeAyahRanges,
   mergeProfileSnapshot,
   mergeRamadanRow,
   mobileActivityBatchSchema,
@@ -27,8 +28,19 @@ describe("sync-merge", () => {
       reading_style: "uthmani",
       onboarding_completed_at: "2026-12-10T10:00:00.000Z",
       details_prompted_at: "2026-12-10T10:00:00.000Z",
+      translation_id: "bengali_rwwad",
+      show_word_by_word: true,
+      show_transliteration: null,
+      daily_reminder_at: "06:30",
+      verse_of_day_on: null,
+      night_surahs_on: null,
       updated_at: "2026-12-12T10:00:00.000Z",
     };
+
+    it("keeps choices an older app does not know about, and clears one sent as null", () => {
+      const { merged } = mergeProfileSnapshot(baseServer, { daily_reminder_at: null, updated_at: "2026-12-13T10:00:00.000Z" });
+      expect(merged).toMatchObject({ translation_id: "bengali_rwwad", show_word_by_word: true, daily_reminder_at: null });
+    });
 
     it("applies incoming snapshot when updated_at is newer", () => {
       const { merged, changed } = mergeProfileSnapshot(baseServer, {
@@ -256,6 +268,30 @@ describe("sync-merge", () => {
         nowMs,
       );
       expect(merged.plan_updated_at).toBe("2026-12-13T10:05:00.000Z");
+    });
+  });
+
+  describe("exact Ramadan ayat", () => {
+    const plan = {
+      plan_id: "ramadan-1448", year: 1448, khatms: 2, days: 30, start_date: "2027-02-08", finish_day: 30,
+      unit: "pages" as const, mushaf_edition: "madani-604" as const, fixed_daily: null, skipped_pages: 0,
+      sessions: [], skip_dates: [], skip_weekdays: [], completed_ranges: [[605, 609]] as [number, number][],
+      plan_updated_at: "2027-02-09T10:00:00.000Z",
+    };
+
+    it("accepts pages of a second khatm (605 and up)", () => {
+      expect(mobileRamadanPutSchema.safeParse(plan).success).toBe(true);
+      expect(mobileRamadanPutSchema.safeParse({ ...plan, completed_ranges: [[1, 6041]] }).success).toBe(false);
+    });
+
+    it("counts an ayah once per khatm, however often it is logged", () => {
+      expect(mergeAyahRanges([[2, 5, 9], [1, 206, 216], [1, 206, 216], [1, 217, 220]])).toEqual([[1, 206, 220], [2, 5, 9]]);
+    });
+
+    it("keeps stored ayat when a client leaves them out", () => {
+      const first = mergeRamadanRow("u", null, { ...plan, completed_ayahs: [[1, 0, 6]] });
+      expect(mergeRamadanRow("u", first, plan).completed_ayahs).toEqual([[1, 0, 6]]);
+      expect(mergeRamadanRow("u", null, plan).completed_ayahs).toBeNull();
     });
   });
 });

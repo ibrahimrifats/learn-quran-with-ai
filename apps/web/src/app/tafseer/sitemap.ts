@@ -15,6 +15,6 @@ export async function generateSitemaps() {
 
 export default async function sitemap({ id }: { id: Promise<string> }): Promise<MetadataRoute.Sitemap> {
   const languageCode = await id;
-  const surahs = await services.surahs.list("en");
-  return tafseerSitemap(languageCode, surahs, (slug, code) => services.tafseer.forSurah(slug, code));
+  const [coverage, surahs] = await Promise.all([services.tafseer.coverage(languageCode), services.surahs.list("en")]);
+  return tafseerSitemap(coverage, surahs);
 }

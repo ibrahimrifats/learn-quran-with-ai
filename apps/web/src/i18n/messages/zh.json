@@ -103,7 +103,14 @@
     "modeLabel": "阅读模式",
     "viewLabel": "显示",
     "modes": { "read": "阅读", "ai": "AI 诵读", "memorize": "背诵" },
-    "views": { "list": "阿拉伯文 + 译文", "flow": "仅阿拉伯文" },
+    "views": {
+      "list": "阿拉伯文 + 译文",
+      "flow": "仅阿拉伯文",
+      "mushaf": "古兰经",
+      "translate": "译文",
+      "chat": "对话",
+      "lyric": "逐句"
+    },
     "hints": {
       "read": "按自己的节奏阅读。打开麦克风，页面会跟随你的声音。",
       "ai": "大声朗读。AI 会将每个词标记为正确、错误或跳过。",
@@ -115,7 +122,16 @@
     "ayahOptions": "第 {ref} 节选项",
     "translationCredit": "译文：{source}",
     "tadabbur": "参悟",
-    "tadabburLabel": "参悟（Tadabbur）第 {ref} 节"
+    "tadabburLabel": "参悟（Tadabbur）第 {ref} 节",
+    "pageNumber": "第 {page} 页",
+    "juzNumber": "第 {juz} 卷",
+    "hizbNumber": "第 {hizb} 希兹布",
+    "goToPage": "跳转到页",
+    "play": "播放",
+    "pause": "暂停",
+    "nextAyah": "下一节",
+    "previousAyah": "上一节",
+    "closePlayer": "关闭播放器"
   },
   "mic": {
     "dockLabel": "语音练习",
@@ -213,7 +229,9 @@
     "previousAyah": "上一节",
     "nextAyah": "下一节",
     "ayahHeading": "{surah} · 第 {ref} 节",
-    "readFullSurah": "阅读整章"
+    "readFullSurah": "阅读整章",
+    "downloadButton": "下载注释",
+    "downloadTitle": "下载注释以便离线阅读"
   },
   "tadabbur": {
     "title": "参悟（Tadabbur）",
@@ -508,7 +526,23 @@
     "resetPlan": "删除此计划",
     "resetConfirm": "要删除此设备上的斋月计划及其阅读进度吗？已保存的经文将会保留。",
     "timesValue": "{count}次",
-    "dismiss": "关闭"
+    "dismiss": "关闭",
+    "log": {
+      "title": "记录诵读",
+      "what": "你读了哪些？",
+      "range": "经文",
+      "wholeSurah": "整章",
+      "pageEnd": "到本页末",
+      "juzEnd": "到本卷末",
+      "from": "从第几节",
+      "to": "到第几节",
+      "adds": "新增 {pages} 页 · {ayat} 节经文",
+      "already": "{ayat} 节已计入",
+      "nothingNew": "这些经文已经计入。",
+      "save": "加入我的计划",
+      "saved": "已添加 {pages} 页 · {ayat} 节",
+      "note": "在 Noor 中诵读会自动计入。在别处读的可在此记录：会推进计划，但不获得积分。"
+    }
   },
   "settings": {
     "transliteration": "音译",
@@ -516,7 +550,14 @@
     "translationSearch": "搜索译本",
     "translationEmpty": "未找到译本",
     "wordByWordDefault": "应用语言（若无则显示英文）",
-    "wordByWordSource": "逐词释义与音译来自 Quran.com"
+    "wordByWordSource": "逐词释义与音译来自 Quran.com",
+    "palette": "阅读配色",
+    "palettes": {
+      "noor": "Noor",
+      "rose": "玫瑰",
+      "cream": "米色",
+      "lavender": "薰衣草"
+    }
   },
   "auth": {
     "title": "登录 Noor",
@@ -528,7 +569,13 @@
     "privacy": "我们只保留你在 Google 的姓名、邮箱和头像，用于保存你的学习进度。",
     "accountLabel": "账号菜单，{name}",
     "signedInAs": "已登录：{email}",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "deleteAccount": "删除账号",
+    "deleteAccountCancel": "取消",
+    "deleteAccountConfirm": "永久删除",
+    "deleteAccountError": "无法删除您的账号。请重试。",
+    "deleteAccountMessage": "此操作将从我们的服务器永久删除您的个人资料、斋月计划和已同步的活动记录。此设备上的书签、喜欢和下载内容将会保留。",
+    "deleteAccountTitle": "删除您的账号？"
   },
   "notFound": {
     "title": "页面未找到",
@@ -697,7 +744,8 @@
       "focus": "重点",
       "start": "从开端章开始",
       "home": "前往首页"
-    }
+    },
+    "downloadingLanguage": "正在后台下载您的语言包…"
   },
   "tajweedChecks": {
     "settingTitle": "显示泰吉威德检查（测试版）",
@@ -787,5 +835,80 @@
     "playBreakdown": "通过 Google Play 支付 {amount}",
     "playPending": "您的捐赠正在等待 Google Play 批准。",
     "playUnavailable": "目前无法使用 Google Play 捐赠，请稍后再试。"
+  },
+  "home": {
+    "lastRead": "上次读到"
+  },
+  "invite": {
+    "earnTitle": "分享赚积分",
+    "howTitle": "如何运作",
+    "step1Title": "分享你的邀请码",
+    "step1Body": "把邀请码或链接发给朋友。",
+    "step2Title": "朋友加入",
+    "step2Body": "他们在 Noor 输入你的邀请码并登录。",
+    "step3Title": "你获得积分",
+    "step3Body": "朋友加入得 {joinPoints} 积分，每读一节再得 {ayahPoints} 积分。",
+    "applyTitle": "有邀请码吗？",
+    "applyPlaceholder": "输入邀请码",
+    "apply": "使用",
+    "applied": "邀请码已使用。",
+    "appliedPending": "邀请码已保存，登录后生效。",
+    "applyInvalid": "此邀请码无效。",
+    "applyOwn": "这是你自己的邀请码。",
+    "applyAlready": "你已经用过邀请码了。",
+    "applyFailed": "无法使用邀请码。请检查网络后重试。",
+    "guestCode": "登录后此邀请码仍属于你。",
+    "guestPoints": "仅在本设备。登录以保存积分。",
+    "yourLink": "你的邀请链接",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "share": "分享",
+    "shareText": "和我一起在 Noor 上阅读并理解《古兰经》。免费，无广告。",
+    "pointsTitle": "你的积分",
+    "points": { "other": "{count} 积分" },
+    "ownPoints": "来自你的阅读",
+    "invitePoints": "来自朋友",
+    "joined": "已加入的朋友",
+    "friendsAyat": "朋友阅读的经文",
+    "howPoints": "每节经文每天计一次，每天最多 1,000 节。积分展示你们共同的进步，不能购买、出售或兑换。",
+    "codeLabel": "邀请码",
+    "copyCode": "复制邀请码",
+    "codeCopied": "邀请码已复制",
+    "consent": "登录后，邀请你的人会看到你的名字和你阅读的经文数量。",
+    "todayPoints": "今天 +{points}",
+    "streakDays": { "other": "连续 {count} 天" },
+    "guest": "访客",
+    "replay": "重新播放",
+    "applyTooLate": "邀请码仅在账户创建后的第一周内有效。"
+  },
+  "downloads": {
+    "allAudio": "下载全部音频",
+    "packDownload": "下载",
+    "packInstalled": "已下载",
+    "packRemove": "移除",
+    "packResume": "继续",
+    "sectionAudio": "音频",
+    "sectionTafseer": "注释（塔夫西尔）",
+    "sectionTranslations": "译文",
+    "syncUnavailable": "此设备不支持同步",
+    "wifiOnlyBody": "完整诵读音频约 1.7 GB。关闭此选项以允许使用移动网络下载。",
+    "wifiOnlyTitle": "仅在 Wi-Fi 下下载音频"
+  },
+  "settingsPage": {
+    "general": "通用",
+    "language": "语言",
+    "appearance": "外观",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "readingText": "阅读文本",
+    "readingTextBody": "译文、字体和大小",
+    "account": "账户",
+    "app": "应用",
+    "storageNote": "你的书签、阅读位置和下载内容仅保存在此设备上。"
+  },
+  "profile": {
+    "country": "你在哪里阅读？",
+    "countryUnset": "选择你的国家"
   }
 }

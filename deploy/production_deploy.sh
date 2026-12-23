@@ -99,6 +99,15 @@ if [ -d "$SHARED_TRANSLATIONS" ]; then
   done
 fi
 
+# Word-by-word languages: git keeps only English.
+SHARED_GLOSSES=~/shared/quran/words/gloss
+if [ -d "$SHARED_GLOSSES" ]; then
+  for dir in "$SHARED_GLOSSES"/*/; do
+    code=$(basename "$dir")
+    [ -e "public/quran/words/gloss/$code" ] || cp -al "$dir" "public/quran/words/gloss/$code"
+  done
+fi
+
 # Every translation the manifest lists must be complete, or that language
 # would quietly show English. Stop here, while the live site is untouched.
 MISSING=""

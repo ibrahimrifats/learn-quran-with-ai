@@ -103,7 +103,14 @@
     "modeLabel": "Mode membaca",
     "viewLabel": "Tampilan",
     "modes": { "read": "Baca", "ai": "Baca dengan AI", "memorize": "Hafalan" },
-    "views": { "list": "Arab + Terjemahan", "flow": "Arab saja" },
+    "views": {
+      "list": "Arab + Terjemahan",
+      "flow": "Arab saja",
+      "mushaf": "Al-Qur’an",
+      "translate": "Terjemahan",
+      "chat": "Obrolan",
+      "lyric": "Lirik"
+    },
     "hints": {
       "read": "Baca sesuai kecepatanmu. Nyalakan mikrofon dan halaman akan mengikuti suaramu.",
       "ai": "Baca dengan suara keras. AI menandai setiap kata sebagai benar, salah, atau terlewat.",
@@ -115,7 +122,16 @@
     "ayahOptions": "Opsi ayat {ref}",
     "translationCredit": "Terjemahan: {source}",
     "tadabbur": "Tadabbur",
-    "tadabburLabel": "Tadabbur (perenungan) ayat {ref}"
+    "tadabburLabel": "Tadabbur (perenungan) ayat {ref}",
+    "pageNumber": "Halaman {page}",
+    "juzNumber": "Juz {juz}",
+    "hizbNumber": "Hizb {hizb}",
+    "goToPage": "Buka halaman",
+    "play": "Putar",
+    "pause": "Jeda",
+    "nextAyah": "Ayat berikutnya",
+    "previousAyah": "Ayat sebelumnya",
+    "closePlayer": "Tutup pemutar"
   },
   "mic": {
     "dockLabel": "Latihan suara",
@@ -493,7 +509,23 @@
     "resetPlan": "Hapus rencana ini",
     "resetConfirm": "Hapus rencana Ramadan dan progres membacanya di perangkat ini? Ayat tersimpan tetap dipertahankan.",
     "timesValue": "{count}x",
-    "dismiss": "Tutup"
+    "dismiss": "Tutup",
+    "log": {
+      "title": "Catat bacaan",
+      "what": "Apa yang kamu baca?",
+      "range": "Ayat",
+      "wholeSurah": "Seluruh surah",
+      "pageEnd": "Sampai akhir halaman",
+      "juzEnd": "Sampai akhir juz",
+      "from": "Dari ayat",
+      "to": "Sampai ayat",
+      "adds": "Menambah {pages} halaman · {ayat} ayat baru",
+      "already": "{ayat} ayat sudah dihitung",
+      "nothingNew": "Ayat-ayat ini sudah dihitung.",
+      "save": "Tambahkan ke rencanaku",
+      "saved": "Ditambahkan {pages} halaman · {ayat} ayat",
+      "note": "Yang kamu baca di Noor dihitung otomatis. Catat bacaan di tempat lain: rencanamu maju, tetapi tidak mendapat poin."
+    }
   },
   "tafseer": {
     "title": "Tafsir",
@@ -508,7 +540,9 @@
     "previousAyah": "Ayat sebelumnya",
     "nextAyah": "Ayat berikutnya",
     "ayahHeading": "{surah} · Ayat {ref}",
-    "readFullSurah": "Baca surah lengkap"
+    "readFullSurah": "Baca surah lengkap",
+    "downloadButton": "Unduh tafsir",
+    "downloadTitle": "Unduh tafsir untuk dibaca offline"
   },
   "auth": {
     "title": "Masuk ke Noor",
@@ -520,7 +554,13 @@
     "privacy": "Kami hanya menyimpan nama, email, dan foto kamu dari Google, untuk menyimpan progres belajarmu.",
     "accountLabel": "Menu akun, {name}",
     "signedInAs": "Masuk sebagai {email}",
-    "signOut": "Keluar"
+    "signOut": "Keluar",
+    "deleteAccount": "Hapus akun",
+    "deleteAccountCancel": "Batal",
+    "deleteAccountConfirm": "Hapus permanen",
+    "deleteAccountError": "Tidak dapat menghapus akun Anda. Silakan coba lagi.",
+    "deleteAccountMessage": "Ini menghapus profil, rencana Ramadan, dan aktivitas tersinkronisasi Anda secara permanen dari server kami. Markah, suka, dan unduhan di perangkat ini tetap ada.",
+    "deleteAccountTitle": "Hapus akun Anda?"
   },
   "settings": {
     "transliteration": "Transliterasi",
@@ -528,7 +568,14 @@
     "translationSearch": "Cari terjemahan",
     "translationEmpty": "Terjemahan tidak ditemukan",
     "wordByWordDefault": "Bahasa aplikasi (Inggris jika tidak tersedia)",
-    "wordByWordSource": "Arti kata dan transliterasi dari Quran.com"
+    "wordByWordSource": "Arti kata dan transliterasi dari Quran.com",
+    "palette": "Warna bacaan",
+    "palettes": {
+      "noor": "Noor",
+      "rose": "Mawar",
+      "cream": "Krem",
+      "lavender": "Lavender"
+    }
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -697,7 +744,8 @@
       "focus": "Fokus",
       "start": "Mulai dengan Al-Fatihah",
       "home": "Ke Beranda"
-    }
+    },
+    "downloadingLanguage": "Mengunduh paket bahasa Anda di latar belakang…"
   },
   "tajweedChecks": {
     "settingTitle": "Tampilkan pemeriksaan tajwid (beta)",
@@ -787,5 +835,80 @@
     "playBreakdown": "{amount} melalui Google Play",
     "playPending": "Donasi Anda menunggu persetujuan Google Play.",
     "playUnavailable": "Donasi Google Play tidak tersedia saat ini. Silakan coba lagi nanti."
+  },
+  "home": {
+    "lastRead": "Terakhir dibaca"
+  },
+  "invite": {
+    "earnTitle": "Bagikan & dapatkan",
+    "howTitle": "Cara kerjanya",
+    "step1Title": "Bagikan kodemu",
+    "step1Body": "Kirim kode atau tautanmu ke teman.",
+    "step2Title": "Temanmu bergabung",
+    "step2Body": "Mereka memasukkan kodemu di Noor lalu masuk.",
+    "step3Title": "Kamu mendapat poin",
+    "step3Body": "{joinPoints} poin saat mereka bergabung, dan {ayahPoints} untuk setiap ayat yang mereka baca.",
+    "applyTitle": "Punya kode undangan?",
+    "applyPlaceholder": "Masukkan kode",
+    "apply": "Gunakan",
+    "applied": "Kode digunakan.",
+    "appliedPending": "Kode disimpan. Berlaku saat kamu masuk.",
+    "applyInvalid": "Kode ini tidak valid.",
+    "applyOwn": "Ini kodemu sendiri.",
+    "applyAlready": "Kamu sudah memakai kode undangan.",
+    "applyFailed": "Kode gagal digunakan. Periksa koneksi lalu coba lagi.",
+    "guestCode": "Kode ini tetap milikmu saat kamu masuk.",
+    "guestPoints": "Di perangkat ini. Masuk untuk menyimpan poinmu.",
+    "yourLink": "Tautan undanganmu",
+    "copy": "Salin tautan",
+    "copied": "Tautan disalin",
+    "share": "Bagikan",
+    "shareText": "Baca dan pahami Al-Qur'an bersamaku di Noor. Gratis, tanpa iklan.",
+    "pointsTitle": "Poinmu",
+    "points": { "other": "{count} poin" },
+    "ownPoints": "Dari bacaanmu",
+    "invitePoints": "Dari teman",
+    "joined": "Teman yang bergabung",
+    "friendsAyat": "Ayat yang dibaca teman",
+    "howPoints": "Setiap ayat dihitung sekali sehari, hingga 1.000 per hari. Poin menunjukkan kemajuan bersama. Poin tidak bisa dibeli, dijual, atau ditukar.",
+    "codeLabel": "Kode undangan",
+    "copyCode": "Salin kode",
+    "codeCopied": "Kode disalin",
+    "consent": "Saat kamu masuk, orang yang mengundangmu akan melihat nama depanmu dan jumlah ayat yang kamu baca.",
+    "todayPoints": "+{points} hari ini",
+    "streakDays": { "other": "{count} hari berturut-turut" },
+    "guest": "Tamu",
+    "replay": "Putar lagi",
+    "applyTooLate": "Kode undangan hanya berlaku pada minggu pertama akun."
+  },
+  "downloads": {
+    "allAudio": "Unduh semua audio",
+    "packDownload": "Unduh",
+    "packInstalled": "Terunduh",
+    "packRemove": "Hapus",
+    "packResume": "Lanjutkan",
+    "sectionAudio": "Audio",
+    "sectionTafseer": "Tafsir",
+    "sectionTranslations": "Terjemahan",
+    "syncUnavailable": "Sinkronisasi tidak tersedia di perangkat ini",
+    "wifiOnlyBody": "Audio tilawah lengkap sekitar 1,7 GB. Nonaktifkan untuk mengizinkan unduhan melalui data seluler.",
+    "wifiOnlyTitle": "Unduh audio hanya melalui Wi-Fi"
+  },
+  "settingsPage": {
+    "general": "Umum",
+    "language": "Bahasa",
+    "appearance": "Tampilan",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "readingText": "Teks bacaan",
+    "readingTextBody": "Terjemahan, font, dan ukuran",
+    "account": "Akun",
+    "app": "Aplikasi",
+    "storageNote": "Penanda, posisi baca, dan unduhanmu hanya disimpan di perangkat ini."
+  },
+  "profile": {
+    "country": "Dari mana kamu membaca?",
+    "countryUnset": "Pilih negaramu"
   }
 }

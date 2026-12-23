@@ -15,26 +15,27 @@ const surahs: SurahCatalog = {
 const english: TafseerEntry = { sourceName: "Test", sourceDescription: null, languageCode: "en", ayahFrom: 6, ayahTo: 7, paragraphs: ["Guide us…"] };
 
 const noLanguages = async () => [];
+const noCoverage = async (languageCode: string) => ({ languageCode, surahs: {}, bytes: {} });
 
 describe("SourcedTafseerReader", () => {
   it("lists the languages its source has", async () => {
-    const reader = new SourcedTafseerReader(surahs, async () => [], async () => ["bn"]);
+    const reader = new SourcedTafseerReader(surahs, async () => [], async () => ["bn"], noCoverage);
     expect(await reader.availableLanguages()).toEqual(["bn"]);
   });
 
   it("returns a range entry for every ayah it covers", async () => {
-    const reader = new SourcedTafseerReader(surahs, async () => [english], noLanguages);
+    const reader = new SourcedTafseerReader(surahs, async () => [english], noLanguages, noCoverage);
     expect((await reader.forSurah("al-fatihah", "en")).map((entry) => entry.ayahNumber)).toEqual([6, 7]);
     expect((await reader.forAyah("al-fatihah", 7, "en"))?.paragraphs).toEqual(["Guide us…"]);
   });
 
   it("falls back to English when the language has no tafseer", async () => {
-    const reader = new SourcedTafseerReader(surahs, async (_surah, code) => (code === "en" ? [english] : []), noLanguages);
+    const reader = new SourcedTafseerReader(surahs, async (_surah, code) => (code === "en" ? [english] : []), noLanguages, noCoverage);
     expect(await reader.forAyah("al-fatihah", 6, "bn")).not.toBeNull();
   });
 
   it("returns nothing for an unknown surah or an uncovered ayah", async () => {
-    const reader = new SourcedTafseerReader(surahs, async () => [english], noLanguages);
+    const reader = new SourcedTafseerReader(surahs, async () => [english], noLanguages, noCoverage);
     expect(await reader.forSurah("nope", "en")).toEqual([]);
     expect(await reader.forAyah("al-fatihah", 1, "en")).toBeNull();
   });

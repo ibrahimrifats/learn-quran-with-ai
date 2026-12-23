@@ -7,7 +7,8 @@ type SentryOptions = NonNullable<Parameters<typeof init>[0]>;
  * tracking behaves the same everywhere.
  *
  * Off when NEXT_PUBLIC_SENTRY_DSN is empty: contributors without a Sentry
- * account get no errors and no network calls.
+ * account get no errors and no network calls. Also off in `pnpm dev`: a
+ * half-saved file there raised 40+ issues that no reader ever saw.
  */
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -27,7 +28,7 @@ export const ignoredBrowserErrors = [
 
 export const sentryOptions = {
   dsn,
-  enabled: Boolean(dsn),
+  enabled: Boolean(dsn) && process.env.NODE_ENV === "production",
   environment: process.env.NODE_ENV,
   // No `release` here: Sentry's build plugin names each release after the git
   // commit and uploads the source maps under that name. The app version

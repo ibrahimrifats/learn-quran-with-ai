@@ -4,7 +4,9 @@ import { createTestDb, utcDay, type TestDb } from "./pglite-supabase";
 
 const MIGRATIONS = [
   "20261211000000_account_sync_and_referrals.sql",
+  "20261213000000_mobile_api.sql",
   "20261217000000_multilevel_invites.sql",
+  "20261222000000_guest_referrals.sql",
 ];
 const INVITER = "00000000-0000-4000-8000-0000000000a1";
 const FRIEND = "00000000-0000-4000-8000-0000000000b1";

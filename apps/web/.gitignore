@@ -54,3 +54,7 @@ next-env.d.ts
 # Word data: rebuild with `pnpm data:words`. English and transliteration stay in git (tests read them).
 /public/quran/words/gloss/*
 !/public/quran/words/gloss/en/
+
+# Zip packs for the phone apps: rebuild with `pnpm data:packs`.
+/.packs/
+/public/quran/tafseer/

@@ -34,13 +34,13 @@ async function loadAyah(slug: string, ayahParam: string, locale: string) {
  * of the surah page, and 350,000 such thin pages would hurt the whole site.
  */
 async function localesWithTafseer(slug: string, ayahNumber: number) {
-  const languages = await services.tafseer.availableLanguages();
-  const found = await Promise.all(
-    languages.map(async (code) =>
-      (await services.tafseer.forAyah(slug, ayahNumber, code))?.languageCode === code ? code : null,
-    ),
-  );
-  return found.filter((code): code is string => code !== null);
+  const [surah, languages] = await Promise.all([services.surahs.findBySlug(slug, "en"), services.tafseer.availableLanguages()]);
+  if (!surah) return [];
+  // Coverage is cached per language for the whole Quran, not asked again for every page.
+  const coverages = await Promise.all(languages.map((code) => services.tafseer.coverage(code)));
+  return coverages
+    .filter(({ surahs }) => surahs[surah.number]?.some(([from, to]) => from <= ayahNumber && ayahNumber <= to))
+    .map(({ languageCode }) => languageCode);
 }
 
 export async function generateMetadata({

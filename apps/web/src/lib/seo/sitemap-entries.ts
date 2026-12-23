@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import type { TafseerCoverage } from "@/data/ports/quran-ports";
 import { routes } from "@/config/site-navigation";
 import { withLocale } from "@/lib/locale-path";
-import type { SurahSummary, Tafseer } from "@/types/quran";
+import type { SurahSummary } from "@/types/quran";
 
 import { absoluteUrl } from "./site-config";
 
@@ -36,25 +37,22 @@ export function coreSitemap(surahs: Pick<SurahSummary, "slug">[], locales: reado
  * tafseer. Entries from the English fallback are skipped, matching the
  * `noindex` rule on the ayah page itself. At most 6,236 URLs per language.
  */
-export async function tafseerSitemap(
-  languageCode: string,
-  surahs: Pick<SurahSummary, "slug">[],
-  loadTafseer: (slug: string, languageCode: string) => Promise<Tafseer[]>,
-): Promise<MetadataRoute.Sitemap> {
-  const perSurah = await Promise.all(
-    surahs.map(async ({ slug }) => {
-      const entries = await loadTafseer(slug, languageCode);
-      const ayahNumbers = new Set(entries.filter((e) => e.languageCode === languageCode).map((e) => e.ayahNumber));
-      return [...ayahNumbers]
-        .sort((a, b) => a - b)
-        .map((ayahNumber) => ({
-          url: absoluteUrl(withLocale(languageCode, routes.ayah(slug, ayahNumber))),
-          changeFrequency: "monthly" as const,
-          priority: 0.5,
-        }));
-    }),
-  );
-  return perSurah.flat();
+export function tafseerSitemap(
+  { languageCode, surahs: covered }: TafseerCoverage,
+  surahs: Pick<SurahSummary, "slug" | "number">[],
+): MetadataRoute.Sitemap {
+  return surahs.flatMap(({ slug, number }) => {
+    const ayahNumbers = new Set(
+      (covered[number] ?? []).flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, offset) => from + offset)),
+    );
+    return [...ayahNumbers]
+      .sort((a, b) => a - b)
+      .map((ayahNumber) => ({
+        url: absoluteUrl(withLocale(languageCode, routes.ayah(slug, ayahNumber))),
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      }));
+  });
 }
 
 /** Where each tafseer sitemap is served; robots.txt lists them all. */

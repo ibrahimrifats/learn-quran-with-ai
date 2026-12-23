@@ -1,7 +1,7 @@
 {
   "contractVersion": 1,
   "data": {
-    "baseUrls": ["{supabaseStorage}", "https://learnquranwithai.org/quran"]
+    "baseUrls": ["https://learnquranwithai.org/quran", "{supabaseStorage}"]
   },
   "api": {
     "baseUrl": "https://learnquranwithai.org"

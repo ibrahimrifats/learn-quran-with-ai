@@ -94,7 +94,14 @@
     "modeLabel": "読むモード",
     "viewLabel": "表示",
     "modes": { "read": "読む", "ai": "AIと読む", "memorize": "暗唱" },
-    "views": { "list": "アラビア語＋翻訳", "flow": "アラビア語のみ" },
+    "views": {
+      "list": "アラビア語＋翻訳",
+      "flow": "アラビア語のみ",
+      "mushaf": "クルアーン",
+      "translate": "翻訳",
+      "chat": "チャット",
+      "lyric": "歌詞風"
+    },
     "hints": {
       "read": "自分のペースで読みましょう。マイクをオンにすると、ページがあなたの声についてきます。",
       "ai": "声に出して読みましょう。AIが各単語を正しい・間違い・飛ばしに分けて表示します。",
@@ -104,7 +111,16 @@
     "hide": "隠す",
     "peekLabel": "アーヤ {ref} をのぞく",
     "ayahOptions": "アーヤ {ref} のオプション",
-    "translationCredit": "翻訳：{source}"
+    "translationCredit": "翻訳：{source}",
+    "pageNumber": "{page}ページ",
+    "juzNumber": "ジュズ{juz}",
+    "hizbNumber": "ヒズブ{hizb}",
+    "goToPage": "ページへ移動",
+    "play": "再生",
+    "pause": "一時停止",
+    "nextAyah": "次のアーヤ",
+    "previousAyah": "前のアーヤ",
+    "closePlayer": "プレーヤーを閉じる"
   },
   "mic": {
     "dockLabel": "音声練習",
@@ -202,7 +218,9 @@
     "previousAyah": "前のアーヤ",
     "nextAyah": "次のアーヤ",
     "ayahHeading": "{surah} · アーヤ {ref}",
-    "readFullSurah": "スーラ全体を読む"
+    "readFullSurah": "スーラ全体を読む",
+    "downloadButton": "タフスィールをダウンロード",
+    "downloadTitle": "オフラインで読むためにタフスィールをダウンロード"
   },
   "auth": {
     "title": "Noorにログイン",
@@ -214,7 +232,13 @@
     "privacy": "進み具合を保存するため、Googleからはお名前・メールアドレス・写真のみを保存します。",
     "accountLabel": "アカウントメニュー、{name}",
     "signedInAs": "{email}でログイン中",
-    "signOut": "ログアウト"
+    "signOut": "ログアウト",
+    "deleteAccount": "アカウントを削除",
+    "deleteAccountCancel": "キャンセル",
+    "deleteAccountConfirm": "完全に削除",
+    "deleteAccountError": "アカウントを削除できませんでした。もう一度お試しください。",
+    "deleteAccountMessage": "プロフィール、ラマダン計画、同期されたアクティビティがサーバーから完全に削除されます。このデバイスのブックマーク、いいね、ダウンロードは残ります。",
+    "deleteAccountTitle": "アカウントを削除しますか？"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -383,7 +407,8 @@
       "focus": "目的",
       "start": "開端章から始める",
       "home": "ホームへ"
-    }
+    },
+    "downloadingLanguage": "言語パックをバックグラウンドでダウンロード中…"
   },
   "tajweedChecks": {
     "settingTitle": "タジュウィードの確認を表示（ベータ）",
@@ -446,7 +471,23 @@
   },
   "ramadan": {
     "timesValue": "{count}回",
-    "dismiss": "閉じる"
+    "dismiss": "閉じる",
+    "log": {
+      "title": "読んだ分を記録",
+      "what": "どこを読みましたか？",
+      "range": "アーヤ",
+      "wholeSurah": "スーラ全体",
+      "pageEnd": "ページの終わりまで",
+      "juzEnd": "ジュズの終わりまで",
+      "from": "開始アーヤ",
+      "to": "終了アーヤ",
+      "adds": "{pages}ページ・新しく{ayat}アーヤを追加",
+      "already": "{ayat}アーヤは記録済み",
+      "nothingNew": "これらのアーヤは記録済みです。",
+      "save": "計画に追加",
+      "saved": "{pages}ページ・{ayat}アーヤを追加しました",
+      "note": "Noorで読んだ分は自動で記録されます。ほかで読んだ分を記録すると計画は進みますが、ポイントは付きません。"
+    }
   },
   "tabs": {
     "reels": "リール"
@@ -483,5 +524,89 @@
     "playBreakdown": "Google Play 経由 {amount}",
     "playPending": "寄付はGoogle Playの承認待ちです。",
     "playUnavailable": "現在Google Playでの寄付は利用できません。しばらくしてからもう一度お試しください。"
+  },
+  "home": {
+    "lastRead": "最後に読んだ箇所"
+  },
+  "settings": {
+    "palette": "読書の配色",
+    "palettes": {
+      "noor": "Noor",
+      "rose": "ローズ",
+      "cream": "クリーム",
+      "lavender": "ラベンダー"
+    }
+  },
+  "invite": {
+    "earnTitle": "シェアして獲得",
+    "howTitle": "しくみ",
+    "step1Title": "コードをシェア",
+    "step1Body": "コードかリンクを友だちに送ります。",
+    "step2Title": "友だちが参加",
+    "step2Body": "Noorでコードを入力してログインします。",
+    "step3Title": "ポイントを獲得",
+    "step3Body": "参加で{joinPoints}ポイント、読んだ1アーヤごとに{ayahPoints}ポイント。",
+    "applyTitle": "招待コードをお持ちですか？",
+    "applyPlaceholder": "コードを入力",
+    "apply": "適用",
+    "applied": "コードを適用しました。",
+    "appliedPending": "コードを保存しました。ログインすると有効になります。",
+    "applyInvalid": "このコードは無効です。",
+    "applyOwn": "これはご自身のコードです。",
+    "applyAlready": "すでに招待コードを使用しています。",
+    "applyFailed": "コードを適用できませんでした。接続を確認してもう一度お試しください。",
+    "guestCode": "ログインしてもこのコードはそのまま使えます。",
+    "guestPoints": "この端末の分です。ログインするとポイントを保存できます。",
+    "yourLink": "あなたの招待リンク",
+    "copy": "リンクをコピー",
+    "copied": "リンクをコピーしました",
+    "share": "共有",
+    "shareText": "Noorで一緒にクルアーンを読み、理解しましょう。無料で広告もありません。",
+    "pointsTitle": "あなたのポイント",
+    "points": { "other": "{count}ポイント" },
+    "ownPoints": "自分の読誦から",
+    "invitePoints": "友だちから",
+    "joined": "参加した友だち",
+    "friendsAyat": "友だちが読んだアーヤ",
+    "howPoints": "各アーヤは1日1回、1日最大1,000まで数えられます。ポイントは一緒に歩んだ記録です。購入、売却、交換はできません。",
+    "codeLabel": "招待コード",
+    "copyCode": "コードをコピー",
+    "codeCopied": "コードをコピーしました",
+    "consent": "サインインすると、招待した人にあなたの名と読んだアーヤの数が表示されます。",
+    "todayPoints": "今日 +{points}",
+    "streakDays": { "other": "{count}日連続" },
+    "guest": "ゲスト",
+    "replay": "もう一度再生",
+    "applyTooLate": "招待コードは、アカウント作成から1週間以内のみ使えます。"
+  },
+  "downloads": {
+    "allAudio": "すべての音声をダウンロード",
+    "packDownload": "ダウンロード",
+    "packInstalled": "ダウンロード済み",
+    "packRemove": "削除",
+    "packResume": "再開",
+    "sectionAudio": "音声",
+    "sectionTafseer": "タフスィール",
+    "sectionTranslations": "翻訳",
+    "syncUnavailable": "このデバイスでは同期を利用できません",
+    "wifiOnlyBody": "全朗誦音声は約1.7 GBです。モバイル通信でのダウンロードを許可するにはオフにしてください。",
+    "wifiOnlyTitle": "Wi-Fi接続時のみ音声をダウンロード"
+  },
+  "settingsPage": {
+    "general": "一般",
+    "language": "言語",
+    "appearance": "外観",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム",
+    "readingText": "読書テキスト",
+    "readingTextBody": "翻訳、フォント、サイズ",
+    "account": "アカウント",
+    "app": "アプリ",
+    "storageNote": "ブックマーク、読書位置、ダウンロードはこの端末にのみ保存されます。"
+  },
+  "profile": {
+    "country": "どこから読んでいますか？",
+    "countryUnset": "国を選択"
   }
 }

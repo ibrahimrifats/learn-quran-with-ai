@@ -7,4 +7,4 @@ export const CONTACT_EMAIL = "hello@learnquranwithai.org";
 export const CREATOR_X_URL = "https://x.com/RifuRifat1";
 
 /** Shown on the privacy policy; update it whenever the policy text changes. */
-export const PRIVACY_POLICY_UPDATED = "2026-12-17";
+export const PRIVACY_POLICY_UPDATED = "2026-12-22";

@@ -12,6 +12,7 @@ import {
   mobileJson,
   readMobileJsonBody,
 } from "@/lib/mobile/mobile-guard";
+import { verifyDeviceSignature } from "@/lib/mobile/play-integrity";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 
 const debugRefreshSchema = z.object({
@@ -27,7 +28,16 @@ const iosRefreshSchema = z.object({
   appVersion: z.string().max(32).optional(),
 });
 
-const refreshSchema = z.union([debugRefreshSchema, iosRefreshSchema]);
+const androidRefreshSchema = z.object({
+  clientId: z.literal("noor-android"),
+  installationId: z.string().uuid(),
+  challenge: z.string().min(16).max(128),
+  /** Base64 SHA256withECDSA over the challenge, by the key sent at registration. */
+  signature: z.string().min(1).max(512),
+  appVersion: z.string().max(32).optional(),
+});
+
+const refreshSchema = z.union([debugRefreshSchema, iosRefreshSchema, androidRefreshSchema]);
 
 export async function POST(request: NextRequest) {
   const admin = getAdminSupabase();
@@ -105,7 +115,7 @@ export async function POST(request: NextRequest) {
   if (!client || !client.enabled) {
     return mobileError(403, "client_disabled");
   }
-  if (!client.apple_team_id || !installation.public_key_pem) {
+  if (!installation.public_key_pem || ("assertion" in body && !client.apple_team_id)) {
     return mobileError(401, "installation_not_attested");
   }
 
@@ -126,13 +136,25 @@ export async function POST(request: NextRequest) {
     return mobileError(401, "invalid_or_expired_challenge");
   }
 
-  // 4. Verify assertion signature & monotonic sign_count.
+  // 4a. Android: the signature is over a challenge that was just used up, so it cannot be replayed.
+  if ("signature" in body) {
+    if (!verifyDeviceSignature(installation.public_key_pem as string, body.challenge, body.signature)) {
+      return mobileError(401, "assertion_failed");
+    }
+    await admin
+      .from("app_installations")
+      .update({ last_seen_at: nowIso, ...(body.appVersion ? { app_version: body.appVersion } : {}) })
+      .eq("id", body.installationId);
+    return issueToken(installation.id as string, body.clientId, installation.environment as AppTokenEnvironment);
+  }
+
+  // 4b. iOS: verify assertion signature & monotonic sign_count.
   const verified = verifyIosAssertion({
     assertionBase64: body.assertion,
     payload: body.challenge,
     publicKeyPem: installation.public_key_pem as string,
     bundleIdentifier: client.bundle_id,
-    teamIdentifier: client.apple_team_id,
+    teamIdentifier: client.apple_team_id!,
     signCount: Number(installation.sign_count),
   });
 
@@ -157,14 +179,14 @@ export async function POST(request: NextRequest) {
     return mobileError(401, "assertion_replay");
   }
 
+  return issueToken(installation.id as string, body.clientId, installation.environment as AppTokenEnvironment);
+}
+
+function issueToken(installationId: string, clientId: "noor-ios" | "noor-android", environment: AppTokenEnvironment) {
   try {
-    const signed = signAppToken({
-      installationId: installation.id as string,
-      clientId: body.clientId,
-      environment: installation.environment as AppTokenEnvironment,
-    });
+    const signed = signAppToken({ installationId, clientId, environment });
     return mobileJson({
-      installationId: installation.id,
+      installationId,
       appToken: signed.token,
       expiresAt: signed.expiresAt,
       expiresIn: signed.expiresIn,

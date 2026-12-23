@@ -23,7 +23,7 @@ export const APP_TOKEN_HEADER = "x-noor-app-token";
 export const MAX_MOBILE_BODY_BYTES = 64 * 1024; // 64 KB
 
 export type RateTier = "standard" | "strict" | "relaxed";
-export type RateBucketGroup = "attest" | "read" | "sync" | "feedback" | "delete";
+export type RateBucketGroup = "attest" | "read" | "sync" | "feedback" | "delete" | "invite";
 
 export interface RateLimitSpec {
   windowSeconds: number;
@@ -38,6 +38,8 @@ export const BASE_RATE_LIMITS: Record<RateBucketGroup, RateLimitSpec> = {
   sync: { windowSeconds: 60, ip: 60, installation: 30, user: 30 },
   feedback: { windowSeconds: 3600, ip: 10, installation: 5, user: 5 },
   delete: { windowSeconds: 3600, ip: 5, installation: 3, user: 3 },
+  // Low per phone, so codes cannot be guessed; higher per IP, because carriers share addresses.
+  invite: { windowSeconds: 3600, ip: 120, installation: 20, user: 20 },
 };
 
 const TIER_MULTIPLIER: Record<RateTier, number> = {

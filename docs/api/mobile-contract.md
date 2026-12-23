@@ -42,7 +42,7 @@ first launch with no network.
 
 | Field | Use |
 | --- | --- |
-| `data.baseUrls[]` | Where static files live, tried in order. `{supabaseStorage}` is `{SUPABASE_URL}/storage/v1/object/public/quran`, built from the app's build config. It holds every file, all 77 translations included. The site itself holds only part of them. |
+| `data.baseUrls[]` | Where static files live, tried in order: our own server first. `{supabaseStorage}` is only the backup, for files the server lacks; it is `{SUPABASE_URL}/storage/v1/object/public/quran`, built from the app's build config. It holds every file, all 77 translations included. The site itself holds only part of them. |
 | `api.baseUrl` | Origin of the route handlers (section 3). |
 | `audio.sources[]` | Ayah audio folders, tried in order (section 4). |
 | `audio.startTimeoutMs` | When to try the next audio source. |
@@ -72,10 +72,25 @@ below.
 | `timings/{n}.json` | `{reciter, source, ayat:{"1":[[startMs,endMs],…]}}` | Per-word times inside each ayah's own audio file (section 4). |
 | `audio-sizes.json` | `{reciter, bytes:[…114]}` | Download size per surah, for the "≈ 120 MB" label. |
 | `surah-info/{lang}/{n}.json` | schema `surah-info.schema.json` | Surah introductions. Storage only. |
-| `mushaf/madani-604.json` | ayah → page | Used by the Ramadan planner's page counts. |
+| `mushaf/madani-604.json` | ayah → page | Page counts, and the first page of each juz and hizb. Bundle it in the app. |
+| `mushaf/madani-604-lines.json` | `{edition, source, pages:[[line,…],…]}` | The lines of each printed page, for the page view. Bundle it in the app. A line is `[0, surah, ayah, word, surah, ayah, word]` (text from one word to another, both included; `word` counts from 1 in the ayah's `arabic/{n}.json` text split on spaces), `[1, surah]` (surah banner) or `[2, surah]` (basmala). Pages 3 to 604 have 15 lines. |
+| `packs/index.v1.json`, `packs/**.zip` | §12 | One download per language. |
+| `tafseer/{source}/{n}.json` | `{sourceId, surah, entries:[{ayahFrom, ayahTo, paragraphs[]}]}` | One surah, for reading before the pack is downloaded. |
 
 `{n}` is the surah number, 1–114, with no padding. `{lang}` is a code from
 `apps/web/src/config/languages.ts`.
+
+### Drawing the Arabic
+
+Both apps bundle the same two OFL fonts: **Amiri Quran** for Uthmani text and
+**Scheherazade New** for IndoPak text. Two characters in our data need help
+before those fonts can draw them. These rules are for drawing only: never save,
+copy, share or search the changed text.
+
+- **Open tanween.** Our Uthmani text writes it with older codes. Swap them just
+  before drawing: `U+0657` → `U+08F0`, `U+065E` → `U+08F1`, `U+0656` → `U+08F2`.
+- **IndoPak words with private codes** (`U+E000`–`U+F8FF`) only work in one
+  licensed font we do not ship. Draw the Uthmani word at the same index instead.
 
 ## 3. Route handlers (`{api.baseUrl}/api/…`)
 
@@ -184,6 +199,7 @@ are in `data/contract/account/`. Every RPC below is
 - Upsert your own row on `user_id`: `goals[]`, `arabic_level`, `daily_minutes`, `ui_language`, `arabic_script` (`uthmani`|`indopak`), `completed_at` and `client_updated_at`. Fixture: `onboarding.row.json`.
 - **Never send the first name or greeting.** They stay on the device.
 - Country stays in `profiles.country_code` (§6).
+- **The native apps use `me/profile` (§11.2) instead of this table**, which holds the same answers and more. One store, one merge rule.
 - **Newest `client_updated_at` wins.** A trigger skips older writes, so send the time the reader changed the answer, not the time of the request.
 - On sign-in, select the row. If it exists, skip the onboarding questions it already answers.
 
@@ -245,7 +261,7 @@ refuses cycles with `invalid`. Clicks and installs earn nothing.
   4. Claim at the first sign-in.
   5. An App Link to `/i/{code}` opens the app directly when it is already installed. This needs `assetlinks.json`: still to do.
 - **iOS:** the App Store passes nothing through.
-  - If the app is installed, the Universal Link `/i/{code}` opens it with the code. This needs `apple-app-site-association`: still to do.
+  - If the app is installed, the Universal Link `/i/{code}` opens it with the code. The web serves `/.well-known/apple-app-site-association` once `APPLE_TEAM_ID` is set. The app fills the code in; the reader applies it after seeing the claim text below.
   - If not, onboarding asks "Have an invite code?" with a **Paste** button. iOS shows its own paste prompt. The invite page shows the code with a Copy button.
 - **Claim screen text:** before the sign-in that claims, show the UI string `invite.consent`/`invite.consentNamed`. The friend must know the inviter will see their first name and ayat count.
 - **Wording:** call them "points", never "hasanat" or a reward from Allah. They can't be bought, sold or exchanged.
@@ -327,6 +343,12 @@ Two separate tokens answer two separate questions:
   - Verifies ECDSA assertion over `challenge` and enforces monotonic `sign_count > stored`.
   - Returns `200 { "installationId": "<uuid>", "appToken": "<jwt>", "expiresAt": "<ISO>", "expiresIn": 3600 }`.
 
+- **Android** (Play Integrity plus a device key)
+  - Make a P-256 key in the Android Keystore. `publicKey` is its SPKI, Base64.
+  - Register: `{ "clientId": "noor-android", "integrityToken", "publicKey", "challenge", "appVersion"? }`. Request the token (classic API) with nonce `base64url(sha256(challenge + "." + publicKey))`, no padding.
+  - Refresh: `{ "clientId": "noor-android", "installationId", "challenge", "signature", "appVersion"? }`, where `signature` is Base64 `SHA256withECDSA` over the challenge. Google is asked once per install, not every hour.
+  - Stays off until `app_clients.enabled` is true, `android_cert_sha256` is set and `GOOGLE_PLAY_INTEGRITY_CREDENTIALS` exists.
+
 #### Public App Metadata & Feedback (App Token Required)
 
 - **`GET /api/mobile/v1/config`**
@@ -357,14 +379,31 @@ Two separate tokens answer two separate questions:
   - Body: `{ "type"?: "bug"|"idea"|"content"|"praise", "area"?: string, "ayahRef"?: string, "translationName"?: string, "rating": 1..5 | null, "message": string, "email": string, "locale": string, "pagePath": string, "deviceInfo"?: object }`
   - Returns `201 { "ok": true }`.
 
+#### Guest invites (App Token; `merge` also needs `Authorization: Bearer`)
+
+A reader who has not signed in is known only by the installation in the app
+token. Never send an installation ID in the body.
+
+| Route | Returns | Notes |
+| --- | --- | --- |
+| `POST invite/code` | `{code}` | The guest's own code, the same one forever. |
+| `POST invite/claim` `{code}` | `{status}` | `pending`, `already`, `invalid`, `own_code`. Accepts a pasted link. One claim per installation. No points yet. |
+| `POST invite/merge` | `{code, claim}` | Right after **every** sign-in; safe to repeat. `code` is the account's one permanent code (null: call `get_or_create_invite_code`). `claim` is a `claim_invite` status (§9.3), or null when nothing was waiting. |
+
+- The first account to sign in on the phone inherits the guest's code. If that account already had one, it keeps its own and the guest's code still leads to it.
+- If the inviter is still a guest, the friend is told `claimed`, and the inviter's points start when the inviter signs in.
+- Rates are those of §9.3.
+
 #### Signed-In Sync & Account (`X-Noor-App-Token` + `Authorization: Bearer`)
 
 Bookmarks, likes, and reel saves stay local on the device and are never sent to the server.
 
 - **`GET /api/mobile/v1/me/profile`** → `200 { "profile": ProfileSnapshot }`
 - **`PUT /api/mobile/v1/me/profile`**
-  - Body: onboarding fields (`first_name`, `gender`, `country_code`, `app_language`, `goals`, `arabic_level`, `daily_minutes`, `reading_style`, `onboarding_completed_at`, `details_prompted_at`) + required `updated_at` (ISO-8601).
+  - Body: onboarding fields (`country_code`, `app_language`, `goals`, `arabic_level`, `daily_minutes`, `reading_style`, `translation_id`, `show_word_by_word`, `show_transliteration`, `daily_reminder_at` (`HH:MM`, local), `verse_of_day_on`, `night_surahs_on`, `onboarding_completed_at`, `details_prompted_at`) + required `updated_at` (ISO-8601).
   - Returns `200 { "profile": ProfileSnapshot, "updated": boolean }`.
+  - A field left out keeps its stored value; `null` clears it.
+  - **Never send `first_name`, or a `gender` taken from the greeting.** The privacy policy promises both stay on the phone. `country_code` is the reader's own choice, not the device region.
 - **`GET /api/mobile/v1/me/activity?since=YYYY-MM-DD`** → `200 { "days": ActivityDay[] }` (capped at 366 rows)
 - **`POST /api/mobile/v1/me/activity`**
   - Body: `{ "days": [{ "day": "YYYY-MM-DD", "minutes": 0..1440, "ayat_read": 0..10000, "practice_sessions": 0..1000, "updated_at"?: "<ISO>" }] }` (1..100 items).
@@ -372,6 +411,10 @@ Bookmarks, likes, and reel saves stay local on the device and are never sent to 
 - **`GET /api/mobile/v1/me/ramadan`** → `200 { "plan": RamadanPlanRow | null }`
 - **`PUT /api/mobile/v1/me/ramadan`**
   - Body: full Ramadan plan payload with `completed_ranges` and `plan_updated_at`.
+  - **Send back the plan fields you do not show** (`fixed_daily`, `skipped_pages`, `skip_dates`, `skip_weekdays`, session times) as you received them: the newest plan replaces them all.
+  - `completed_ranges`: pages read in full. The second khatm goes on from page 605, the third from 1209, up to 6040.
+  - `completed_ayahs` (optional): `[[khatm, from, to], …]` with ayah indexes from §9.2, for progress within a page. The server merges by union.
+- **`DELETE /api/mobile/v1/me/ramadan`** → `200 { "plan": null }`. For "start again": progress only ever grows by union, so an old plan must be removed first.
   - Returns `200 { "plan": RamadanPlanRow }`.
 - **`POST /api/mobile/v1/me/delete`**
   - Calls `public.delete_my_account()` under the user's own JWT, deleting profile, activity days, Ramadan plan, and auth user.
@@ -399,6 +442,7 @@ Enforced in three layers:
 | `sync` (`me/profile`, `me/activity`, `me/ramadan`) | 1 min | 60 | 30 | 30 |
 | `feedback` | 1 hour | 10 | 5 | 5 |
 | `delete` (`me/delete`) | 1 hour | 5 | 3 | 3 |
+| `invite` (`invite/*`) | 1 hour | 120 | 20 | 20 |
 
 ### 11.5 Error Codes
 
@@ -406,9 +450,35 @@ All errors return `{ "error": "<code>" }` with `Cache-Control: private, no-store
 
 - `400`: `invalid_json`, `validation_error`, `invalid_purpose`, `unknown_client`, `invalid_since_date`, feedback validation errors
 - `401`: `missing_app_token`, `invalid_app_token`, `installation_revoked`, `missing_user_token`, `invalid_user_token`, `invalid_or_expired_challenge`, `attestation_failed`, `assertion_failed`, `assertion_replay`
-- `403`: `client_disabled`, `play_integrity_not_enabled`
+- `403`: `client_disabled`
 - `404`: `profile_not_found`
 - `409`: `installation_already_registered`, `profile_conflict`, `ramadan_conflict`
 - `413`: `payload_too_large`
 - `429`: `rate_limited` (always includes `Retry-After` in seconds, capped at `3600`)
-- `503`: `mobile_api_not_configured`, `mobile_token_not_configured`, `apple_team_id_not_configured`, `rate_limit_unavailable`, `packs_unavailable`
+- `503`: `mobile_api_not_configured`, `mobile_token_not_configured`, `apple_team_id_not_configured`, `rate_limit_unavailable`, `packs_unavailable`, `play_integrity_not_configured`, `play_integrity_unavailable`
+
+## 12. Language packs (zip)
+
+One file per translation, word-by-word language or tafseer, from our own
+server. No account, no app token, no database. This replaces 114 separate
+downloads; `GET /api/mobile/v1/packs` stays for app versions that use it, and
+for audio.
+
+- **Index:** `GET {base}/packs/index.v1.json`, cached 1 hour. Fixture: `data/contract/packs/index.v1.json`.
+  - `{version: 1, packs: [{id, kind, language, name, author, sourceUrl, version, fileCount, zipBytes, unpackedBytes, sha256, path}]}`
+  - `id` is the same as in `/packs`: `translation:{id}`, `gloss:{lang}`, `tafseer:{source}`.
+- **Download:** `GET {base}/{path}`. The version is in the name, so a file never changes: cached for a year, and `Range` requests resume it.
+- **Contents:** 114 files at the paths of §2, such as `translations/bengali_rwwad/1.json`. Unpacked, they are the same files the app reads one by one.
+
+**Installing one, in this order:**
+1. Check the free space against `unpackedBytes`.
+2. Download to a temporary file; resume it if interrupted.
+3. Check the size and `sha256`. On a mismatch delete it and start over, once.
+4. Unpack into a new temporary folder. Refuse an entry whose path is absolute, has `..`, or is not one of the 114 expected; stop once more than `unpackedBytes` has come out.
+5. Move the folder into place in one step, then remember the installed `version`.
+
+Until step 5 the reader keeps what they had. A different `version` in the
+index means the text was corrected: offer or make the update on Wi-Fi.
+
+**Publishing:** `deploy/build-quran-packs.sh` on the server, after
+`deploy/download-quran-data.sh`.

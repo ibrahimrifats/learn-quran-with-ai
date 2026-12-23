@@ -5,6 +5,7 @@
  *
  *   pnpm data:tafseer-packs
  *   pnpm data:tafseer-packs --local-only
+ *   pnpm data:tafseer-packs --local-only --out DIR   (deploy/build-quran-packs.sh)
  *
  * Layout:
  *   tafseer/{source}/{surah}.json   (surah 1..114)
@@ -18,7 +19,8 @@ import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const BUCKET = "quran";
-const LOCAL_ROOT = path.resolve("public/quran/tafseer");
+const outFlag = process.argv.indexOf("--out");
+const LOCAL_ROOT = path.resolve(outFlag > 0 ? process.argv[outFlag + 1] : "public/quran/tafseer");
 const UPLOAD_CONCURRENCY = 10;
 const MAX_ATTEMPTS = 3;
 

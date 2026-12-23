@@ -2,6 +2,7 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 
+import type { TafseerCoverage } from "@/data/ports/quran-ports";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getPublicSupabase } from "@/lib/supabase/server";
 
@@ -42,6 +43,30 @@ export async function loadTafseerLanguages(): Promise<string[]> {
 
   cacheLife("days");
   return [...new Set((data ?? []).map((row: { language_code: string }) => row.language_code))].sort();
+}
+
+/** One query for the whole language (`tafseer_coverage` in the database). Cached like the entries. */
+export async function loadTafseerCoverage(languageCode: string): Promise<TafseerCoverage> {
+  "use cache";
+
+  const coverage: TafseerCoverage = { languageCode, surahs: {}, bytes: {} };
+  if (!isSupabaseConfigured) {
+    cacheLife("days");
+    return coverage;
+  }
+
+  const { data, error } = await getPublicSupabase().rpc("tafseer_coverage", { p_language: languageCode });
+  if (error) {
+    cacheLife("minutes");
+    return coverage;
+  }
+
+  cacheLife("days");
+  for (const row of (data ?? []) as { surah: number; ranges: [number, number][]; bytes: number }[]) {
+    coverage.surahs[row.surah] = row.ranges;
+    coverage.bytes[row.surah] = Number(row.bytes);
+  }
+  return coverage;
 }
 
 /**

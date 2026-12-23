@@ -12,7 +12,7 @@ import {
   mobileJson,
   readMobileJsonBody,
 } from "@/lib/mobile/mobile-guard";
-import { verifyPlayIntegrity } from "@/lib/mobile/play-integrity";
+import { parseDeviceKey, registrationNonce, verifyPlayIntegrity } from "@/lib/mobile/play-integrity";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 
 const debugRegisterSchema = z.object({
@@ -32,6 +32,8 @@ const iosRegisterSchema = z.object({
 const androidRegisterSchema = z.object({
   clientId: z.literal("noor-android"),
   integrityToken: z.string().min(1).max(16_384),
+  /** Base64 SPKI of the P-256 key the app made in its Android Keystore. */
+  publicKey: z.string().min(1).max(512),
   challenge: z.string().min(16).max(128),
   appVersion: z.string().max(32).optional(),
 });
@@ -217,17 +219,49 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Android Play Integrity (stubbed while noor-android.enabled = false).
+  const deviceKey = parseDeviceKey(body.publicKey);
+  if (!deviceKey) return mobileError(401, "attestation_failed");
+
   const playResult = await verifyPlayIntegrity({
     integrityToken: body.integrityToken,
     expectedPackageName: client.bundle_id as string,
     expectedCertSha256: (client.android_cert_sha256 as string[]) ?? [],
-    expectedNonce: body.challenge,
+    expectedNonce: registrationNonce(body.challenge, body.publicKey),
   });
-
   if (!playResult.ok) {
-    return mobileError(403, playResult.error);
+    return mobileError(playResult.error === "attestation_failed" ? 401 : 503, playResult.error);
   }
 
-  return mobileError(403, "play_integrity_not_enabled");
+  const { data: installation, error: insertError } = await admin
+    .from("app_installations")
+    .insert({
+      client_id: body.clientId,
+      platform: "android",
+      key_id: deviceKey.keyId,
+      public_key_pem: deviceKey.pem,
+      environment: "production",
+      app_version: body.appVersion ?? null,
+    })
+    .select("id")
+    .single();
+  if (insertError || !installation) {
+    if (insertError?.code === "23505") return mobileError(409, "installation_already_registered");
+    return mobileError(500, "registration_failed");
+  }
+
+  try {
+    const signed = signAppToken({
+      installationId: installation.id as string,
+      clientId: body.clientId,
+      environment: "production",
+    });
+    return mobileJson({
+      installationId: installation.id,
+      appToken: signed.token,
+      expiresAt: signed.expiresAt,
+      expiresIn: signed.expiresIn,
+    });
+  } catch {
+    return mobileError(503, "mobile_token_not_configured");
+  }
 }

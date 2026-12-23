@@ -103,7 +103,14 @@
     "modeLabel": "Okuma modu",
     "viewLabel": "Görünüm",
     "modes": { "read": "Oku", "ai": "Yapay zekâ ile oku", "memorize": "Ezberle" },
-    "views": { "list": "Arapça + Meal", "flow": "Yalnızca Arapça" },
+    "views": {
+      "list": "Arapça + Meal",
+      "flow": "Yalnızca Arapça",
+      "mushaf": "Kur’an",
+      "translate": "Meal",
+      "chat": "Sohbet",
+      "lyric": "Akış"
+    },
     "hints": {
       "read": "Kendi hızında oku. Mikrofonu aç, sayfa sesini takip etsin.",
       "ai": "Sesli oku. Yapay zekâ her kelimeyi doğru, yanlış veya atlandı olarak işaretler.",
@@ -115,7 +122,16 @@
     "ayahOptions": "{ref}. ayet seçenekleri",
     "translationCredit": "Meal: {source}",
     "tadabbur": "Tedebbür",
-    "tadabburLabel": "{ref}. ayet üzerine tedebbür (tefekkür)"
+    "tadabburLabel": "{ref}. ayet üzerine tedebbür (tefekkür)",
+    "pageNumber": "Sayfa {page}",
+    "juzNumber": "Cüz {juz}",
+    "hizbNumber": "Hizb {hizb}",
+    "goToPage": "Sayfaya git",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "nextAyah": "Sonraki ayet",
+    "previousAyah": "Önceki ayet",
+    "closePlayer": "Oynatıcıyı kapat"
   },
   "mic": {
     "dockLabel": "Sesli pratik",
@@ -493,7 +509,23 @@
     "resetPlan": "Bu planı sil",
     "resetConfirm": "Bu cihazdaki Ramazan planın ve okuma ilerlemen silinsin mi? Kaydedilen ayetler korunur.",
     "timesValue": "{count}x",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "log": {
+      "title": "Okuma ekle",
+      "what": "Ne okudun?",
+      "range": "Ayetler",
+      "wholeSurah": "Surenin tamamı",
+      "pageEnd": "Sayfa sonuna kadar",
+      "juzEnd": "Cüz sonuna kadar",
+      "from": "Başlangıç ayeti",
+      "to": "Bitiş ayeti",
+      "adds": "{pages} sayfa · {ayat} yeni ayet ekler",
+      "already": "{ayat} ayet zaten sayıldı",
+      "nothingNew": "Bu ayetler zaten sayıldı.",
+      "save": "Planıma ekle",
+      "saved": "{pages} sayfa · {ayat} ayet eklendi",
+      "note": "Noor’da okudukların kendiliğinden sayılır. Başka yerde okuduklarını ekle: planını ilerletir ama puan kazandırmaz."
+    }
   },
   "tafseer": {
     "title": "Tefsir",
@@ -508,7 +540,9 @@
     "previousAyah": "Önceki ayet",
     "nextAyah": "Sonraki ayet",
     "ayahHeading": "{surah} · Ayet {ref}",
-    "readFullSurah": "Surenin tamamını oku"
+    "readFullSurah": "Surenin tamamını oku",
+    "downloadButton": "Tefsiri indir",
+    "downloadTitle": "Çevrimdışı okumak için tefsir indir"
   },
   "auth": {
     "title": "Noor'a giriş yap",
@@ -520,7 +554,13 @@
     "privacy": "İlerlemeni kaydetmek için Google'dan yalnızca adını, e-postanı ve fotoğrafını saklarız.",
     "accountLabel": "Hesap menüsü, {name}",
     "signedInAs": "{email} olarak giriş yapıldı",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "deleteAccount": "Hesabı sil",
+    "deleteAccountCancel": "İptal",
+    "deleteAccountConfirm": "Kalıcı olarak sil",
+    "deleteAccountError": "Hesabınız silinemedi. Lütfen tekrar deneyin.",
+    "deleteAccountMessage": "Bu işlem profilinizi, Ramazan planınızı ve eşitlenmiş etkinliğinizi sunucularımızdan kalıcı olarak siler. Bu cihazdaki yer imleri, beğeniler ve indirmeler kalır.",
+    "deleteAccountTitle": "Hesabınız silinsin mi?"
   },
   "settings": {
     "transliteration": "Okunuş (Transliterasyon)",
@@ -528,7 +568,14 @@
     "translationSearch": "Meal ara",
     "translationEmpty": "Meal bulunamadı",
     "wordByWordDefault": "Uygulama dili (yoksa İngilizce)",
-    "wordByWordSource": "Kelime anlamları ve okunuşlar Quran.com'dan"
+    "wordByWordSource": "Kelime anlamları ve okunuşlar Quran.com'dan",
+    "palette": "Okuma renkleri",
+    "palettes": {
+      "noor": "Noor",
+      "rose": "Gül",
+      "cream": "Krem",
+      "lavender": "Lavanta"
+    }
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -697,7 +744,8 @@
       "focus": "Odak",
       "start": "Fâtiha ile başla",
       "home": "Ana sayfaya git"
-    }
+    },
+    "downloadingLanguage": "Dil paketiniz arka planda indiriliyor…"
   },
   "tajweedChecks": {
     "settingTitle": "Tecvid kontrollerini göster (beta)",
@@ -787,5 +835,80 @@
     "playBreakdown": "Google Play üzerinden {amount}",
     "playPending": "Bağışın Google Play onayı bekliyor.",
     "playUnavailable": "Google Play bağışları şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+  },
+  "home": {
+    "lastRead": "Son okunan"
+  },
+  "invite": {
+    "earnTitle": "Paylaş ve kazan",
+    "howTitle": "Nasıl çalışır",
+    "step1Title": "Kodunu paylaş",
+    "step1Body": "Kodunu veya bağlantını bir arkadaşına gönder.",
+    "step2Title": "Arkadaşın katılır",
+    "step2Body": "Kodunu Noor’a girer ve oturum açar.",
+    "step3Title": "Puan kazanırsın",
+    "step3Body": "Katıldığında {joinPoints} puan, okuduğu her ayet için {ayahPoints} puan.",
+    "applyTitle": "Davet kodun var mı?",
+    "applyPlaceholder": "Kodu gir",
+    "apply": "Uygula",
+    "applied": "Kod uygulandı.",
+    "appliedPending": "Kod kaydedildi. Oturum açtığında sayılır.",
+    "applyInvalid": "Bu kod geçerli değil.",
+    "applyOwn": "Bu senin kendi kodun.",
+    "applyAlready": "Zaten bir davet kodu kullandın.",
+    "applyFailed": "Kod uygulanamadı. Bağlantını kontrol edip tekrar dene.",
+    "guestCode": "Oturum açtığında bu kod sende kalır.",
+    "guestPoints": "Bu cihazda. Puanlarını korumak için oturum aç.",
+    "yourLink": "Davet bağlantın",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "share": "Paylaş",
+    "shareText": "Noor'da Kur'an'ı benimle oku ve anla. Ücretsiz ve reklamsız.",
+    "pointsTitle": "Puanların",
+    "points": { "one": "{count} puan", "other": "{count} puan" },
+    "ownPoints": "Kendi okumandan",
+    "invitePoints": "Arkadaşlarından",
+    "joined": "Katılan arkadaşlar",
+    "friendsAyat": "Arkadaşların okuduğu ayetler",
+    "howPoints": "Her ayet günde bir kez sayılır, günde en fazla 1.000 ayet. Puanlar birlikte ilerlemenizi gösterir; satın alınamaz, satılamaz veya değiştirilemez.",
+    "codeLabel": "Davet kodu",
+    "copyCode": "Kodu kopyala",
+    "codeCopied": "Kod kopyalandı",
+    "consent": "Giriş yaptığında seni davet eden kişi adını ve kaç ayet okuduğunu görür.",
+    "todayPoints": "Bugün +{points}",
+    "streakDays": { "one": "{count} günlük seri", "other": "{count} günlük seri" },
+    "guest": "Misafir",
+    "replay": "Yeniden oynat",
+    "applyTooLate": "Davet kodları yalnızca hesabın ilk haftasında geçerlidir."
+  },
+  "downloads": {
+    "allAudio": "Tüm sesleri indir",
+    "packDownload": "İndir",
+    "packInstalled": "İndirildi",
+    "packRemove": "Kaldır",
+    "packResume": "Devam et",
+    "sectionAudio": "Ses",
+    "sectionTafseer": "Tefsir",
+    "sectionTranslations": "Mealler",
+    "syncUnavailable": "Bu cihazda eşitleme kullanılamıyor",
+    "wifiOnlyBody": "Tüm tilavet sesleri yaklaşık 1,7 GB'tır. Hücresel indirmelere izin vermek için kapatın.",
+    "wifiOnlyTitle": "Sesi yalnızca Wi-Fi ile indir"
+  },
+  "settingsPage": {
+    "general": "Genel",
+    "language": "Dil",
+    "appearance": "Görünüm",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "readingText": "Okuma metni",
+    "readingTextBody": "Meal, yazı tipleri ve boyutlar",
+    "account": "Hesap",
+    "app": "Uygulama",
+    "storageNote": "Yer imlerin, okuma konumun ve indirmelerin yalnızca bu cihazda saklanır."
+  },
+  "profile": {
+    "country": "Nereden okuyorsun?",
+    "countryUnset": "Ülkeni seç"
   }
 }

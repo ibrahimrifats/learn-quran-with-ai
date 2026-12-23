@@ -1,6 +1,7 @@
 #!/bin/bash
-# Downloads every Quran translation the app lists (manifest.json) from the
-# Supabase Storage bucket "quran" onto the server, into ~/shared/quran.
+# Downloads every Quran translation (manifest.json) and word-by-word language
+# (words/manifest.json) from the Supabase Storage bucket "quran" onto the
+# server, into ~/shared/quran.
 # production_deploy.sh links them into each release before `next build`.
 #
 # Why this exists: git keeps only english_saheeh (the rest are ~8,800 generated
@@ -17,8 +18,9 @@ set -euo pipefail
 
 REPO_DIR=~/learn-quran-with-ai
 MANIFEST="$REPO_DIR/apps/web/public/quran/manifest.json"
+WORDS_MANIFEST="$REPO_DIR/apps/web/public/quran/words/manifest.json"
 SHARED_ENV=~/shared/.env.development
-TARGET=~/shared/quran/translations
+TARGET=~/shared/quran
 PARALLEL=8
 
 if [ -z "${QURAN_DATA_SOURCE:-}" ]; then
@@ -31,11 +33,19 @@ fi
 IDS=$(grep -o '"id":"[a-z0-9_]*"' "$MANIFEST" | cut -d'"' -f4)
 [ -n "$IDS" ] || { echo "No translation ids in $MANIFEST" >&2; exit 1; }
 
-# One line per missing file: "<id>/<surah>.json".
+# Word-by-word languages, e.g. "bn": the codes after "glosses" (the
+# transliteration's own languageCode comes before it).
+GLOSSES=$(sed 's/.*"glosses"://' "$WORDS_MANIFEST" | grep -o '"languageCode":"[a-z]*"' | cut -d'"' -f4)
+[ -n "$GLOSSES" ] || { echo "No word-by-word languages in $WORDS_MANIFEST" >&2; exit 1; }
+
+# One folder of 1.json … 114.json per line.
+FOLDERS=$( { for id in $IDS; do echo "translations/$id"; done; for code in $GLOSSES; do echo "words/gloss/$code"; done; } )
+
+# One line per missing file: "translations/<id>/<surah>.json".
 missing_files() {
-  for id in $IDS; do
+  for folder in $FOLDERS; do
     for surah in $(seq 1 114); do
-      [ -s "$TARGET/$id/$surah.json" ] || echo "$id/$surah.json"
+      [ -s "$TARGET/$folder/$surah.json" ] || echo "$folder/$surah.json"
     done
   done
 }
@@ -46,7 +56,7 @@ download_one() {
   mkdir -p "$(dirname "$dest")"
   # --fail: an HTTP error is a failure, never saved as if it were data.
   if curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
-       --max-time 60 -o "$tmp" "$QURAN_DATA_SOURCE/translations/$file"; then
+       --max-time 60 -o "$tmp" "$QURAN_DATA_SOURCE/$file"; then
     mv "$tmp" "$dest"
   else
     rm -f "$tmp"
@@ -56,12 +66,12 @@ download_one() {
 export -f download_one
 export QURAN_DATA_SOURCE TARGET
 
-total=$(( $(echo "$IDS" | wc -l) * 114 ))
-echo "==> $(missing_files | wc -l) of $total translation files to download into $TARGET"
+total=$(( $(echo "$FOLDERS" | wc -l) * 114 ))
+echo "==> $(missing_files | wc -l) of $total files to download into $TARGET"
 
 missing_files | xargs -P "$PARALLEL" -I {} bash -c 'download_one "$1"' _ {}
 
 left=$(missing_files | wc -l)
 echo "==> Done. $((total - left)) of $total present, $left missing."
 du -sh "$TARGET"
-[ "$left" -eq 0 ] || { echo "Re-run the script to retry the missing files." >&2; exit 1; }
+[ "$left" -eq 0 ] || { echo "Re-run to retry. If words/gloss files keep failing, upload them first with 'pnpm data:sync'." >&2; exit 1; }
