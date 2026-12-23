@@ -7,12 +7,13 @@ import { RamadanHomeCard } from "@/components/ramadan/ramadan-home-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
+import { APP_STORE_URL, PLAY_STORE_PACKAGE, playStoreUrl } from "@/config/app-stores";
 import { SUPPORTED_LOCALE_CODES } from "@/config/languages";
 import { layoutClasses } from "@/config/layout-classes";
 import { routes } from "@/config/site-navigation";
 import { services } from "@/data/services";
 import { getServerUiText } from "@/i18n/ui-text/server";
-import { graph, organization, webApplication, website } from "@/lib/seo/json-ld";
+import { graph, mobileApplications, organization, webApplication, website } from "@/lib/seo/json-ld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,7 @@ export default async function HomePage() {
     organization(),
     website(text.brand.description, SUPPORTED_LOCALE_CODES),
     webApplication(text.brand.description),
+    ...mobileApplications(text.brand.description, { appStoreUrl: APP_STORE_URL, playStoreUrl: playStoreUrl(PLAY_STORE_PACKAGE) }),
   );
 
   return (

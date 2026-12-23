@@ -16,3 +16,22 @@ export function appleAppSiteAssociation(teamId: string | undefined) {
     },
   };
 }
+
+/** The Android app's identifier, as published on Google Play. */
+const ANDROID_PACKAGE = "com.learnquranwithai.noor";
+const SHA256_FINGERPRINT = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
+
+/**
+ * The same for Android: which signed app may open our links. Several
+ * fingerprints are separated by commas (Play's signing key and the upload key).
+ */
+export function androidAssetLinks(fingerprints: string | undefined) {
+  const list = (fingerprints ?? "").split(",").map((value) => value.trim().toUpperCase()).filter(Boolean);
+  if (list.length === 0 || !list.every((value) => SHA256_FINGERPRINT.test(value))) return null;
+  return [
+    {
+      relation: ["delegate_permission/common.handle_all_urls"],
+      target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: list },
+    },
+  ];
+}

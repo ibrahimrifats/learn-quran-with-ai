@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { breadcrumbs, faqPage, graph, organization, toJsonLdScript, webApplication, website } from "./json-ld";
+import { breadcrumbs, faqPage, graph, mobileApplications, organization, toJsonLdScript, webApplication, website } from "./json-ld";
 
 describe("JSON-LD", () => {
   it("describes the free app with a zero-price offer and no ratings", () => {
@@ -12,6 +12,14 @@ describe("JSON-LD", () => {
       price: "0",
       priceCurrency: "USD",
     });
+    expect(app).not.toHaveProperty("aggregateRating");
+  });
+
+  it("names the phone apps only once they are in a store", () => {
+    expect(mobileApplications("Read.", { appStoreUrl: "", playStoreUrl: null })).toEqual([]);
+    const [app, ...others] = mobileApplications("Read.", { appStoreUrl: "https://apps.apple.com/app/id1", playStoreUrl: null });
+    expect(others).toEqual([]);
+    expect(app).toMatchObject({ "@type": "MobileApplication", operatingSystem: "iOS", installUrl: "https://apps.apple.com/app/id1" });
     expect(app).not.toHaveProperty("aggregateRating");
   });
 

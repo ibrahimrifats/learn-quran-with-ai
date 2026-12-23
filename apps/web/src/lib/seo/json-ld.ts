@@ -50,6 +50,28 @@ export function webApplication(description: string): JsonLd {
   };
 }
 
+/** The published phone apps, so search and AI answers can name and link them. Empty before release. */
+export function mobileApplications(description: string, stores: { appStoreUrl: string; playStoreUrl: string | null }): JsonLd[] {
+  const listings = [
+    { operatingSystem: "iOS", url: stores.appStoreUrl },
+    { operatingSystem: "Android", url: stores.playStoreUrl },
+  ];
+  return listings
+    .filter((listing) => listing.url)
+    .map(({ operatingSystem, url }) => ({
+      "@type": "MobileApplication",
+      name: SITE_NAME,
+      description,
+      operatingSystem,
+      url,
+      installUrl: url,
+      applicationCategory: "EducationalApplication",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": ORGANIZATION_ID },
+    }));
+}
+
 export interface BreadcrumbItem {
   name: string;
   /** Absolute URL. */

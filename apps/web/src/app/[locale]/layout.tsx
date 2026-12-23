@@ -15,6 +15,7 @@ import { RamadanSyncStarter } from "@/components/ramadan/ramadan-sync-starter";
 import { HtmlPreferencesSync } from "@/components/providers/html-preferences-sync";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { APP_STORE_URL, appStoreId } from "@/config/app-stores";
 import { services } from "@/data/services";
 import { UiTextProvider } from "@/i18n/ui-text/client";
 import { getServerUiText, loadMessages } from "@/i18n/ui-text/server";
@@ -29,6 +30,8 @@ import "../globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [text, locale] = await Promise.all([getServerUiText(), getLocale()]);
+
+  const storeId = appStoreId(APP_STORE_URL);
 
   return {
     // Makes every relative URL in metadata (canonical, og:url, og:image) absolute.
@@ -48,6 +51,8 @@ export async function generateMetadata(): Promise<Metadata> {
       statusBarStyle: "black-translucent",
     },
     formatDetection: { telephone: false },
+    // iPhone Safari offers the app; only once it is in the store.
+    ...(storeId ? { itunes: { appId: storeId } } : {}),
   };
 }
 
