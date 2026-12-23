@@ -561,7 +561,12 @@
     "deleteAccountConfirm": "Hapus permanen",
     "deleteAccountError": "Tidak dapat menghapus akun Anda. Silakan coba lagi.",
     "deleteAccountMessage": "Ini menghapus profil, rencana Ramadan, dan aktivitas tersinkronisasi Anda secara permanen dari server kami. Markah, suka, dan unduhan di perangkat ini tetap ada.",
-    "deleteAccountTitle": "Hapus akun Anda?"
+    "deleteAccountTitle": "Hapus akun Anda?",
+    "deleteProfile": "Hapus profil",
+    "deleteProfileTitle": "Hapus profil Anda?",
+    "deleteProfileMessage": "Ini menghapus riwayat bacaan, poin, jawaban, dan rencana Ramadan Anda secara permanen dari server kami dan dari ponsel ini, serta mengeluarkan Anda dari semua perangkat. Email Anda tetap ada sehingga Anda bisa masuk lagi. Markah, suka, dan unduhan di ponsel ini tetap ada.",
+    "deleteProfileError": "Tidak dapat menghapus profil Anda. Periksa internet dan coba lagi.",
+    "deleteAccountAndEmail": "Hapus akun dan email"
   },
   "settings": {
     "transliteration": "Transliterasi",
@@ -622,7 +627,7 @@
       "brother": "Saudara (laki-laki)",
       "sister": "Saudari (perempuan)",
       "preferNot": "Memilih tidak menyebutkan",
-      "note": "Hanya dipakai untuk menyapamu dengan benar dalam bahasa yang membedakan gender, seperti bahasa Arab. Tetap di iPhone-mu."
+      "note": "Hanya dipakai untuk menyapamu dengan benar dalam bahasa yang membedakan gender, seperti bahasa Arab. Tetap di ponselmu."
     },
     "goals": {
       "title": "Apa yang membawamu kepada Al-Qur'an?",
@@ -708,14 +713,14 @@
     "mic": {
       "title": "Baca dengan suara, dapatkan masukan langsung",
       "subtitle": "Noor mendengarkan saat kamu membaca dan menandai setiap kata: benar, salah, atau terlewat.",
-      "onDevice": "Berjalan sepenuhnya di iPhone-mu",
+      "onDevice": "Berjalan sepenuhnya di ponselmu",
       "private": "Suaramu tidak pernah diunggah atau disimpan daring",
       "offline": "Bisa luring setelah disiapkan",
       "whenAsked": "Kami akan meminta izin mikrofon saat pertama kali kamu berlatih."
     },
     "model": {
       "title": "Dapatkan AI bacaan",
-      "subtitle": "Unduhan sekali saja, agar latihan AI berjalan di iPhone-mu, bahkan secara luring.",
+      "subtitle": "Unduhan sekali saja, agar latihan AI berjalan di ponselmu, bahkan secara luring.",
       "name": "Model AI bacaan",
       "by": "TajweedFormer dari Quran Lab",
       "size": "55 MB",
@@ -728,7 +733,7 @@
       "title": "Simpan progresmu",
       "subtitle": "Opsional. Noor berfungsi penuh tanpa akun.",
       "point1": "Simpan progres di akunmu",
-      "point2": "Suara dan rekamanmu tidak pernah keluar dari iPhone ini",
+      "point2": "Suara dan rekamanmu tidak pernah keluar dari ponsel ini",
       "apple": "Lanjutkan dengan Apple",
       "google": "Lanjutkan dengan Google",
       "without": "Lanjutkan tanpa akun",

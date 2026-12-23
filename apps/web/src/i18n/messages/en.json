@@ -974,7 +974,12 @@
     "deleteAccountConfirm": "Delete permanently",
     "deleteAccountError": "Couldn't delete your account. Please try again.",
     "deleteAccountMessage": "This permanently deletes your profile, Ramadan plan, and synced activity from our servers. Bookmarks, likes, and downloads on this device will stay.",
-    "deleteAccountTitle": "Delete your account?"
+    "deleteAccountTitle": "Delete your account?",
+    "deleteProfile": "Delete profile",
+    "deleteProfileTitle": "Delete your profile?",
+    "deleteProfileMessage": "This permanently deletes your reading history, points, answers and Ramadan plan, on our servers and on this phone, and signs you out everywhere. Your email stays, so you can sign in again. Bookmarks, likes and downloads on this phone stay.",
+    "deleteProfileError": "Couldn't delete your profile. Check your internet and try again.",
+    "deleteAccountAndEmail": "Delete account and email"
   },
   "profile": {
     "title": "Support Noor in 10 seconds",
@@ -1313,7 +1318,7 @@
       "brother": "Brother",
       "sister": "Sister",
       "preferNot": "Prefer not to say",
-      "note": "Only used to greet you correctly in languages with gendered grammar, like Arabic. It stays on your iPhone."
+      "note": "Only used to greet you correctly in languages with gendered grammar, like Arabic. It stays on your phone."
     },
     "goals": {
       "title": "What brings you to the Quran?",
@@ -1399,14 +1404,14 @@
     "mic": {
       "title": "Recite out loud, get instant feedback",
       "subtitle": "Noor listens as you read and marks every word: correct, wrong or skipped.",
-      "onDevice": "Runs entirely on your iPhone",
+      "onDevice": "Runs entirely on your phone",
       "private": "Your voice is never uploaded or stored online",
       "offline": "Works offline once set up",
       "whenAsked": "We'll ask for the microphone the first time you practice."
     },
     "model": {
       "title": "Get the recitation AI",
-      "subtitle": "A one-time download, so AI practice works on your iPhone, even offline.",
+      "subtitle": "A one-time download, so AI practice works on your phone, even offline.",
       "name": "Recitation AI model",
       "by": "TajweedFormer by Quran Lab",
       "size": "55 MB",
@@ -1419,7 +1424,7 @@
       "title": "Save your progress",
       "subtitle": "Optional. Noor works fully without an account.",
       "point1": "Keep your progress with your account",
-      "point2": "Your voice and recordings never leave this iPhone",
+      "point2": "Your voice and recordings never leave this phone",
       "apple": "Continue with Apple",
       "google": "Continue with Google",
       "without": "Continue without an account",

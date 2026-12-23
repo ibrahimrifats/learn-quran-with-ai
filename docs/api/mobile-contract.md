@@ -437,6 +437,9 @@ Bookmarks, likes, and reel saves stay local on the device and are never sent to 
   - `completed_ayahs` (optional): `[[khatm, from, to], …]` with ayah indexes from §9.2, for progress within a page. The server merges by union.
 - **`DELETE /api/mobile/v1/me/ramadan`** → `200 { "plan": null }`. For "start again": progress only ever grows by union, so an old plan must be removed first.
   - Returns `200 { "plan": RamadanPlanRow }`.
+- **`rpc delete_my_history()`** (Supabase, the reader's own JWT, no app token)
+  - "Delete profile": erases Ramadan plan, reading days, activity days, stats, onboarding and profile answers, and signs out every device. Keeps the auth user, name, photo, invite code and referrals.
+  - Repeating it is safe. After success the app clears the same history on the phone.
 - **`POST /api/mobile/v1/me/delete`**
   - Calls `public.delete_my_account()` under the user's own JWT, deleting profile, activity days, Ramadan plan, and auth user.
   - Returns `200 { "deleted": true }`.

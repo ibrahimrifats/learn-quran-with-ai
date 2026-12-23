@@ -561,7 +561,12 @@
     "deleteAccountConfirm": "Eliminar permanentemente",
     "deleteAccountError": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
     "deleteAccountMessage": "Esto elimina permanentemente tu perfil, tu plan de Ramadán y tu actividad sincronizada de nuestros servidores. Los marcadores, me gusta y descargas de este dispositivo se conservarán.",
-    "deleteAccountTitle": "¿Eliminar tu cuenta?"
+    "deleteAccountTitle": "¿Eliminar tu cuenta?",
+    "deleteProfile": "Eliminar perfil",
+    "deleteProfileTitle": "¿Eliminar tu perfil?",
+    "deleteProfileMessage": "Esto elimina permanentemente tu historial de lectura, tus puntos, tus respuestas y tu plan de Ramadán, en nuestros servidores y en este teléfono, y cierra tu sesión en todos los dispositivos. Tu correo se conserva para que puedas volver a entrar. Los marcadores, me gusta y descargas de este teléfono se quedan.",
+    "deleteProfileError": "No se pudo eliminar tu perfil. Revisa tu conexión e inténtalo de nuevo.",
+    "deleteAccountAndEmail": "Eliminar cuenta y correo"
   },
   "settings": {
     "transliteration": "Transliteración",
@@ -622,7 +627,7 @@
       "brother": "Hermano",
       "sister": "Hermana",
       "preferNot": "Prefiero no decirlo",
-      "note": "Solo se usa para saludarte correctamente en idiomas con género gramatical, como el árabe. Se queda en tu iPhone."
+      "note": "Solo se usa para saludarte correctamente en idiomas con género gramatical, como el árabe. Se queda en tu teléfono."
     },
     "goals": {
       "title": "¿Qué te acerca al Corán?",
@@ -708,14 +713,14 @@
     "mic": {
       "title": "Recita en voz alta y recibe comentarios al instante",
       "subtitle": "Noor escucha mientras lees y marca cada palabra: correcta, incorrecta u omitida.",
-      "onDevice": "Funciona por completo en tu iPhone",
+      "onDevice": "Funciona por completo en tu teléfono",
       "private": "Tu voz nunca se sube ni se guarda en línea",
       "offline": "Funciona sin conexión una vez configurado",
       "whenAsked": "Te pediremos el micrófono la primera vez que practiques."
     },
     "model": {
       "title": "Obtén la IA de recitación",
-      "subtitle": "Una sola descarga para que la práctica con IA funcione en tu iPhone, incluso sin conexión.",
+      "subtitle": "Una sola descarga para que la práctica con IA funcione en tu teléfono, incluso sin conexión.",
       "name": "Modelo de IA de recitación",
       "by": "TajweedFormer de Quran Lab",
       "size": "55 MB",
@@ -728,7 +733,7 @@
       "title": "Guarda tu progreso",
       "subtitle": "Opcional. Noor funciona por completo sin cuenta.",
       "point1": "Conserva tu progreso en tu cuenta",
-      "point2": "Tu voz y tus grabaciones nunca salen de este iPhone",
+      "point2": "Tu voz y tus grabaciones nunca salen de este teléfono",
       "apple": "Continuar con Apple",
       "google": "Continuar con Google",
       "without": "Continuar sin cuenta",

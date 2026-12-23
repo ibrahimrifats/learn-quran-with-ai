@@ -576,7 +576,12 @@
     "deleteAccountConfirm": "永久删除",
     "deleteAccountError": "无法删除您的账号。请重试。",
     "deleteAccountMessage": "此操作将从我们的服务器永久删除您的个人资料、斋月计划和已同步的活动记录。此设备上的书签、喜欢和下载内容将会保留。",
-    "deleteAccountTitle": "删除您的账号？"
+    "deleteAccountTitle": "删除您的账号？",
+    "deleteProfile": "删除个人资料",
+    "deleteProfileTitle": "删除您的个人资料？",
+    "deleteProfileMessage": "此操作将从我们的服务器和这部手机上永久删除您的阅读记录、积分、回答和斋月计划，并在所有设备上退出登录。您的邮箱会保留，您可以再次登录。这部手机上的书签、喜欢和下载内容将会保留。",
+    "deleteProfileError": "无法删除您的个人资料。请检查网络后重试。",
+    "deleteAccountAndEmail": "删除账号和邮箱"
   },
   "notFound": {
     "title": "页面未找到",
@@ -622,7 +627,7 @@
       "brother": "兄弟",
       "sister": "姐妹",
       "preferNot": "不便透露",
-      "note": "仅用于在阿拉伯语等区分语法性别的语言中正确称呼你。只保存在你的 iPhone 上。"
+      "note": "仅用于在阿拉伯语等区分语法性别的语言中正确称呼你。只保存在你的手机上。"
     },
     "goals": {
       "title": "是什么让你亲近古兰经？",
@@ -708,14 +713,14 @@
     "mic": {
       "title": "出声诵读，即时获得反馈",
       "subtitle": "Noor 会在你诵读时聆听，并标记每个词：正确、错误或遗漏。",
-      "onDevice": "完全在你的 iPhone 上运行",
+      "onDevice": "完全在你的手机上运行",
       "private": "你的声音绝不会上传或在线存储",
       "offline": "设置完成后可离线使用",
       "whenAsked": "我们会在你第一次练习时请求麦克风权限。"
     },
     "model": {
       "title": "获取诵读 AI",
-      "subtitle": "只需下载一次，AI 练习即可在你的 iPhone 上运行，离线也可以。",
+      "subtitle": "只需下载一次，AI 练习即可在你的手机上运行，离线也可以。",
       "name": "诵读 AI 模型",
       "by": "Quran Lab 的 TajweedFormer",
       "size": "55 MB",
@@ -728,7 +733,7 @@
       "title": "保存你的进度",
       "subtitle": "可选。没有账户也能完整使用 Noor。",
       "point1": "将进度保存在你的账户中",
-      "point2": "你的声音和录音绝不会离开这部 iPhone",
+      "point2": "你的声音和录音绝不会离开这部手机",
       "apple": "通过 Apple 继续",
       "google": "通过 Google 继续",
       "without": "不使用账户继续",

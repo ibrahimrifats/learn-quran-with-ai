@@ -306,7 +306,13 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc space-y-2 ps-5 text-base leading-relaxed text-muted">
               <li>
                 <strong className="text-text">In the app (iOS &amp; Android):</strong> Open{" "}
-                <strong>Settings / Profile → Delete Account</strong> to permanently delete your account immediately.
+                <strong>Profile → Delete Account and Email</strong> to permanently delete your account immediately.
+              </li>
+              <li>
+                <strong className="text-text">Only your history (iOS &amp; Android):</strong>{" "}
+                <strong>Profile → Delete Profile</strong> erases your synced reading history, points, answers and Ramadan
+                plan, and signs you out on every device. Your sign-in (email, name, photo), your invite code and the
+                friends linked to it stay, so you can come back.
               </li>
               <li>
                 <strong className="text-text">Via email (Web or if you uninstalled the app):</strong> Send a deletion
