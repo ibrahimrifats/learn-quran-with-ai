@@ -27,6 +27,7 @@ export const routes = {
   contact: `mailto:${CONTACT_EMAIL}`,
   privacy: "/privacy",
   privacyPolicy: "/privacy-policy",
+  deleteAccount: "/delete-account",
   faq: "/faq",
   terms: "/terms",
   surah: (slug: string) => `/surah/${slug}`,
