@@ -2,7 +2,7 @@
 
 - [x] 1.1 Migration `20261223000000_delete_my_history.sql` and SQL tests
 - [x] 1.2 Contract, privacy page, texts
-- [ ] 1.3 iOS and Android: the row, the confirmation, clearing the phone
+- [x] 1.3 iOS and Android: the row, the confirmation, clearing the phone
 
 ## 2. Release (maintainer)
 

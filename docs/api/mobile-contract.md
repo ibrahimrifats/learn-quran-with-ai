@@ -168,7 +168,7 @@ them as HTML.
 
 **Sign-in:** Google through Supabase Auth with PKCE.
 - Open it in the system browser: `ASWebAuthenticationSession` on iOS, Custom Tabs on Android. Never a WebView.
-- The redirect is the app's own scheme (`com.noor.quran://auth-callback`), registered in Supabase → Auth → URL configuration.
+- The redirect is the app's own scheme (`com.learnquranwithai.noor://auth-callback`), registered in Supabase → Auth → URL configuration.
 - Keep the session in Keychain (iOS) or Keystore-encrypted storage (Android).
 
 | Table / RPC | App access | Notes |
