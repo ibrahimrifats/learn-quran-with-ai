@@ -1392,9 +1392,9 @@
     },
     "notify": {
       "title": "Stay on track, gently",
-      "subtitle": "Get your daily verse and a reminder at the time you chose.",
+      "subtitle": "Get a verse and a gentle reminder to read, every day.",
       "now": "now",
-      "note": "Only your daily verse and the reminder you set. Never ads, never spam. Turn them off anytime.",
+      "note": "Only your daily verse and one reminder to read. Never ads, never spam. Turn them off anytime.",
       "allow": "Allow notifications",
       "notNow": "Not now",
       "reminderTitle": "Keep your streak",

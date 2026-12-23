@@ -701,9 +701,9 @@
     },
     "notify": {
       "title": "Mantén el rumbo, con calma",
-      "subtitle": "Recibe tu aleya diaria y un recordatorio a la hora que elegiste.",
+      "subtitle": "Recibe cada día una aleya y un recordatorio amable para leer.",
       "now": "ahora",
-      "note": "Solo tu aleya diaria y el recordatorio que fijaste. Nunca anuncios ni spam. Desactívalos cuando quieras.",
+      "note": "Solo tu aleya diaria y un recordatorio para leer. Nunca anuncios ni spam. Desactívalos cuando quieras.",
       "allow": "Permitir notificaciones",
       "notNow": "Ahora no",
       "reminderTitle": "Mantén tu racha",

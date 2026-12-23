@@ -701,9 +701,9 @@
     },
     "notify": {
       "title": "Nazikçe yolda kal",
-      "subtitle": "Günün ayetini ve seçtiğin saatte bir hatırlatma al.",
+      "subtitle": "Her gün bir ayet ve nazik bir okuma hatırlatması al.",
       "now": "şimdi",
-      "note": "Yalnızca günün ayeti ve kurduğun hatırlatma. Asla reklam, asla spam. İstediğin zaman kapat.",
+      "note": "Yalnızca günün ayeti ve tek bir okuma hatırlatması. Asla reklam, asla spam. İstediğin zaman kapat.",
       "allow": "Bildirimlere izin ver",
       "notNow": "Şimdi değil",
       "reminderTitle": "Serini koru",

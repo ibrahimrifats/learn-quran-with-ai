@@ -701,9 +701,9 @@
     },
     "notify": {
       "title": "Tetap di jalur, dengan lembut",
-      "subtitle": "Dapatkan ayat harianmu dan pengingat pada waktu yang kamu pilih.",
+      "subtitle": "Dapatkan satu ayat dan pengingat lembut untuk membaca setiap hari.",
       "now": "sekarang",
-      "note": "Hanya ayat harianmu dan pengingat yang kamu atur. Tanpa iklan, tanpa spam. Matikan kapan saja.",
+      "note": "Hanya ayat harianmu dan satu pengingat untuk membaca. Tanpa iklan, tanpa spam. Matikan kapan saja.",
       "allow": "Izinkan notifikasi",
       "notNow": "Nanti saja",
       "reminderTitle": "Jaga rentetanmu",
