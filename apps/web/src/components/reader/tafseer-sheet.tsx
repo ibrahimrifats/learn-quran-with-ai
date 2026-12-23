@@ -14,6 +14,7 @@ import { warmBrandAssets } from "@/lib/brand/brand-assets";
 import type { Ayah, SurahDetail, Tafseer } from "@/types/quran";
 
 import type { SurahTafseerStatus } from "./hooks/use-surah-tafseer";
+import { TafseerPicker } from "./tafseer-picker";
 
 interface TafseerSheetProps {
   surah: SurahDetail;
@@ -23,6 +24,9 @@ interface TafseerSheetProps {
   status: SurahTafseerStatus;
   onRetry: () => void;
   otherTafseerLanguages: string[];
+  /** The tafseer the reader chose; null for their language's own. */
+  sourceId: string | null;
+  onChooseSource: (sourceId: string | null) => void;
   onClose: () => void;
 }
 
@@ -49,7 +53,7 @@ function TafseerBody({ status, onRetry, children }: { status: SurahTafseerStatus
   );
 }
 
-export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafseerLanguages, onClose }: TafseerSheetProps) {
+export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafseerLanguages, sourceId, onChooseSource, onClose }: TafseerSheetProps) {
   const text = useUiText();
   const reference = ayah ? `${surah.number}:${ayah.number}` : "";
   const isOpen = ayah !== null;
@@ -75,6 +79,8 @@ export function TafseerSheet({ surah, ayah, tafseer, status, onRetry, otherTafse
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
               <AyahTextBlock ayah={ayah} source={surah} reference={reference} className="mb-6 border-b border-line pb-6" />
+
+              <TafseerPicker chosenId={sourceId} shown={tafseer} onChoose={onChooseSource} />
 
               <TafseerBody status={status} onRetry={onRetry}>
                 <TafseerContent

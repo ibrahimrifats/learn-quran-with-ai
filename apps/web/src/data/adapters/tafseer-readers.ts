@@ -1,4 +1,4 @@
-import type { SurahCatalog, TafseerCoverage, TafseerReader } from "@/data/ports/quran-ports";
+import type { SurahCatalog, TafseerCoverage, TafseerReader, TafseerSourceInfo } from "@/data/ports/quran-ports";
 import type { Tafseer } from "@/types/quran";
 
 /** Raw entries for one surah and language; each may cover several ayat. */
@@ -15,7 +15,24 @@ export type LoadSurahTafseer = (surahNumber: number, languageCode: string) => Pr
 export type LoadTafseerLanguages = () => Promise<string[]>;
 export type LoadTafseerCoverage = (languageCode: string) => Promise<TafseerCoverage>;
 
+export interface TafseerSourceLoaders {
+  list: () => Promise<TafseerSourceInfo[]>;
+  surah: (surahNumber: number, sourceId: string) => Promise<TafseerEntry[]>;
+}
+
 const FALLBACK_LANGUAGE = "en";
+
+/** One Tafseer per ayah, as the reader looks tafseer up by ayah number. */
+const perAyah = (entries: TafseerEntry[]): Tafseer[] =>
+  entries.flatMap(({ ayahFrom, ayahTo, languageCode, sourceName, sourceDescription, paragraphs }) =>
+    Array.from({ length: ayahTo - ayahFrom + 1 }, (_, offset) => ({
+      ayahNumber: ayahFrom + offset,
+      languageCode,
+      sourceName,
+      sourceDescription,
+      paragraphs,
+    })),
+  );
 
 /**
  * Tafseer from a data source (the database today). The source is injected,
@@ -30,7 +47,19 @@ export class SourcedTafseerReader implements TafseerReader {
     private readonly load: LoadSurahTafseer,
     private readonly loadLanguages: LoadTafseerLanguages,
     private readonly loadCoverage: LoadTafseerCoverage,
+    private readonly bySource: TafseerSourceLoaders,
   ) {}
+
+  sources(): Promise<TafseerSourceInfo[]> {
+    return this.bySource.list();
+  }
+
+  async forSurahFromSource(slug: string, sourceId: string): Promise<Tafseer[] | null> {
+    // Listed ids only: a made-up id never reaches the text query or its cache.
+    const [surah, sources] = await Promise.all([this.surahs.findBySlug(slug, FALLBACK_LANGUAGE), this.bySource.list()]);
+    if (!surah || !sources.some((source) => source.id === sourceId)) return null;
+    return perAyah(await this.bySource.surah(surah.number, sourceId));
+  }
 
   availableLanguages(): Promise<string[]> {
     return this.loadLanguages();
@@ -50,18 +79,7 @@ export class SourcedTafseerReader implements TafseerReader {
   }
 
   async forSurah(slug: string, languageCode: string): Promise<Tafseer[]> {
-    const entries = await this.entriesFor(slug, languageCode);
-
-    // One Tafseer per ayah, as the reader looks tafseer up by ayah number.
-    return entries.flatMap((entry) =>
-      Array.from({ length: entry.ayahTo - entry.ayahFrom + 1 }, (_, offset) => ({
-        ayahNumber: entry.ayahFrom + offset,
-        languageCode: entry.languageCode,
-        sourceName: entry.sourceName,
-        sourceDescription: entry.sourceDescription,
-        paragraphs: entry.paragraphs,
-      })),
-    );
+    return perAyah(await this.entriesFor(slug, languageCode));
   }
 
   async forAyah(slug: string, ayahNumber: number, languageCode: string): Promise<Tafseer | null> {
@@ -74,6 +92,14 @@ export class SourcedTafseerReader implements TafseerReader {
  * every ayah shows "Tafseer coming soon" and no caller needs an if-check.
  */
 export class NoTafseerReader implements TafseerReader {
+  async sources(): Promise<TafseerSourceInfo[]> {
+    return [];
+  }
+
+  async forSurahFromSource(): Promise<Tafseer[] | null> {
+    return null;
+  }
+
   async forSurah(): Promise<Tafseer[]> {
     return [];
   }

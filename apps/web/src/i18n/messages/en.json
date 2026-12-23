@@ -934,6 +934,7 @@
     "title": "Tafseer",
     "open": "Open tafseer for ayah {ref}",
     "close": "Close tafseer",
+    "choose": "Choose a tafseer",
     "openFullPage": "Open full page",
     "source": "Source: {name}",
     "comingSoonTitle": "Tafseer coming soon",

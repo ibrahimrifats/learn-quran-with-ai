@@ -38,6 +38,13 @@ export function tafseerSurahUrl(locale: string, slug: string) {
   return `/api/tafseer/${locale}/${encodeURIComponent(slug)}`;
 }
 
+/** Every tafseer a reader can choose. */
+export const TAFSEER_SOURCES_URL = "/api/tafseer/sources";
+
+export function tafseerSourceSurahUrl(sourceId: string, slug: string) {
+  return `${TAFSEER_SOURCES_URL}/${sourceId}/${encodeURIComponent(slug)}`;
+}
+
 /** Word timings are tiny and make the downloaded audio highlight words offline. */
 export function audioUrls(dataBaseUrl: string, surah: OfflineSurah) {
   return [

@@ -531,6 +531,7 @@
     "title": "Tafsir",
     "open": "Abrir el tafsir de la aleya {ref}",
     "close": "Cerrar tafsir",
+    "choose": "Elige un tafsir",
     "openFullPage": "Abrir página completa",
     "source": "Fuente: {name}",
     "comingSoonTitle": "Tafsir muy pronto",

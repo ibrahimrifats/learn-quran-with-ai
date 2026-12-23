@@ -495,6 +495,7 @@
     "title": "Tafsir",
     "open": "Ouvrir le tafsir du verset {ref}",
     "close": "Fermer le tafsir",
+    "choose": "Choisir un tafsir",
     "openFullPage": "Ouvrir en pleine page",
     "source": "Source : {name}",
     "comingSoonTitle": "Tafsir bientôt disponible",

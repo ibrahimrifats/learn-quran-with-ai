@@ -221,6 +221,7 @@
     "title": "经注",
     "open": "打开第 {ref} 节的经注",
     "close": "关闭经注",
+    "choose": "选择经注",
     "openFullPage": "打开完整页面",
     "source": "来源：{name}",
     "comingSoonTitle": "经注即将上线",

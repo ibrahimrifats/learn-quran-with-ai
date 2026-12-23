@@ -16,8 +16,8 @@ type Loaded = { key: string; ranges: TafseerRange[] } | { key: string; failed: t
  * the largest part of the page's data. Downloaded tafseer comes from the
  * device through the service worker, so it is instant and works offline.
  */
-export function useSurahTafseer(locale: string, slug: string, isWanted: boolean) {
-  const key = `${locale}/${slug}`;
+export function useSurahTafseer(locale: string, slug: string, sourceId: string | null, isWanted: boolean) {
+  const key = `${sourceId ?? locale}/${slug}`;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [attempt, setAttempt] = useState(0);
   const isCurrent = loaded?.key === key;
@@ -27,14 +27,14 @@ export function useSurahTafseer(locale: string, slug: string, isWanted: boolean)
     let isActive = true;
 
     clientServices.surahTafseer
-      .load(locale, slug)
+      .load(locale, slug, sourceId)
       .then((ranges) => isActive && setLoaded({ key, ranges }))
       .catch(() => isActive && setLoaded({ key, failed: true }));
 
     return () => {
       isActive = false;
     };
-  }, [isWanted, isCurrent, locale, slug, key, attempt]);
+  }, [isWanted, isCurrent, locale, slug, sourceId, key, attempt]);
 
   const ranges = isCurrent && "ranges" in loaded ? loaded.ranges : null;
   const byAyah = useMemo<Map<number, Tafseer> | null>(() => (ranges ? tafseerByAyah(ranges) : null), [ranges]);

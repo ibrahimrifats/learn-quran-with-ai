@@ -210,6 +210,7 @@
     "title": "タフスィール",
     "open": "アーヤ {ref} のタフスィールを開く",
     "close": "タフスィールを閉じる",
+    "choose": "タフスィールを選ぶ",
     "openFullPage": "全画面で開く",
     "source": "出典：{name}",
     "comingSoonTitle": "タフスィールは近日公開",

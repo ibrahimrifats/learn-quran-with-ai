@@ -2,7 +2,7 @@ import "server-only";
 
 import { cacheLife } from "next/cache";
 
-import type { TafseerCoverage } from "@/data/ports/quran-ports";
+import type { TafseerCoverage, TafseerSourceInfo } from "@/data/ports/quran-ports";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getPublicSupabase } from "@/lib/supabase/server";
 
@@ -107,14 +107,67 @@ export async function loadSurahTafseer(surahNumber: number, languageCode: string
   // ayah never shows two commentaries mixed together.
   const bestPriority = Math.min(...rows.map((row) => row.tafseer_sources.priority));
 
-  return rows
-    .filter((row) => row.tafseer_sources.priority === bestPriority)
-    .map((row) => ({
-      sourceName: row.tafseer_sources.name,
-      sourceDescription: row.tafseer_sources.description,
-      languageCode: row.tafseer_sources.language_code,
-      ayahFrom: row.ayah_from,
-      ayahTo: row.ayah_to,
-      paragraphs: row.paragraphs,
-    }));
+  return rows.filter((row) => row.tafseer_sources.priority === bestPriority).map(toRecord);
+}
+
+const toRecord = (row: EntryRow): TafseerRecord => ({
+  sourceName: row.tafseer_sources.name,
+  sourceDescription: row.tafseer_sources.description,
+  languageCode: row.tafseer_sources.language_code,
+  ayahFrom: row.ayah_from,
+  ayahTo: row.ayah_to,
+  paragraphs: row.paragraphs,
+});
+
+interface SourceRow {
+  id: string;
+  name: string;
+  language_code: string;
+  description: string | null;
+  source_url: string | null;
+}
+
+/**
+ * Every tafseer that has text. Cached for minutes, not a day: readers should
+ * see a new one soon after its rows are added. Throws when the query fails, so
+ * a failure is never cached or shown as "there is no tafseer".
+ */
+export async function loadTafseerSources(): Promise<TafseerSourceInfo[]> {
+  "use cache";
+  cacheLife("minutes");
+  if (!isSupabaseConfigured) return [];
+
+  const { data, error } = await getPublicSupabase()
+    .from("tafseer_sources")
+    // The inner join drops sources without text; one row of it is enough.
+    .select("id, name, language_code, description, source_url, tafseer_entries!inner(surah)")
+    .limit(1, { referencedTable: "tafseer_entries" })
+    .order("language_code")
+    .order("priority")
+    .order("name");
+  if (error) throw new Error(`Tafseer sources: ${error.message}`);
+
+  return (data as unknown as SourceRow[]).map((row) => ({
+    id: row.id,
+    name: row.name,
+    languageCode: row.language_code,
+    description: row.description,
+    sourceUrl: row.source_url,
+  }));
+}
+
+/** One surah from one tafseer. Throws when the query fails, like the list above. */
+export async function loadSourceSurah(surahNumber: number, sourceId: string): Promise<TafseerRecord[]> {
+  "use cache";
+  cacheLife("days");
+
+  const { data, error } = await getPublicSupabase()
+    .from("tafseer_entries")
+    .select("ayah_from, ayah_to, paragraphs, tafseer_sources!inner(name, description, language_code, priority)")
+    .eq("source_id", sourceId)
+    .eq("surah", surahNumber)
+    .order("ayah_from");
+  if (error) throw new Error(`Tafseer ${sourceId}/${surahNumber}: ${error.message}`);
+
+  return (data as unknown as EntryRow[]).map(toRecord);
 }

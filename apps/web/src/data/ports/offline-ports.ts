@@ -2,6 +2,8 @@ import type { OfflineSurah } from "@/lib/offline/pack-urls";
 import type { PackProgress, PackResult } from "@/lib/offline/run-pack";
 import type { TafseerRange } from "@/lib/quran-data/tafseer-compact";
 
+import type { TafseerSourceInfo } from "./quran-ports";
+
 export type { OfflineSurah, PackProgress, PackResult };
 
 /** What the downloader needs to plan, from /api/offline/{locale}. */
@@ -55,5 +57,8 @@ export interface OfflineStore {
 
 /** One surah's tafseer for the reader's sheet; served from the device once downloaded. */
 export interface SurahTafseerSource {
-  load(locale: string, slug: string): Promise<TafseerRange[]>;
+  /** `sourceId`: a tafseer the reader chose (needs internet); null for the language's own. */
+  load(locale: string, slug: string, sourceId: string | null): Promise<TafseerRange[]>;
+  /** Every tafseer to choose from (needs internet). */
+  sources(): Promise<TafseerSourceInfo[]>;
 }

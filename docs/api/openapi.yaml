@@ -70,6 +70,63 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /api/tafseer/sources:
+    get:
+      operationId: listTafseerSources
+      summary: Every tafseer a reader can choose
+      responses:
+        "200":
+          description: Sources that have text, by language. Cached for 5 minutes, so new ones appear without a release.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TafseerSource"
+        "503":
+          description: The database did not answer. Never cached.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/tafseer/sources/{source}/{slug}:
+    get:
+      operationId: getSourceSurahTafseer
+      summary: A whole surah from one chosen tafseer
+      parameters:
+        - name: source
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9_]{1,64}$" }
+        - $ref: "#/components/parameters/Slug"
+      responses:
+        "200":
+          description: Ranges of ayat, like /api/tafseer/{lang}/{slug}. Empty when this source has no text for the surah yet.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/DayCache"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TafseerRange"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          description: No such source or surah.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: The database did not answer. Never cached.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /api/offline/{locale}:
     get:
       operationId: getOfflineIndex
@@ -153,6 +210,16 @@ components:
           required: [ayahNumber]
           properties:
             ayahNumber: { type: integer, minimum: 1 }
+
+    TafseerSource:
+      type: object
+      required: [id, name, languageCode, description, sourceUrl]
+      properties:
+        id: { type: string }
+        name: { type: string, description: In the source's own words. }
+        languageCode: { type: string }
+        description: { type: [string, "null"] }
+        sourceUrl: { type: [string, "null"] }
 
     TafseerRange:
       allOf:

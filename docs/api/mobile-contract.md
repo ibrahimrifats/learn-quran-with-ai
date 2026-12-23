@@ -109,13 +109,20 @@ copy, share or search the changed text.
 ## 3. Route handlers (`{api.baseUrl}/api/…`)
 
 The full spec is in `docs/api/openapi.yaml`. There is no authentication, and
-all three answer the same for everyone.
+all of them answer the same for everyone.
 
 | Route | Returns | Errors |
 | --- | --- | --- |
 | `GET /api/tafseer/{lang}/{slug}` | `[{languageCode, sourceName, sourceDescription, paragraphs[], ayahFrom, ayahTo}]`: one entry per run of ayat that share a commentary | `400` bad lang or slug. An empty `[]` means "coming soon". |
 | `GET /api/tafseer/{lang}/{slug}/{ayah}` | `{ayahNumber, languageCode, sourceName, sourceDescription, paragraphs[]}` | `400`, or `404` (cached 5 min). |
+| `GET /api/tafseer/sources` | `[{id, name, languageCode, description, sourceUrl}]`: every tafseer to choose from, by language. Cached 5 min, so a new one appears without an app update. Unknown language codes can appear: show them. | `503`, never cached |
+| `GET /api/tafseer/sources/{id}/{slug}` | the same list of ranges as `/api/tafseer/{lang}/{slug}`, from that source | `400`, `404` unknown source or surah, `503` |
 | `GET /api/offline/{locale}` | `{surahs:[{number, slug, ayahCount, name}], tafseer:{bytes, languageCode} \| null}` | `400` |
+
+Tafseer in the apps: show the list when the reader opens the tafseer screen,
+remember the choice on the device, and offer it only with internet. Without
+internet, a downloaded tafseer still opens. With no choice made, use the
+reader's language as before.
 
 `slug` comes from `surahs.json`. Paragraphs are plain text, so never render
 them as HTML.

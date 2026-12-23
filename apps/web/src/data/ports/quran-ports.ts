@@ -50,7 +50,21 @@ export interface TafseerCoverage {
   bytes: Record<number, number>;
 }
 
+/** One tafseer a reader can choose. */
+export interface TafseerSourceInfo {
+  /** e.g. "bn_abu_bakr_zakaria". */
+  id: string;
+  name: string;
+  languageCode: string;
+  description: string | null;
+  sourceUrl: string | null;
+}
+
 export interface TafseerReader {
+  /** Every tafseer that has text, by language, then our priority. New ones appear without a deploy. */
+  sources(): Promise<TafseerSourceInfo[]>;
+  /** One chosen tafseer's text for a surah. Null when there is no such source or surah. */
+  forSurahFromSource(slug: string, sourceId: string): Promise<Tafseer[] | null>;
   forSurah(slug: string, languageCode: string): Promise<Tafseer[]>;
   /** Null when there is no tafseer for this ayah yet. */
   forAyah(slug: string, ayahNumber: number, languageCode: string): Promise<Tafseer | null>;

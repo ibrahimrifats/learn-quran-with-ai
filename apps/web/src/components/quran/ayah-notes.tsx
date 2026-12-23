@@ -12,7 +12,7 @@ export function AyahNotes({ footnotes }: { footnotes: string | undefined }) {
 
   return (
     <details className="mt-1.5 text-sm text-muted">
-      <summary className="inline-block cursor-pointer text-xs font-medium hover:text-text">{text.reader.notes}</summary>
+      <summary className="inline-block cursor-pointer text-xs font-medium underline decoration-dotted underline-offset-4 hover:text-text">{text.reader.notes}</summary>
       <p dir="auto" className="mt-1.5 text-start leading-relaxed whitespace-pre-line">
         {footnotes}
       </p>

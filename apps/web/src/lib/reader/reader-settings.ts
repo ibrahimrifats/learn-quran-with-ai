@@ -56,6 +56,8 @@ const settingsSchema = z.object({
   translationId: z.string().regex(/^[a-z_]+$/).max(64).nullable(),
   /** Chosen translation id remembered per interface language, so switching languages uses that language's own default. */
   translationByLanguage: z.record(z.string().regex(/^[a-z]{2,3}$/), z.string().regex(/^[a-z_]+$/).max(64)),
+  /** Tafseer the reader chose from the list; null means their language's own. */
+  tafseerSourceId: z.string().regex(/^[a-z0-9_]+$/).max(64).nullable(),
   arabicFont: z.enum(ARABIC_FONTS),
   /** Uthmani or IndoPak; null means "this language's default" (arabic-script.ts). */
   arabicScript: z.enum(ARABIC_SCRIPTS).nullable(),
@@ -82,6 +84,7 @@ export const DEFAULT_READER_SETTINGS: ReaderSettings = {
   wordByWordByLanguage: {},
   translationId: null,
   translationByLanguage: {},
+  tafseerSourceId: null,
   arabicFont: "amiri-quran",
   arabicScript: null,
   arabicFontSize: null,

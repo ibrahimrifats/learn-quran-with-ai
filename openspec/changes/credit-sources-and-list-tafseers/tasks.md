@@ -2,8 +2,8 @@
 
 - [x] 1.1 Import script, publisher and version in every file
 - [x] 1.2 Credit line and notes on the web, in copied and shared text
-- [ ] 1.3 Tafseer source routes, contract and OpenAPI
-- [ ] 1.4 Tafseer picker in the reader
+- [x] 1.3 Tafseer source routes, contract and OpenAPI
+- [x] 1.4 Tafseer picker in the reader
 
 ## 2. For the maintainer
 

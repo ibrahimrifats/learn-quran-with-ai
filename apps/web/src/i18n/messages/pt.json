@@ -203,6 +203,7 @@
     "title": "Tafsir",
     "open": "Abrir o tafsir do versículo {ref}",
     "close": "Fechar tafsir",
+    "choose": "Escolher um tafsir",
     "openFullPage": "Abrir página inteira",
     "source": "Fonte: {name}",
     "comingSoonTitle": "Tafsir em breve",

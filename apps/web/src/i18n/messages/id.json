@@ -531,6 +531,7 @@
     "title": "Tafsir",
     "open": "Buka tafsir ayat {ref}",
     "close": "Tutup tafsir",
+    "choose": "Pilih tafsir",
     "openFullPage": "Buka halaman penuh",
     "source": "Sumber: {name}",
     "comingSoonTitle": "Tafsir segera hadir",

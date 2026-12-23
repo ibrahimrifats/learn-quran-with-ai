@@ -84,7 +84,7 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
   const [tafseerAyahIndex, setTafseerAyahIndex] = useState<number | null>(null);
 
   const isTafseerOpen = tafseerAyahIndex !== null;
-  const surahTafseer = useSurahTafseer(locale, surah.slug, isTafseerOpen);
+  const surahTafseer = useSurahTafseer(locale, surah.slug, settings.tafseerSourceId, isTafseerOpen);
 
   const hasOpenedSettings = useHasBeenTrue(isSettingsOpen);
   const hasOpenedStats = useHasBeenTrue(isStatsOpen);
@@ -368,6 +368,8 @@ function ReaderLayout({ surah, indopakWords, otherTafseerLanguages, previousSlug
           status={surahTafseer.status}
           onRetry={surahTafseer.retry}
           otherTafseerLanguages={otherTafseerLanguages}
+          sourceId={settings.tafseerSourceId}
+          onChooseSource={(tafseerSourceId) => update({ tafseerSourceId })}
           onClose={() => setTafseerAyahIndex(null)}
         />
       )}

@@ -531,6 +531,7 @@
     "title": "Tefsir",
     "open": "{ref}. ayetin tefsirini aç",
     "close": "Tefsiri kapat",
+    "choose": "Tefsir seçin",
     "openFullPage": "Tam sayfa aç",
     "source": "Kaynak: {name}",
     "comingSoonTitle": "Tefsir yakında",
