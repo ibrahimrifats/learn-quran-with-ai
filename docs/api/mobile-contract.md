@@ -441,7 +441,9 @@ Bookmarks, likes, and reel saves stay local on the device and are never sent to 
   - "Delete profile": erases Ramadan plan, reading days, activity days, stats, onboarding and profile answers, and signs out every device. Keeps the auth user, name, photo, invite code and referrals.
   - Repeating it is safe. After success the app clears the same history on the phone.
 - **`POST /api/mobile/v1/me/delete`**
-  - Calls `public.delete_my_account()` under the user's own JWT, deleting profile, activity days, Ramadan plan, and auth user.
+  - Body (optional): `{ "apple_authorization_code"?: string }` (1..1024 characters). `{}` or an empty body works as before (Android and non-Apple accounts).
+  - When `apple_authorization_code` is sent, the server exchanges it and revokes the Apple token before calling `public.delete_my_account()` under the user's own JWT. If Apple revocation fails, the server logs a warning without details and still deletes the account.
+  - Deletes profile, activity days, Ramadan plan, and auth user.
   - Returns `200 { "deleted": true }`.
 
 ### 11.3 Merge Rules (Deterministic & Idempotent)

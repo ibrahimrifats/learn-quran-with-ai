@@ -1,5 +1,5 @@
 /** The iOS app's identifier, as registered with Apple. */
-const IOS_BUNDLE_ID = "com.learnquranwithai.noor";
+export const IOS_BUNDLE_ID = "com.learnquranwithai.noor";
 
 /**
  * Tells iOS that invite links open in the app when it is installed. Only
