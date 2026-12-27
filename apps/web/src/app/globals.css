@@ -23,6 +23,8 @@
   --on-accent: #ffffff; /* on */
   --tint: #e0f2eb; /* soft */
   --gold: #7a5c0b;
+  --mushaf-paper: #faf6ee; /* surah frame, as in the apps */
+  --mushaf-ink: #5b4b3a;
   --gradient-from: var(--accent);
   --gradient-to: var(--accent);
   --on-gradient: var(--on-accent);
@@ -71,6 +73,8 @@
   --on-accent: #00261a;
   --tint: #12312a;
   --gold: #e7cb86;
+  --mushaf-paper: #0c0c0e;
+  --mushaf-ink: #cdb98a;
   --gradient-from: var(--accent);
   --gradient-to: var(--accent);
   --on-gradient: var(--on-accent);
@@ -122,6 +126,8 @@
   --color-accent: var(--accent);
   --color-tint: var(--tint);
   --color-gold: var(--gold);
+  --color-mushaf-paper: var(--mushaf-paper);
+  --color-mushaf-ink: var(--mushaf-ink);
   --color-on-gradient: var(--on-gradient);
   --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);

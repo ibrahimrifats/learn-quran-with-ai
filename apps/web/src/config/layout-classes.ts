@@ -151,7 +151,12 @@ export const layoutClasses = {
     // A word's meaning under it: fixed small size (not the Arabic's) and a
     // width cap, so a long English meaning wraps instead of pushing words apart.
     wordGloss: "mt-0.5 mb-2 max-w-[9rem] font-sans text-[11px] leading-tight text-muted text-center whitespace-normal tablet:text-[12px]",
-    bannerTitle: "text-2xl px-6 tablet:text-[30px] tablet:px-10",
+    // The ornate surah name. The drawing is 56px tall; from tablet up the same
+    // drawing is shown 1.25× larger (80% × 1.25 = the full width).
+    surahFrame: "h-14 tablet:h-[70px]",
+    surahFrameDrawing: "w-full origin-top-left tablet:w-4/5 tablet:scale-125",
+    // Raised a little: the Quran font sets its letters low in the line.
+    bannerTitle: "-top-[0.2em] text-[22px] leading-none tablet:text-[28px]",
     // Quiet actions in one row under the translation (Play, Tafseer, Grammar, ⋮).
     ayahAction: "inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted no-underline transition-colors duration-200 hover:glass-hover hover:text-text",
     // "Read again" after a mistake: the same pill, tinted so it reads as the next step.

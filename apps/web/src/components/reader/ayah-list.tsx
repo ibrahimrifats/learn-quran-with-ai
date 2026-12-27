@@ -44,12 +44,6 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
   return (
     <section aria-label={surah.nameTransliterated} data-script={script} className={cn(layoutClasses.reader.page, className)}>
       <SurahTitleBanner titleArabic={surah.titleArabic} />
-      {!isFlow && (
-        // One line for the whole surah, hidden with the translation itself.
-        <p className="reader-translation text-center">
-          <TranslationSource translationId={surah.translationId} credit={surah.translationSource} />
-        </p>
-      )}
 
       <div
         dir={isFlow ? "rtl" : undefined}
@@ -86,6 +80,13 @@ export function AyahList({ surah, renderedCount, ayatWords, script, scriptWords,
         ))}
       </div>
 
+      {!isFlow && (
+        // One line for the whole surah, after its last ayah so nothing stands
+        // between the title and the Quran. Hidden with the translation itself.
+        <p className="reader-translation mt-4 text-center">
+          <TranslationSource translationId={surah.translationId} credit={surah.translationSource} />
+        </p>
+      )}
     </section>
   );
 }
