@@ -30,7 +30,9 @@
     "action": "アプリをインストール",
     "iosTitle": "iPhone または iPad の場合：",
     "iosSteps": "共有をタップし、「ホーム画面に追加」を選びます。",
-    "dismiss": "今はしない"
+    "dismiss": "今はしない",
+    "close": "閉じる",
+    "back": "戻る"
   },
   "language": {
     "label": "言語",
@@ -49,16 +51,41 @@
     "freeBadge": "無料",
     "browseAction": "スーラ一覧",
     "stats": [
-      { "value": "114", "label": "スーラ" },
-      { "value": "6,236", "label": "アーヤ" },
-      { "value": "30", "label": "ジュズ" }
+      {
+        "value": "114",
+        "label": "スーラ"
+      },
+      {
+        "value": "6,236",
+        "label": "アーヤ"
+      },
+      {
+        "value": "30",
+        "label": "ジュズ"
+      }
     ]
+  },
+  "search": {
+    "clear": "検索をクリア",
+    "filters": {
+      "ayah": "アーヤ"
+    }
   },
   "surahs": {
     "title": "スーラ",
     "filterLabel": "啓示の場所で絞り込む",
-    "filters": { "all": "すべて", "meccan": "マッカ啓示", "medinan": "マディーナ啓示" },
-    "columns": { "number": "#", "surah": "スーラ", "ayat": "アーヤ", "revealed": "啓示", "juz": "ジュズ" },
+    "filters": {
+      "all": "すべて",
+      "meccan": "マッカ啓示",
+      "medinan": "マディーナ啓示"
+    },
+    "columns": {
+      "number": "#",
+      "surah": "スーラ",
+      "ayat": "アーヤ",
+      "revealed": "啓示",
+      "juz": "ジュズ"
+    },
     "ayatUnit": "アーヤ",
     "juzPrefix": "ジュズ",
     "startReading": "読み始める",
@@ -67,9 +94,13 @@
     "readWithAiLabel": "{name} をAIと読む",
     "emptyTitle": "スーラが見つかりません",
     "emptyBody": "別のつづりで試すか、番号や意味で検索してください。",
-    "found": { "other": "{count} 件のスーラが見つかりました" },
+    "found": {
+      "other": "{count} 件のスーラが見つかりました"
+    },
     "showing": "{total} 件中 {shown} 件のスーラを表示",
-    "showMore": { "other": "さらに {count} 件のスーラを表示" }
+    "showMore": {
+      "other": "さらに {count} 件のスーラを表示"
+    }
   },
   "footer": {
     "explore": "探す",
@@ -93,7 +124,11 @@
     "subtitle": "{meaning} · {ayat} アーヤ · {place} · ジュズ {juz}",
     "modeLabel": "読むモード",
     "viewLabel": "表示",
-    "modes": { "read": "読む", "ai": "AIと読む", "memorize": "暗唱" },
+    "modes": {
+      "read": "読む",
+      "ai": "AIと読む",
+      "memorize": "暗唱"
+    },
     "views": {
       "list": "アラビア語＋翻訳",
       "flow": "アラビア語のみ",
@@ -113,6 +148,10 @@
     "ayahOptions": "アーヤ {ref} のオプション",
     "translationCredit": "出典：{source}",
     "notes": "注釈",
+    "playAyah": "アーヤ {ref} を再生",
+    "stopAyah": "アーヤ {ref} を停止",
+    "audioError": "この朗誦を再生できませんでした。接続を確認してください。",
+    "continueJump": "移動",
     "pageNumber": "{page}ページ",
     "juzNumber": "ジュズ{juz}",
     "hizbNumber": "ヒズブ{hizb}",
@@ -126,9 +165,18 @@
   "mic": {
     "dockLabel": "音声練習",
     "titles": {
-      "read": ["一緒に読む", "ページがあなたの声についてきます"],
-      "ai": ["AIと読む", "声に出して読むと、AIが各単語を確認します"],
-      "memorize": ["暗記で唱える", "言うたびに単語が表示されます"]
+      "read": [
+        "一緒に読む",
+        "ページがあなたの声についてきます"
+      ],
+      "ai": [
+        "AIと読む",
+        "声に出して読むと、AIが各単語を確認します"
+      ],
+      "memorize": [
+        "暗記で唱える",
+        "言うたびに単語が表示されます"
+      ]
     },
     "listening": "聞いています…",
     "listeningSub": "自分のペースで声に出して読みましょう",
@@ -157,8 +205,14 @@
     "deniedDialogLabel": "マイクがブロックされています",
     "preparing": "AIを準備しています…",
     "preparingDownloading": "初回のみダウンロード、その後はオフラインで使えます · {percent}%",
+    "preparingTips": [
+      "1〜2分ほどお待ちください",
+      "まもなく準備が完了します",
+      "お待ちいただきありがとうございます"
+    ],
     "preparingProgress": "AIモデルのダウンロード",
     "retry": "マイクをタップしてもう一度",
+    "failed": "失敗",
     "errors": {
       "not_configured": "読誦チェックはまだ設定されていません",
       "needs_connection": "AIモデルをダウンロードするにはインターネットに接続してください",
@@ -183,7 +237,12 @@
     },
     "wpmUnit": "語/分",
     "speed": "話す速さ · {pace}",
-    "pace": { "notStarted": "未開始", "slow": "ゆっくり", "steady": "安定", "fast": "速い" },
+    "pace": {
+      "notStarted": "未開始",
+      "slow": "ゆっくり",
+      "steady": "安定",
+      "fast": "速い"
+    },
     "totalTime": "合計時間",
     "correctWords": "正しい単語",
     "wrongWords": "間違えた単語",
@@ -192,7 +251,10 @@
     "audioReady": "録音の準備ができました。全体または任意の1行を再生できます。",
     "audioEmpty": "いくつか単語を読むと、ここに録音が表示されます。",
     "audioViewLabel": "音声の表示",
-    "audioTabs": { "full": "全体の音声", "lines": "1行ずつ" },
+    "audioTabs": {
+      "full": "全体の音声",
+      "lines": "1行ずつ"
+    },
     "playFull": "録音全体を再生",
     "pauseFull": "録音を一時停止",
     "hearAyah": "アーヤ {ref} を聞く",
@@ -202,8 +264,12 @@
       "inProgress": "進行中",
       "recorded": "録音済み",
       "perfect": "完璧",
-      "wrong": { "other": "間違い {count} 語" },
-      "skipped": { "other": "飛ばし {count} 語" }
+      "wrong": {
+        "other": "間違い {count} 語"
+      },
+      "skipped": {
+        "other": "飛ばし {count} 語"
+      }
     }
   },
   "tafseer": {
@@ -215,6 +281,9 @@
     "source": "出典：{name}",
     "comingSoonTitle": "タフスィールは近日公開",
     "comingSoonBody": "このアーヤのタフスィールを追加しています。インシャーアッラー、近いうちにまたご覧ください。",
+    "loading": "タフスィールを読み込み中…",
+    "loadFailed": "タフスィールを読み込めませんでした。接続を確認してもう一度お試しください。",
+    "retry": "もう一度試す",
     "pageTitle": "{surah} {ref} · タフスィール",
     "backToSurah": "{surah} に戻る",
     "previousAyah": "前のアーヤ",
@@ -474,9 +543,96 @@
     "body": "Google Analyticsで、どの機能が使われているかを知るのに役立ちます。名前、メール、読誦、位置情報は送信しません。"
   },
   "dashboard": {
+    "today": "今日",
+    "ayatRead": "読んだアーヤ",
+    "practice": "練習",
+    "currentStreak": "現在の連続記録",
+    "longestStreak": "最長連続記録",
+    "thisWeek": "今週",
+    "weekChartLabel": "過去7日間の1日あたりの読書時間",
+    "more": "多い",
+    "startReading": "スーラを選ぶ",
     "minutesShort": "{minutes}分"
   },
   "ramadan": {
+    "title": "ラマダン計画",
+    "prepare": "クルアーンの旅を準備。",
+    "targetQuestion": "このラマダンでクルアーンを何回通読したいですか？",
+    "continue": "続ける",
+    "yourPlan": "あなたの計画",
+    "pagesEachDay": "{pages}ページ",
+    "eachDay": "1日あたり",
+    "pagesTotal": "合計ページ数",
+    "expectedFinish": "完了予定日",
+    "startDate": "ラマダン初日",
+    "startDateHint": "新月の確認後、お住まいの地域の日付に合わせてください。",
+    "days": "日数",
+    "unit": "表示単位",
+    "units": {
+      "pages": "ページ",
+      "juz": "ジュズ"
+    },
+    "sessions": "礼拝ごとに分けて読む",
+    "sessionsHint": "選んだ礼拝の後に1日の分量を分けます。",
+    "prayers": {
+      "fajr": "ファジュル後",
+      "dhuhr": "ズフル後",
+      "asr": "アスル後",
+      "maghrib": "マグリブ後",
+      "isha": "イシャー後",
+      "tahajjud": "タハッジュド"
+    },
+    "start": "ラマダン計画を始める",
+    "save": "変更を保存",
+    "tabs": {
+      "today": "今日",
+      "schedule": "スケジュール",
+      "plan": "計画"
+    },
+    "dayOf": "{days}日中 {day}日目 · {date}",
+    "journey": "ラマダンのクルアーン読書計画",
+    "beforeStart": "ラマダンは{date}に始まります。計画はその日からスタートします。",
+    "afterEnd": "ラマダンが終了しました。アッラーがお受け入れくださいますように。",
+    "ofPages": "目標 {target}ページ中",
+    "ringLabel": "今日は{target}ページ中{read}ページ読みました",
+    "pagesLeft": "残りページ",
+    "juz": "ジュズ {juz}",
+    "onTrack": "順調 · {date}に完了予定",
+    "finished": "ハトム完了。アルハムドゥリッラー。",
+    "pageOf": "{surah} · {page}ページ",
+    "todayPages": "今日：{from}〜{to}ページ",
+    "readWithAi": "AIと読む",
+    "todaySessions": "今日のセッション",
+    "sessionPages": "{pages}ページ",
+    "sessionPartial": "{read} / {pages}",
+    "doneEditing": "完了",
+    "khatmProgress": "ハトムの進捗",
+    "khatmPercent": "{percent}% · {total}ページ中 {page}ページ",
+    "pagesRead": "読んだページ",
+    "daysLeft": "残り日数",
+    "dayLabel": "日",
+    "dayRange": "ジュズ {from}",
+    "dayRangeMany": "ジュズ {from}〜{to}",
+    "statusDone": "完了",
+    "statusMissed": "未読",
+    "statusRest": "休息日",
+    "statusPartial": "{target}ページ中 {read}ページ",
+    "statusUpcoming": "{target}ページ",
+    "undo": "元に戻す",
+    "cancel": "キャンセル",
+    "pagesADay": "ページ／日",
+    "changeTarget": "目標を変更",
+    "homePrepare": "準備する",
+    "homeView": "計画を見る",
+    "homeToday": "ラマダン · {day}日目",
+    "homeTodayBody": "今日は{target}ページ中{read}ページ",
+    "resetPlan": "この計画を削除",
+    "resetConfirm": "この端末上のラマダン計画と読書記録を削除しますか？保存したアーヤは残ります。",
+    "todayDoneTitle": "今日の分は完了です。お疲れさまでした。",
+    "continuePage": "続ける · {surah}、{page}ページ",
+    "sessionHint": "終わったらセッションをタップしてください。ご自身のペースで1日を分けられます。",
+    "pagesRange": "{from}〜{to}ページ",
+    "open": "開く",
     "timesValue": "{count}回",
     "dismiss": "閉じる",
     "log": {
@@ -497,7 +653,47 @@
     }
   },
   "tabs": {
+    "home": "ホーム",
+    "learn": "学ぶ",
+    "dashboard": "ダッシュボード",
+    "profile": "プロフィール",
     "reels": "リール"
+  },
+  "learn": {
+    "comingSoon": "近日公開",
+    "lessonsTitle": "レッスン",
+    "lessons": {
+      "letters": {
+        "title": "アラビア文字",
+        "body": "28文字の形と発音"
+      },
+      "tajweed": {
+        "title": "タジュウィードの基礎",
+        "body": "明瞭で正しい朗誦のためのルール"
+      },
+      "vocabulary": {
+        "title": "クルアーンの語彙",
+        "body": "よく出てくる単語を一つずつ"
+      },
+      "grammar": {
+        "title": "文法",
+        "body": "アーヤの中で単語がどうつながるか"
+      }
+    }
+  },
+  "practice": {
+    "subtitle": "声に出して読むと、端末上のAIが合わせて確認します。",
+    "modesTitle": "練習の方法",
+    "readWithAiBody": "声に出して読むと、各単語が緑または赤に変わります。",
+    "memorizeTitle": "暗唱",
+    "memorizeBody": "単語はあなたが唱えるまで隠れています。",
+    "privacyNote": "朗誦はこの端末内で解析され、Noorのサーバーには送信されません。"
+  },
+  "saved": {
+    "subtitle": "この端末に保存したアーヤです。",
+    "emptyTitle": "まだ保存されていません",
+    "emptyBody": "保存したいアーヤのブックマークをタップしてください。",
+    "count": "{count}件保存済み"
   },
   "support": {
     "title": "支援する",
@@ -533,9 +729,32 @@
     "playUnavailable": "現在Google Playでの寄付は利用できません。しばらくしてからもう一度お試しください。"
   },
   "home": {
+    "continueReading": "続きを読む",
     "lastRead": "最後に読んだ箇所"
   },
   "settings": {
+    "title": "設定",
+    "close": "設定を閉じる",
+    "content": "表示内容",
+    "arabic": "アラビア語",
+    "translation": "翻訳",
+    "wordByWord": "単語ごと",
+    "transliteration": "ローマ字表記",
+    "translations": "翻訳",
+    "translationChange": "翻訳を選ぶ",
+    "translationSearch": "翻訳を検索",
+    "translationEmpty": "翻訳が見つかりません",
+    "wordByWordLanguage": "単語ごとの言語",
+    "font": "フォント",
+    "arabicScript": "アラビア文字の書体",
+    "scriptNames": {
+      "uthmani": "ウスマーニー（マディーナ）",
+      "indopak": "インド・パキスタン体"
+    },
+    "arabicFontSize": "アラビア語の文字サイズ：{size}px",
+    "translationFontSize": "翻訳の文字サイズ：{size}px",
+    "reset": "初期設定に戻す",
+    "wordByWordDefault": "アプリの言語（ない場合は英語）",
     "palette": "読書の配色",
     "palettes": {
       "noor": "Noor",
@@ -570,23 +789,44 @@
     "share": "共有",
     "shareText": "Noorで一緒にクルアーンを読み、理解しましょう。無料で広告もありません。",
     "pointsTitle": "あなたのポイント",
-    "points": { "other": "{count}ポイント" },
+    "points": {
+      "other": "{count}ポイント"
+    },
     "ownPoints": "自分の読誦から",
     "invitePoints": "友だちから",
     "joined": "参加した友だち",
     "friendsAyat": "友だちが読んだアーヤ",
+    "loadError": "招待を読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "retry": "もう一度試す",
     "howPoints": "各アーヤは1日1回、1日最大1,000まで数えられます。ポイントは一緒に歩んだ記録です。購入、売却、交換はできません。",
     "codeLabel": "招待コード",
     "copyCode": "コードをコピー",
     "codeCopied": "コードをコピーしました",
     "consent": "サインインすると、招待した人にあなたの名と読んだアーヤの数が表示されます。",
     "todayPoints": "今日 +{points}",
-    "streakDays": { "other": "{count}日連続" },
+    "streakDays": {
+      "other": "{count}日連続"
+    },
     "guest": "ゲスト",
     "replay": "もう一度再生",
     "applyTooLate": "招待コードは、アカウント作成から1週間以内のみ使えます。"
   },
   "downloads": {
+    "title": "オフラインとストレージ",
+    "quran": "{language}のクルアーン",
+    "quranBody": "バックグラウンドで自動ダウンロードされ、オフラインで読めるようになります。",
+    "quranReady": "オフライン対応済み",
+    "model": "AI朗誦モデル",
+    "modelBody": "「AIと読む」と「暗唱」で使われます。",
+    "modelNotDownloaded": "「AIと読む」を初めて使うときにダウンロードされます。",
+    "download": "ダウンロード",
+    "delete": "削除",
+    "cancel": "キャンセル",
+    "downloading": "ダウンロード中… {percent}%",
+    "downloaded": "ダウンロード済み",
+    "failed": "一部のファイルをダウンロードできませんでした。通信環境の良い場所でやり直してください。",
+    "deleteModelTitle": "AIモデルを削除しますか？",
+    "deleteModelBody": "モデルを再度ダウンロードするまで（約55 MB）、「AIと読む」と「暗唱」は使えなくなります。それまでは練習にインターネット接続が必要です。",
     "allAudio": "すべての音声をダウンロード",
     "packDownload": "ダウンロード",
     "packInstalled": "ダウンロード済み",
@@ -615,5 +855,44 @@
   "profile": {
     "country": "どこから読んでいますか？",
     "countryUnset": "国を選択"
+  },
+  "feedback": {
+    "open": "フィードバックを送る",
+    "settingsHint": "うまく動く点・動かない点を教えてください。",
+    "close": "閉じる",
+    "title": "Noorの使い心地は？",
+    "intro": "いただいたご意見は改善に役立てます。1分もかかりません。",
+    "ratingLabel": "評価",
+    "starLabel": "5つ星のうち{count}",
+    "messageLabel": "ご意見（星評価があれば任意）",
+    "messagePlaceholder": "改善してほしい点や気に入っている点はありますか？",
+    "send": "フィードバックを送信",
+    "thanksTitle": "ありがとうございます",
+    "thanksBody": "すべてのメッセージに目を通しています。",
+    "done": "完了",
+    "typeLabel": "どのような内容ですか？",
+    "types": {
+      "bug": "不具合",
+      "idea": "アイデア",
+      "content": "本文・翻訳",
+      "praise": "感想・応援"
+    },
+    "deviceInfoTitle": "端末情報を含める",
+    "privacyNote": "送信されないもの：朗誦音声、読書履歴、保存したアーヤ。メールアドレスは返信のみに使用します。",
+    "errors": {
+      "contentRequired": "星評価を選ぶか、メッセージを入力してください。",
+      "messageTooLong": "メッセージは1000文字以内で入力してください。",
+      "tooFast": "先ほどフィードバックを送信したばかりです。1分ほど待ってからもう一度お試しください。",
+      "failed": "送信できませんでした。接続を確認してもう一度お試しください。"
+    }
+  },
+  "ayahMenu": {
+    "bookmark": "アーヤをブックマーク",
+    "removeBookmark": "ブックマークを解除",
+    "like": "アーヤにいいね",
+    "unlike": "いいねを解除",
+    "random": "ランダムなアーヤ",
+    "tafseer": "タフスィール",
+    "share": "共有"
   }
 }

@@ -1068,6 +1068,9 @@
   "ayahMenu": {
     "bookmark": "Bookmark ayah",
     "removeBookmark": "Remove bookmark",
+    "like": "Like ayah",
+    "unlike": "Remove like",
+    "random": "Random ayah",
     "markReadUpToHere": "Mark read up to here",
     "markedRead": "Marked as read",
     "saved": "Saved",

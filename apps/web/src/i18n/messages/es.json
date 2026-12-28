@@ -25,12 +25,60 @@
     "mainLabel": "Principal"
   },
   "tabs": {
+    "home": "Inicio",
+    "learn": "Aprender",
     "dashboard": "Panel",
+    "profile": "Perfil",
     "reels": "Reels"
+  },
+  "learn": {
+    "comingSoon": "Próximamente",
+    "lessonsTitle": "Lecciones",
+    "lessons": {
+      "letters": {
+        "title": "Letras árabes",
+        "body": "Formas y sonidos de las 28 letras"
+      },
+      "tajweed": {
+        "title": "Fundamentos de taywid",
+        "body": "Reglas para una recitación clara y correcta"
+      },
+      "vocabulary": {
+        "title": "Vocabulario del Corán",
+        "body": "Las palabras más frecuentes, una por una"
+      },
+      "grammar": {
+        "title": "Gramática",
+        "body": "Cómo se enlazan las palabras de una aleya"
+      }
+    }
+  },
+  "practice": {
+    "subtitle": "Recita y deja que la IA te siga, en tu dispositivo.",
+    "modesTitle": "Formas de practicar",
+    "readWithAiBody": "Recita en voz alta; cada palabra se vuelve verde o roja.",
+    "memorizeTitle": "Memorizar",
+    "memorizeBody": "Las palabras permanecen ocultas hasta que las recitas.",
+    "privacyNote": "Tu recitación se analiza en este dispositivo y no se envía a los servidores de Noor."
+  },
+  "saved": {
+    "subtitle": "Aleyas que guardaste en este dispositivo.",
+    "emptyTitle": "Nada guardado aún",
+    "emptyBody": "Toca el marcador en cualquier aleya para guardarla.",
+    "count": "{count} guardadas"
   },
   "dashboard": {
     "savedTitle": "Aleyas guardadas",
     "savedEmpty": "Guarda aleyas mientras lees para encontrarlas aquí.",
+    "today": "Hoy",
+    "ayatRead": "Aleyas leídas",
+    "practice": "Práctica",
+    "currentStreak": "Racha actual",
+    "longestStreak": "Racha más larga",
+    "thisWeek": "Esta semana",
+    "weekChartLabel": "Tiempo de lectura en cada uno de los últimos 7 días",
+    "more": "Más",
+    "startReading": "Elegir una sura",
     "minutesShort": "{minutes} min"
   },
   "install": {
@@ -39,7 +87,9 @@
     "action": "Instalar app",
     "iosTitle": "En iPhone o iPad:",
     "iosSteps": "toca Compartir y luego Agregar a pantalla de inicio.",
-    "dismiss": "Ahora no"
+    "dismiss": "Ahora no",
+    "close": "Cerrar",
+    "back": "Atrás"
   },
   "language": {
     "label": "Idioma",
@@ -58,16 +108,41 @@
     "freeBadge": "GRATIS",
     "browseAction": "Ver suras",
     "stats": [
-      { "value": "114", "label": "suras" },
-      { "value": "6236", "label": "aleyas" },
-      { "value": "30", "label": "yuz" }
+      {
+        "value": "114",
+        "label": "suras"
+      },
+      {
+        "value": "6236",
+        "label": "aleyas"
+      },
+      {
+        "value": "30",
+        "label": "yuz"
+      }
     ]
+  },
+  "search": {
+    "clear": "Borrar búsqueda",
+    "filters": {
+      "ayah": "Aleya"
+    }
   },
   "surahs": {
     "title": "Suras",
     "filterLabel": "Filtrar por lugar de revelación",
-    "filters": { "all": "Todas", "meccan": "Mequíes", "medinan": "Medinenses" },
-    "columns": { "number": "#", "surah": "Sura", "ayat": "Aleyas", "revealed": "Revelada", "juz": "Yuz" },
+    "filters": {
+      "all": "Todas",
+      "meccan": "Mequíes",
+      "medinan": "Medinenses"
+    },
+    "columns": {
+      "number": "#",
+      "surah": "Sura",
+      "ayat": "Aleyas",
+      "revealed": "Revelada",
+      "juz": "Yuz"
+    },
     "ayatUnit": "aleyas",
     "juzPrefix": "Yuz",
     "startReading": "Empezar a leer",
@@ -76,9 +151,17 @@
     "readWithAiLabel": "Leer {name} con IA",
     "emptyTitle": "No se encontró ninguna sura",
     "emptyBody": "Prueba otra forma de escribirlo, o busca por número o significado.",
-    "found": { "one": "{count} sura encontrada", "many": "{count} suras encontradas", "other": "{count} suras encontradas" },
+    "found": {
+      "one": "{count} sura encontrada",
+      "many": "{count} suras encontradas",
+      "other": "{count} suras encontradas"
+    },
     "showing": "Mostrando {shown} de {total} suras",
-    "showMore": { "one": "Mostrar {count} sura más", "many": "Mostrar {count} suras más", "other": "Mostrar {count} suras más" }
+    "showMore": {
+      "one": "Mostrar {count} sura más",
+      "many": "Mostrar {count} suras más",
+      "other": "Mostrar {count} suras más"
+    }
   },
   "footer": {
     "explore": "Explorar",
@@ -102,7 +185,11 @@
     "subtitle": "{meaning} · {ayat} aleyas · {place} · Yuz {juz}",
     "modeLabel": "Modo de lectura",
     "viewLabel": "Vista",
-    "modes": { "read": "Leer", "ai": "Leer con IA", "memorize": "Memorizar" },
+    "modes": {
+      "read": "Leer",
+      "ai": "Leer con IA",
+      "memorize": "Memorizar"
+    },
     "views": {
       "list": "Árabe + traducción",
       "flow": "Solo árabe",
@@ -122,8 +209,12 @@
     "ayahOptions": "Opciones de la aleya {ref}",
     "translationCredit": "Fuente: {source}",
     "notes": "Notas",
+    "playAyah": "Reproducir aleya {ref}",
+    "stopAyah": "Detener aleya {ref}",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (reflexión) sobre la aleya {ref}",
+    "audioError": "No se pudo reproducir esta recitación. Comprueba tu conexión.",
+    "continueJump": "Ir",
     "pageNumber": "Página {page}",
     "juzNumber": "Yuz {juz}",
     "hizbNumber": "Hizb {hizb}",
@@ -137,9 +228,18 @@
   "mic": {
     "dockLabel": "Práctica con voz",
     "titles": {
-      "read": ["Sigue la lectura", "La página sigue tu voz"],
-      "ai": ["Leer con IA", "Lee en voz alta. La IA revisa cada palabra"],
-      "memorize": ["Recita de memoria", "Cada palabra aparece al decirla"]
+      "read": [
+        "Sigue la lectura",
+        "La página sigue tu voz"
+      ],
+      "ai": [
+        "Leer con IA",
+        "Lee en voz alta. La IA revisa cada palabra"
+      ],
+      "memorize": [
+        "Recita de memoria",
+        "Cada palabra aparece al decirla"
+      ]
     },
     "listening": "Escuchando…",
     "listeningSub": "Lee en voz alta a tu ritmo",
@@ -168,8 +268,14 @@
     "deniedDialogLabel": "Micrófono bloqueado",
     "preparing": "Preparando la IA…",
     "preparingDownloading": "Se descarga una sola vez y luego funciona sin conexión · {percent}%",
+    "preparingTips": [
+      "Espera de 1 a 2 minutos",
+      "La configuración terminará pronto",
+      "Gracias por tu paciencia"
+    ],
     "preparingProgress": "Descarga del modelo de IA",
     "retry": "Toca el micrófono para intentarlo de nuevo",
+    "failed": "Error",
     "errors": {
       "not_configured": "La revisión de la recitación aún no está configurada",
       "needs_connection": "Conéctate a internet para descargar el modelo de IA",
@@ -194,7 +300,12 @@
     },
     "wpmUnit": "ppm",
     "speed": "Velocidad al hablar · {pace}",
-    "pace": { "notStarted": "sin empezar", "slow": "lenta", "steady": "constante", "fast": "rápida" },
+    "pace": {
+      "notStarted": "sin empezar",
+      "slow": "lenta",
+      "steady": "constante",
+      "fast": "rápida"
+    },
     "totalTime": "Tiempo total",
     "correctWords": "Palabras correctas",
     "wrongWords": "Palabras incorrectas",
@@ -203,7 +314,10 @@
     "audioReady": "Tu grabación está lista. Reproduce toda la lectura o cualquier línea.",
     "audioEmpty": "Lee algunas palabras y tu grabación aparecerá aquí.",
     "audioViewLabel": "Vista de audio",
-    "audioTabs": { "full": "Audio completo", "lines": "Línea por línea" },
+    "audioTabs": {
+      "full": "Audio completo",
+      "lines": "Línea por línea"
+    },
     "playFull": "Reproducir tu grabación completa",
     "pauseFull": "Pausar tu grabación",
     "hearAyah": "Escuchar la aleya {ref}",
@@ -213,8 +327,16 @@
       "inProgress": "En curso",
       "recorded": "Grabada",
       "perfect": "Perfecta",
-      "wrong": { "one": "{count} palabra incorrecta", "many": "{count} palabras incorrectas", "other": "{count} palabras incorrectas" },
-      "skipped": { "one": "{count} palabra omitida", "many": "{count} palabras omitidas", "other": "{count} palabras omitidas" }
+      "wrong": {
+        "one": "{count} palabra incorrecta",
+        "many": "{count} palabras incorrectas",
+        "other": "{count} palabras incorrectas"
+      },
+      "skipped": {
+        "one": "{count} palabra omitida",
+        "many": "{count} palabras omitidas",
+        "other": "{count} palabras omitidas"
+      }
     }
   },
   "tadabbur": {
@@ -262,7 +384,10 @@
     "loadFailed": "No se pudo cargar esta aleya. Revisa tu conexión e inténtalo de nuevo.",
     "retry": "Intentar de nuevo",
     "allCards": "Todas las tarjetas",
-    "modes": { "image": "Imagen", "animated": "Animada" },
+    "modes": {
+      "image": "Imagen",
+      "animated": "Animada"
+    },
     "animatedSoon": "Pronto habrá publicaciones animadas: cada aleya como una escena, con palabras que aparecen una por una, exportadas en video con recitación opcional.",
     "textSize": "Tamaño del texto: {percent}%",
     "arabicFont": "Fuente árabe",
@@ -300,12 +425,19 @@
     "arabicOnly": "Árabe",
     "withTranslation": "Árabe + traducción",
     "size": "Tamaño",
-    "ratios": { "1:1": "Publicación", "4:5": "Feed", "9:16": "Historia" },
+    "ratios": {
+      "1:1": "Publicación",
+      "4:5": "Feed",
+      "9:16": "Historia"
+    },
     "show": "Mostrar",
     "surahName": "Nombre de la sura",
     "ayahNumber": "Número de aleya",
     "quality": "Calidad",
-    "qualities": { "standard": "Estándar", "high": "Alta" },
+    "qualities": {
+      "standard": "Estándar",
+      "high": "Alta"
+    },
     "exportSize": "PNG · {width} × {height}",
     "download": "Descargar",
     "share": "Compartir",
@@ -372,7 +504,11 @@
     "almostHere": "Ya casi llega Ramadán.",
     "prepare": "Prepara tu recorrido con el Corán.",
     "targetQuestion": "¿Cuántas veces te gustaría completar el Corán este Ramadán?",
-    "khatms": { "one": "{count} Khatm", "many": "{count} Khatms", "other": "{count} Khatms" },
+    "khatms": {
+      "one": "{count} Khatm",
+      "many": "{count} Khatms",
+      "other": "{count} Khatms"
+    },
     "gentleStart": "Inicio suave",
     "perDay": "Unas {pages} páginas al día · {juz} yuz",
     "custom": "Personalizado",
@@ -402,15 +538,30 @@
     "days": "Días",
     "daysHint": "Si Ramadán tiene 29 días, el último día se reparte entre los demás.",
     "unit": "Mostrar cantidades en",
-    "units": { "pages": "Páginas", "juz": "Yuz" },
+    "units": {
+      "pages": "Páginas",
+      "juz": "Yuz"
+    },
     "sessions": "Leer por sesiones",
     "sessionsHint": "Divide tu día después de las oraciones que elijas.",
-    "prayers": { "fajr": "Después de Fajr", "dhuhr": "Después de Dhuhr", "asr": "Después de Asr", "maghrib": "Después de Maghrib", "isha": "Después de Isha", "tahajjud": "Tahajjud" },
+    "prayers": {
+      "fajr": "Después de Fajr",
+      "dhuhr": "Después de Dhuhr",
+      "asr": "Después de Asr",
+      "maghrib": "Después de Maghrib",
+      "isha": "Después de Isha",
+      "tahajjud": "Tahajjud"
+    },
     "reminderTime": "Hora",
     "remindersNote": "Las horas se muestran en Hoy. Las notificaciones llegarán más adelante.",
     "start": "Empezar mi plan de Ramadán",
     "save": "Guardar cambios",
-    "tabs": { "today": "Hoy", "schedule": "Calendario", "saved": "Guardadas", "plan": "Plan" },
+    "tabs": {
+      "today": "Hoy",
+      "schedule": "Calendario",
+      "saved": "Guardadas",
+      "plan": "Plan"
+    },
     "dayOf": "Día {day} de {days} · {date}",
     "journey": "Tu recorrido con el Corán en Ramadán",
     "beforeStart": "Ramadán comienza el {date}. Tu plan empezará entonces.",
@@ -439,7 +590,11 @@
     "completed": "Completado",
     "khatmPercent": "{percent}% · página {page} de {total}",
     "savedVerses": "Aleyas guardadas en Ramadán",
-    "savedCount": { "one": "{count} aleya · {notes} con notas", "many": "{count} aleyas · {notes} con notas", "other": "{count} aleyas · {notes} con notas" },
+    "savedCount": {
+      "one": "{count} aleya · {notes} con notas",
+      "many": "{count} aleyas · {notes} con notas",
+      "other": "{count} aleyas · {notes} con notas"
+    },
     "pagesRead": "páginas leídas",
     "daysLeft": "días restantes",
     "lastTenBanner": "Han comenzado las últimas diez noches",
@@ -450,6 +605,7 @@
     "dayRangeMany": "Yuz {from}–{to}",
     "statusDone": "Hecho",
     "statusMissed": "Pendiente",
+    "statusRest": "Día de descanso",
     "statusPartial": "{read} de {target} páginas",
     "statusUpcoming": "{target} páginas",
     "searchSaved": "Buscar aleyas, notas y etiquetas",
@@ -468,7 +624,12 @@
     "tags": "Etiquetas",
     "newTag": "Nueva etiqueta",
     "addTag": "Agregar",
-    "defaultTags": ["Dua", "Reflexión", "Misericordia", "Últimas diez"],
+    "defaultTags": [
+      "Dua",
+      "Reflexión",
+      "Misericordia",
+      "Últimas diez"
+    ],
     "exactText": "El texto del Corán y su referencia se guardan exactamente como se muestran.",
     "cancel": "Cancelar",
     "catchUpTitle": "La lectura de ayer te espera",
@@ -495,7 +656,11 @@
     "changeTarget": "Cambiar mi meta",
     "changeTargetHint": "Leer menos o fijar una cantidad personalizada",
     "everyPage": "Cada página cuenta. Puedes volver a cambiarlo en cualquier momento.",
-    "homeCountdown": { "one": "Ramadán {year} comienza en aprox. {count} día", "many": "Ramadán {year} comienza en aprox. {count} días", "other": "Ramadán {year} comienza en aprox. {count} días" },
+    "homeCountdown": {
+      "one": "Ramadán {year} comienza en aprox. {count} día",
+      "many": "Ramadán {year} comienza en aprox. {count} días",
+      "other": "Ramadán {year} comienza en aprox. {count} días"
+    },
     "homeStartsToday": "Ramadán {year} comienza hoy",
     "homeCountdownBody": "Fija una meta del Corán y prepárate a tu ritmo.",
     "homeMubarak": "Ramadán Mubarak · Día {day}",
@@ -508,6 +673,11 @@
     "readerBar": "Hoy: {read} de {target} páginas",
     "resetPlan": "Eliminar este plan",
     "resetConfirm": "¿Eliminar tu plan de Ramadán y su progreso de lectura en este dispositivo? Las aleyas guardadas se conservan.",
+    "todayDoneTitle": "Hoy está completado. Bien hecho.",
+    "continuePage": "Continuar · {surah}, página {page}",
+    "sessionHint": "Toca una sesión cuando la termines. Divide tu día como mejor te convenga.",
+    "pagesRange": "Páginas {from}–{to}",
+    "open": "Abrir",
     "timesValue": "{count}x",
     "dismiss": "Descartar",
     "log": {
@@ -536,6 +706,9 @@
     "source": "Fuente: {name}",
     "comingSoonTitle": "Tafsir muy pronto",
     "comingSoonBody": "Estamos agregando el tafsir de esta aleya. Vuelve pronto, in sha Allah.",
+    "loading": "Cargando tafsir…",
+    "loadFailed": "No se pudo cargar el tafsir. Comprueba tu conexión e inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
     "pageTitle": "{surah} {ref} · Tafsir",
     "backToSurah": "Volver a {surah}",
     "previousAyah": "Aleya anterior",
@@ -569,10 +742,27 @@
     "deleteAccountAndEmail": "Eliminar cuenta y correo"
   },
   "settings": {
+    "title": "Ajustes",
+    "close": "Cerrar ajustes",
+    "content": "Contenido",
+    "arabic": "Árabe",
+    "translation": "Traducción",
+    "wordByWord": "Palabra por palabra",
     "transliteration": "Transliteración",
+    "translations": "Traducción",
     "translationChange": "Elegir traducción",
     "translationSearch": "Buscar traducciones",
     "translationEmpty": "No se encontró ninguna traducción",
+    "wordByWordLanguage": "Idioma palabra por palabra",
+    "font": "Fuente",
+    "arabicScript": "Escritura árabe",
+    "scriptNames": {
+      "uthmani": "Uthmani (Medina)",
+      "indopak": "IndoPak"
+    },
+    "arabicFontSize": "Tamaño de fuente árabe: {size}px",
+    "translationFontSize": "Tamaño de fuente de traducción: {size}px",
+    "reset": "Restablecer valores predeterminados",
     "wordByWordDefault": "Idioma de la aplicación (inglés si no está disponible)",
     "wordByWordSource": "Significados de palabras y transliteración de Quran.com",
     "palette": "Colores de lectura",
@@ -843,6 +1033,7 @@
     "playUnavailable": "Las donaciones de Google Play no están disponibles ahora mismo. Inténtalo más tarde."
   },
   "home": {
+    "continueReading": "Seguir leyendo",
     "lastRead": "Última lectura"
   },
   "invite": {
@@ -871,23 +1062,46 @@
     "share": "Compartir",
     "shareText": "Lee y comprende el Corán conmigo en Noor. Es gratis y sin anuncios.",
     "pointsTitle": "Tus puntos",
-    "points": { "one": "{count} punto", "other": "{count} puntos" },
+    "points": {
+      "one": "{count} punto",
+      "other": "{count} puntos"
+    },
     "ownPoints": "De tu lectura",
     "invitePoints": "De tus amigos",
     "joined": "Amigos que se unieron",
     "friendsAyat": "Aleyas leídas por amigos",
+    "loadError": "No se pudieron cargar tus invitaciones. Inténtalo más tarde.",
+    "retry": "Intentar de nuevo",
     "howPoints": "Cada aleya cuenta una vez al día, hasta 1000 al día. Los puntos muestran vuestro progreso juntos. No se pueden comprar, vender ni canjear.",
     "codeLabel": "Código de invitación",
     "copyCode": "Copiar código",
     "codeCopied": "Código copiado",
     "consent": "Al iniciar sesión, quien te invitó verá tu nombre y cuántas aleyas lees.",
     "todayPoints": "+{points} hoy",
-    "streakDays": { "one": "Racha de {count} día", "other": "Racha de {count} días" },
+    "streakDays": {
+      "one": "Racha de {count} día",
+      "other": "Racha de {count} días"
+    },
     "guest": "Invitado",
     "replay": "Reproducir de nuevo",
     "applyTooLate": "Los códigos de invitación solo funcionan durante la primera semana de la cuenta."
   },
   "downloads": {
+    "title": "Sin conexión y almacenamiento",
+    "quran": "Corán en {language}",
+    "quranBody": "Se descarga automáticamente en segundo plano para que puedas leer sin internet.",
+    "quranReady": "Listo sin conexión",
+    "model": "Modelo de recitación con IA",
+    "modelBody": "Usado por Leer con IA y Memorizar.",
+    "modelNotDownloaded": "Se descarga la primera vez que usas Leer con IA.",
+    "download": "Descargar",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "downloading": "Descargando… {percent}%",
+    "downloaded": "Descargado",
+    "failed": "Algunos archivos no se descargaron. Inténtalo de nuevo con una mejor conexión.",
+    "deleteModelTitle": "¿Eliminar el modelo de IA?",
+    "deleteModelBody": "Leer con IA y Memorizar dejarán de funcionar hasta que el modelo se descargue de nuevo (unos 55 MB). Hasta entonces, la práctica necesita internet.",
     "allAudio": "Descargar todo el audio",
     "packDownload": "Descargar",
     "packInstalled": "Descargado",
@@ -916,5 +1130,44 @@
   "profile": {
     "country": "¿Desde dónde lees?",
     "countryUnset": "Elige tu país"
+  },
+  "feedback": {
+    "open": "Enviar comentarios",
+    "settingsHint": "Cuéntanos qué funciona y qué no.",
+    "close": "Cerrar",
+    "title": "¿Cómo te va con Noor?",
+    "intro": "Tus comentarios nos ayudan a mejorar. Lleva menos de un minuto.",
+    "ratingLabel": "Tu puntuación",
+    "starLabel": "{count} de 5 estrellas",
+    "messageLabel": "Tus comentarios (opcional si puntuaste)",
+    "messagePlaceholder": "¿Qué deberíamos mejorar? ¿Qué te gusta?",
+    "send": "Enviar comentarios",
+    "thanksTitle": "Gracias",
+    "thanksBody": "Leemos cada mensaje.",
+    "done": "Listo",
+    "typeLabel": "¿De qué se trata?",
+    "types": {
+      "bug": "Error",
+      "idea": "Idea",
+      "content": "Corán/trad.",
+      "praise": "Elogio"
+    },
+    "deviceInfoTitle": "Incluir información del dispositivo",
+    "privacyNote": "Nunca se envía: tu audio de recitación, historial de lectura ni aleyas guardadas. El correo se usa solo para responder.",
+    "errors": {
+      "contentRequired": "Por favor, da una puntuación con estrellas o escribe un mensaje.",
+      "messageTooLong": "Por favor, mantén tu mensaje por debajo de 1000 caracteres.",
+      "tooFast": "Acabas de enviar comentarios. Espera un minuto e inténtalo de nuevo.",
+      "failed": "No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo."
+    }
+  },
+  "ayahMenu": {
+    "bookmark": "Guardar aleya",
+    "removeBookmark": "Quitar marcador",
+    "like": "Me gusta esta aleya",
+    "unlike": "Quitar me gusta",
+    "random": "Aleya aleatoria",
+    "tafseer": "Tafsir",
+    "share": "Compartir"
   }
 }

@@ -25,12 +25,60 @@
     "mainLabel": "Utama"
   },
   "tabs": {
+    "home": "Beranda",
+    "learn": "Belajar",
     "dashboard": "Dasbor",
+    "profile": "Profil",
     "reels": "Reels"
+  },
+  "learn": {
+    "comingSoon": "Segera hadir",
+    "lessonsTitle": "Pelajaran",
+    "lessons": {
+      "letters": {
+        "title": "Huruf Arab",
+        "body": "Bentuk dan bunyi 28 huruf hijaiyah"
+      },
+      "tajweed": {
+        "title": "Dasar tajwid",
+        "body": "Kaidah untuk tilawah yang jelas dan benar"
+      },
+      "vocabulary": {
+        "title": "Kosakata Al-Qur'an",
+        "body": "Kata-kata yang paling sering muncul, satu per satu"
+      },
+      "grammar": {
+        "title": "Tata bahasa",
+        "body": "Bagaimana kata-kata dalam satu ayat tersusun"
+      }
+    }
+  },
+  "practice": {
+    "subtitle": "Baca dan biarkan AI mengikuti, langsung di perangkatmu.",
+    "modesTitle": "Cara berlatih",
+    "readWithAiBody": "Baca dengan lantang; setiap kata berubah hijau atau merah.",
+    "memorizeTitle": "Hafalan",
+    "memorizeBody": "Kata-kata tetap tersembunyi sampai kamu membacanya.",
+    "privacyNote": "Tilawahmu dianalisis di perangkat ini dan tidak dikirim ke server Noor."
+  },
+  "saved": {
+    "subtitle": "Ayat yang kamu simpan di perangkat ini.",
+    "emptyTitle": "Belum ada yang disimpan",
+    "emptyBody": "Ketuk penanda pada ayat mana pun untuk menyimpannya.",
+    "count": "{count} tersimpan"
   },
   "dashboard": {
     "savedTitle": "Ayat tersimpan",
     "savedEmpty": "Simpan ayat saat membaca untuk menemukannya di sini.",
+    "today": "Hari ini",
+    "ayatRead": "Ayat dibaca",
+    "practice": "Latihan",
+    "currentStreak": "Runtutan saat ini",
+    "longestStreak": "Runtutan terpanjang",
+    "thisWeek": "Minggu ini",
+    "weekChartLabel": "Waktu membaca pada masing-masing 7 hari terakhir",
+    "more": "Lebih banyak",
+    "startReading": "Pilih surah",
     "minutesShort": "{minutes} mnt"
   },
   "install": {
@@ -39,7 +87,9 @@
     "action": "Pasang aplikasi",
     "iosTitle": "Di iPhone atau iPad:",
     "iosSteps": "ketuk Bagikan, lalu Tambah ke Layar Utama.",
-    "dismiss": "Nanti saja"
+    "dismiss": "Nanti saja",
+    "close": "Tutup",
+    "back": "Kembali"
   },
   "language": {
     "label": "Bahasa",
@@ -58,16 +108,41 @@
     "freeBadge": "GRATIS",
     "browseAction": "Lihat daftar surah",
     "stats": [
-      { "value": "114", "label": "surah" },
-      { "value": "6.236", "label": "ayat" },
-      { "value": "30", "label": "juz" }
+      {
+        "value": "114",
+        "label": "surah"
+      },
+      {
+        "value": "6.236",
+        "label": "ayat"
+      },
+      {
+        "value": "30",
+        "label": "juz"
+      }
     ]
+  },
+  "search": {
+    "clear": "Hapus pencarian",
+    "filters": {
+      "ayah": "Ayat"
+    }
   },
   "surahs": {
     "title": "Surah",
     "filterLabel": "Saring berdasarkan tempat turun",
-    "filters": { "all": "Semua", "meccan": "Makkiyah", "medinan": "Madaniyah" },
-    "columns": { "number": "#", "surah": "Surah", "ayat": "Ayat", "revealed": "Turun di", "juz": "Juz" },
+    "filters": {
+      "all": "Semua",
+      "meccan": "Makkiyah",
+      "medinan": "Madaniyah"
+    },
+    "columns": {
+      "number": "#",
+      "surah": "Surah",
+      "ayat": "Ayat",
+      "revealed": "Turun di",
+      "juz": "Juz"
+    },
     "ayatUnit": "ayat",
     "juzPrefix": "Juz",
     "startReading": "Mulai membaca",
@@ -76,9 +151,13 @@
     "readWithAiLabel": "Baca {name} dengan AI",
     "emptyTitle": "Surah tidak ditemukan",
     "emptyBody": "Coba ejaan lain, atau cari berdasarkan nomor atau arti.",
-    "found": { "other": "{count} surah ditemukan" },
+    "found": {
+      "other": "{count} surah ditemukan"
+    },
     "showing": "Menampilkan {shown} dari {total} surah",
-    "showMore": { "other": "Tampilkan {count} surah lagi" }
+    "showMore": {
+      "other": "Tampilkan {count} surah lagi"
+    }
   },
   "footer": {
     "explore": "Jelajahi",
@@ -102,7 +181,11 @@
     "subtitle": "{meaning} · {ayat} ayat · {place} · Juz {juz}",
     "modeLabel": "Mode membaca",
     "viewLabel": "Tampilan",
-    "modes": { "read": "Baca", "ai": "Baca dengan AI", "memorize": "Hafalan" },
+    "modes": {
+      "read": "Baca",
+      "ai": "Baca dengan AI",
+      "memorize": "Hafalan"
+    },
     "views": {
       "list": "Arab + Terjemahan",
       "flow": "Arab saja",
@@ -122,8 +205,12 @@
     "ayahOptions": "Opsi ayat {ref}",
     "translationCredit": "Sumber: {source}",
     "notes": "Catatan",
+    "playAyah": "Putar ayat {ref}",
+    "stopAyah": "Hentikan ayat {ref}",
     "tadabbur": "Tadabbur",
     "tadabburLabel": "Tadabbur (perenungan) ayat {ref}",
+    "audioError": "Tidak dapat memutar tilawah ini. Periksa koneksimu.",
+    "continueJump": "Lompat",
     "pageNumber": "Halaman {page}",
     "juzNumber": "Juz {juz}",
     "hizbNumber": "Hizb {hizb}",
@@ -137,9 +224,18 @@
   "mic": {
     "dockLabel": "Latihan suara",
     "titles": {
-      "read": ["Ikuti bacaan", "Halaman mengikuti suaramu"],
-      "ai": ["Baca dengan AI", "Baca dengan suara keras. AI memeriksa setiap kata"],
-      "memorize": ["Baca dari hafalan", "Setiap kata muncul saat kamu mengucapkannya"]
+      "read": [
+        "Ikuti bacaan",
+        "Halaman mengikuti suaramu"
+      ],
+      "ai": [
+        "Baca dengan AI",
+        "Baca dengan suara keras. AI memeriksa setiap kata"
+      ],
+      "memorize": [
+        "Baca dari hafalan",
+        "Setiap kata muncul saat kamu mengucapkannya"
+      ]
     },
     "listening": "Mendengarkan…",
     "listeningSub": "Baca dengan suara keras sesuai kecepatanmu",
@@ -168,8 +264,14 @@
     "deniedDialogLabel": "Mikrofon diblokir",
     "preparing": "Menyiapkan AI…",
     "preparingDownloading": "Unduh sekali, lalu bisa dipakai offline · {percent}%",
+    "preparingTips": [
+      "Mohon tunggu 1–2 menit",
+      "Penyiapan akan segera selesai",
+      "Terima kasih atas kesabaranmu"
+    ],
     "preparingProgress": "Unduhan model AI",
     "retry": "Ketuk mikrofon untuk mencoba lagi",
+    "failed": "Gagal",
     "errors": {
       "not_configured": "Pemeriksaan bacaan belum disiapkan",
       "needs_connection": "Sambungkan ke internet untuk mengunduh model AI",
@@ -194,7 +296,12 @@
     },
     "wpmUnit": "kpm",
     "speed": "Kecepatan bicara · {pace}",
-    "pace": { "notStarted": "belum mulai", "slow": "lambat", "steady": "stabil", "fast": "cepat" },
+    "pace": {
+      "notStarted": "belum mulai",
+      "slow": "lambat",
+      "steady": "stabil",
+      "fast": "cepat"
+    },
     "totalTime": "Total waktu",
     "correctWords": "Kata benar",
     "wrongWords": "Kata salah",
@@ -203,7 +310,10 @@
     "audioReady": "Rekamanmu sudah siap. Putar seluruh bacaan atau satu baris saja.",
     "audioEmpty": "Baca beberapa kata dan rekamanmu akan muncul di sini.",
     "audioViewLabel": "Tampilan audio",
-    "audioTabs": { "full": "Audio lengkap", "lines": "Per baris" },
+    "audioTabs": {
+      "full": "Audio lengkap",
+      "lines": "Per baris"
+    },
     "playFull": "Putar rekaman lengkapmu",
     "pauseFull": "Jeda rekamanmu",
     "hearAyah": "Dengarkan ayat {ref}",
@@ -213,8 +323,12 @@
       "inProgress": "Sedang berlangsung",
       "recorded": "Terekam",
       "perfect": "Sempurna",
-      "wrong": { "other": "{count} kata salah" },
-      "skipped": { "other": "{count} kata terlewat" }
+      "wrong": {
+        "other": "{count} kata salah"
+      },
+      "skipped": {
+        "other": "{count} kata terlewat"
+      }
     }
   },
   "tadabbur": {
@@ -262,7 +376,10 @@
     "loadFailed": "Tidak dapat memuat ayat ini. Periksa koneksimu dan coba lagi.",
     "retry": "Coba lagi",
     "allCards": "Semua kartu",
-    "modes": { "image": "Gambar", "animated": "Animasi" },
+    "modes": {
+      "image": "Gambar",
+      "animated": "Animasi"
+    },
     "animatedSoon": "Postingan animasi akan segera hadir: setiap ayat sebagai adegan, kata demi kata muncul, diekspor sebagai video dengan pilihan audio bacaan.",
     "textSize": "Ukuran teks: {percent}%",
     "arabicFont": "Font Arab",
@@ -300,12 +417,19 @@
     "arabicOnly": "Arab",
     "withTranslation": "Arab + terjemahan",
     "size": "Ukuran",
-    "ratios": { "1:1": "Postingan", "4:5": "Feed", "9:16": "Story" },
+    "ratios": {
+      "1:1": "Postingan",
+      "4:5": "Feed",
+      "9:16": "Story"
+    },
     "show": "Tampilkan",
     "surahName": "Nama surah",
     "ayahNumber": "Nomor ayat",
     "quality": "Kualitas",
-    "qualities": { "standard": "Standar", "high": "Tinggi" },
+    "qualities": {
+      "standard": "Standar",
+      "high": "Tinggi"
+    },
     "exportSize": "PNG · {width} × {height}",
     "download": "Unduh",
     "share": "Bagikan",
@@ -372,7 +496,9 @@
     "almostHere": "Ramadan sebentar lagi tiba.",
     "prepare": "Siapkan perjalanan Al-Qur'anmu.",
     "targetQuestion": "Berapa kali kamu ingin mengkhatamkan Al-Qur'an di Ramadan ini?",
-    "khatms": { "other": "{count} Khatam" },
+    "khatms": {
+      "other": "{count} Khatam"
+    },
     "gentleStart": "Mulai perlahan",
     "perDay": "Sekitar {pages} halaman per hari · {juz} juz",
     "custom": "Kustom",
@@ -402,15 +528,30 @@
     "days": "Hari",
     "daysHint": "Jika Ramadan berjumlah 29 hari, hari terakhir dibagi ke hari-hari lainnya.",
     "unit": "Tampilkan jumlah dalam",
-    "units": { "pages": "Halaman", "juz": "Juz" },
+    "units": {
+      "pages": "Halaman",
+      "juz": "Juz"
+    },
     "sessions": "Baca dalam beberapa sesi",
     "sessionsHint": "Bagi bacaan harianmu setelah salat yang kamu pilih.",
-    "prayers": { "fajr": "Setelah Subuh", "dhuhr": "Setelah Zuhur", "asr": "Setelah Asar", "maghrib": "Setelah Magrib", "isha": "Setelah Isya", "tahajjud": "Tahajud" },
+    "prayers": {
+      "fajr": "Setelah Subuh",
+      "dhuhr": "Setelah Zuhur",
+      "asr": "Setelah Asar",
+      "maghrib": "Setelah Magrib",
+      "isha": "Setelah Isya",
+      "tahajjud": "Tahajud"
+    },
     "reminderTime": "Waktu",
     "remindersNote": "Waktu ditampilkan di tab Hari ini. Notifikasi akan hadir nanti.",
     "start": "Mulai rencana Ramadanku",
     "save": "Simpan perubahan",
-    "tabs": { "today": "Hari ini", "schedule": "Jadwal", "saved": "Tersimpan", "plan": "Rencana" },
+    "tabs": {
+      "today": "Hari ini",
+      "schedule": "Jadwal",
+      "saved": "Tersimpan",
+      "plan": "Rencana"
+    },
     "dayOf": "Hari ke-{day} dari {days} · {date}",
     "journey": "Perjalanan Al-Qur'an Ramadanmu",
     "beforeStart": "Ramadan dimulai {date}. Rencanamu dimulai saat itu.",
@@ -439,7 +580,9 @@
     "completed": "Selesai",
     "khatmPercent": "{percent}% · halaman {page} dari {total}",
     "savedVerses": "Ayat Tersimpan Ramadan",
-    "savedCount": { "other": "{count} ayat · {notes} dengan catatan" },
+    "savedCount": {
+      "other": "{count} ayat · {notes} dengan catatan"
+    },
     "pagesRead": "halaman dibaca",
     "daysLeft": "hari tersisa",
     "lastTenBanner": "Sepuluh malam terakhir telah dimulai",
@@ -450,6 +593,7 @@
     "dayRangeMany": "Juz {from}–{to}",
     "statusDone": "Selesai",
     "statusMissed": "Menunggu",
+    "statusRest": "Hari istirahat",
     "statusPartial": "{read} dari {target} halaman",
     "statusUpcoming": "{target} halaman",
     "searchSaved": "Cari ayat, catatan, dan tag",
@@ -468,7 +612,12 @@
     "tags": "Tag",
     "newTag": "Tag baru",
     "addTag": "Tambah",
-    "defaultTags": ["Doa", "Renungan", "Rahmat", "Sepuluh akhir"],
+    "defaultTags": [
+      "Doa",
+      "Renungan",
+      "Rahmat",
+      "Sepuluh akhir"
+    ],
     "exactText": "Teks Al-Qur'an dan referensinya disimpan persis seperti yang ditampilkan.",
     "cancel": "Batal",
     "catchUpTitle": "Bacaan kemarin masih menunggu",
@@ -495,7 +644,9 @@
     "changeTarget": "Ubah targetku",
     "changeTargetHint": "Baca lebih sedikit, atau atur jumlah kustom",
     "everyPage": "Setiap halaman berarti. Kamu bisa mengubahnya lagi kapan saja.",
-    "homeCountdown": { "other": "Ramadan {year} dimulai sekitar {count} hari lagi" },
+    "homeCountdown": {
+      "other": "Ramadan {year} dimulai sekitar {count} hari lagi"
+    },
     "homeStartsToday": "Ramadan {year} dimulai hari ini",
     "homeCountdownBody": "Tetapkan target Al-Qur'an dan bersiaplah sesuai kecepatanmu.",
     "homeMubarak": "Ramadan Mubarak · Hari ke-{day}",
@@ -508,6 +659,11 @@
     "readerBar": "Hari ini: {read} dari {target} halaman",
     "resetPlan": "Hapus rencana ini",
     "resetConfirm": "Hapus rencana Ramadan dan progres membacanya di perangkat ini? Ayat tersimpan tetap dipertahankan.",
+    "todayDoneTitle": "Target hari ini selesai. Bagus sekali.",
+    "continuePage": "Lanjutkan · {surah}, halaman {page}",
+    "sessionHint": "Ketuk sesi setelah selesai. Bagi harimu sesuai kenyamananmu.",
+    "pagesRange": "Halaman {from}–{to}",
+    "open": "Buka",
     "timesValue": "{count}x",
     "dismiss": "Tutup",
     "log": {
@@ -536,6 +692,9 @@
     "source": "Sumber: {name}",
     "comingSoonTitle": "Tafsir segera hadir",
     "comingSoonBody": "Kami sedang menambahkan tafsir untuk ayat ini. Kembali lagi nanti, insya Allah.",
+    "loading": "Memuat tafsir…",
+    "loadFailed": "Tidak dapat memuat tafsir. Periksa koneksimu dan coba lagi.",
+    "retry": "Coba lagi",
     "pageTitle": "{surah} {ref} · Tafsir",
     "backToSurah": "Kembali ke {surah}",
     "previousAyah": "Ayat sebelumnya",
@@ -569,10 +728,27 @@
     "deleteAccountAndEmail": "Hapus akun dan email"
   },
   "settings": {
+    "title": "Pengaturan",
+    "close": "Tutup pengaturan",
+    "content": "Konten",
+    "arabic": "Arab",
+    "translation": "Terjemahan",
+    "wordByWord": "Kata per kata",
     "transliteration": "Transliterasi",
+    "translations": "Terjemahan",
     "translationChange": "Pilih terjemahan",
     "translationSearch": "Cari terjemahan",
     "translationEmpty": "Terjemahan tidak ditemukan",
+    "wordByWordLanguage": "Bahasa kata per kata",
+    "font": "Huruf",
+    "arabicScript": "Jenis tulisan Arab",
+    "scriptNames": {
+      "uthmani": "Utsmani (Madani)",
+      "indopak": "IndoPak"
+    },
+    "arabicFontSize": "Ukuran huruf Arab: {size}px",
+    "translationFontSize": "Ukuran huruf terjemahan: {size}px",
+    "reset": "Kembalikan ke bawaan",
     "wordByWordDefault": "Bahasa aplikasi (Inggris jika tidak tersedia)",
     "wordByWordSource": "Arti kata dan transliterasi dari Quran.com",
     "palette": "Warna bacaan",
@@ -843,6 +1019,7 @@
     "playUnavailable": "Donasi Google Play tidak tersedia saat ini. Silakan coba lagi nanti."
   },
   "home": {
+    "continueReading": "Lanjut membaca",
     "lastRead": "Terakhir dibaca"
   },
   "invite": {
@@ -871,23 +1048,44 @@
     "share": "Bagikan",
     "shareText": "Baca dan pahami Al-Qur'an bersamaku di Noor. Gratis, tanpa iklan.",
     "pointsTitle": "Poinmu",
-    "points": { "other": "{count} poin" },
+    "points": {
+      "other": "{count} poin"
+    },
     "ownPoints": "Dari bacaanmu",
     "invitePoints": "Dari teman",
     "joined": "Teman yang bergabung",
     "friendsAyat": "Ayat yang dibaca teman",
+    "loadError": "Tidak dapat memuat undanganmu. Silakan coba lagi nanti.",
+    "retry": "Coba lagi",
     "howPoints": "Setiap ayat dihitung sekali sehari, hingga 1.000 per hari. Poin menunjukkan kemajuan bersama. Poin tidak bisa dibeli, dijual, atau ditukar.",
     "codeLabel": "Kode undangan",
     "copyCode": "Salin kode",
     "codeCopied": "Kode disalin",
     "consent": "Saat kamu masuk, orang yang mengundangmu akan melihat nama depanmu dan jumlah ayat yang kamu baca.",
     "todayPoints": "+{points} hari ini",
-    "streakDays": { "other": "{count} hari berturut-turut" },
+    "streakDays": {
+      "other": "{count} hari berturut-turut"
+    },
     "guest": "Tamu",
     "replay": "Putar lagi",
     "applyTooLate": "Kode undangan hanya berlaku pada minggu pertama akun."
   },
   "downloads": {
+    "title": "Offline & penyimpanan",
+    "quran": "Al-Qur'an dalam {language}",
+    "quranBody": "Diunduh otomatis di latar belakang agar kamu bisa membaca tanpa internet.",
+    "quranReady": "Siap offline",
+    "model": "Model tilawah AI",
+    "modelBody": "Digunakan oleh Baca dengan AI dan Hafalan.",
+    "modelNotDownloaded": "Diunduh saat pertama kali kamu memakai Baca dengan AI.",
+    "download": "Unduh",
+    "delete": "Hapus",
+    "cancel": "Batal",
+    "downloading": "Mengunduh… {percent}%",
+    "downloaded": "Terunduh",
+    "failed": "Sebagian berkas gagal diunduh. Coba lagi dengan koneksi yang lebih baik.",
+    "deleteModelTitle": "Hapus model AI?",
+    "deleteModelBody": "Baca dengan AI dan Hafalan tidak bisa digunakan sampai model diunduh kembali (sekitar 55 MB). Sampai saat itu, latihan memerlukan internet.",
     "allAudio": "Unduh semua audio",
     "packDownload": "Unduh",
     "packInstalled": "Terunduh",
@@ -916,5 +1114,44 @@
   "profile": {
     "country": "Dari mana kamu membaca?",
     "countryUnset": "Pilih negaramu"
+  },
+  "feedback": {
+    "open": "Beri masukan",
+    "settingsHint": "Beri tahu kami apa yang berjalan baik dan apa yang tidak.",
+    "close": "Tutup",
+    "title": "Bagaimana Noor bagimu?",
+    "intro": "Masukanmu membantu kami berkembang. Hanya butuh kurang dari semenit.",
+    "ratingLabel": "Penilaianmu",
+    "starLabel": "{count} dari 5 bintang",
+    "messageLabel": "Masukanmu (opsional jika sudah memberi bintang)",
+    "messagePlaceholder": "Apa yang perlu kami perbaiki? Apa yang kamu suka?",
+    "send": "Kirim masukan",
+    "thanksTitle": "Terima kasih",
+    "thanksBody": "Kami membaca setiap pesan.",
+    "done": "Selesai",
+    "typeLabel": "Tentang apa ini?",
+    "types": {
+      "bug": "Bug",
+      "idea": "Ide",
+      "content": "Teks/terj.",
+      "praise": "Pujian"
+    },
+    "deviceInfoTitle": "Sertakan info perangkat",
+    "privacyNote": "Tidak pernah dikirim: audio tilawahmu, riwayat bacaan, atau ayat tersimpan. Email hanya dipakai untuk membalas.",
+    "errors": {
+      "contentRequired": "Beri penilaian bintang atau tulis pesan.",
+      "messageTooLong": "Pastikan pesanmu di bawah 1000 karakter.",
+      "tooFast": "Kamu baru saja mengirim masukan. Tunggu satu menit lalu coba lagi.",
+      "failed": "Gagal mengirim. Periksa koneksimu dan coba lagi."
+    }
+  },
+  "ayahMenu": {
+    "bookmark": "Tandai ayat",
+    "removeBookmark": "Hapus penanda",
+    "like": "Sukai ayat",
+    "unlike": "Batal sukai",
+    "random": "Ayat acak",
+    "tafseer": "Tafsir",
+    "share": "Bagikan"
   }
 }
