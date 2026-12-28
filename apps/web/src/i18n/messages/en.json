@@ -914,7 +914,7 @@
     "timesValue": "{count}x",
     "dismiss": "Dismiss",
     "log": {
-      "title": "Log reading",
+      "title": "Add what I read outside the app",
       "what": "What did you read?",
       "range": "Ayat",
       "wholeSurah": "Whole surah",
@@ -927,7 +927,7 @@
       "nothingNew": "These ayat are already counted.",
       "save": "Add to my plan",
       "saved": "Added. Pages: {pages} · Ayat: {ayat}",
-      "note": "What you read in Noor counts by itself. Log what you read elsewhere: it moves your plan but earns no points."
+      "note": "What you read in Noor is counted automatically. Add here what you read in a printed Quran or another app. It moves your plan forward but earns no points."
     }
   },
   "tafseer": {
